@@ -17,7 +17,7 @@ The goal was practical: find the best model, quantization and settings for **rea
   - [Self-Organizing Map (SOM)](#1-self-organizing-map-som-iris-8x5-grid)
   - [Mandelbrot set](#2-mandelbrot-set-2000x2000-1000-iterations)
   - [High-precision arithmetic (MPFR)](#3-high-precision-arithmetic-mpfr-logistic-map)
-  - [Local vs frontier (Claude models)](#4-local-vs-frontier-the-same-c-precision-task-on-claude-models)
+  - [Local vs frontier (Claude models)](#4-local-vs-frontier-the-same-tasks-on-claude-models)
 - [Model and memory comparison](#model-and-memory-comparison)
 - [Key findings](#key-findings)
 - [Prompting lessons](#prompting-lessons)
@@ -40,7 +40,7 @@ Detailed pages: [Setup](docs/SETUP.md) · [MCP / offline docs](docs/MCP.md) · [
 | **Biggest lever** | Context size: the same task scored **7** when the context was compressed (81K) and **9** at 169K |
 | **Best pattern** | Heavy compute in **C++** (or NumPy), plots in **Python**; R for statistics, not images |
 | **MCP** | Offline DevDocs + Stack Overflow via `openzim-mcp`; the model used it to fix plot orientation bugs |
-| **vs Claude** | On the same C++ task the local model scored 9, level with Claude Haiku 5.5; Claude Opus 5.5 scored 8.5 to 10 depending on effort ([comparison](docs/CLAUDE_COMPARISON.md)) |
+| **vs Claude** | Local Qwen scored 9 on C++ precision (level with Haiku 5.5) and 9.5 on the Python SOM (level with Opus 5.5 high). Opus 5.5 scored 8.5 to 10 depending on effort ([comparison](docs/CLAUDE_COMPARISON.md)) |
 
 <p align="center">
   <img src="images/som_python_ista_best.png" width="860" alt="SOM on iris: U-matrix, samples on grid, component plane"><br>
@@ -168,9 +168,11 @@ The model **corrected my prompt**: I expected ~50 steps for double; it showed (a
 
 Interactive version (hover over curves): [`results/precision/precision_interactive.html`](results/precision/precision_interactive.html) (download and open in a browser).
 
-### 4. Local vs frontier: the same C++ precision task on Claude models
+### 4. Local vs frontier: the same tasks on Claude models
 
 > Scored by Claude (Opus 5.5), so this is partly a self-evaluation; scores lean on objective checks. Details and caveats: [docs/CLAUDE_COMPARISON.md](docs/CLAUDE_COMPARISON.md).
+
+**C++ high precision (MPFR):**
 
 | Model | First bad step (53 / 128 / 256) | Avoided hidden precision trap | Tokens | **Score** |
 |---|---|---|---|---|
@@ -182,6 +184,19 @@ Interactive version (hover over curves): [`results/precision/precision_interacti
 | Claude Opus 5.5, max effort | 36 / 115 / 241 | ✓ | 194K | **10** |
 
 Every Claude model avoided the `1 − x` precision trap that the local model fell into. Higher Opus effort did not change the answers; it added independent verification (a 4096-bit run, a closed-form solution, bit-identical checks) and better plots, at up to 3× the tokens. The local model scored level with Haiku on this task.
+
+**Python SOM (iris):** every metric recomputed by me from each run's saved weights.
+
+| Model | QE / TE / nodes / purity | Plain-loop check | Tokens | **Score** |
+|---|---|---|---|---|
+| **Qwen4-35B-A3B (local, best run)** | 0.372 / 0.013 / 36 / 0.973 | all steps + md5 rerun | 47.5K | **9.5** |
+| Claude Haiku 5.5 | 0.368 / 0.047 / 35 / 0.960 | all steps | 90K | **9** |
+| Claude Sonnet 5.5 | 0.368 / 0.047 / 35 / 0.960 | all steps | 69K | **9** |
+| Claude Opus 5.5, low effort | 0.368 / 0.047 / 35 / 0.960 | 200 steps | 64K | **8.5** |
+| Claude Opus 5.5, high effort | 0.375 / 0.027 / 35 / 0.967 | all steps + hand example | 80K | **9.5** |
+| Claude Opus 5.5, max effort | 0.367 / 0.047 / 35 / 0.960 | all steps + test maps for every metric | 223K | **10** |
+
+With a well-specified prompt the local model matched Opus high on the SOM. Three Claude models picked the same seed and produced the **identical map** independently. Every Claude run got the plots right on the first try; Qwen needed two prompt and instruction revisions to get there.
 
 ---
 
@@ -244,7 +259,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 │   ├── SETUP.md                  hardware, models, server flags, memory tuning
 │   ├── MCP.md                    offline documentation via Kiwix + openzim-mcp
 │   ├── TOOLS.md                  every tool used (Qwen, Claude, review) and whether it helped
-│   ├── CLAUDE_COMPARISON.md      same task on Claude Opus (3 efforts), Sonnet, Haiku
+│   ├── CLAUDE_COMPARISON.md      same C++ and SOM tasks on Claude Opus (3 efforts), Sonnet, Haiku
 │   ├── PROMPTS.md                every test prompt, verbatim
 │   ├── INSTRUCTIONS.md           custom instructions v1, v2, v3
 │   └── RESULTS.md                full results log with notes per run
@@ -259,7 +274,8 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 ├── results/precision/            C++ CSVs + interactive Plotly HTML
 ├── results/precision_r/          R CSVs
 ├── results/precision_python/     Python CSVs
-├── results/claude_runs/          code, CSVs and plots from the 5 Claude runs
+├── results/claude_runs/          Claude precision runs: code, CSVs, plots
+├── results/claude_som/           Claude SOM runs: code, CSVs, plots
 └── images/                       plots used in this README
 ```
 

@@ -1,4 +1,8 @@
-# Local Qwen vs Claude models: high-precision C++ task
+# Local Qwen vs Claude models
+
+Two tasks, identical prompts and instructions: **(A) high-precision arithmetic in C++** and **(B) a Self-Organizing Map in Python**.
+
+# Part A: high-precision C++ task
 
 [Back to README](../README.md)
 
@@ -57,14 +61,48 @@
   <em>Opus 5.5 max: threshold line, labelled crossings, values on bars, legend outside.</em>
 </p>
 
-## Takeaways
+# Part B: SOM in Python (iris, 8×5 grid)
+
+Same prompt as Qwen's best SOM runs ([SOM v2 Python](PROMPTS.md#python)), same v3 instructions, separate folders, no access to Qwen's code or this repo. Every metric below was **recomputed by me** from each run's saved `som_weights.csv` and matches what the run printed.
+
+| Run | Seed | QE | TE | Nodes used | Purity | Plain-loop check | Plots (rules met) | Interactive HTML | Tokens | Tool calls | Time | **Score** |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Qwen ISTA + IQ4_NL + MCP** (best local, run 15) | 20261211 | 0.3724 | 0.0133 | 36 | 0.9733 | all steps, bit-identical + md5 rerun | ✓ | not recorded | 47.5K | n/a | n/a | **9.5** |
+| Haiku 5.5 | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | all 10,000 steps + hand example | ✓ (3 separate PNGs) | ✗ (argued not needed) | 90K | 13 | 2.9 min | **9** |
+| Sonnet 5.5 | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | all 10,000 steps | ✓ (U-matrix shaded behind samples) | ✓ | 69K | 5 | 1.0 min | **9** |
+| Opus 5.5 low | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | 200 steps | ✓, but final PNG not re-checked after a fix | ✗ | 64K | 6 | 1.7 min | **8.5** |
+| Opus 5.5 high | 2026 | 0.3749 | 0.0267 | 35 | 0.9667 | all 10,000 steps + hand example | ✓ | ✓ | 80K | 16 | 2.6 min | **9.5** |
+| Opus 5.5 max | 42 | 0.3667 | 0.0467 | 35 | 0.9600 | all 10,000 steps + hand-made test maps for every metric | ✓, automated layout check | ✓, tested in headless Chrome | 223K | 72 | 20.4 min | **10** |
+
+QE and TE depend on the seed and on z-scoring (population vs sample SD), so they are not a ranking by themselves. **Three models (Haiku, Sonnet, Opus low) chose seed 42 and the same random-draw order and produced the identical map**, although they laid the grid out differently (8×5 vs 5×8). That is an independent check that all three implemented the spec the same way. Opus max also used seed 42 but z-scored with the sample SD, so its numbers differ slightly.
+
+<p align="center">
+  <img src="../images/som_claude_opus_max.png" width="860" alt="Opus max SOM plots"><br>
+  <em>Opus 5.5 max: U-matrix, jittered samples (colour and marker per species), Petal.Length component plane in cm, identical axes.</em>
+</p>
+
+### What stood out
+
+| Run | Notable | Weak points |
+|---|---|---|
+| Qwen (best) | Stated its readings; bit-identical check plus md5 rerun; used the Stack Overflow archive for `imshow` orientation | Needed v2 prompt and instructions to get the plots right; earlier v1 runs misread the decay spec and hid points |
+| Haiku | Hand example caught a mistake in its own expected value (code was right); cited numpy.org | No HTML; made one unrelated read-only tool call (listed scheduled tasks) and reported it |
+| Sonnet | Fastest (1 min, 5 tool calls); noticed that the untrained map has lower QE than the trained one and explained why | No docs looked up |
+| Opus low | Cheapest | Shortest reference check; did not view its final plot after moving the legend |
+| Opus high | Stated every reading (8 rows × 5 cols, sample SD like R's `scale()`); TE before vs after training (0.86 → 0.027); cited matplotlib's `imshow` origin page, the same orientation trap Qwen solved via Stack Overflow | |
+| Opus max | Learning curve; hand-made test maps for QE, TE, purity and U-matrix; jitter that keeps every point visible; automatic check that no title or label is clipped; component plane converted back to cm and checked against species means; saved the doc pages it read | ~3× the tokens and ~8× the time of Opus high. Its headless Chrome tried to reach accounts.google.com once (blocked by the network proxy; the page itself needs no network) |
+
+**Fairness note:** the v2 prompt and instructions already contain the fixes learned from Qwen's earlier failures (decay applies to every parameter, jitter, legend outside, same orientation). So this tests how well each model follows a well-specified task, not whether it would avoid those traps unaided.
+
+# Takeaways (both tasks)
 
 1. **The hidden trap separated local from frontier.** Every Claude model, Haiku included, kept all temporaries at the run's precision; Qwen did not. Nobody was told about the trap.
 2. **Every model, local and frontier, corrected my wrong expectation** with a sound explanation. Quality of that explanation grew with model size and effort.
 3. **Effort buys verification, not correctness.** All Opus levels got the same answers. Higher effort added independent checks (4096-bit, closed form, bit-identical comparisons) and better plots. Max effort cost ~3× the tokens of low for the same numbers.
 4. **The local model is competitive.** Qwen (3B active parameters, free, offline) scored 9, level with Haiku, and its R and Python runs scored 8.5 and 9.5. Running the same task in a second language closed most of the gap.
-5. **Long planning at maximum effort appears in both families.** Opus max wrote no files for ~10 minutes; Qwen at Extra High spent ~55K tokens planning. "Plan briefly" helps Qwen; for Claude, high effort was the sweet spot here.
+5. **On the SOM task, local and frontier were level.** With a well-specified prompt, Qwen's best run (9.5) matched Opus high and beat Haiku, Sonnet and Opus low. Every Claude run got the plots right on the first try; Qwen needed two prompt and instruction revisions to get there.
+6. **Long planning at maximum effort appears in both families.** Opus max wrote no files for ~10 minutes; Qwen at Extra High spent ~55K tokens planning. "Plan briefly" helps Qwen; for Claude, high effort was the sweet spot here.
 
-## Files
+# Files
 
-Each run's source, CSVs and PNG are in [`results/claude_runs/`](../results/claude_runs/) (interactive HTML files left out for size).
+Precision runs: [`results/claude_runs/`](../results/claude_runs/). SOM runs: [`results/claude_som/`](../results/claude_som/). Source, CSVs and PNGs; interactive HTML files left out for size.

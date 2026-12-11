@@ -55,6 +55,8 @@ What each one reported using for documentation:
 
 Only Opus max says it opened the web manual; the others relied on the header and memory, and said so. More effort meant more lookups and more checks (7 tool calls at low, 53 at max).
 
+**SOM task:** Sonnet looked nothing up; Opus low and Haiku cited one numpy.org page each; Opus high cited numpy (`argmin` tie rule, `Generator.choice`) and matplotlib's `imshow` origin page; Opus max used built-in `pydoc` help for every function it relied on and saved the pages in its folder.
+
 ## 3. During review (Claude Opus 5.5 as reviewer)
 
 | Tool | Used for |
