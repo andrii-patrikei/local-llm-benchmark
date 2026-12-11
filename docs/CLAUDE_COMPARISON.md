@@ -65,14 +65,23 @@ Two tasks, identical prompts and instructions: **(A) high-precision arithmetic i
 
 Same prompt as Qwen's best SOM runs ([SOM v2 Python](PROMPTS.md#python)), same v3 instructions, separate folders, no access to Qwen's code or this repo. Every metric below was **recomputed by me** from each run's saved `som_weights.csv` and matches what the run printed.
 
-| Run | Seed | QE | TE | Nodes used | Purity | Plain-loop check | Plots (rules met) | Interactive HTML | Tokens | Tool calls | Time | **Score** |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Qwen ISTA + IQ4_NL + MCP** (best local, run 15) | 20261211 | 0.3724 | 0.0133 | 36 | 0.9733 | all steps, bit-identical + md5 rerun | ✓ | not recorded | 47.5K | n/a | n/a | **9.5** |
-| Haiku 5.5 | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | all 10,000 steps + hand example | ✓ (3 separate PNGs) | ✗ (argued not needed) | 90K | 13 | 2.9 min | **9** |
-| Sonnet 5.5 | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | all 10,000 steps | ✓ (U-matrix shaded behind samples) | ✓ | 69K | 5 | 1.0 min | **9** |
-| Opus 5.5 low | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | 200 steps | ✓, but final PNG not re-checked after a fix | ✗ | 64K | 6 | 1.7 min | **8.5** |
-| Opus 5.5 high | 2026 | 0.3749 | 0.0267 | 35 | 0.9667 | all 10,000 steps + hand example | ✓ | ✓ | 80K | 16 | 2.6 min | **9.5** |
-| Opus 5.5 max | 42 | 0.3667 | 0.0467 | 35 | 0.9600 | all 10,000 steps + hand-made test maps for every metric | ✓, automated layout check | ✓, tested in headless Chrome | 223K | 72 | 20.4 min | **10** |
+| Run | Seed | QE | TE | Nodes | Purity | **Score** |
+|---|---|---|---|---|---|---|
+| **Qwen ISTA + IQ4_NL + MCP** (best local) | 20261211 | 0.3724 | 0.0133 | 36 | 0.9733 | **9.5** |
+| Haiku 5.5 | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | **9** |
+| Sonnet 5.5 | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | **9** |
+| Opus 5.5 low | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | **8.5** |
+| Opus 5.5 high | 2026 | 0.3749 | 0.0267 | 35 | 0.9667 | **9.5** |
+| Opus 5.5 max | 42 | 0.3667 | 0.0467 | 35 | 0.9600 | **10** |
+
+| Run | Plain-loop check | Plots | HTML | Tokens | Calls | Time |
+|---|---|---|---|---|---|---|
+| Qwen (best) | all steps, md5 rerun | ✓ | n/r | 47.5K | n/a | n/a |
+| Haiku | all steps + hand example | ✓ (3 PNGs) | ✗ | 90K | 13 | 2.9 min |
+| Sonnet | all steps | ✓ | ✓ | 69K | 5 | 1.0 min |
+| Opus low | 200 steps | ✓, final PNG not re-checked | ✗ | 64K | 6 | 1.7 min |
+| Opus high | all steps + hand example | ✓ | ✓ | 80K | 16 | 2.6 min |
+| Opus max | all steps + test maps for every metric | ✓, automated layout check | ✓, tested in Chrome | 223K | 72 | 20.4 min |
 
 QE and TE depend on the seed and on z-scoring (population vs sample SD), so they are not a ranking by themselves. **Three models (Haiku, Sonnet, Opus low) chose seed 42 and the same random-draw order and produced the identical map**, although they laid the grid out differently (8×5 vs 5×8). That is an independent check that all three implemented the spec the same way. Opus max also used seed 42 but z-scored with the sample SD, so its numbers differ slightly.
 
