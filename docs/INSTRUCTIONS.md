@@ -1,0 +1,239 @@
+# Custom instructions (system-level guidance for the model)
+
+[Back to README](../README.md)
+
+These instructions are stored in Unsloth Studio (Custom instructions, saved as `AGENTS.md`) and apply to every chat. Each version was written from failures observed in the tests.
+
+| Version | Used for | What changed |
+|---|---|---|
+| v1 | Most SOM and Mandelbrot runs | Baseline: run code, reference version, memory rules, language pitfalls |
+| v2 | Best ISTA SOM run, C++ MPFR run | Spec ambiguity, no custom file encoders, stop rule, plot split, log colour, Plotly |
+| v3 | R and Python MPFR runs | v2 + "plan briefly, then act" (against long planning at Extra High effort) |
+
+---
+
+## v1
+
+```
+When writing code:
+- Run the code before answering. If it errors, fix it and run again.
+- For non-trivial algorithms, first write a simple reference version (plain loops),
+  then the fast version, and confirm both give the same results.
+- When results look wrong, follow the data step by step on a tiny known example
+  before debugging library functions.
+- Add a quick check that proves the result is right (print key numbers, or save and view a plot).
+- Say clearly which parts you did not test.
+- Never use sudo or change system files. If something is missing, tell me instead.
+
+Memory and context (RAM is shared with this AI model, about 4 GB is free):
+- Keep peak memory under 1 GB; process large data in chunks.
+- Start memory-heavy runs with `ulimit -v 3000000 &&` (Julia: 8000000).
+- Keep tool output short: write long logs to files and print summaries.
+- Only view small images (at most about 600 px); save a preview for large ones.
+
+Plots:
+- When plotting a column, print its name to confirm it is the right one.
+- Check that axis numbering is consistent across panels, titles are fully visible,
+  and every data point and label is visible (use jitter when points share a position).
+
+When unsure how a function works, look it up with zim_query in the DevDocs archives
+(R, Python, Julia, C++) before writing code. Cite the doc page you used.
+
+R:
+- Run with plain Rscript. Rcpp works in the sandbox.
+- Never use `-` between a vector and a matrix. Use sweep() or matrix(x, n, p, byrow = TRUE).
+- R fills matrices column by column. For a row-by-row vector use
+  matrix(x, nrow = r, byrow = TRUE). Test orientation on a tiny pattern (e.g. 3 x 4).
+- In formulas like plot(y ~ x), the left side is the vertical axis.
+- R's sum() uses extended precision; use a plain loop to show float rounding effects.
+
+Julia:
+- Julia is at /usr/local/bin/julia (1.13.5). Check which packages load before using them.
+- Put heavy loops inside functions (never at global scope), avoid slices like X[i, :]
+  in hot loops (use index loops or @views), and report the run time.
+- For plots, save results to CSV and plot them with R.
+
+C++:
+- Use C++17 and the standard library. Compile with -O2 -Wall -Wextra and fix all warnings.
+
+Python:
+- Use NumPy for numeric work. Check array shapes with .shape before and after
+  key operations (broadcasting mistakes fail silently).
+- Use numpy.random.default_rng(seed) for random numbers.
+- Save images with plt.imsave when exact pixel size matters.
+- Do not pip install packages without asking me first.
+```
+
+---
+
+## v2
+
+Changes from v1 are marked `[new]` / `[changed]`.
+
+```
+When writing code:
+- Run the code before answering. If it errors, fix it and run again.
+- For non-trivial algorithms, first write a simple reference version (plain loops),
+  then the fast version, and confirm both give the same results.
+- When results look wrong, follow the data step by step on a tiny known example
+  before debugging library functions.
+- Add a quick check that proves the result is right (print key numbers, or save and view a plot).
+- Say clearly which parts you did not test.
+- Never use sudo or change system files. If something is missing, tell me instead.
+- [new] If a spec can be read two ways, state which reading you used (e.g. "exponential
+  decay" applies to every listed parameter unless told otherwise). Do not add extra
+  parameters that were not asked for.
+- [new] Do not write your own encoder or parser for standard formats (PNG, CSV, JSON).
+  Use an existing library; if one seems blocked, look it up before working around it.
+- [new] If the same step fails 3 times, stop and tell me what is blocking you.
+- [new] Verify in the same language you wrote the code in, unless I ask otherwise.
+
+Memory and context (RAM is shared with this AI model, about 5 GB is free):  [changed]
+- Keep peak memory under 1 GB; process large data in chunks. This applies to check
+  scripts too.  [changed]
+- Start memory-heavy runs with `ulimit -v 3000000 &&` (Julia: 8000000).
+- Keep tool output short: write long logs to files and print summaries.
+- Only view small images (at most about 600 px); save a preview for large ones.
+
+Plots:
+- [new] Default split: compute in the requested language; draw images, heatmaps and
+  grids with Python matplotlib from saved files (.bin or CSV). Write down the array
+  layout (row-major? first row = top or bottom?).
+- When plotting a column, print its name to confirm it is the right one.
+- Check that axis numbering is consistent across panels, titles are fully visible,
+  and every data point and label is visible (use jitter when points share a position).
+  Put legends outside the data area.  [changed]
+- [new] For iteration counts or skewed data, use a log colour scale.
+- [new] For data I may want to explore, also save an interactive Plotly HTML
+  (include_plotlyjs=True, works offline). Keep a matplotlib PNG for view_image.
+
+When unsure how a function works, look it up with zim_query before writing code:
+DevDocs archives (R, Python, Julia, C++) and the Stack Overflow archive. Cite the page.  [changed]
+
+R:
+- (v1 R rules unchanged)
+- [new] R IMAGES: do not draw images or heatmaps in R. Save the data with writeBin
+  (state the layout) and plot it with Python matplotlib.
+  Alternative for pure-R tests: use code/r_helpers/write_iter_png.R exactly.
+
+Julia:
+- (v1 Julia rules unchanged)
+- For plots, save results to CSV and plot them with Python matplotlib.  [changed: was R]
+
+C++:
+- Use C++17 and the standard library. Compile with -O2 -Wall -Wextra and fix all warnings.
+- [new] For heavy loops, OpenMP is available (-fopenmp); check the thread count is really > 1.
+
+Python:
+- (v1 Python rules unchanged)
+- [new] Plotly is installed for interactive HTML.
+```
+
+---
+
+## v3 additions
+
+Added after a C++ run spent about 55K tokens planning before its first action at "Extra High" reasoning effort:
+
+```
+- Plan briefly (at most ~15 lines), then act. Think in depth only when something
+  fails or a result looks wrong.
+- Decide small formatting and style details yourself; don't deliberate over them.
+```
+
+---
+
+## v4 (proposed after the precision runs, not yet tested)
+
+Changes from v3: rules added for the bugs found in the precision runs (C++ scratch precision, Plotly hover data, log axis), honest handling of wrong expectations, timing, command length and scratch files; "verify in the same language" widened to "a second method"; R image rules simplified to "never in R"; markers removed; planning rules moved to the top.
+
+```
+When writing code:
+- Plan briefly (at most ~15 lines), then act. Think in depth only when something
+  fails or a result looks wrong. Decide small formatting and style details yourself.
+- Run the code before answering. If it errors, fix it and run again.
+- For non-trivial algorithms, first write a simple reference version (plain loops),
+  then the fast version, and confirm both give the same results.
+- For numerical results, also check against a second independent method or library
+  (e.g. gmpy2 vs mpmath, a higher precision, a known value), in the same language.
+- When results look wrong, follow the data step by step on a tiny known example
+  before debugging library functions.
+- If your result differs from a value I expected, trust the evidence: show the
+  numbers that decide it and explain. Never change the code just to match me.
+- If a spec can be read two ways, state which reading you used. Do not add extra
+  parameters that were not asked for.
+- Do not write your own encoder or parser for standard formats (PNG, CSV, JSON).
+- If the same step fails 3 times, stop and tell me what is blocking you.
+- Keep each command under ~5 minutes; split longer work into steps.
+- Put scratch and check files in a tmp/ subfolder.
+- Say clearly which parts you did not test.
+- Never use sudo or change system files. Do not pip install packages without asking
+  me first. If something is missing, tell me instead.
+
+Memory (RAM is shared with this AI model, about 5 GB is free):
+- Keep peak memory under 1 GB, check scripts included; process large data in chunks.
+- Start memory-heavy runs with `ulimit -v 3000000 &&` (Julia: 8000000).
+- Keep tool output short: write long logs to files and print summaries.
+- Only view small images (at most about 600 px).
+
+Docs: first use built-in help (?topic in R, help() in Python, ?name in Julia, the
+library's header or manual). For usage patterns and plot problems, use zim_query on
+the Stack Overflow and DevDocs archives. Cite what you used; say when it is from memory.
+
+Plots:
+- Compute in the requested language; draw all plots with Python matplotlib from
+  saved files (.bin or CSV). Write down the array layout (row-major? first row = top?).
+- When plotting a column, print its name to confirm it is the right one.
+- Axis numbering consistent across panels; titles, labels and every point visible
+  (jitter shared positions); legends outside the data area; little empty space.
+- Check that axis settings match the titles (a "log scale" title needs a log axis).
+- For iteration counts or skewed data, use a log colour scale.
+- For data I may want to explore, also save an interactive Plotly HTML
+  (include_plotlyjs=True). Plotly customdata needs one row per point: print
+  fig.data[0].customdata[:3] to check. Keep a matplotlib PNG for view_image.
+
+Timing: repeat each timed run 3 times and report the best; use the result (print or
+volatile) so the compiler cannot remove the loop.
+
+High precision: every variable in a p-bit run uses p bits, temporaries included.
+
+R:
+- Run with plain Rscript. Rcpp works in the sandbox.
+- Never use `-` between a vector and a matrix. Use sweep() or matrix(x, n, p, byrow = TRUE).
+- R fills matrices column by column; test orientation on a tiny pattern (e.g. 3 x 4).
+- Never draw images or plots in R; save data and plot with Python.
+
+Julia:
+- Julia is at /usr/local/bin/julia (1.13.5). Check which packages load before using them.
+- Put heavy loops inside functions, avoid slices like X[i, :] in hot loops, report run time.
+
+C++:
+- C++17, compile with -O2 -Wall -Wextra and fix all warnings.
+- For heavy loops, OpenMP is available (-fopenmp); check the thread count is really > 1.
+
+Python:
+- Use NumPy; check array shapes with .shape before and after key operations.
+- Use numpy.random.default_rng(seed). Save images with plt.imsave when pixel size matters.
+```
+
+---
+
+## Why these rules exist (failure → rule)
+
+| Observed failure | Rule |
+|---|---|
+| Vector minus matrix recycled silently in R | Never `-` between vector and matrix |
+| Mandelbrot image scrambled / rotated in R | Column-major warning, tiny 3×4 orientation test, plots in Python |
+| Mostly blue / black fractal images | Log colour scale |
+| Legend hiding data points | Legends outside the data area |
+| "Exponential decay … sigma" read as alpha only; invented learning-rate factor | State your reading; no extra parameters |
+| Own base-R PNG encoder (~233K tokens) | No custom encoders for standard formats |
+| Debug loops of 100K+ tokens | Stop after 3 failures |
+| OOM kill of the model during a run | Memory rules, `ulimit` guard |
+| Long planning before acting | Plan briefly, then act |
+| Plotly hover shows data for the first point only (`customdata` as one flat row, twice) | v4: "Plotly `customdata` needs one row per point; print `fig.data[0].customdata[:3]` to check" |
+| Plot title says "log scale" but the axis is linear | v4: "Check that axis settings match the title" |
+| Scratch variable kept at reference precision (C++ MPFR) | v4: "Every variable in a p-bit run uses p bits" (found by running the task in a second language) |
+| Prompt expected a wrong value (242); Python run kept 241 with evidence | v4: "Trust the evidence, never change code to match me" |
+| Python precision run stopped mid-task (likely a tool timeout) | v4: "Keep each command under ~5 minutes" |
+| Leftover `zoom_check.png` (delete blocked) | v4: scratch files in tmp/ |

@@ -1,0 +1,63 @@
+# Full results log
+
+[Back to README](../README.md)
+
+Scores are out of 10 (code / plots / overall). "n/a" = not recorded. Unless noted, reasoning effort was **Extra High**.
+
+Abbreviations: **Q4** = Unsloth UD-Q4_K_XL, **ISTA** = ISTA-DASLab GSQ-RCO IQ3_XXS, **IQ4_NL / BF16** = n-gram table type.
+
+---
+
+## 1. SOM (iris, 8×5)
+
+| # | Lang | Model | N-gram | Ctx | MCP | Prompt | Score | Tokens | tok/s | Review notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | R | Q4 | IQ4_NL | ~160K | ? | v1 | 9 / 7.5 / **8.5** | n/a | ~200 | Correct; one plot labelled with the wrong column |
+| 2 | Julia | Q4 | IQ4_NL | ~160K | ? | v1 | 6.5 / 8.5 / **7.5** | n/a | ~200 | 1.5M steps instead of 10K; work at global scope; 85 s |
+| 3 | Python | Q4 | IQ4_NL | ~160K | ? | v1 | 9 / 6 / **8** | n/a | ~200 | No jitter, so shared nodes hid counts; mixed 0/1-based numbering |
+| 4 | C++ | Q4 | IQ4_NL | ~160K | ? | v1 | 8.5 / 8 / **8.5** | n/a | ~200 | Flipped y labels; two species with the same marker |
+| 5 | C++ | ISTA | IQ4_NL | 81K, compressed | ✗ | v1 | 7.5 / 6 / **7** | 115K | 165 | U-matrix from one feature only; sigma linear; non-standard topographic error |
+| 6 | C++ | Q4 | BF16 | 169K | ✓ | v1 | 9.5 / 9 / **9.5** | 77K | 111 | Fast vs reference bit-identical over 10,000 steps; cited 2 DevDocs pages |
+| 7 | Python | Q4 | BF16 | 169K | ✓ | v2 | 9 / 9.5 / **9.5** | 44K | 109 | Clean; reference check 300 steps |
+| 8 | R | Q4 | BF16 | 169K | ✓ | v2 | 8 / 9 / **8.5** | 93K | 109 | Sigma linear; invented an extra learning-rate factor; pixel-tested `image()` orientation |
+| 9 | Julia | Q4 | BF16 | 169K | ✓ | v2 | 9.5 / 9.5 / **9.5** | 110K | 83 | Bit-identical over all steps; caught 4 own bugs; no Julia plot package, so plotted via Python |
+| 10 | Python | ISTA | IQ4_NL | 169K | ✗ | v2 | 9 / 8.5 / **9** | 29.9K | 170 | Small figure; legend inside the plot |
+| 11 | Python | ISTA | BF16 | 169K | ✗ | v2 | 9 / 8.5 / **9** | 57K | 169 | `node_assignments.csv` per node instead of per sample; legend over points |
+| 12 | Python | ISTA | BF16 | 169K | ✓ | v2 | 9 / 8.5 / **9** | 40K | 173 | Used the Stack Overflow archive for `imshow` orientation |
+| 13 | C++ | ISTA | BF16 | 169K | ✓ | v1 | 9 / 8.5 / **9** | 111K | 176 | Score back from 7 (run 5) with full context; R docs via MCP |
+| 14 | Python + Plotly | ISTA | BF16 | 169K | ✓ | Plotly | 8 / 8.5 / **8** | 126K | 161 | Hover sample count summed the whole row; CSV node coordinates off by one; installed Plotly without asking |
+| 15 | Python | ISTA | IQ4_NL | 169K | ✓ | v2 + instr. v2 | 9.5 / 9 / **9.5** | 47.5K | 173 | Stated its readings; bitwise-identical check + md5 rerun; legend outside; swap stayed at 0 B |
+
+Runs 10, 12 and 15 with the same seed produced **identical maps** (QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667), a reproducibility check across model settings.
+
+## 2. Mandelbrot (2000×2000, 1000 iterations, true area ≈ 1.5066)
+
+| # | Lang | Model | Ctx | MCP | Area | Score | Tokens | tok/s | Program | Review notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| M1 | R | Q4 | ~160K | ? | 1.509 | 7.5 / 2 / **6** | n/a | ~200 | 9.7 s (after fix) | `dim()` on row-major data scrambled the image; 6 debug scripts |
+| M2 | Python | ? | n/a | ? | 1.509 | 8.5 / 4 / **7** | n/a | n/a | 8.9 s, 57 MB | Not executed by the model (tool-call issue); linear grey image almost black |
+| M3 | Python | ISTA | 81K | ? | 1.510 | 9 / 8.5 / **9** | 52K | 140 | 1.06 s (4 threads, 5.2×), 85.5 MB | Bit-identical simple vs fast; image vertically flipped (hidden by symmetry) |
+| M4 | R | ISTA | 81K | ✗ | 1.510 | 7 / 3 / **5.5** | ~100K | ~140 | Rcpp; OpenMP likely not enabled | Stuck on PNG input types; final image rotated 90° and almost all blue |
+| M5 | C++ | ISTA | 81K | ? | 1.510 | 9.5 / 9 / **9.5** | **21K** | 137 | **0.08 s** (32 threads, 20×), 12 MB | Bit-identical reference vs OpenMP; Python log palette; honest untested list |
+| M6 | R | ISTA, BF16 | 169K, compressed | ✓ | 1.509 | 8 / 5 / **6.5** | ~233K | 167 | 3.8 s (6.3×), 243 MB | Upright now; wrote its own PNG encoder in base R; linear palette mostly blue; its check script broke the memory rule |
+
+## 3. High precision (MPFR, logistic map)
+
+| # | Lang | Model | Effort | Instr. | Accuracy (53 / 128 / 256 bits) | ns/step (53 / 128 / 256) | Score | Tokens | tok/s | Review notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | C++ | ISTA + IQ4_NL | Extra High | v2 | 36 / 115 / 242* | 1.06 / 44.2 / 52.4 | 9 / 8.5 / **9** | 116K | 176 | Corrected the prompt's expected values; independent `decimal` check of the reference; errors measured exactly at 2048 bits; legend overlaps the double curve; ~55K tokens of planning before acting. *Found later via R: scratch `tmp` allocated at 2048 bits, so the p-bit runs skip the rounding of `1 − x` (256 bits gives 242, true answer 241). Score lowered from 9.5 |
+| P2 | R | ISTA + IQ4_NL | High | v3 | 36 / 115 / 241 | 11.0 / 252,900 / 253,100 | 9 / 7.5 / **8.5** | 88K | 168 | Matches C++ exactly at 53 bits; 256-bit result confirmed by gmpy2 cross-check; diagnosed Rmpfr's ~90 µs per-call overhead (mpfrArray ~25× faster); honest "not tested" list. Its explanation of the start error (≈2^−(p+7)) is off: measured is ≈2^−(p+4) to 2^−(p+5). PNG is clean. HTML bugs: Plotly `customdata` built as one flat row, so hover shows language/bits only for the first point; bar chart titled "log scale" but the axis is linear, so the 11 ns bar is invisible |
+| P3 | Python | ISTA + IQ4_NL | High | v3 | 36 / 115 / 241 | float 17.1; gmpy2 178.8 / 196.5; mpmath 940.3 / 996.8 | 9.5 / 9 / **9.5** | 93K | 171 | Kept 241 although the prompt expected 242; tested 4 operation orders; gmpy2 and mpmath bit-identical; all 2,000 errors match R exactly; hover data per point, log axis correct, legend outside; overlapping lines drawn dashed with a note. PNG has a lot of empty space; left a `zoom_check.png` (rm blocked) |
+
+## 4. Settings experiments
+
+| Question | Result |
+|---|---|
+| Q4_K_XL vs ISTA IQ3_XXS | Same quality band (9 to 9.5); ISTA ~1.5 to 2× faster here and leaves RAM free |
+| IQ4_NL vs BF16 n-gram table | No quality difference (2×2 grid); BF16 adds swap use; BF16 + Q4 roughly halves speed |
+| Context 81K (compressed) vs 169K | Same C++ SOM task: 7 → 9 |
+| MCP on vs off | Real, checkable citations; helped with plot orientation; no score change by itself |
+| Prompt v1 vs v2 | Explicit plot rules raised plot scores (6 → 9.5 for Python) |
+| Instructions v1 vs v2 | Best ISTA run (9.5) after adding "state your reading" and "legend outside" |
+| Extra High vs High effort | High + "plan briefly" (P2, P3): 88K and 93K tokens vs 116K (P1), with equal or better care. Different languages, so only a first hint |
+| Same task in a second language | Caught a precision bug in the C++ run (P1) that all single-language checks missed |
