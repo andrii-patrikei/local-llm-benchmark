@@ -269,6 +269,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 │   ├── precision_cpp_v5/         C++ MPFR with v5 (trap avoided unaided, 9.5)
 │   ├── precision_cpp_repeats/    repeat runs: v5 x2 and a v2 rerun at High effort
 │   ├── som_python_v5/            SOM with v5 instructions + llm_tools (9.5, 30K tokens)
+│   ├── som_python_v5_934/        same, on Unsloth v0.1.934 (9, 86K tokens)
 │   ├── som_python/               SOM, Python + matplotlib (9.5)
 │   ├── som_julia/                SOM, Julia + Python plots + independent check (9.5)
 │   ├── mandelbrot_cpp/           Mandelbrot, C++ reference + OpenMP + Python plot (9.5)
