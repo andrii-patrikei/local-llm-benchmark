@@ -1,0 +1,48 @@
+Results
+Environment (checked first, nothing missing, nothing installed): Python 3.13.17 · NumPy 2.5.4 · matplotlib 3.10.9 · R 4.6.2 (Rscript) · llm_tools present.
+
+Files created: som_iris.py (the single-file SOM), iris.csv (exported via Rscript -e 'write.csv(iris, "iris.csv", row.names=FALSE)'), som_weights.csv, node_assignments.csv, som_iris.png. Scratch/check files in tmp/ (analysis.txt, qe_check.txt, run2.log, run-1 copies).
+
+My reading of the spec (stated up front): α_t = 0.5·(0.01/0.5)^(t/9999), σ_t = 3.0·(0.5/3.0)^(t/9999) (exponential, endpoints exact); Z-score with population std (ddof=0); QE = mean Euclidean distance to BMU; topographic error = fraction whose best and 2nd-best BMU are not 8-adjacent (Chebyshev > 1); purity = weighted majority purity, ties alphabetical; grid rows 0-7 × cols 0-4, row-major, origin="lower"; one uniformly drawn sample per step; BMU ties → first minimum.
+
+Reference check: PASS, and it earned its keep. The plain-loop version ran the full 10,000 steps from the same start and sample order:
+
+BMU sequence identical at all 10,000 steps; 0 BMU mismatches on all 150 samples with final weights.
+Weights agree to max 2.2e-16 (1 ulp), not bit-identical at the end. Cause verified, not guessed: np.exp vs math.exp differ by 1 ulp on ~4.6% of inputs (3,011/66,000 of the exact -d2/(2σ²) values tested). Pass criterion: identical BMU decisions + diff < 1e-12.
+Two real bugs were caught by these checks: (1) my first neighbourhood used weight-space distance → with σ₀=3 every node was pulled toward every sample → global collapse (QE rose 0.356→1.94, 1/40 nodes used); the standard SOM neighbourhood uses grid distance. (2) bmu_fast summed over axis=(1,2), corrupting the BMU search geometry: exposed only once the update actually depended on the BMU. A third bug (purity grouping by column instead of node) was caught by cross-checking against a hand analysis (0.44 vs 143/150 = 0.953).
+Metrics (trained map):
+
+metric	value
+Quantisation error	0.3559 before → 0.3685 after
+Topographic error (8-neighbour)	0.0000
+Nodes used	36 / 40
+Purity (weighted majority)	0.9533 (setosa 50/50, versicolor 48/50, virginica 45/50 in majority nodes)
+
+
+
+Honest note on the QE number: it is higher than the random-init baseline. I verified the number twice (pure-Python loop from the saved CSV gives exactly 0.3685) and diagnosed it: continuing training at fixed α=0.01, σ=0.5 drops QE to 0.3253: the exponential schedule spends most steps at tiny α and ends slightly under-converged in quantisation, while the topology is perfect (TE=0, purity 0.95). I did not change the schedule, since you fixed it.
+
+CSVs (column names printed by the script):
+
+som_weights.csv: node_x, node_y, sepal_length_z, sepal_width_z, petal_length_z, petal_width_z
+node_assignments.csv: sample_index, species, node_x, node_y
+Plot (som_iris.png, 595×217 px, opened with view_image): three panels sharing orientation (x = node column 0-4, y = node row 0-7, row 0 at bottom) and axis numbering, legend outside lower center:
+
+U-matrix (mean 8-neighbour weight distance, all 4 features, viridis, colorbar ≈0.5-1.25): a bright yellow boundary band at rows 5-6 (row-5 mean 1.18) separating the setosa region from the versicolor/virginica region; darker inside setosa (row 7, mean 0.59) and through the lower V/G region (0.55-0.99).
+Samples on grid: setosa (blue circles) fill the top rows 6-7 as a pure block (50 samples); versicolor (orange squares) occupies the middle rows ~2-5; virginica (green triangles) the bottom rows 0-2 with some mixed into rows 3-5: the well-known versicolor/virginica overlap. Jittered within BMU cells; check_figure reports no problems.
+Component plane: column plotted: 'Petal.Length' (Z-scored, CSV column index 2): yellow/high (+1.20 row-mean) at the bottom virginica rows, decreasing monotonically upward, dark purple/low (−1.32) at the top setosa rows: exactly the expected biology.
+Reproducibility: two runs, byte-identical outputs: md5 b10a74f4… (PNG), 9ecd1765… (weights), 76bb8301… (assignments), same for run 1 and run 2. Seed: default_rng(20261212); jitter uses a separate default_rng(20261213).
+
+Citations (looked up via zim_query, not memory):
+
+DevDocs NumPy 2026-10, reference/generated/numpy.argmin: ties return the first occurrence: matches the reference loop's strict <.
+DevDocs NumPy 2026-10, reference/random/generator: default_rng(seed) builds a PCG64-based Generator from an int seed.
+Wikipedia (en_all_maxi 2026-08), Self-organizing map → Algorithm: update rule W_v(s+1) = W_v(s) + θ(u,v,s)·α(s)·(D(t) − W_v(s)), and the neighbourhood depends only on node positions on the map, not Euclidean/weight distance: the basis for the grid-distance fix.
+What I did not test:
+
+Bit-identity of final weights between versions (1-ulp np.exp/math.exp gap remains; only BMU-identity + <1e-12 was enforced).
+Weight snapshots only at 11 checkpoints (BMUs compared at every step).
+Alternative interpretations: linear α/σ decay, sample std (ddof=1) Z-score, other purity tie rules, other topographic-error tie rules (I use stable-sort/index order), other U-matrix definitions (I use mean Euclidean neighbour distance).
+The other 3 component planes were not plotted/inspected visually; the PNG was only viewed at ~600 px (print layout untested).
+main's one-line header parse (split(",")) assumes unquoted commas: true for iris.csv, general case untested.
+No timing benchmark (none requested; runs take ~1.6-4 s).

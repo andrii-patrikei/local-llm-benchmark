@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: llm-tools
+Version: 0.1.0
+Summary: Small checks that catch the plot and data bugs seen in the local LLM benchmark
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: matplotlib

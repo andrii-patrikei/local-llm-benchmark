@@ -303,7 +303,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 ## Next steps
 
 - Done: SOM and C++ precision retests with v5 + `llm_tools`; both gaps to Claude closed (see [comparison](docs/CLAUDE_COMPARISON.md)).
-- Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects.
+- Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects. SOM done ([run 17](docs/RESULTS.md): score 9, 86K tokens, 165 tok/s, no speed change); C++ precision still to do.
 - Fix the C++ scratch precision and rerun.
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.
 - New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.

@@ -149,6 +149,17 @@ After this comparison I turned the Claude runs' habits into [v5 instructions](IN
   <em>Qwen with v5 + llm_tools: same orientation in all panels, every point visible, legend outside.</em>
 </p>
 
+**Second retest on Unsloth Studio v0.1.934** (same model, v5, `llm_tools`, High effort; [code](../code/som_python_v5_934/), [results](../results/som_python_v5_934/)): score 9, 86K tokens, 165 tok/s.
+
+- Better than the v0.1.933 run: reference loop over all 10,000 steps (as v5 asks), axis labels on every panel.
+- Worse: three of its own bugs on the way (all caught by its own tests and a cited Wikipedia lookup), so almost 3× the tokens; it showed QE before/after (rises from a data-row init) instead of TE (0.78 → 0).
+- Speed was the same (165 vs 171 tok/s). With one run each, the token gap is run-to-run spread (the C++ repeats ranged 54K to 87K), not a version effect.
+
+<p align="center">
+  <img src="../images/som_python_qwen_v5_934.png" width="860" alt="Qwen v5 SOM plots on Unsloth v0.1.934"><br>
+  <em>v0.1.934 run (seed 20261212): setosa block on top, U-matrix boundary at rows 5 to 6, Petal.Length rising toward virginica.</em>
+</p>
+
 # Takeaways (both tasks)
 
 1. **The hidden trap first separated local from frontier.** Every Claude model, Haiku included, kept all temporaries at the run's precision; Qwen's first run did not. In later runs at High effort Qwen avoided it 4 of 4 times, with v5 (hint removed) and with v2; v5 mainly made the runs cheaper and more reliable (see the repeatability table). Nobody was told about the trap.
