@@ -76,6 +76,7 @@ See [TOOLS.md](TOOLS.md) for a summary of every tool and whether it helped.
 
 ## Gaps and next additions
 
-- DevDocs **NumPy**, **matplotlib**, **pandas**, **SciPy** (the biggest gap for Python work).
+- DevDocs **NumPy** and **matplotlib**: added after the benchmark runs (built with Kiwix `devdocs2zim`); first used in the v5 retest.
+- DevDocs **pandas** and **SciPy**: still missing.
 - Computational Science Stack Exchange (numerical methods, HPC).
 - Built-in help as a second source: `help()` in Python, `?topic` in R, `@doc` in Julia, `-doc` packages for C/C++ libraries.

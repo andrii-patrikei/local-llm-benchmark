@@ -18,7 +18,7 @@
 |---|---|
 | OS | Ubuntu 26.04 |
 | Driver | NVIDIA 620.73.04, CUDA 13.5 |
-| Inference app | Unsloth Studio 2026.12.5 (web UI with a code sandbox and MCP client) |
+| Inference app | Unsloth Studio 2026.12.5, app version **v0.1.933-beta** (all runs in this repo; web UI with a code sandbox and MCP client) |
 | Inference engine | llama.cpp `llama-server`, build 13146 (bundled by Unsloth), CUDA archs 75/80/86/89 |
 | Sandbox languages | Python 3.13.17 (NumPy 2.5.4, matplotlib 3.10.9, Plotly 7.2.0), g++ 15.2 (C++17, OpenMP), R 4.6.2 (Rcpp, Rmpfr, png), Julia 1.13.5 |
 | Precision libraries | MPFR 4.2.2 + GMP, mpreal.h, Rmpfr |
