@@ -82,7 +82,7 @@ Same prompt (including my wrong "about 50/125/250" guess), fresh chat, High effo
 | v5 #3 | v5, hint lines removed | High | 241 | `mpfr_mul` with constant | 87K | yes |
 | v2 rerun | v2 | High | 241 | `mpfr_mul_ui` | 100K | **no**: stopped after 27K tokens of planning, resumed with "continue" |
 
-All five runs' error values were checked against the R run; the four High-effort runs match it exactly.
+All runs report 36 / 115 / 241 or 242 as shown; for v5 #1 and the v2 rerun I also compared all 1,200 error values with the R run (exact match). For v5 #2 and #3 I checked the code and accuracy.csv only.
 
 **What this shows, honestly:**
 - **The trap fix is not only v5.** At High effort, v2 also avoided it. The first failure came at Extra High effort (or by chance); 4 of 4 High-effort runs avoided it.
