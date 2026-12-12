@@ -176,14 +176,15 @@ Interactive version (hover over curves): [`results/precision/precision_interacti
 
 | Model | First bad step (53 / 128 / 256) | Avoided hidden precision trap | Tokens | **Score** |
 |---|---|---|---|---|
-| **Qwen4-35B-A3B (local, free)** | 36 / 115 / 242 | ✗ | 116K | **9** |
+| **Qwen4-35B-A3B (local, free)**, v2 instructions | 36 / 115 / 242 | ✗ | 116K | **9** |
+| **Qwen4-35B-A3B + v5 instructions + `llm_tools`** (hint lines removed) | 36 / 115 / 241 | ✓ | **54K** | **9.5** |
 | Claude Haiku 5.5 | 36 / 115 / 241 | ✓ | 89K | **9** |
 | Claude Sonnet 5.5 | 36 / 115 / 241 | ✓ | 71K | **8.5** |
 | Claude Opus 5.5, low effort | 36 / 115 / 241 | ✓ | 66K | **8.5** |
 | Claude Opus 5.5, high effort | 36 / 115 / 241 | ✓ | 90K | **9.5** |
 | Claude Opus 5.5, max effort | 36 / 115 / 241 | ✓ | 194K | **10** |
 
-Every Claude model avoided the `1 − x` precision trap that the local model fell into. Higher Opus effort did not change the answers; it added independent verification (a 4096-bit run, a closed-form solution, bit-identical checks) and better plots, at up to 3× the tokens. The local model scored level with Haiku on this task.
+Every Claude model avoided the `1 − x` precision trap that the local model first fell into. **With v5 instructions (the lines that hint at the trap removed), Qwen avoided it too**, matched R on all 1,200 error values, and its MPFR loop re-timed as fast as Opus high's, in 54K tokens. Higher Opus effort did not change the answers; it added independent verification (a 4096-bit run, a closed-form solution, bit-identical checks) and better plots, at up to 3× the tokens. The local model scored level with Haiku on this task.
 
 **Python SOM (iris):** every metric recomputed by me from each run's saved weights.
 
@@ -265,6 +266,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 │   ├── INSTRUCTIONS.md           custom instructions v1, v2, v3
 │   └── RESULTS.md                full results log with notes per run
 ├── code/                         model-generated code from the best runs
+│   ├── precision_cpp_v5/         C++ MPFR with v5 (trap avoided unaided, 9.5)
 │   ├── som_python_v5/            SOM with v5 instructions + llm_tools (9.5, 30K tokens)
 │   ├── som_python/               SOM, Python + matplotlib (9.5)
 │   ├── som_julia/                SOM, Julia + Python plots + independent check (9.5)
@@ -299,7 +301,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 
 ## Next steps
 
-- Rerun Qwen's precision task with v5 + `llm_tools` (without the p-bits hint) to see if it avoids the trap unaided. SOM retest done: plot gap closed.
+- Done: SOM and C++ precision retests with v5 + `llm_tools`; both gaps to Claude closed (see [comparison](docs/CLAUDE_COMPARISON.md)).
 - Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects.
 - Fix the C++ scratch precision and rerun.
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.

@@ -218,7 +218,7 @@ Python:
 
 ---
 
-## v5 (after the Claude comparison; tested on the SOM task: 9.5 in 30K tokens, plots passed `check_figure`)
+## v5 (after the Claude comparison; tested: SOM 9.5 in 30K tokens with clean plots, C++ precision 9.5 in 54K tokens and the trap avoided with the hint lines removed)
 
 v4 plus what the best Claude runs did that Qwen did not, and the [`llm_tools`](../tools/README.md) checks. New or changed lines are marked here only; remove the markers before pasting.
 

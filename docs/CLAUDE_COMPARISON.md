@@ -22,7 +22,8 @@ Two tasks, identical prompts and instructions: **(A) high-precision arithmetic i
 
 | Run | First bad step (53 / 128 / 256) | Matches R and gmpy2 exactly | Avoided the `1 − x` trap | Hover data per point | Log axis correct | Legend outside | Tokens | Tool calls | Wall time | **Score** |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Qwen (local) | 36 / 115 / 242 | 53-bit only | ✗ | ✓ | ✓ | ✗ (overlaps a curve) | 116K | n/a | n/a | **9** |
+| Qwen (local), v2 | 36 / 115 / 242 | 53-bit only | ✗ | ✓ | ✓ | ✗ (overlaps a curve) | 116K | n/a | n/a | **9** |
+| **Qwen (local), v5 + llm_tools** | 36 / 115 / 241 | ✓ | ✓ | ✓ | ✓ | ✓ | **54K** | n/a | ~5 min | **9.5** |
 | Haiku 5.5 | 36 / 115 / 241 | ✓ | ✓ | ✓ | ✓ | ✓ | 89K | 14 | 3.2 min | **9** |
 | Sonnet 5.5 | 36 / 115 / 241 | ✓ | ✓ | ✓ | ✓ | ✗ (inside, said so) | 71K | 10 | 1.5 min | **8.5** |
 | Opus 5.5 low | 36 / 115 / 241 | ✓ | ✓ | ✓ | ✓ | ✓ | 66K | 7 | 1.3 min | **8.5** |
@@ -60,6 +61,16 @@ Two tasks, identical prompts and instructions: **(A) high-precision arithmetic i
   <img src="../images/precision_cpp_opus_max.png" width="480" alt="Opus max precision plot"><br>
   <em>Opus 5.5 max: threshold line, labelled crossings, values on bars, legend outside.</em>
 </p>
+
+### Retest: Qwen C++ precision with v5 (hints removed)
+
+Same prompt (including my wrong "about 50/125/250" guess), fresh chat, High effort, Unsloth Studio v0.1.933. For this run I **removed the two v5 lines that would give the answer away** ("every variable in a p-bit run uses p bits" and "use `mpfr_mul_ui`/`mpfr_mul_2ui`").
+
+- **Avoided the trap unaided:** its scratch value `1 − x` is allocated at the run's precision. 256 bits gives **241**; all 1,200 error values match the R run exactly.
+- **Faster code:** multiplies by 4 with `mpfr_mul_ui`. Re-timed on my machine in the same session as Opus high: 70.6 / 77.0 ns per step vs Opus high's 70.6 / 77.8. The earlier 15 to 25% speed gap is gone.
+- **Verification:** reference re-computed in Python `decimal` at 900 digits (0 mismatches), md5 reruns, best of 3 timing, `check_figure` and `check_plotly` OK.
+- **Tokens:** 54K, down from 116K for the first C++ run.
+- **Weaker than Opus high/max:** its explanation of why the crossings sit near p − 17 is loose (Opus max correctly traced it to the starting error ≈ 2^−(p+4)); the PNG is small.
 
 # Part B: SOM in Python (iris, 8×5 grid)
 
@@ -122,7 +133,7 @@ After this comparison I turned the Claude runs' habits into [v5 instructions](IN
 
 # Takeaways (both tasks)
 
-1. **The hidden trap separated local from frontier.** Every Claude model, Haiku included, kept all temporaries at the run's precision; Qwen did not. Nobody was told about the trap.
+1. **The hidden trap first separated local from frontier.** Every Claude model, Haiku included, kept all temporaries at the run's precision; Qwen's first run did not. With v5 instructions (trap hint removed) Qwen avoided it too. Nobody was told about the trap.
 2. **Every model, local and frontier, corrected my wrong expectation** with a sound explanation. Quality of that explanation grew with model size and effort.
 3. **Effort buys verification, not correctness.** All Opus levels got the same answers. Higher effort added independent checks (4096-bit, closed form, bit-identical comparisons) and better plots. Max effort cost ~3× the tokens of low for the same numbers.
 4. **The local model is competitive.** Qwen (3B active parameters, free, offline) scored 9, level with Haiku, and its R and Python runs scored 8.5 and 9.5. Running the same task in a second language closed most of the gap.
