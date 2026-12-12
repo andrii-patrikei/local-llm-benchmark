@@ -298,6 +298,8 @@ C++:
 - C++17, compile with -O2 -Wall -Wextra and fix all warnings.
 - For heavy loops, OpenMP is available (-fopenmp); check the thread count is really > 1.
 - Multiply by small integers or powers of two with mpfr_mul_ui / mpfr_mul_2ui, not mpfr_mul.   [new]
+- MPFR printing: include <stdio.h> before <mpfr.h> and use the R type for mpfr_t
+  arguments (e.g. mpfr_printf("%.20Re", x)).   [new, after the v2 rerun]
 
 Python:
 - Use NumPy; check array shapes with .shape before and after key operations.
