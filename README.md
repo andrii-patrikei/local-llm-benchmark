@@ -184,7 +184,7 @@ Interactive version (hover over curves): [`results/precision/precision_interacti
 | Claude Opus 5.5, high effort | 36 / 115 / 241 | ✓ | 90K | **9.5** |
 | Claude Opus 5.5, max effort | 36 / 115 / 241 | ✓ | 194K | **10** |
 
-Every Claude model avoided the `1 − x` precision trap that the local model first fell into. **With v5 instructions (the lines that hint at the trap removed), Qwen avoided it too**, matched R on all 1,200 error values, and its MPFR loop re-timed as fast as Opus high's, in 54K tokens. Higher Opus effort did not change the answers; it added independent verification (a 4096-bit run, a closed-form solution, bit-identical checks) and better plots, at up to 3× the tokens. The local model scored level with Haiku on this task.
+Every Claude model avoided the `1 − x` precision trap that the local model first fell into. In five follow-up runs at High effort Qwen avoided it **4 of 4 times**, with v5 (hint lines removed) and also with the older v2, so the first failure was more about Extra High effort or chance than the instructions. v5's real gain was reliability: every v5 run finished in one go in 54K to 87K tokens, while the v2 rerun stalled in a 27K-token planning block and needed 100K ([repeatability table](docs/CLAUDE_COMPARISON.md#repeatability-is-the-trap-fix-real-unsloth-v01933-same-model-and-settings-fresh-chat-each-run)). Higher Opus effort did not change the answers; it added independent verification (a 4096-bit run, a closed-form solution, bit-identical checks) and better plots, at up to 3× the tokens. The local model scored level with Haiku on this task.
 
 **Python SOM (iris):** every metric recomputed by me from each run's saved weights.
 
@@ -267,6 +267,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 │   └── RESULTS.md                full results log with notes per run
 ├── code/                         model-generated code from the best runs
 │   ├── precision_cpp_v5/         C++ MPFR with v5 (trap avoided unaided, 9.5)
+│   ├── precision_cpp_repeats/    repeat runs: v5 x2 and a v2 rerun at High effort
 │   ├── som_python_v5/            SOM with v5 instructions + llm_tools (9.5, 30K tokens)
 │   ├── som_python/               SOM, Python + matplotlib (9.5)
 │   ├── som_julia/                SOM, Julia + Python plots + independent check (9.5)

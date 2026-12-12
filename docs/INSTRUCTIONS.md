@@ -218,7 +218,7 @@ Python:
 
 ---
 
-## v5 (after the Claude comparison; tested: SOM 9.5 in 30K tokens with clean plots, C++ precision 9.5 in 54K tokens and the trap avoided with the hint lines removed)
+## v5 (after the Claude comparison; tested: SOM 9.5 in 30K tokens with clean plots, C++ precision 3 of 3 runs avoided the trap with the hint lines removed, 54K to 87K tokens; a v2 rerun at High effort also avoided it but stalled while planning and needed 100K)
 
 v4 plus what the best Claude runs did that Qwen did not, and the [`llm_tools`](../tools/README.md) checks. New or changed lines are marked here only; remove the markers before pasting.
 

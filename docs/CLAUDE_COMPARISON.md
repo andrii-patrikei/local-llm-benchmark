@@ -72,6 +72,24 @@ Same prompt (including my wrong "about 50/125/250" guess), fresh chat, High effo
 - **Tokens:** 54K, down from 116K for the first C++ run.
 - **Weaker than Opus high/max:** its explanation of why the crossings sit near p − 17 is loose (Opus max correctly traced it to the starting error ≈ 2^−(p+4)); the PNG is small.
 
+### Repeatability: is the trap fix real? (Unsloth v0.1.933, same model and settings, fresh chat each run)
+
+| Run | Instructions | Effort | 256-bit result | ×4 method | Tokens | Finished in one go |
+|---|---|---|---|---|---|---|
+| First C++ run | v2 | Extra High | **242** (trap) | `mpfr_mul` with constant | 116K (~55K planning) | yes |
+| v5 #1 | v5, hint lines removed | High | 241 | `mpfr_mul_ui` | 54K | yes |
+| v5 #2 | v5, hint lines removed | High | 241 | `mpfr_mul_ui` | 66K | yes |
+| v5 #3 | v5, hint lines removed | High | 241 | `mpfr_mul` with constant | 87K | yes |
+| v2 rerun | v2 | High | 241 | `mpfr_mul_ui` | 100K | **no**: stopped after 27K tokens of planning, resumed with "continue" |
+
+All five runs' error values were checked against the R run; the four High-effort runs match it exactly.
+
+**What this shows, honestly:**
+- **The trap fix is not only v5.** At High effort, v2 also avoided it. The first failure came at Extra High effort (or by chance); 4 of 4 High-effort runs avoided it.
+- **v5 makes the runs cheaper and more reliable:** every v5 run finished in one go with 54K to 87K tokens. The v2 rerun spent 27K tokens in one planning block before writing any code, stopped, and needed 100K tokens in total.
+- **v2 also wandered more:** it wrote four diagnostic programs to chase crashes caused by its own format and header mistakes (and wrongly blamed the MPFR build for one of them), and its legend sits inside the plot, against its own rules.
+- **The faster multiply is not reliable without a hint:** 3 of 5 runs chose `mpfr_mul_ui`. The full v5 keeps that line.
+
 # Part B: SOM in Python (iris, 8×5 grid)
 
 Same prompt as Qwen's best SOM runs ([SOM v2 Python](PROMPTS.md#python)), same v3 instructions, separate folders, no access to Qwen's code or this repo. Every metric below was **recomputed by me** from each run's saved `som_weights.csv` and matches what the run printed.
@@ -133,7 +151,7 @@ After this comparison I turned the Claude runs' habits into [v5 instructions](IN
 
 # Takeaways (both tasks)
 
-1. **The hidden trap first separated local from frontier.** Every Claude model, Haiku included, kept all temporaries at the run's precision; Qwen's first run did not. With v5 instructions (trap hint removed) Qwen avoided it too. Nobody was told about the trap.
+1. **The hidden trap first separated local from frontier.** Every Claude model, Haiku included, kept all temporaries at the run's precision; Qwen's first run did not. In later runs at High effort Qwen avoided it 4 of 4 times, with v5 (hint removed) and with v2; v5 mainly made the runs cheaper and more reliable (see the repeatability table). Nobody was told about the trap.
 2. **Every model, local and frontier, corrected my wrong expectation** with a sound explanation. Quality of that explanation grew with model size and effort.
 3. **Effort buys verification, not correctness.** All Opus levels got the same answers. Higher effort added independent checks (4096-bit, closed form, bit-identical comparisons) and better plots. Max effort cost ~3× the tokens of low for the same numbers.
 4. **The local model is competitive.** Qwen (3B active parameters, free, offline) scored 9, level with Haiku, and its R and Python runs scored 8.5 and 9.5. Running the same task in a second language closed most of the gap.
