@@ -1,0 +1,13 @@
+[project]
+name = "llm-tools"
+version = "0.1.0"
+description = "Small checks that catch the plot and data bugs seen in the local LLM benchmark"
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["llm_tools"]

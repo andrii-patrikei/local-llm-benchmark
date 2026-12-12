@@ -25,7 +25,7 @@ The goal was practical: find the best model, quantization and settings for **rea
 - [Skills demonstrated](#skills-demonstrated)
 - [Next steps](#next-steps)
 
-Detailed pages: [Setup](docs/SETUP.md) · [MCP / offline docs](docs/MCP.md) · [Tools used and what helped](docs/TOOLS.md) · [All prompts](docs/PROMPTS.md) · [Custom instructions](docs/INSTRUCTIONS.md) · [Full results log](docs/RESULTS.md) · [Local vs Claude](docs/CLAUDE_COMPARISON.md)
+Detailed pages: [Setup](docs/SETUP.md) · [MCP / offline docs](docs/MCP.md) · [Tools used and what helped](docs/TOOLS.md) · [llm_tools plot checks](tools/README.md) · [All prompts](docs/PROMPTS.md) · [Custom instructions](docs/INSTRUCTIONS.md) · [Full results log](docs/RESULTS.md) · [Local vs Claude](docs/CLAUDE_COMPARISON.md)
 
 ---
 
@@ -276,6 +276,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 ├── results/precision_python/     Python CSVs
 ├── results/claude_runs/          Claude precision runs: code, CSVs, plots
 ├── results/claude_som/           Claude SOM runs: code, CSVs, plots
+├── tools/                        llm_tools: tested plot checks for the local model (from the Claude runs)
 └── images/                       plots used in this README
 ```
 
@@ -296,6 +297,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 
 ## Next steps
 
+- Rerun Qwen's SOM and precision tasks with **v5 instructions + `llm_tools`** and measure whether the Claude gap closes.
 - Fix the C++ scratch precision and rerun.
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.
 - New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.
