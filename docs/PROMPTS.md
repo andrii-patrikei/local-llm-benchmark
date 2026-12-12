@@ -238,7 +238,7 @@ Errors double each step, so p-bit precision should stay accurate for roughly p s
 8. List what you did not test. Stop after this and report.
 ```
 
-Note: the "expected" values in this prompt were my rough estimate and were wrong; the model showed the correct values are about 36 / 115 / 242 (see README). The R and Python prompts use the corrected values.
+Note: the "expected" values in this prompt were my rough estimate and were wrong. The correct values are 36 / 115 / 241 (the C++ run reported 242 because of a precision bug in its own code; see README). The R and Python prompts use corrected values.
 
 ### R
 
