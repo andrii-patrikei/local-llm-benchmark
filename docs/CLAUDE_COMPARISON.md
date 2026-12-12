@@ -67,7 +67,8 @@ Same prompt as Qwen's best SOM runs ([SOM v2 Python](PROMPTS.md#python)), same v
 
 | Run | Seed | QE | TE | Nodes | Purity | **Score** |
 |---|---|---|---|---|---|---|
-| **Qwen ISTA + IQ4_NL + MCP** (best local) | 20261211 | 0.3724 | 0.0133 | 36 | 0.9733 | **9.5** |
+| **Qwen ISTA + IQ4_NL + MCP** (best local, v2 instructions) | 20261211 | 0.3724 | 0.0133 | 36 | 0.9733 | **9.5** |
+| **Qwen, v5 instructions + llm_tools** | 42 | 0.3706 | 0.0267 | 35 | 0.9667 | **9.5** |
 | Haiku 5.5 | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | **9** |
 | Sonnet 5.5 | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | **9** |
 | Opus 5.5 low | 42 | 0.3679 | 0.0467 | 35 | 0.9600 | **8.5** |
@@ -76,7 +77,8 @@ Same prompt as Qwen's best SOM runs ([SOM v2 Python](PROMPTS.md#python)), same v
 
 | Run | Plain-loop check | Plots | HTML | Tokens | Calls | Time |
 |---|---|---|---|---|---|---|
-| Qwen (best) | all steps, md5 rerun | ✓ | n/r | 47.5K | n/a | n/a |
+| Qwen (best, v2) | all steps, md5 rerun | ✓ | n/r | 47.5K | n/a | n/a |
+| Qwen (v5 + llm_tools) | 5 steps, md5 rerun, tie rule | ✓, `check_figure` OK, 0 hidden points | ✗ | **30K** | n/a | ~3 min at 171 tok/s |
 | Haiku | all steps + hand example | ✓ (3 PNGs) | ✗ | 90K | 13 | 2.9 min |
 | Sonnet | all steps | ✓ | ✓ | 69K | 5 | 1.0 min |
 | Opus low | 200 steps | ✓, final PNG not re-checked | ✗ | 64K | 6 | 1.7 min |
@@ -103,14 +105,30 @@ QE and TE depend on the seed and on z-scoring (population vs sample SD), so they
 
 **Fairness note:** the v2 prompt and instructions already contain the fixes learned from Qwen's earlier failures (decay applies to every parameter, jitter, legend outside, same orientation). So this tests how well each model follows a well-specified task, not whether it would avoid those traps unaided.
 
+### Retest: Qwen with v5 instructions and `llm_tools`
+
+After this comparison I turned the Claude runs' habits into [v5 instructions](INSTRUCTIONS.md) and the tested [`llm_tools`](../tools/README.md) plot checks, then reran the same prompt on Qwen (same model and settings, High effort, Unsloth Studio v0.1.933).
+
+- **Plots:** Qwen used `grid_imshow`, `jitter_in_cells` and `check_figure`. Re-running its script through `check_figure` myself: **0 hidden points**. Among the Claude runs only Opus max reached that (the others had 4 to 37 of 150).
+- **Docs:** it looked up `default_rng` in the newly added offline DevDocs NumPy archive.
+- **Efficiency:** 30K tokens, down from 47.5K for the best v2 run, same 9.5 score.
+- **Reproducibility:** I re-ran its script on a different machine and got byte-identical CSVs (same md5 as on the user's PC).
+- **Still weaker than Opus high/max:** reference check over 5 steps instead of all 10,000 (the prompt says "a few steps", v5 says the full run; Qwen followed the prompt), init rows drawn with replacement without saying so, and a small `zip` bug that left the samples panel without axis labels.
+
+<p align="center">
+  <img src="../images/som_python_qwen_v5.png" width="860" alt="Qwen v5 SOM plots"><br>
+  <em>Qwen with v5 + llm_tools: same orientation in all panels, every point visible, legend outside.</em>
+</p>
+
 # Takeaways (both tasks)
 
 1. **The hidden trap separated local from frontier.** Every Claude model, Haiku included, kept all temporaries at the run's precision; Qwen did not. Nobody was told about the trap.
 2. **Every model, local and frontier, corrected my wrong expectation** with a sound explanation. Quality of that explanation grew with model size and effort.
 3. **Effort buys verification, not correctness.** All Opus levels got the same answers. Higher effort added independent checks (4096-bit, closed form, bit-identical comparisons) and better plots. Max effort cost ~3× the tokens of low for the same numbers.
 4. **The local model is competitive.** Qwen (3B active parameters, free, offline) scored 9, level with Haiku, and its R and Python runs scored 8.5 and 9.5. Running the same task in a second language closed most of the gap.
-5. **On the SOM task, local and frontier were level.** With a well-specified prompt, Qwen's best run (9.5) matched Opus high and beat Haiku, Sonnet and Opus low. Every Claude run got the plots right on the first try; Qwen needed two prompt and instruction revisions to get there.
-6. **Long planning at maximum effort appears in both families.** Opus max wrote no files for ~10 minutes; Qwen at Extra High spent ~55K tokens planning. "Plan briefly" helps Qwen; for Claude, high effort was the sweet spot here.
+5. **Tools closed the plot gap.** With v5 instructions and the `llm_tools` checks, Qwen's plots passed the same automated check that only Opus max passed among the Claude runs, using 30K tokens.
+6. **On the SOM task, local and frontier were level.** With a well-specified prompt, Qwen's best run (9.5) matched Opus high and beat Haiku, Sonnet and Opus low. Every Claude run got the plots right on the first try; Qwen needed two prompt and instruction revisions to get there.
+7. **Long planning at maximum effort appears in both families.** Opus max wrote no files for ~10 minutes; Qwen at Extra High spent ~55K tokens planning. "Plan briefly" helps Qwen; for Claude, high effort was the sweet spot here.
 
 # Files
 

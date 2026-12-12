@@ -27,8 +27,9 @@ Abbreviations: **Q4** = Unsloth UD-Q4_K_XL, **ISTA** = ISTA-DASLab GSQ-RCO IQ3_X
 | 13 | C++ | ISTA | BF16 | 169K | ✓ | v1 | 9 / 8.5 / **9** | 111K | 176 | Score back from 7 (run 5) with full context; R docs via MCP |
 | 14 | Python + Plotly | ISTA | BF16 | 169K | ✓ | Plotly | 8 / 8.5 / **8** | 126K | 161 | Hover sample count summed the whole row; CSV node coordinates off by one; installed Plotly without asking |
 | 15 | Python | ISTA | IQ4_NL | 169K | ✓ | v2 + instr. v2 | 9.5 / 9 / **9.5** | 47.5K | 173 | Stated its readings; bitwise-identical check + md5 rerun; legend outside; swap stayed at 0 B |
+| 16 | Python | ISTA | IQ4_NL | 169K | ✓ | v2 + **instr. v5 + llm_tools** (High effort, Unsloth v0.1.933) | 9.5 / 9 / **9.5** | **30K** | 171 | Used `grid_imshow`, `jitter_in_cells`, `check_figure` (OK, 0 hidden points) and the new DevDocs NumPy archive; before/after QE, md5 rerun, tie rule checked. Reproduced bit-for-bit on another machine (same md5). Weak points: init rows drawn with replacement (4 duplicates, not stated); reference check only 5 steps; a `zip` bug left the samples panel without axis labels |
 
-Runs 10, 12 and 15 with the same seed produced **identical maps** (QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667), a reproducibility check across model settings.
+Runs 10, 12 and 16 produced **identical maps** (QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667), a reproducibility check across model settings.
 
 ## 2. Mandelbrot (2000×2000, 1000 iterations, true area ≈ 1.5066)
 

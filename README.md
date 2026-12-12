@@ -189,14 +189,15 @@ Every Claude model avoided the `1 − x` precision trap that the local model fel
 
 | Model | QE / TE / nodes / purity | Plain-loop check | Tokens | **Score** |
 |---|---|---|---|---|
-| **Qwen4-35B-A3B (local, best run)** | 0.372 / 0.013 / 36 / 0.973 | all steps + md5 rerun | 47.5K | **9.5** |
+| **Qwen4-35B-A3B (local, best v2 run)** | 0.372 / 0.013 / 36 / 0.973 | all steps + md5 rerun | 47.5K | **9.5** |
+| **Qwen4-35B-A3B + v5 instructions + `llm_tools`** | 0.371 / 0.027 / 35 / 0.967 | 5 steps + md5 rerun; `check_figure` OK, 0 hidden points | **30K** | **9.5** |
 | Claude Haiku 5.5 | 0.368 / 0.047 / 35 / 0.960 | all steps | 90K | **9** |
 | Claude Sonnet 5.5 | 0.368 / 0.047 / 35 / 0.960 | all steps | 69K | **9** |
 | Claude Opus 5.5, low effort | 0.368 / 0.047 / 35 / 0.960 | 200 steps | 64K | **8.5** |
 | Claude Opus 5.5, high effort | 0.375 / 0.027 / 35 / 0.967 | all steps + hand example | 80K | **9.5** |
 | Claude Opus 5.5, max effort | 0.367 / 0.047 / 35 / 0.960 | all steps + test maps for every metric | 223K | **10** |
 
-With a well-specified prompt the local model matched Opus high on the SOM. Three Claude models picked the same seed and produced the **identical map** independently. Every Claude run got the plots right on the first try; Qwen needed two prompt and instruction revisions to get there.
+With a well-specified prompt the local model matched Opus high on the SOM. Three Claude models picked the same seed and produced the **identical map** independently. Every Claude run got the plots right on the first try; Qwen needed two prompt and instruction revisions to get there. With the v5 instructions and the `llm_tools` plot checks (built from the Claude runs), Qwen's plots passed the automated check with **0 hidden points** (only Opus max matched that) in 30K tokens.
 
 ---
 
@@ -264,6 +265,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 │   ├── INSTRUCTIONS.md           custom instructions v1, v2, v3
 │   └── RESULTS.md                full results log with notes per run
 ├── code/                         model-generated code from the best runs
+│   ├── som_python_v5/            SOM with v5 instructions + llm_tools (9.5, 30K tokens)
 │   ├── som_python/               SOM, Python + matplotlib (9.5)
 │   ├── som_julia/                SOM, Julia + Python plots + independent check (9.5)
 │   ├── mandelbrot_cpp/           Mandelbrot, C++ reference + OpenMP + Python plot (9.5)
@@ -297,7 +299,8 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 
 ## Next steps
 
-- Rerun Qwen's SOM and precision tasks with **v5 instructions + `llm_tools`** and measure whether the Claude gap closes.
+- Rerun Qwen's precision task with v5 + `llm_tools` (without the p-bits hint) to see if it avoids the trap unaided. SOM retest done: plot gap closed.
+- Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects.
 - Fix the C++ scratch precision and rerun.
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.
 - New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.
