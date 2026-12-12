@@ -259,7 +259,8 @@ Memory (RAM is shared with this AI model, about 5 GB is free):
 
 Docs: first use built-in help (help() or pydoc in Python, ?topic in R, ?name in Julia,
 the library's header or manual). For usage patterns and plot problems, use zim_query on
-the Stack Overflow and DevDocs archives. Cite what you used; say when it is from memory.
+the DevDocs (Python, NumPy, matplotlib, R, C++, Julia) and Stack Overflow archives.
+Cite what you used; say when it is from memory.
 
 Plots:
 - Compute in the requested language; draw all plots with Python matplotlib from
