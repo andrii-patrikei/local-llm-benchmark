@@ -61,13 +61,11 @@ g = go.Figure(go.Scatter(x=steps, y=steps, customdata=[["R", 53]] * 10,
 g.update_layout(title="Speed (log scale)", yaxis_type="log")
 expect("good plotly passes", check_plotly(g, verbose=False), False)
 
-# --- Real files from the benchmark, if present ---
-real = [("Qwen R precision HTML (known bad)", "/mnt/user-data/uploads/7c12a0e5-precision.html", True),
-        ("Qwen Python precision HTML (known good)", "/mnt/user-data/uploads/f31fba48-precision.html", False),
-        ("Opus max precision HTML", "/home/claude/claude_runs/opus_max/precision.html", False)]
-for name, path, should_fail in real:
-    if os.path.exists(path):
-        expect(name, check_plotly(path, verbose=False), should_fail)
+# --- Real file from this repo (Qwen's C++ precision HTML, hover built correctly) ---
+here = os.path.dirname(os.path.abspath(__file__))
+real = os.path.join(here, "..", "..", "results", "precision", "precision_interactive.html")
+if os.path.exists(real):
+    expect("repo HTML (Qwen C++ precision) passes", check_plotly(real, verbose=False), False)
 
 print("ALL PASS" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)
