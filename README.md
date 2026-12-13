@@ -235,6 +235,8 @@ VRAM: ~15.3 of 16.0 GB used (llama.cpp `--fit-target` keeps ~1 GB free as a safe
 8. **The model can catch its own and my mistakes** when asked to verify (bit-identical checks, independent recomputation, the precision expectation above), but it cannot see interactive output, so hover-text bugs slipped through.
 9. **Reasoning effort:** at "Extra High", the model sometimes spent 55K+ tokens planning before its first action. Instructions now say "plan briefly, then act". The first run at "High" with those lines (R precision) used 88K tokens against 116K for the C++ run at "Extra High", with careful self-checks intact.
 10. **Run the same task in two languages.** The R run exposed a subtle precision bug in the "9.5" C++ run that every single-language check had missed.
+11. **Small models can loop on long numbers.** In 2 of 3 Python precision runs that had to build the 2048-bit reference, ISTA got stuck writing "0" forever while thinking about the digits. With the reference already in the folder it never looped. Proposed fix: print long numbers with code, don't think them out (v5.1, untested). See [the loop notes](docs/RESULTS.md#repetition-loops-p8-to-p11).
+12. **Given the other languages' data, the local model found the C++ bug by itself.** In the P3-style replay (P11), Qwen showed that C++ rounds `4x(1−x)` once instead of twice and reproduced C++'s 242 and its step-200 error to 12 digits. I confirmed it: keeping `1 − x` at 2048 bits gives exactly 242.
 
 ---
 
@@ -272,6 +274,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 │   ├── som_python_v5_934/        same, on Unsloth v0.1.934 (9, 86K tokens)
 │   ├── som_python_v5_934_r18/    repeat (9.5, 28K)
 │   ├── som_python_v5_934_r19/    repeat (9, 58K)
+│   ├── precision_python_934/     Python precision on v0.1.934: r1 to r3 fresh folder, replay with C++/R files
 │   ├── som_python/               SOM, Python + matplotlib (9.5)
 │   ├── som_julia/                SOM, Julia + Python plots + independent check (9.5)
 │   ├── mandelbrot_cpp/           Mandelbrot, C++ reference + OpenMP + Python plot (9.5)
@@ -308,6 +311,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 - Done: SOM and C++ precision retests with v5 + `llm_tools`; both gaps to Claude closed (see [comparison](docs/CLAUDE_COMPARISON.md)).
 - Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects. SOM done: 3 runs (runs 17 to 19: 86K, 28K, 58K tokens; scores 9, 9.5, 9; 165 to 172 tok/s), no change from v0.1.933. C++ precision still to do.
 - Fix the C++ scratch precision and rerun.
+- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Next: Q6 on the laptop vs ISTA on the same task, then test v5.1 and a presence penalty against the loop.
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.
 - New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.
 - Cross-check SOMs against reference libraries (MiniSom, R `kohonen`).

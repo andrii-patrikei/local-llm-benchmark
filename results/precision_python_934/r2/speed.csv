@@ -1,0 +1,6 @@
+language,bits,N,seconds,ns_per_step
+Python-float,53,180000000,3.006763,16.70
+Python-gmpy2,128,17000000,2.975655,175.04
+Python-gmpy2,256,16000000,3.087140,192.95
+Python-mpmath,128,3300000,3.024157,916.41
+Python-mpmath,256,3000000,2.905346,968.45

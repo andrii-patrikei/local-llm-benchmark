@@ -319,6 +319,17 @@ Python:
 | Re-view after any plot change | Opus low moved its legend and never looked again |
 | `mpfr_mul_2ui` | All Claude C++ programs; Qwen's full `mpfr_mul` by 4 was 15 to 25% slower |
 
+## v5.1 (proposed after the repetition loops, not yet tested)
+
+v5 plus one line under "When writing code":
+
+```
+- Never write out long numbers or repeated digits while thinking. To inspect a
+  long number, print it with code (first and last 20 digits, and its length).   [new]
+```
+
+Reason: in 2 of 3 fresh-folder Python precision runs (P8, P9) the model looped on "0" while reasoning about the decimal digits of a 2048-bit number. The line moves that work into code, where long numbers are harmless. A presence penalty in the sampling settings is the other candidate fix.
+
 ---
 
 ## Why these rules exist (failure → rule)
@@ -340,3 +351,5 @@ Python:
 | Prompt expected a wrong value (242); Python run kept 241 with evidence | v4: "Trust the evidence, never change code to match me" |
 | Python precision run stopped mid-task (likely a tool timeout) | v4: "Keep each command under ~5 minutes" |
 | Leftover `zoom_check.png` (delete blocked) | v4: scratch files in tmp/ |
+| Endless "0000" while thinking about a 2048-bit number (P8, P9) | v5.1 (proposed): print long numbers with code, never think them out |
+| `"%.60g" % mpfr` silently converted the 2048-bit reference to a double before saving (P10) | Covered by "every variable uses p bits"; candidate for an `llm_tools` check that re-reads saved files at full precision |

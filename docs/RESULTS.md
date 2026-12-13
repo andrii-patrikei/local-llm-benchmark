@@ -58,6 +58,23 @@ Runs 10, 12 and 16 produced **identical maps** (QE 0.3706, TE 0.0267, 35/40 node
 | P5 | C++ | ISTA + IQ4_NL | High | v5 without hint lines | 36 / 115 / 241 | n/r | **9.5** | 66K | 171 | Repeat of P4: different program design, same correct scratch precision; `mpfr_mul_ui` |
 | P6 | C++ | ISTA + IQ4_NL | High | v5 without hint lines | 36 / 115 / 241 | n/r | **9** | 87K | 167 | Repeat: separate reference scratch labelled "own scratch!"; back to slower `mpfr_mul` with a stored 4; three probe programs for print formats |
 | P7 | C++ | ISTA + IQ4_NL | High | **v2** | 36 / 115 / 241 | 1.06 / 43.0 / 48.7 | **8.5** | 100K | 172 | Trap avoided, all errors match R; but stalled after 27K tokens of planning (resumed with "continue"), four diagnostic programs chasing its own header/format bugs, blamed MPFR for a segfault caused by passing NULL as the exponent pointer, legend inside the plot, single timing run |
+| P8 | Python | ISTA + IQ4_NL | High | v5 + llm_tools, MCP off, **fresh folder**, Unsloth v0.1.934 | 36 / 115 / 241 | float 16.8; gmpy2 173.9 / 192.9; mpmath 922 / 977 | **9** | 85K | 171 | **Repetition loop** (endless "0" while thinking about the 2048-bit number), resumed with a nudge. Kept 241; explained the 1e-61 plateau as the 60-digit CSV floor; caught that `str(mpfr)` is shortest round-trip, not exact. Guessed FMA for the C++ 242 (wrong). gmpy2 and mpmath lines drawn on top of each other |
+| P9 | Python | ISTA + IQ4_NL | High | same as P8 | 36 / 115 / 241 | float 16.7; gmpy2 175.0 / 193.0; mpmath 916 / 968 | **9** | 69K | 166 | **Same loop** at the same point (counting digits of 0.1 at 2048 bits), nudged. Tested 5 ways of writing the formula; verified the CSV holds 60 digits; caught a duplicate-row bug with md5. Two lines hidden under others |
+| P10 | Python | ISTA + IQ4_NL | High | same as P8 | 36 / 115 / 241 | float 23.1; gmpy2 180.5 / 199.2; mpmath 918 / 969 | **8.5** | 59K | 169 | **No loop.** Closed-form cross-check (sin² formula) and mpmath at 2048 bits bit-identical. **But saved `reference.csv` with `"%.60g" % x`, which turns the 2048-bit number into a double first**: the file is only ~16 digits accurate while the report says 60 (results unaffected: it compared in memory). A cousin of the `1 − x` trap |
+| P11 | Python | ISTA + IQ4_NL | High | same as P8, but **C++ and R files already in the folder** (P3-style replay) | 36 / 115 / 241 | float 16.8; gmpy2 184.7 / 198.4; mpmath 953 / 978 | **9.5** | 118K | 167 | No loop. **Explained the C++ 242 from the data alone:** C++ effectively rounds `4x(1−x)` once instead of twice, reproduced 242 and the C++ step-200 error to 12 digits with a hand-written single-rounding version. I confirmed this: keeping `1 − x` at 2048 bits (the C++ trap) gives exactly 242. It called it a "convention", though the spec says every value at p bits, so C++ was the one breaking the rule. Float rows labelled "Python" |
+
+### Repetition loops (P8 to P11)
+
+In 2 of 3 runs that had to **build** the 2048-bit reference, ISTA got stuck writing "0" forever in its thinking. Both times it was reasoning about the decimal digits of 0.1 at 2048 bits (about 616 digits) while debugging its own digit count. See [the screenshot](../images/repetition_loop_zeros.png).
+
+- Not deterministic: the third fresh-folder run (P10) used a different printing method from the start and never looped.
+- When the reference was already in the folder (P11, and the original P3 on v0.1.933), there was no loop. So the long-number step is the trigger, not the Unsloth update.
+- `preserve_thinking: true` (set by Unsloth) keeps old thinking in the context, so after a nudge the wall of zeros stays visible and inflates the token count. A fresh chat is better than a nudge.
+- Likely fixes, not yet tested: a v5.1 line moving digit work into code (see [INSTRUCTIONS](INSTRUCTIONS.md)), or a presence penalty in the sampling settings.
+
+### Sandbox note
+
+Unsloth gives each chat its own sandbox folder, and the model cannot see the user's home folder. The first replay attempt failed for this reason (the model searched the whole filesystem and reported the folder missing, honestly). Input files have to be copied into the chat's sandbox folder from a terminal before sending the prompt.
 
 ## 4. Settings experiments
 

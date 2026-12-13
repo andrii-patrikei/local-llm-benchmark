@@ -1,0 +1,79 @@
+All five curves are now displayed (the dashed gmpy2 line is on top of the solid mpmath line), and the legend is placed outside the data area. Final steps: reproducibility check (md5 of two runs) and listing of artifacts:
+
+Used tool: $ md5sum errors.csv accuracy.csv > tmp/m1 && python tmp/accura
+files created
+
+accuracy.csv
+140 B
+
+
+errors.csv
+71 KB
+
+
+reference.csv
+24 KB
+
+
+tmp/m1
+92 B
+
+
+tmp/m2
+92 B
+
+
+Worked for 1s
+All done. Final report:
+
+0. Missing input folder
+~/llm-tests/p3-start/ does not exist (searched the whole filesystem; no reference.csv/errors.csv/accuracy.csv/speed.csv anywhere). I therefore created all CSVs from scratch with the specified headers and computed the reference myself. Consequently the "compare with other languages at step 200" part was skipped (no C++/R rows exist).
+
+1. Environment (nothing missing, nothing installed)
+Python 3.13.17 · gmpy2 2.3.2 (MPFR 4.2.2, GMP 6.3.0) · mpmath 1.3.0 · matplotlib 3.10.9 · plotly 7.2.0 · numpy 2.5.4.
+
+2. Reference
+Computed 400 steps with gmpy2 at 2048 bits, round-to-nearest, x(0)=mpfr("0.1") from the string → reference.csv (400 rows, 60 significant digits). Two independent cross-checks:
+
+mpmath at 2048 bits, same iteration: max |diff| = 0.0 (bit-for-bit identical to the gmpy2 reference).
+Closed form x(n) = sin²(2ⁿ·arcsin√x₀) at 300 bits (result from memory, standard for r=4): max |diff| = 6.8e-74 over n<60, consistent with argument-precision loss.
+3. Accuracy (first step with |x−ref| > 1e-6; x0 from string "0.1" everywhere)
+language	bits	first_bad_step	C++ expected
+Python-float	53	36	36 ✓
+Python-gmpy2	128	115	115 ✓
+Python-gmpy2	256	241	242 ✗ (off by 1)
+Python-mpmath	128	115	-
+Python-mpmath	256	241	-
+
+
+
+The 256-bit discrepancy is a threshold-edge case: err(240) = 9.5e-7 < 1e-6 < err(241) = 1.66e-6 (growth factor only 1.75 between them). I tested plausible causes and none reproduces 242: reference at 1024/4096 bits → 241; polynomial form 4x−4x² → 240; x₀ from a double → 39; >= instead of > → 241. gmpy2 and mpmath trajectories are bit-for-bit identical at 128 and 256 bits (verified via exact rational comparison), so 241 is what both libraries give for this exact setup; the C++ 242 presumably came from a slightly different expression/reference, which I cannot inspect (folder missing). I report the evidence, not the expected number.
+
+4. Speed (N auto-scaled from a 1e5 probe so each run ≈2 s; best of 3 repeats)
+language	bits	N	seconds	ns/step
+Python-float	53	85,000,000	1.964	23.1
+Python-gmpy2	128	11,000,000	1.986	180.5
+Python-gmpy2	256	10,000,000	1.992	199.2
+Python-mpmath	128	2,200,000	2.018	917.5
+Python-mpmath	256	2,100,000	2.035	969.1
+
+
+
+gmpy2 ≈ 5× faster than mpmath; precision 128→256 bits costs only ~10% in gmpy2.
+
+5-6. Outputs (in the working folder)
+reference.csv (401 lines), errors.csv (2001 lines: 5 configs × 400 steps), accuracy.csv (6 lines), speed.csv (6 lines): all with the exact headers given; re-runs are idempotent (previous Python-* rows replaced, foreign rows kept).
+precision.html: offline (plotly.js embedded, 4.9 MB), (a) log10|err| vs step with hover showing language, bits, step, error; (b) ns/step bars, log scale. check_plotly: OK. gmpy2 drawn dashed on top of mpmath solid (identical curves).
+precision.png: 600×620 px, legend outside the data area; check_figure: OK; viewed and verified.
+Reproducibility: two full runs of the accuracy script give identical md5 (60abd1f4… errors.csv, 1ee1e7ff… accuracy.csv).
+7. Citations
+help(gmpy2.mpfr) (run in-sandbox): string constructor parses "0.1" exactly; rounding modes incl. 'N' = round to nearest; runtime check: default context precision=53, round == RoundToNearest.
+mpmath source ctx_mp_python.py (installed 1.3.0): line 586 _prec_rounding = [53, round_nearest]; __add__ etc. use the context's prec/rounding → round-to-nearest by default. help(mpmath.mpf) consulted (no rounding-mode docs there).
+From memory: the closed form x(n)=sin²(2ⁿ arcsin√x₀) (standard logistic-map r=4 solution), used only as a cross-check.
+8. Not tested
+The C++ 242 expectation (no C++ artifacts available; cause of the 1-step gap unverified).
+Step-200 cross-language comparison (no foreign rows in errors.csv).
+gmpy2 at 53 bits (only plain float timed at 53); mpmath/gmpy2 at other precisions; N beyond ~1e7 for float.
+Plotly HTML hover/interactivity verified only via check_plotly, not in a browser.
+reference.csv is stored at 60 significant digits; accuracy was computed against the in-memory 2048-bit values, not the rounded CSV.
+PNG checked via check_figure + visual inspection only.

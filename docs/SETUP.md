@@ -33,6 +33,16 @@
   uv pip install --python ~/.unsloth/studio/unsloth_studio/bin/python plotly gmpy2 mpmath
   ```
 - The model is not allowed to install packages or use sudo (custom instructions); missing tools are reported instead.
+- Each chat gets its own new sandbox folder (`~/.unsloth/studio/sandbox/__LOCALID_*`), and the model cannot see the user's home folder. Input files are copied in from a terminal after the chat starts (send `pwd` first) and before the prompt. Helpers used for this:
+  ```bash
+  lastbox() { ls -td ~/.unsloth/studio/sandbox/__LOCALID_* | head -1; }
+  tosandbox() { cp -r ~/llm-tests/"$1"/_inputs/. "$(lastbox)"/ && ls "$(lastbox)"; }
+  saverun() {   # saverun prec-py ista u934 r4 -> ~/llm-tests/prec-py/<date>_ista_u934_r4/
+    local dst=~/llm-tests/$1/$(date +%F)_$2_$3_$4
+    mkdir -p "$dst" && cp -r "$(lastbox)"/. "$dst"/ && echo "saved to $dst"
+  }
+  ```
+- Server flags set by Unsloth v0.1.934 (seen with `ps`): `--jinja`, speculative decoding `--spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-sampling probabilistic`, and `--chat-template-kwargs {"preserve_thinking": true}`. No sampling flags at startup: temperature, top-p and penalties are sent by the app with each request. `preserve_thinking` keeps earlier thinking in the context, which matters after a "continue" nudge.
 
 ## Models
 

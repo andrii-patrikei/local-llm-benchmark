@@ -1,0 +1,42 @@
+All done and verified. Final report:
+
+Python high-precision benchmark: logistic map x(n+1)=4x(1−x), x₀=0.1, steps 0-399
+1. Environment: all present, nothing installed: Python 3.13.17, gmpy2 2.3.2 (MPFR 4.2.2), mpmath 1.3.0, matplotlib 3.10.9, plotly 7.2.0, pandas 2.3.3, numpy 2.5.4.
+
+2. Reference: reference.csv existed → used as-is (400 rows). I verified it is a 60-significant-digit export of a 2048-bit reference: an in-memory gmpy2 2048-bit run matches every row to ≤ 4.989e-61 (the 60-digit rounding bound). Caveat: from step 6 on, the CSV is truncated, so comparisons against it carry a ~1e-60 floor (this only shows up in the Python 256-bit curves at steps ≈6-105; C++/R were compared against full-precision values, so they have no floor). It cannot affect first_bad (threshold 1e-6) or the step-200 comparison (errors there are ~1e-19).
+
+3. Accuracy (x₀ from the string "0.1" at target precision; errors exact via Fraction; each run computed twice, md5-identical):
+
+run	first_bad (expected)	note
+Python float (53)	36 (36 ✓)	identical to C++/R
+Python-gmpy2 128	115 (115 ✓)	
+Python-gmpy2 256	241 (expected 242 ✗)	= R's 241, ≠ C++'s 242
+Python-mpmath 128	115 (115 ✓)	bit-identical to gmpy2 (same md5)
+Python-mpmath 256	241 (expected 242 ✗)	bit-identical to gmpy2
+
+
+
+The 241-vs-242 discrepancy is an evaluation-order convention, not a bug, with three independent pieces of evidence: (i) gmpy2 and mpmath (two independent correctly-rounded implementations) agree bit-for-bit and both match R-256 exactly (rows 0-5 identical; err@200 −18.132000 both); (ii) a hand-written pure-Python implementation that rounds the exact product once (single rounding, ties-to-even: validated on hand-computed tie cases and a Decimal cross-check) reproduces C++ exactly at steps 0-5 (grid-level agreement) and reproduces C++'s first_bad=242 and err@200=−18.3678527306 (12 digits); (iii) single vs double rounding first differ at step 4 in 256-bit arithmetic, where C++ (−77.458066) splits from gmpy2/R (−77.287912). So 4*x*(1-x) in gmpy2/mpmath/R = fl(4x·fl(1−x)) (two roundings) → 241; C++ effectively single-rounds → 242.
+
+Step-200 comparison (gmpy2-256 log10|err| = −18.1320003884): vs C++-53 −17.108755, C++-128 −16.561556, C++-256 +0.235852, R-53 −17.108754, R-128 −17.935729, R-256 −0.000000. Largest |difference| = 17.9357 (vs R-128); among same-precision runs, C++-256 differs by +0.2359 and R-256 matches to <1e-6.
+
+4. Speed (N calibrated from 1e5 to ~3 s/run; 3 repeats, best reported):
+
+language	bits	N	seconds	ns/step
+Python (float)	53	177,282,123	2.971270	16.76
+Python-gmpy2	128*	16,322,814	3.014733	184.69
+Python-gmpy2	256	14,931,315	2.962432	198.40
+Python-mpmath	128	3,180,518	3.030516	952.84
+Python-mpmath*	256*	2,976,988	2.911773	978.09
+
+
+
+gmpy2-256 is only 7% slower than 128 (per-call overhead dominates); mpmath is ~5× slower than gmpy2; R's mpfr path (2.5e5 ns/step) is ~1300× slower than Python-gmpy2.
+
+5. Files saved: appended (files existed): errors.csv (+2000 rows, 4400 total, no dupes), accuracy.csv (+5, 11 total), speed.csv (+5, 11 total). Float rows use language=Python, bits=53 (only Python-gmpy2/Python-mpmath were named in the task; float needed a label).
+
+6. Plots: precision.html (offline, plotly.js inlined, 5.0 MB; panel (a) log10|err| vs step with hover language/bits/step/error, panel (b) ns/step bars, log scale; check_plotly: OK) and precision.png (600×760 px, legend outside the data area; check_figure: OK after fixing tick-label overlap; viewed and verified: mpmath-128/256 lines are bit-identical to gmpy2's, drawn thin-purple-over-thick-red so both stay visible).
+
+7. Citations: pydoc help(gmpy2.mpfr): explicit precision argument ("if a precision ≥ 2 is specified, it is used"), rounding modes with 'N' = round-to-nearest, as_integer_ratio for exact conversion; gmpy2.get_context() default round=RoundToNearest. mpmath verified empirically (its __doc__ is thin on rounding): mpf('0.1')@128 bits is bit-identical to gmpy2's MPFR value; _mpf_ tuple convention (0=positive, 1=negative) checked against exact Fractions of ±0.1, 0, 1; mpf(int) is exact. Third independent check: hand-written Fraction + round-to-nearest-even rounding, validated on hand-computed ties.
+
+8. Not tested: C++/R numbers taken as given (only compared against); no precisions other than 53/128/256/2048; no non-default rounding modes; speed is best-of-3 on this machine without uncertainty bounds, and the float figure includes CPython interpreter overhead (not comparable to compiled C++); precision.html not rendered in a browser (only check_plotly + inline-JS check); C++ source not inspected to confirm its single-rounding expression (behavior characterized only); the reference-truncation floor in the Python 25-bit… 256-bit curves is documented but not removed (task said to use reference.csv); memory kept under the ulimit -v guard (peaked well below 1 GB). Scratch files are in tmp/ (accuracy.py, check256.py, debug*.py, speed.py, plot.py, append.py, rows_*.csv, md5 files).

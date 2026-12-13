@@ -1,0 +1,12 @@
+language,bits,first_bad_step
+C++,53,36
+C++,128,115
+C++,256,242
+R,53,36
+R,128,115
+R,256,241
+Python,53,36
+Python-gmpy2,128,115
+Python-gmpy2,256,241
+Python-mpmath,128,115
+Python-mpmath,256,241
