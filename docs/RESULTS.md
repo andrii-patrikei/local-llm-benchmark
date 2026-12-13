@@ -67,6 +67,7 @@ Runs 10, 12 and 16 produced **identical maps** (QE 0.3706, TE 0.0267, 35/40 node
 
 | P13 | Python | ISTA + IQ4_NL | High | **v5.1** (adds "print long numbers with code"), fresh folder, MCP off | 36 / 115 / 241 | float 23.1; gmpy2 187 / 204; mpmath 935 / 989 | **9** | 61K | 171 | **No loop.** Wrote three small test scripts to learn gmpy2's precision rules before coding; reference saved correctly (byte-identical on rerun); second timing method. gmpy2 lines hidden under mpmath |
 | P14 | Python | ISTA + IQ4_NL | High | **v5.1**, same as P13 | 36 / 115 / 241 | float 16.7; gmpy2 157 / 178; mpmath 938 / 990 | **9** | **49.8K** | 172 | **No loop.** Built an mpmath 2048-bit reference and proved it bit-identical to gmpy2's by exact integer comparison; tested 6 formula orders. Its `reference.csv` has the same md5 as the Q6 laptop run's. Named the hidden-line problem in its report but did not fix it; guessed "indexing" for the C++ 242 (wrong) |
+| P15 | Python | ISTA + IQ4_NL | High | v5.1 (line at the end) + MCP off, **`llm_tools` 0.2.0** | 36 / 115 / 241 | float 21.6; gmpy2 140 / 166; mpmath 1184 / 1245 | **9** | **51K** | 169 | **No loop.** The new hidden-line check flagged mpmath lines lying exactly on gmpy2; Qwen restyled them (dotted, dash-dot, "(= gmpy2)") and the check passed. First precision run to fix this. Re-run here: `check_figure` OK; with the old all-solid styles 0.2.0 flags both hidden lines. Two runs gave the same md5. Small slip: a code comment says step 0 is omitted, but 0.1 is not exact in binary, so step 0 has a real error and all 2005 rows are there (the log is right). Still could not explain the C++ 242 |
 
 **Q6 vs ISTA on the fresh-folder task (same prompt, instructions, Unsloth version, MCP off):**
 
@@ -89,7 +90,7 @@ In 2 of 3 runs that had to **build** the 2048-bit reference, ISTA got stuck writ
 - Not deterministic: the third fresh-folder run (P10) used a different printing method from the start and never looped.
 - When the reference was already in the folder (P11, and the original P3 on v0.1.933), there was no loop. So the long-number step is the trigger, not the Unsloth update.
 - `preserve_thinking: true` (set by Unsloth) keeps old thinking in the context, so after a nudge the wall of zeros stays visible and inflates the token count. A fresh chat is better than a nudge.
-- Fix, partly tested: with the v5.1 line ("print long numbers with code, never think them out"), placed by mistake at the end of the instructions, 1 of 3 fresh-folder runs still looped (P13, P14 clean; a third run looped while reasoning about the binary digits of 0.1), against 2 of 3 with v5. Better, not fixed. The line is now moved to the top; a presence penalty in the sampling settings is the next candidate.
+- Fix, partly tested: with the v5.1 line ("print long numbers with code, never think them out"), placed by mistake at the end of the instructions, 1 of 4 fresh-folder runs still looped (P13, P14, P15 clean; one run looped while reasoning about the binary digits of 0.1), against 2 of 3 with v5. Better, not fixed. The line is now moved to the top; a presence penalty in the sampling settings is the next candidate.
 
 ### Sandbox note
 

@@ -1,0 +1,12 @@
+self-tests OK (first_bad scan + map steps x0=0.5 -> 1.0 -> 0.0)
+reference.csv written (400 steps, 2048-bit gmpy2, 60 sig digits)
+closed-form check n=1..12 vs 2048-bit reference: max diff = 4.482e-179
+gmpy2 vs mpmath at 128 bits: max trajectory diff = 0.000e+00 (identical)
+gmpy2 vs mpmath at 256 bits: max trajectory diff = 0.000e+00 (identical)
+Python-float   bits= 53  first_bad_step=36
+Python-gmpy2   bits=128  first_bad_step=115
+Python-gmpy2   bits=256  first_bad_step=241
+Python-mpmath  bits=128  first_bad_step=115
+Python-mpmath  bits=256  first_bad_step=241
+errors.csv (2005 rows) and accuracy.csv (5 rows) written
+No other languages in errors.csv -> step-200 comparison not applicable (Python rows only).
