@@ -1,0 +1,12 @@
+secondary y-axis name for lambda: y4
+wrote logistic_explorer.html: 12.27 MB (11.70 MiB), under 15 MB: True, build time 2.0 s
+frames: 80
+slider steps: 80
+points per trace: bifurcation=240000 (array length 241200 incl. 1200 None separators), customdata rows=241200, lambda=1200, zero-line=2
+per frame (cobweb parts, cobweb steps, time series, v-line): [104, 81, 61, 2]
+frame r range: 2.800 .. 4.000, step 0.01519
+slider step[0].args[0] = ('r0',)
+play button args[0] = None, pause button args[0] = (None,)
+lambda display clip (-1.5, 0.8), axis range (-1.6, 0.9); true lam range [-3.099, 0.699]
+check_plotly: OK
+check_plotly problems: none

@@ -64,6 +64,9 @@ Runs 10, 12 and 16 produced **identical maps** (QE 0.3706, TE 0.0267, 35/40 node
 | P11 | Python | ISTA + IQ4_NL | High | same as P8, but **C++ and R files already in the folder** (P3-style replay) | 36 / 115 / 241 | float 16.8; gmpy2 184.7 / 198.4; mpmath 953 / 978 | **9.5** | 118K | 167 | No loop. **Explained the C++ 242 from the data alone:** C++ effectively rounds `4x(1−x)` once instead of twice, reproduced 242 and the C++ step-200 error to 12 digits with a hand-written single-rounding version. I confirmed this: keeping `1 − x` at 2048 bits (the C++ trap) gives exactly 242. It called it a "convention", though the spec says every value at p bits, so C++ was the one breaking the rule. Float rows labelled "Python" |
 | P12 | Python | **Unsloth UD-Q6_K_XL** + IQ4_NL, **laptop** (RTX 3070 8 GB, Windows) | High | same as P8 (v5 + llm_tools, MCP off, fresh folder, v0.1.934) | 36 / 115 / 241 | float 37.8; gmpy2 161 / 214; mpmath 1,905 / 1,965 (laptop CPU, not comparable) | **9** | 59K | **9.8** | **No loop.** Caught its own trap: the first 2048-bit reference was silently computed at 53 bits (gmpy2 context default), noticed because a float run "matched" it exactly, "impossible for a chaotic map". Reference saved correctly at 60 digits (byte-identical when I re-ran it). Closed-form check at 2400 bits, residuals growing as 2ⁿ exactly as expected. Vague on the C++ 242 ("comparison convention"). gmpy2 lines fully hidden under mpmath (legend shows red, plot shows none). Took ~100 min vs ~6 min on the PC |
 
+| P13 | Python | ISTA + IQ4_NL | High | **v5.1** (adds "print long numbers with code"), fresh folder, MCP off | 36 / 115 / 241 | float 23.1; gmpy2 187 / 204; mpmath 935 / 989 | **9** | 61K | 171 | **No loop.** Wrote three small test scripts to learn gmpy2's precision rules before coding; reference saved correctly (byte-identical on rerun); second timing method. gmpy2 lines hidden under mpmath |
+| P14 | Python | ISTA + IQ4_NL | High | **v5.1**, same as P13 | 36 / 115 / 241 | float 16.7; gmpy2 157 / 178; mpmath 938 / 990 | **9** | **49.8K** | 172 | **No loop.** Built an mpmath 2048-bit reference and proved it bit-identical to gmpy2's by exact integer comparison; tested 6 formula orders. Its `reference.csv` has the same md5 as the Q6 laptop run's. Named the hidden-line problem in its report but did not fix it; guessed "indexing" for the C++ 242 (wrong) |
+
 **Q6 vs ISTA on the fresh-folder task (same prompt, instructions, Unsloth version, MCP off):**
 
 | | ISTA IQ3_XXS (PC) | Q6_K_XL (laptop) |
@@ -85,7 +88,7 @@ In 2 of 3 runs that had to **build** the 2048-bit reference, ISTA got stuck writ
 - Not deterministic: the third fresh-folder run (P10) used a different printing method from the start and never looped.
 - When the reference was already in the folder (P11, and the original P3 on v0.1.933), there was no loop. So the long-number step is the trigger, not the Unsloth update.
 - `preserve_thinking: true` (set by Unsloth) keeps old thinking in the context, so after a nudge the wall of zeros stays visible and inflates the token count. A fresh chat is better than a nudge.
-- Likely fixes, not yet tested: a v5.1 line moving digit work into code (see [INSTRUCTIONS](INSTRUCTIONS.md)), or a presence penalty in the sampling settings.
+- Fix tested: with the v5.1 line ("print long numbers with code, never think them out") 2 of 2 fresh-folder runs (P13, P14) finished without a loop, in 50K to 61K tokens, against 2 loops in 3 v5 runs. A small sample, but consistent. A presence penalty is the other candidate, not tested.
 
 ### Sandbox note
 
@@ -103,3 +106,30 @@ Unsloth gives each chat its own sandbox folder, and the model cannot see the use
 | Instructions v1 vs v2 | Best ISTA run (9.5) after adding "state your reading" and "legend outside" |
 | Extra High vs High effort | High + "plan briefly" (P2, P3): 88K and 93K tokens vs 116K (P1), with equal or better care. Different languages, so only a first hint |
 | Same task in a second language | Caught a precision bug in the C++ run (P1) that all single-language checks missed |
+
+## 5. Interactive logistic-map explorer (Plotly, v5.1, MCP on)
+
+One run, ISTA + IQ4_NL, High effort, Unsloth v0.1.934: **score 9.5, 100K tokens, 165 tok/s.** Code in [`code/logistic_plotly`](../code/logistic_plotly), the explorer itself in [`results/logistic_plotly/logistic_explorer.html`](../results/logistic_plotly/logistic_explorer.html) (12 MB, works offline: download and open in a browser).
+
+The task: a bifurcation diagram (1,200 values of r, 240,000 points in WebGL) with the Lyapunov exponent on a second axis, plus an 80-frame animation (slider and Play/Pause) showing a cobweb plot, the time series and the current r. The model cannot see any of this, so the prompt asked it to prove every part with code.
+
+| Check | Result | Expected |
+|---|---|---|
+| λ(4.0), long run | 0.6931 | ln 2 = 0.6931 |
+| 2-cycle at r = 3.2006 | 0.799620 / 0.512823, matches the closed form to 1e-16 | closed form |
+| λ sign at 3.2 / 3.9 | −0.92 / +0.51 | negative / positive |
+| Period doublings found from the data | 3.00000 and 3.44951 | 3 and 1 + √6 = 3.44949 |
+| Onset of chaos (first λ crossing to positive) | 3.5698 | 3.5699 |
+| Frames / slider steps | 80 / 80 | 80 |
+
+I re-ran the computation: identical data file, same numbers, `check_plotly` OK, 80 frames in the HTML.
+
+**Highlights:** it explained correctly that λ changes sign at the onset of chaos, not at each doubling, and switched to counting attractor points with 200,000-step transients to beat critical slowing down (a short scan gave a wrong 2.9995). `check_plotly` caught a real bug (hover data one row short per gap) and it fixed it. It made the file reproducible by showing that two builds differ only in Plotly's random div IDs. It noticed that `check_figure`'s hidden-point test needs O(n²) memory for 240,000 points and ran it on a sample, and refused to shrink markers just to silence a warning that is inherent to a density plot.
+
+**Minor:** the λ axis label is partly cut at the right edge of the PNG preview; the λ curve is clipped at −1.5 for display (stated, hover shows the true value).
+
+<p align="center">
+  <img src="../images/logistic_bifurcation_lyapunov.png" width="600" alt="Bifurcation diagram with Lyapunov exponent"><br>
+  <em>Bifurcation diagram (blue) and Lyapunov exponent (red): every dip of λ to −∞ is a superstable cycle, and λ crosses zero where chaos begins.</em>
+</p>
+

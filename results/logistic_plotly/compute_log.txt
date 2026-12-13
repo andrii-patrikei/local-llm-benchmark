@@ -1,0 +1,37 @@
+computed bifurcation data: kept shape=(1200, 200), lam shape=(1200,), 0.0 s
+
+[reference check] vectorized vs plain scalar loop:
+  r=2.700167: max|x_vec-x_scalar|=0.000e+00, |lam_vec-lam_scalar|=0.000e+00
+  r=3.000417: max|x_vec-x_scalar|=0.000e+00, |lam_vec-lam_scalar|=0.000e+00
+  r=3.200584: max|x_vec-x_scalar|=0.000e+00, |lam_vec-lam_scalar|=0.000e+00
+  r=3.499583: max|x_vec-x_scalar|=0.000e+00, |lam_vec-lam_scalar|=0.000e+00
+  r=3.899917: max|x_vec-x_scalar|=0.000e+00, |lam_vec-lam_scalar|=0.000e+00
+  r=4.000000: max|x_vec-x_scalar|=0.000e+00, |lam_vec-lam_scalar|=0.000e+00
+  worst deviation over all tested r: 0.000e+00
+
+[check 1] lambda(r=4.0):
+  from plot data (200 kept steps): 0.6990
+  expected ln 2                  : 0.6931  (diff +0.0058)
+  long-run estimate (200k steps) : 0.6931  (diff from ln2 -0.0000)
+
+[check 2] r=3.200584 (grid point nearest 3.2):
+  closed-form 2-cycle: x+=0.799620, x-=0.512823
+  orbit last two x   : 0.799620, 0.512823
+  |a-x+|=0.00e+00, |b-x-|=1.11e-16, |a-x-|=2.87e-01, |b-x+|=2.87e-01
+  cycle condition f(f(a))-a = 0.00e+00
+
+[check 3] lambda signs:
+  lambda(r=3.2006) = -0.9244  (< 0 expected)
+  lambda(r=3.8999) = +0.5139  (> 0 expected)
+
+[check 4a] lambda near the expected doublings (200-step estimate):
+  lambda(r=3.0004) = -0.0028   (~0 expected at r=3)
+  lambda(r=3.4495) = -0.0019  (~0 expected at r=3.449)
+  first lambda - -> + crossing (onset of chaos): r = 3.5698 (expected ~3.5699 = accumulation point of the doubling cascade)
+  analytical cross-check: the 2-cycle closed form is real only for (r-3)(r+1) >= 0, i.e. born exactly at r = 3.
+[check 4b] doubling points found from data (200k transient steps, clusters in last 100 of 300 kept x, gap 1e-3):
+  attractor first reaches 2 distinct values near r = 3.00000 (expected ~3.0)
+  attractor first reaches 4 distinct values near r = 3.44951 (expected ~3.44949)
+
+[stats] lam: min=-3.0988, max=0.6990, non-finite count=0
+saved tmp/bif.npz

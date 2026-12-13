@@ -1,0 +1,6 @@
+language,bits,first_bad_step
+Python-float,53,36
+Python-gmpy2,128,115
+Python-gmpy2,256,241
+Python-mpmath,128,115
+Python-mpmath,256,241

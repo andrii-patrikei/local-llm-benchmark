@@ -319,7 +319,7 @@ Python:
 | Re-view after any plot change | Opus low moved its legend and never looked again |
 | `mpfr_mul_2ui` | All Claude C++ programs; Qwen's full `mpfr_mul` by 4 was 15 to 25% slower |
 
-## v5.1 (proposed after the repetition loops, not yet tested)
+## v5.1 (after the repetition loops; tested: 2 of 2 Python precision runs without a loop, 50K to 61K tokens)
 
 v5 plus one line under "When writing code":
 
