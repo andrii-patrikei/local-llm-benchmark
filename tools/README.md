@@ -23,7 +23,11 @@ git clone https://github.com/andrii-patrikei/local-llm-benchmark ~/local-llm-ben
 uv pip install --python ~/.unsloth/studio/unsloth_studio/bin/python ~/local-llm-benchmark/tools
 ```
 
-Tested with Unsloth Studio v0.1.933-beta and v0.1.934-beta. To update after a `git pull`, run the same command again. Installing into the studio Python (not a per-chat package folder) keeps it available in every chat. Only NumPy and matplotlib are required; `check_plotly` works on a Plotly figure or a saved HTML file without importing Plotly.
+Tested with Unsloth Studio v0.1.933-beta and v0.1.934-beta. To update after a `git pull`, replace only this package and leave the environment's NumPy and matplotlib untouched (a plain `--reinstall` also upgrades them, which changes the benchmark environment):
+
+```bash
+uv pip install --python ~/.unsloth/studio/unsloth_studio/bin/python --no-deps --reinstall-package llm-tools ~/local-llm-benchmark/tools
+``` Installing into the studio Python (not a per-chat package folder) keeps it available in every chat. Only NumPy and matplotlib are required; `check_plotly` works on a Plotly figure or a saved HTML file without importing Plotly.
 
 ## Use
 
