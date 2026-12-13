@@ -1,0 +1,19 @@
+Run 18 (Qwen4-35B-A3B ISTA IQ3_XXS + IQ4_NL, v5 + llm_tools, MCP on, High effort, Unsloth Studio v0.1.934)
+28K tokens, 172 tok/s. Summary of the model's report:
+
+Environment: Python 3.13.17, NumPy 2.5.4, matplotlib 3.10.9, R 4.6.2, llm_tools OK; nothing installed.
+Training: 8x5 grid, init from 40 data rows (with replacement), 10,000 steps, alpha and sigma
+exponential decay with exact endpoints, default_rng(42), sample order pre-generated.
+
+Metrics (untrained -> trained):
+  quantisation error  0.3496 -> 0.3713
+  topographic error   0.7200 -> 0.0200
+  purity              0.9200 -> 0.9667
+  nodes used          36/40  -> 35/40
+QE rises slightly from a data-row init; TE and purity prove the map learned.
+
+Reference check: plain loops vs vectorised over 100 steps, max weight diff 0.0, BMU sequences identical.
+Metrics re-verified from the saved CSVs with plain loops. Two full runs, md5 identical.
+Citations (DevDocs via zim_query): numpy.argmin (first occurrence on ties), numpy.genfromtxt.
+Not tested: full-run reference comparison, real ties, ddof=1, neighbourhood cutoff,
+other component planes, 4-neighbour U-matrix.

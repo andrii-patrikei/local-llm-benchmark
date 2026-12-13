@@ -1,0 +1,41 @@
+All done: everything passes and is reproducible. Here's the full report.
+
+Environment (checked first, nothing installed)
+Python 3.13.17, NumPy 2.5.4, matplotlib 3.10.9, llm_tools present, R 4.6.2 for the export.
+
+Pipeline (som.py, single file; NumPy only for the SOM)
+Data: exported via Rscript -e 'write.csv(iris, "iris.csv", row.names=FALSE)' → 150 rows; 4 features z-scored (population std, ddof=0).
+SOM: 8 rows × 5 cols, node k ↔ (row, col) = divmod(k, 5), row-major. Weights initialised from 40 randomly drawn data rows. 10,000 steps, one rng.integers sample per step, BMU = first argmin, Gaussian neighbourhood exp(-d2/(2σ²)) over all 40 nodes, α = 0.5·(0.01/0.5)^(t/(T−1)), σ = 3.0·(0.5/3.0)^(t/(T−1)): exact endpoints. Seed: default_rng(42).
+Proof it works
+Hand-made metric tests (answers worked out by hand, asserted): QE = 1.0 on a 2-point/2-node example; TE = 0.5 on a 1×3 map where only one sample's 1st/2nd BMU are non-adjacent; purity = 0.75 on a 4-sample/2-node example. All pass.
+Reference check (plain Python loops, strict < = same first-minimum tie rule as np.argmin): first 200 steps → BMU sequences identical, max |weight diff| = 1.1e-16; full 10,000 steps → BMU sequences identical, max |weight diff| = 2.2e-16, allclose = True.
+Independent verification: recomputed all metrics with plain loops directly from the saved som_weights.csv → identical numbers (QE 0.3706, TE 0.0267, purity 0.9667, 35/40).
+Reproducibility: two full runs → byte-identical md5 for both CSVs and the PNG.
+Metrics
+metric	value
+Quantisation error (mean dist to BMU)	0.3496 untrained → 0.3706 trained
+Topographic error (8-neighbour)	0.0267
+Nodes used	35 / 40
+Purity (majority-species fraction)	0.9667 (setosa 10 nodes, versicolor 14, virginica 16)
+
+
+
+Honest note: the trained QE is not lower than the untrained one. That's real, not a bug (independently confirmed): the random-row init is effectively a 40-sample nearest-neighbour lookup, which is already decent (mean pairwise sample distance is 2.51, so 0.37 ≈ 6.8× closer than a random sample). The SOM's win here is topology and purity: weights moved a lot anyway (mean |Δw| = 1.0 vs init).
+
+Files
+node_assignments.csv: columns: species,grid_row,grid_col
+som_weights.csv: columns: node_row,node_col,Sepal.Length,Sepal.Width,Petal.Length,Petal.Width
+som_results.png (600 px): I opened it with view_image: three panels sharing orientation (origin="lower", row 0 at bottom) and axis numbering (rows 0-7, cols 0-4). Left: U-matrix (viridis, 0.5-1.2), mostly calm with a bright ridge at row 5 marking the versicolor/virginica boundary. Middle: samples jittered in their cells: setosa (blue circles) fills the top rows 6-7, versicolor (red squares) the middle rows 2-5, virginica (green triangles) the bottom rows 0-1: the map unfolds the iris manifold with near-perfect species separation (a few versicolor/virginica intermix around rows 2-3, matching the 96.7% purity). Right: component plane for column index 2 = Petal.Length: dark (≈ −1.0) at the top where setosa sits, bright yellow (≈ +0.9) at the bottom where virginica sits, smooth gradient between, fully consistent with the middle panel.
+Citations
+Tie-break rule for the BMU search: DevDocs NumPy, numpy.argmin (reference/generated/numpy.argmin): "In case of multiple occurrences of the minimum values, the indices corresponding to the first occurrence are returned." Retrieved via zim_query.
+The lookup for numpy.random.Generator.integers found no entry in the DevDocs NumPy archive; its usage is from memory.
+Not tested / interpretation choices
+Gaussian neighbourhood applied to all 40 nodes with no cutoff (a 3σ cutoff would give slightly different weights).
+Z-score uses population std (ddof=0), not sample std.
+α/σ endpoints use t/(T−1) so the final values are exactly 0.01/0.5; the t/T variant differs negligibly.
+TE tie handling relies on stable argsort; no decisive distance tie occurred, but that edge case isn't exercised.
+QE defined as mean Euclidean distance (not squared); purity as the weighted majority fraction: other conventions exist.
+Marker/colour choices and the jitter seed (7) are arbitrary; jitter spacing is best-effort in crowded cells.
+No Plotly HTML was made (you asked for matplotlib PNGs; the CSVs serve exploration).
+Reference comparison checked BMU sequences and weights at step 200 and at the end: not every intermediate step.
+Files produced: som.py, iris.csv, node_assignments.csv, som_weights.csv, som_results.png.

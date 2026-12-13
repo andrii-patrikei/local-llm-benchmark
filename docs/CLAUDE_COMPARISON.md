@@ -153,7 +153,8 @@ After this comparison I turned the Claude runs' habits into [v5 instructions](IN
 
 - Better than the v0.1.933 run: reference loop over all 10,000 steps (as v5 asks), axis labels on every panel.
 - Worse: three of its own bugs on the way (all caught by its own tests and a cited Wikipedia lookup), so almost 3× the tokens; it showed QE before/after (rises from a data-row init) instead of TE (0.78 → 0).
-- Speed was the same (165 vs 171 tok/s). With one run each, the token gap is run-to-run spread (the C++ repeats ranged 54K to 87K), not a version effect.
+- Speed was the same (165 vs 171 tok/s).
+- Two repeats on v0.1.934 used 28K (score 9.5) and 58K (score 9) tokens. Run 19 even reproduced the v0.1.933 map exactly. So run 17's 86K was run-to-run spread, not the update (see the version table in [RESULTS](RESULTS.md)).
 
 <p align="center">
   <img src="../images/som_python_qwen_v5_934.png" width="860" alt="Qwen v5 SOM plots on Unsloth v0.1.934"><br>

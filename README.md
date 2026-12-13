@@ -270,6 +270,8 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 │   ├── precision_cpp_repeats/    repeat runs: v5 x2 and a v2 rerun at High effort
 │   ├── som_python_v5/            SOM with v5 instructions + llm_tools (9.5, 30K tokens)
 │   ├── som_python_v5_934/        same, on Unsloth v0.1.934 (9, 86K tokens)
+│   ├── som_python_v5_934_r18/    repeat (9.5, 28K)
+│   ├── som_python_v5_934_r19/    repeat (9, 58K)
 │   ├── som_python/               SOM, Python + matplotlib (9.5)
 │   ├── som_julia/                SOM, Julia + Python plots + independent check (9.5)
 │   ├── mandelbrot_cpp/           Mandelbrot, C++ reference + OpenMP + Python plot (9.5)
@@ -304,7 +306,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 ## Next steps
 
 - Done: SOM and C++ precision retests with v5 + `llm_tools`; both gaps to Claude closed (see [comparison](docs/CLAUDE_COMPARISON.md)).
-- Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects. SOM done ([run 17](docs/RESULTS.md): score 9, 86K tokens, 165 tok/s, no speed change); C++ precision still to do.
+- Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects. SOM done: 3 runs (runs 17 to 19: 86K, 28K, 58K tokens; scores 9, 9.5, 9; 165 to 172 tok/s), no change from v0.1.933. C++ precision still to do.
 - Fix the C++ scratch precision and rerun.
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.
 - New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.
