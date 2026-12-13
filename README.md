@@ -274,7 +274,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 │   ├── som_python_v5_934/        same, on Unsloth v0.1.934 (9, 86K tokens)
 │   ├── som_python_v5_934_r18/    repeat (9.5, 28K)
 │   ├── som_python_v5_934_r19/    repeat (9, 58K)
-│   ├── precision_python_934/     Python precision on v0.1.934: r1 to r3 fresh folder, replay with C++/R files
+│   ├── precision_python_934/     Python precision on v0.1.934: r1 to r3 fresh folder, replay with C++/R files, q6_laptop
 │   ├── som_python/               SOM, Python + matplotlib (9.5)
 │   ├── som_julia/                SOM, Julia + Python plots + independent check (9.5)
 │   ├── mandelbrot_cpp/           Mandelbrot, C++ reference + OpenMP + Python plot (9.5)
@@ -311,7 +311,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 - Done: SOM and C++ precision retests with v5 + `llm_tools`; both gaps to Claude closed (see [comparison](docs/CLAUDE_COMPARISON.md)).
 - Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects. SOM done: 3 runs (runs 17 to 19: 86K, 28K, 58K tokens; scores 9, 9.5, 9; 165 to 172 tok/s), no change from v0.1.933. C++ precision still to do.
 - Fix the C++ scratch precision and rerun.
-- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Next: Q6 on the laptop vs ISTA on the same task, then test v5.1 and a presence penalty against the loop.
+- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Q6 on the laptop (P12): also 241, no loop, 59K tokens, score 9, but 9.8 tok/s. Next: a second Q6 run, then test v5.1 and a presence penalty against the loop.
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.
 - New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.
 - Cross-check SOMs against reference libraries (MiniSom, R `kohonen`).

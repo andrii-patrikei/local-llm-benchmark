@@ -62,6 +62,21 @@ Runs 10, 12 and 16 produced **identical maps** (QE 0.3706, TE 0.0267, 35/40 node
 | P9 | Python | ISTA + IQ4_NL | High | same as P8 | 36 / 115 / 241 | float 16.7; gmpy2 175.0 / 193.0; mpmath 916 / 968 | **9** | 69K | 166 | **Same loop** at the same point (counting digits of 0.1 at 2048 bits), nudged. Tested 5 ways of writing the formula; verified the CSV holds 60 digits; caught a duplicate-row bug with md5. Two lines hidden under others |
 | P10 | Python | ISTA + IQ4_NL | High | same as P8 | 36 / 115 / 241 | float 23.1; gmpy2 180.5 / 199.2; mpmath 918 / 969 | **8.5** | 59K | 169 | **No loop.** Closed-form cross-check (sin² formula) and mpmath at 2048 bits bit-identical. **But saved `reference.csv` with `"%.60g" % x`, which turns the 2048-bit number into a double first**: the file is only ~16 digits accurate while the report says 60 (results unaffected: it compared in memory). A cousin of the `1 − x` trap |
 | P11 | Python | ISTA + IQ4_NL | High | same as P8, but **C++ and R files already in the folder** (P3-style replay) | 36 / 115 / 241 | float 16.8; gmpy2 184.7 / 198.4; mpmath 953 / 978 | **9.5** | 118K | 167 | No loop. **Explained the C++ 242 from the data alone:** C++ effectively rounds `4x(1−x)` once instead of twice, reproduced 242 and the C++ step-200 error to 12 digits with a hand-written single-rounding version. I confirmed this: keeping `1 − x` at 2048 bits (the C++ trap) gives exactly 242. It called it a "convention", though the spec says every value at p bits, so C++ was the one breaking the rule. Float rows labelled "Python" |
+| P12 | Python | **Unsloth UD-Q6_K_XL** + IQ4_NL, **laptop** (RTX 3070 8 GB, Windows) | High | same as P8 (v5 + llm_tools, MCP off, fresh folder, v0.1.934) | 36 / 115 / 241 | float 37.8; gmpy2 161 / 214; mpmath 1,905 / 1,965 (laptop CPU, not comparable) | **9** | 59K | **9.8** | **No loop.** Caught its own trap: the first 2048-bit reference was silently computed at 53 bits (gmpy2 context default), noticed because a float run "matched" it exactly, "impossible for a chaotic map". Reference saved correctly at 60 digits (byte-identical when I re-ran it). Closed-form check at 2400 bits, residuals growing as 2ⁿ exactly as expected. Vague on the C++ 242 ("comparison convention"). gmpy2 lines fully hidden under mpmath (legend shows red, plot shows none). Took ~100 min vs ~6 min on the PC |
+
+**Q6 vs ISTA on the fresh-folder task (same prompt, instructions, Unsloth version, MCP off):**
+
+| | ISTA IQ3_XXS (PC) | Q6_K_XL (laptop) |
+|---|---|---|
+| Runs | 3 (P8, P9, P10) | 1 (P12) |
+| Correct 241 | 3 of 3 | 1 of 1 |
+| Repetition loop | 2 of 3 | 0 of 1 |
+| Tokens | 85K, 69K, 59K | 59K |
+| Scores | 9, 9, 8.5 | 9 |
+| Hidden precision bug in the deliverable | 1 of 3 (P10's double-rounded CSV) | caught its own (53-bit context) |
+| Speed | 166 to 171 tok/s | 9.8 tok/s |
+
+Same quality so far, about 17× slower. One Q6 run cannot show whether the loop rate really differs; a second Q6 run is planned.
 
 ### Repetition loops (P8 to P11)
 
