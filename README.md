@@ -137,11 +137,16 @@ Memory-constrained prompt (peak < 1 GB, row blocks, 16-bit result, `ulimit` guar
 | R | ISTA | 81K | ✗ | 1.510 ✓ | 7 | 3 | **5.5** | ~100K | rotated 90°, almost all blue, stuck on PNG output |
 | **C++** | **ISTA** | 81K | ? | 1.510 ✓ | 9.5 | 9 | **9.5** | **21K** | **0.08 s** (32 threads, 20× speed-up), 12 MB |
 | R | ISTA (BF16) | 169K *compressed* | ✓ | 1.509 ✓ | 8 | 5 | **6.5** | ~233K | 3.8 s, 243 MB; wrote its own PNG encoder |
+| **Julia** | ISTA (v5.1, Unsloth v0.1.934) | 169K | ✓ | 1.511 ✓ | 9.5 | 9.5 | **9** | 54K | 0.27 s (32 threads, 6.1×), 413 MB; stalled once in planning |
 
 <table><tr>
 <td width="50%"><img src="images/mandelbrot_cpp_ista.png" alt="C++ Mandelbrot"><br><em>Best: C++ compute (OpenMP), Python log-scaled palette. 21K tokens.</em></td>
 <td width="50%"><img src="images/mandelbrot_r_ista_mostly_blue.png" alt="R Mandelbrot"><br><em>R: correct and upright, but a linear palette makes it mostly blue. ~233K tokens.</em></td>
 </tr></table>
+
+**Julia (added later):** the last language without a speed number. It planned for ~20K tokens without writing code and needed a nudge ("Stop planning, write the code"); after that the run was clean: hand check on a 2×2 grid (it caught its own wrong expected value), scalar reference and threaded version bit-identical, an independent NumPy version bit-identical too, all 10 runs with the same md5, upright image with a log colour scale. Speed ranking for the compute: **C++ 0.08 s, Julia 0.27 s, Python 1.06 s, R 3.8 s**. Julia's memory (413 MB) is mostly its runtime; C++ needed 12 MB. Its algorithm (a shrinking list of live points per row block) is memory-bound, so 32 threads gave only 6×.
+
+<p align="center"><img src="images/mandelbrot_julia_annotated.png" width="420" alt="Julia Mandelbrot"><br><em>Julia compute, Python plot: upright, log colour scale, black = in the set.</em></p>
 
 ### 3. High-precision arithmetic (MPFR): logistic map
 
@@ -275,6 +280,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 │   ├── som_python_v5_934/        same, on Unsloth v0.1.934 (9, 86K tokens)
 │   ├── som_python_v5_934_r18/    repeat (9.5, 28K)
 │   ├── som_python_v5_934_r19/    repeat (9, 58K)
+│   ├── mandelbrot_julia/         Julia Mandelbrot (threads, NumPy cross-check)
 │   ├── logistic_plotly/          interactive Plotly explorer (bifurcation, Lyapunov, animation)
 │   ├── precision_python_934/     Python precision on v0.1.934: r1 to r3 fresh folder, replay with C++/R files, q6_laptop
 │   ├── som_python/               SOM, Python + matplotlib (9.5)
@@ -313,7 +319,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 - Done: SOM and C++ precision retests with v5 + `llm_tools`; both gaps to Claude closed (see [comparison](docs/CLAUDE_COMPARISON.md)).
 - Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects. SOM done: 3 runs (runs 17 to 19: 86K, 28K, 58K tokens; scores 9, 9.5, 9; 165 to 172 tok/s), no change from v0.1.933. C++ precision still to do.
 - Fix the C++ scratch precision and rerun.
-- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Q6 on the laptop (P12): also 241, no loop, 59K tokens, score 9, but 9.8 tok/s. v5.1 against the loop: 0 loops in 2 runs. Next: a second Q6 run, a Julia Mandelbrot run, and animation checks in `check_plotly` (done: `llm_tools` 0.2.0).
+- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Q6 on the laptop (P12): also 241, no loop, 59K tokens, score 9, but 9.8 tok/s. v5.1 against the loop: 0 loops in 2 runs. Next: a second Q6 run, and animation checks in `check_plotly` (done: `llm_tools` 0.2.0).
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.
 - New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.
 - Cross-check SOMs against reference libraries (MiniSom, R `kohonen`).

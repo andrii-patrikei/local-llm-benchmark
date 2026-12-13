@@ -1,0 +1,38 @@
+Final report
+Files: mandelbrot.jl, plot_mandel.py, mandel_2000.bin (8 MB UInt16, row-major, row 1 = top), mandelbrot_2000.png (exactly 2000×2000 px), mandelbrot_annotated.png, mandel_preview.png, scratch in tmp/.
+
+1. Tests
+
+Hand check (N=2, worked out by hand): points (−2,1.25)→1, (−0.75,1.25)→3, (−2,0)→1000 (fixed point 2, |z|²=4 never >4), (−0.75,0)→1000. Code matches. (My first "expected" matrix was wrong: I misread the N=2 grid spacing; the code was right.)
+400×400: scalar ≡ fast bitwise; area estimate 1.5127 (true 1.5066): roughly right.
+2. Full 2000×2000, maxiter 1000
+
+In-set points: 967 015 / 4 000 000 → area estimate 1.51096 vs true 1.5066 → off by 0.0044 ✓ (within 0.01).
+Independent NumPy implementation (row-chunked, same op order): bitwise equal to the Julia output, same area.
+/usr/bin/time -v (32-thread run): Maximum resident set size = 422 568 kB ≈ 413 MB (296 MB at 8 threads): well under the 1 GB rule.
+3. Timings (best of 3; all runs under ulimit -v 8000000)
+
+Version	With first-call compile	Without compile
+Scalar reference	1.661 s	- (single call)
+Blocked, 1 thread	0.765 s	0.670 s
+Blocked, 8 threads	0.449 s	0.413 s
+Blocked, 32 threads	0.195 s	0.272 s
+
+
+
+Process wall time (32 threads, incl. Julia startup + 2 compute calls + file write): 0.74 s. Overall speedup scalar → final: 6.1×. At 32 threads the compile-vs-no-compile difference is buried in scheduling noise (with-compile came out faster on one run); the 8-thread numbers show it cleanly (~0.04 s compile).
+
+Speedup method: 50-row blocks; per block a compacted list of surviving points (escaped points cost nothing afterwards), contiguous column-major working arrays (~4.5 MB/block), Threads.@threads over blocks: threads share the one 8 MB UInt16 result matrix, each writing only its own rows, no per-thread image copies. No full float/complex array ever exists.
+
+Reproducibility: all 10 runs (scalar, 1/4/8/16/32-thread, sweeps) produced md5 34f238f8d4dab189cff62b6746f30560: identical output every time.
+
+4. Area check: 1.51096 vs 1.5066 → |diff| = 0.0044 < 0.01 ✓
+
+5. Not tested
+
+maxiter values other than 1000 (no convergence sweep over iteration count); only escape radius |z|²>4.
+Grids other than square N with the given region/alignment; non-multiple-of-50 N at full size (partial-block path exercised only at N=2).
+Thread counts beyond 1/4/8/16/32; NUMA/pinning effects.
+The annotated PNG (colorbar/labels) was not visually inspected: only the preview (identical rendering path) was viewed.
+Cross-machine floating-point determinism (NumPy matched bitwise only on this machine).
+Points escaping at exactly t=1000 are stored as 1000 and counted as "in-set" for the area: a tiny, unquantified overcount inherent to the UInt16 convention.
