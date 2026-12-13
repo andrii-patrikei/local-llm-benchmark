@@ -319,16 +319,17 @@ Python:
 | Re-view after any plot change | Opus low moved its legend and never looked again |
 | `mpfr_mul_2ui` | All Claude C++ programs; Qwen's full `mpfr_mul` by 4 was 15 to 25% slower |
 
-## v5.1 (after the repetition loops; tested: 2 of 2 Python precision runs without a loop, 50K to 61K tokens)
+## v5.1 (after the repetition loops)
 
-v5 plus one line under "When writing code":
+v5 plus one line, placed **second, right after "Plan briefly"** (it is about how to think, so it goes with the thinking rules at the top):
 
 ```
-- Never write out long numbers or repeated digits while thinking. To inspect a
-  long number, print it with code (first and last 20 digits, and its length).   [new]
+- While thinking, never write a number longer than 20 digits and never repeat the
+  same digit or word many times. To inspect a long number, print it with code
+  (first and last 20 digits and its length) and reason about that output.
 ```
 
-Reason: in 2 of 3 fresh-folder Python precision runs (P8, P9) the model looped on "0" while reasoning about the decimal digits of a 2048-bit number. The line moves that work into code, where long numbers are harmless. A presence penalty in the sampling settings is the other candidate fix.
+**Results so far.** A first wording ("Never write out long numbers or repeated digits while thinking...") was accidentally placed at the very end of the instructions, under the Python section. With that placement: 3 fresh-folder Python precision runs, **1 loop** (P13 and P14 clean; a third run looped while reasoning about the binary digits of 0.1 at 128 bits), against 2 loops in 3 runs with v5. Better, not fixed. The version above (moved to the top, sharper wording) is being tested next. If loops continue, the next lever is a presence penalty in the sampling settings, not more instructions: a loop is a sampling problem, and the model does not re-read its rules while it is thinking.
 
 ---
 
@@ -351,5 +352,5 @@ Reason: in 2 of 3 fresh-folder Python precision runs (P8, P9) the model looped o
 | Prompt expected a wrong value (242); Python run kept 241 with evidence | v4: "Trust the evidence, never change code to match me" |
 | Python precision run stopped mid-task (likely a tool timeout) | v4: "Keep each command under ~5 minutes" |
 | Leftover `zoom_check.png` (delete blocked) | v4: scratch files in tmp/ |
-| Endless "0000" while thinking about a 2048-bit number (P8, P9) | v5.1 (proposed): print long numbers with code, never think them out |
+| Endless "0000" while thinking about long numbers (P8, P9, and once with v5.1 at the end) | v5.1: print long numbers with code, never think them out; placed at the top |
 | `"%.60g" % mpfr` silently converted the 2048-bit reference to a double before saving (P10) | Covered by "every variable uses p bits"; candidate for an `llm_tools` check that re-reads saved files at full precision |

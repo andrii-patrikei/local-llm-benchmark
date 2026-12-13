@@ -89,7 +89,7 @@ In 2 of 3 runs that had to **build** the 2048-bit reference, ISTA got stuck writ
 - Not deterministic: the third fresh-folder run (P10) used a different printing method from the start and never looped.
 - When the reference was already in the folder (P11, and the original P3 on v0.1.933), there was no loop. So the long-number step is the trigger, not the Unsloth update.
 - `preserve_thinking: true` (set by Unsloth) keeps old thinking in the context, so after a nudge the wall of zeros stays visible and inflates the token count. A fresh chat is better than a nudge.
-- Fix tested: with the v5.1 line ("print long numbers with code, never think them out") 2 of 2 fresh-folder runs (P13, P14) finished without a loop, in 50K to 61K tokens, against 2 loops in 3 v5 runs. A small sample, but consistent. A presence penalty is the other candidate, not tested.
+- Fix, partly tested: with the v5.1 line ("print long numbers with code, never think them out"), placed by mistake at the end of the instructions, 1 of 3 fresh-folder runs still looped (P13, P14 clean; a third run looped while reasoning about the binary digits of 0.1), against 2 of 3 with v5. Better, not fixed. The line is now moved to the top; a presence penalty in the sampling settings is the next candidate.
 
 ### Sandbox note
 
