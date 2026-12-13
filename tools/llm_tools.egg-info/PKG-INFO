@@ -1,8 +1,0 @@
-Metadata-Version: 2.4
-Name: llm-tools
-Version: 0.2.0
-Summary: Small checks that catch the plot and data bugs seen in the local LLM benchmark
-License-Expression: MIT
-Requires-Python: >=3.10
-Requires-Dist: numpy
-Requires-Dist: matplotlib
