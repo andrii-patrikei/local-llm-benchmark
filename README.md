@@ -240,12 +240,15 @@ VRAM: ~15.3 of 16.0 GB used (llama.cpp `--fit-target` keeps ~1 GB free as a safe
 8. **The model can catch its own and my mistakes** when asked to verify (bit-identical checks, independent recomputation, the precision expectation above), but it cannot see interactive output, so hover-text bugs slipped through.
 9. **Reasoning effort:** at "Extra High", the model sometimes spent 55K+ tokens planning before its first action. Instructions now say "plan briefly, then act". The first run at "High" with those lines (R precision) used 88K tokens against 116K for the C++ run at "Extra High", with careful self-checks intact.
 10. **Run the same task in two languages.** The R run exposed a subtle precision bug in the "9.5" C++ run that every single-language check had missed.
-11. **Small models can loop on long numbers.** In 2 of 3 Python precision runs that had to build the 2048-bit reference, ISTA got stuck writing "0" forever while thinking about the digits. With the reference already in the folder it never looped. An instruction to print long numbers with code instead of thinking them out (v5.1) cut the rate to 1 loop in 4 runs; not a full fix. See [the loop notes](docs/RESULTS.md#repetition-loops-p8-to-p11).
+11. **Small models can loop on long numbers.** In 2 of 3 Python precision runs that had to build the 2048-bit reference, ISTA got stuck writing "0" forever while thinking about the digits. With the reference already in the folder it never looped. An instruction to print long numbers with code instead of thinking them out (v5.1) cut the rate to 1 loop in 7 runs (0 in 3 once the line was moved to the top of the instructions). Promising, but a small sample. See [the loop notes](docs/RESULTS.md#repetition-loops-p8-to-p11).
 12. **Given the other languages' data, the local model found the C++ bug by itself.** In the P3-style replay (P11), Qwen showed that C++ rounds `4x(1−x)` once instead of twice and reproduced C++'s 242 and its step-200 error to 12 digits. I confirmed it: keeping `1 − x` at 2048 bits gives exactly 242.
 13. **Interactive plots can be verified without seeing them.** In the Plotly logistic-map explorer (80-frame animation, 240,000 WebGL points), the model proved every claim with code: frame and slider counts, closed-form checks, and the period doublings at 3 and 1 + √6 found from its own data. Score 9.5. See [results](docs/RESULTS.md#5-interactive-logistic-map-explorer-plotly-v51-mcp-on).
 14. **Tools fix what instructions can't.** Three versions of "make every line visible" never stopped hidden lines in the precision plot. The first run with `llm_tools` 0.2.0 (P15) got a message naming the hidden lines, and Qwen fixed them at once. A model that can't see its plot needs a check that sees it.
 
 ![P15 plot](images/precision_python_tools02.png)
+
+15. **Two libraries agreeing is not proof.** In P18 Qwen checked gmpy2 against mpmath, as the instructions ask, and both said 113 and 242. Both functions had the same bug: the precision was switched to 2048 bits before the loop. A second library only helps if the code around it is independent too.
+
 
 ---
 
@@ -322,7 +325,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 - Done: SOM and C++ precision retests with v5 + `llm_tools`; both gaps to Claude closed (see [comparison](docs/CLAUDE_COMPARISON.md)).
 - Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects. SOM done: 3 runs (runs 17 to 19: 86K, 28K, 58K tokens; scores 9, 9.5, 9; 165 to 172 tok/s), no change from v0.1.933. C++ precision still to do.
 - Fix the C++ scratch precision and rerun.
-- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Q6 on the laptop (P12): also 241, no loop, 59K tokens, score 9, but 9.8 tok/s. v5.1 against the loop: 1 loop in 4 runs (line placed at the end; now moved to the top). P15 with `llm_tools` 0.2.0: the hidden-line check made Qwen fix the overlapping lines for the first time. Next: a second Q6 run, and animation checks in `check_plotly` (done: `llm_tools` 0.2.0).
+- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Q6 on the laptop (P12): also 241, no loop, 59K tokens, score 9, but 9.8 tok/s. v5.1 against the loop: 1 loop in 4 runs (line placed at the end; now moved to the top). P15 to P18 with `llm_tools` 0.2.0: the hidden lines were handled in all 4 runs; 0 loops in 3 with the line at the top; P18 had a precision-switch bug (113/242). Next: a second Q6 run, and animation checks in `check_plotly` (done: `llm_tools` 0.2.0).
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.
 - New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.
 - Cross-check SOMs against reference libraries (MiniSom, R `kohonen`).
