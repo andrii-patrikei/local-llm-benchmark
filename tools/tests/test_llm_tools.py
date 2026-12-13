@@ -61,11 +61,68 @@ g = go.Figure(go.Scatter(x=steps, y=steps, customdata=[["R", 53]] * 10,
 g.update_layout(title="Speed (log scale)", yaxis_type="log")
 expect("good plotly passes", check_plotly(g, verbose=False), False)
 
+
+# --- hidden-point check: neighbour search must equal brute force ---
+from llm_tools.plotcheck import _close_point_mask
+def _brute(p, t):
+    d = np.sqrt(((p[:, None] - p[None]) ** 2).sum(-1)); np.fill_diagonal(d, np.inf)
+    return d.min(1) < t
+same = True
+for trial in range(200):
+    n = int(rng.integers(2, 300)); pts_ = rng.random((n, 2)) * rng.choice([5, 50, 500])
+    if trial % 3 == 0: pts_[: n // 4] = pts_[n // 4: 2 * (n // 4)]
+    if trial % 5 == 0: pts_ = np.round(pts_)
+    t = float(rng.choice([0.5, 2.0, 7.3]))
+    same &= np.array_equal(_brute(pts_, t), _close_point_mask(pts_, t))
+expect("neighbour search == brute force (200 random cases)", [] if same else ["mismatch"], False)
+import time as _time
+_t0 = _time.time(); _close_point_mask(rng.random((240_000, 2)) * [600, 400], 1.0)
+expect("240,000 points checked in under 5 s", [] if _time.time() - _t0 < 5 else ["slow"], False)
+
+# --- hidden lines ---
+xs = np.arange(50); ys = np.sin(xs / 5)
+fig, ax = plt.subplots()
+ax.plot(xs, ys, label="gmpy2 256"); ax.plot(xs, ys, label="mpmath 256")
+expect("identical solid lines flagged", check_figure(fig, verbose=False), True, "completely hidden")
+plt.close(fig)
+fig, ax = plt.subplots()
+ax.plot(xs, ys, "--", label="gmpy2"); ax.plot(xs, ys, "--", label="mpmath")
+expect("identical dashed lines flagged", check_figure(fig, verbose=False), True, "completely hidden")
+plt.close(fig)
+fig, ax = plt.subplots()
+ax.plot(xs, ys, lw=4, label="gmpy2"); ax.plot(xs, ys, lw=1.2, label="mpmath")
+ax.plot(xs, ys + 0.3, label="other"); ax.plot(xs, ys + 0.6, label="dashed on top")
+ax.plot(xs, ys + 0.6, ":", lw=3, label="dotted over solid")
+expect("thin-over-thick and dotted-over-solid pass", check_figure(fig, verbose=False), False)
+plt.close(fig)
+
+# --- Plotly animations ---
+def anim(bad_slider=False, bad_traces=False, free_axis=False):
+    a = go.Figure([go.Scatter(x=[0, 1], y=[0, 1], name="static"), go.Scatter(x=[0], y=[0], name="moving")])
+    a.frames = [go.Frame(name=f"f{i}", traces=[1], data=[go.Scatter(x=[i], y=[i])] + ([go.Scatter()] if bad_traces and i == 2 else []))
+                for i in range(5)]
+    steps = [dict(method="animate", label=str(i), args=[[f"f{i}" if not (bad_slider and i == 3) else "nope"]])
+             for i in range(5)]
+    a.update_layout(sliders=[dict(steps=steps)],
+                    updatemenus=[dict(type="buttons", buttons=[dict(label="Play", method="animate", args=[None])])])
+    if not free_axis:
+        a.update_xaxes(range=[0, 5]); a.update_yaxes(range=[0, 5])
+    return a
+expect("good animation passes", check_plotly(anim(), verbose=False), False)
+expect("slider to missing frame flagged", check_plotly(anim(bad_slider=True), verbose=False), True, "do not exist")
+expect("frame trace count mismatch flagged", check_plotly(anim(bad_traces=True), verbose=False), True, "trace index")
+expect("animated axis without range flagged", check_plotly(anim(free_axis=True), verbose=False), True, "no fixed range")
+big = go.Figure(go.Scatter(x=np.arange(150_000), y=np.zeros(150_000), mode="markers"))
+expect("huge non-WebGL scatter flagged", check_plotly(big, verbose=False), True, "Scattergl")
+
 # --- Real file from this repo (Qwen's C++ precision HTML, hover built correctly) ---
 here = os.path.dirname(os.path.abspath(__file__))
 real = os.path.join(here, "..", "..", "results", "precision", "precision_interactive.html")
 if os.path.exists(real):
     expect("repo HTML (Qwen C++ precision) passes", check_plotly(real, verbose=False), False)
+explorer = os.path.join(here, "..", "..", "results", "logistic_plotly", "logistic_explorer.html")
+if os.path.exists(explorer):
+    expect("repo HTML (logistic explorer, 80 frames) passes", check_plotly(explorer, verbose=False), False)
 
 print("ALL PASS" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)

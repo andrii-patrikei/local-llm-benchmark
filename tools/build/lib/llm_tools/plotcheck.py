@@ -5,7 +5,8 @@ It looks for:
   - text (titles, labels, tick labels, legend entries) cut off at the figure edge
   - text overlapping other text
   - legends overlapping any axes (the data area or a colourbar)
-  - scatter points hidden under other points
+  - scatter points hidden under other points (neighbour search, fine for 100,000s of points)
+  - lines drawn exactly on top of each other (one of them is invisible)
   - images drawn with different origins in one figure (orientation mismatch)
 """
 import itertools
@@ -13,6 +14,79 @@ import numpy as np
 from matplotlib.text import Text
 from matplotlib.collections import PathCollection
 from matplotlib.image import AxesImage
+from matplotlib.lines import Line2D
+
+
+def _close_point_mask(p, t):
+    """Boolean mask: True where a point has another point closer than t (pixels).
+
+    Exact, and uses memory and time roughly proportional to len(p) instead of
+    len(p)**2. Points go into square cells of side t/sqrt(2): two points in the
+    same cell are always closer than t, so every point in a cell with 2+ points
+    is hidden. A point alone in its cell only needs to be compared with points
+    in the cells up to 2 steps away.
+    """
+    n = len(p)
+    hidden = np.zeros(n, dtype=bool)
+    if n < 2 or not t > 0:
+        return hidden
+    cs = t / np.sqrt(2.0)
+    c = np.floor(p / cs).astype(np.int64)
+    c -= c.min(axis=0) - 2
+    w = int(c[:, 1].max()) + 3
+    key = c[:, 0] * w + c[:, 1]
+    order = np.argsort(key, kind="stable")
+    uk, start, cnt = np.unique(key[order], return_index=True, return_counts=True)
+    hidden[order[np.repeat(cnt >= 2, cnt)]] = True
+    single = order[start[cnt == 1]]
+    if single.size == 0:
+        return hidden
+    ks = key[single]
+    t2 = t * t
+    for dx in range(-2, 3):
+        for dy in range(-2, 3):
+            if dx == 0 and dy == 0:
+                continue
+            nk = ks + dx * w + dy
+            j = np.searchsorted(uk, nk)
+            j = np.minimum(j, len(uk) - 1)
+            ok = uk[j] == nk
+            if not ok.any():
+                continue
+            s_idx, cell = single[ok], j[ok]
+            m = cnt[cell]
+            a = np.repeat(s_idx, m)
+            first = np.repeat(start[cell], m)
+            within = np.arange(m.sum()) - np.repeat(np.cumsum(m) - m, m)
+            b = order[first + within]
+            d2 = ((p[a] - p[b]) ** 2).sum(axis=1)
+            hit = d2 < t2
+            hidden[a[hit]] = True
+            hidden[b[hit]] = True
+    return hidden
+
+
+def _hidden_lines(ax, tol_px=0.5):
+    """Pairs (bottom, top) of lines with the same points where the top one covers the bottom."""
+    lines = [l for l in ax.get_lines() if l.get_visible() and len(l.get_xydata()) >= 2
+             and not (l.get_label() or "").startswith("_child")]
+    out = []
+    disp = [ax.transData.transform(l.get_xydata()) for l in lines]
+    for i, lo in enumerate(lines):
+        for j, hi in enumerate(lines):
+            if i == j or len(disp[i]) != len(disp[j]):
+                continue
+            # hi is drawn above lo if its zorder is higher, or equal and it comes later
+            above = (hi.get_zorder(), j) > (lo.get_zorder(), i)
+            if not above:
+                continue
+            if np.nanmax(np.abs(disp[i] - disp[j])) > tol_px:
+                continue
+            same_style = hi.get_linestyle() in ("-", "solid") or hi.get_linestyle() == lo.get_linestyle()
+            if same_style and hi.get_linewidth() >= lo.get_linewidth() and hi.get_alpha() in (None, 1, 1.0):
+                out.append((lo, hi))
+                break
+    return out
 
 
 def _hidden_tick_labels(fig):
@@ -94,13 +168,16 @@ def check_figure(fig, min_point_gap=0.5, verbose=True):
         if len(p) < 2:
             continue
         d = max(diams)
-        diff = p[:, None, :] - p[None, :, :]
-        dist = np.sqrt((diff ** 2).sum(-1))
-        np.fill_diagonal(dist, np.inf)
-        hidden = int((dist.min(1) < d * min_point_gap).sum())
+        hidden = int(_close_point_mask(p, d * min_point_gap).sum())
         if hidden:
             problems.append(f"{hidden} of {len(p)} scatter points nearly on top of others in "
                             f"'{ax.get_title()[:30]}' (use jitter_in_cells or smaller markers)")
+
+    for ax in fig.axes:
+        for lo, hi in _hidden_lines(ax):
+            problems.append(f"line {lo.get_label()!r} is completely hidden under {hi.get_label()!r} "
+                            f"in '{ax.get_title()[:30]}' (identical data: make the top one thinner "
+                            "or dashed, or say so in the legend)")
 
     origins = {}
     for ax in fig.axes:

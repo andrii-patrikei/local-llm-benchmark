@@ -313,8 +313,12 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 - Done: SOM and C++ precision retests with v5 + `llm_tools`; both gaps to Claude closed (see [comparison](docs/CLAUDE_COMPARISON.md)).
 - Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects. SOM done: 3 runs (runs 17 to 19: 86K, 28K, 58K tokens; scores 9, 9.5, 9; 165 to 172 tok/s), no change from v0.1.933. C++ precision still to do.
 - Fix the C++ scratch precision and rerun.
-- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Q6 on the laptop (P12): also 241, no loop, 59K tokens, score 9, but 9.8 tok/s. v5.1 against the loop: 0 loops in 2 runs. Next: a second Q6 run, a Julia Mandelbrot run, and animation checks in `check_plotly`.
+- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Q6 on the laptop (P12): also 241, no loop, 59K tokens, score 9, but 9.8 tok/s. v5.1 against the loop: 0 loops in 2 runs. Next: a second Q6 run, a Julia Mandelbrot run, and animation checks in `check_plotly` (done: `llm_tools` 0.2.0).
 - Measure **reasoning effort** (Extra High vs High) on identical prompts.
 - New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.
 - Cross-check SOMs against reference libraries (MiniSom, R `kohonen`).
 - A small **LoRA fine-tune** with Unsloth on scientific-coding examples, evaluated with this same benchmark.
+
+## License
+
+Code and the `llm_tools` package are released under the [MIT License](LICENSE). Benchmark results, plots and write-ups may be reused with attribution.

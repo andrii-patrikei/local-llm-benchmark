@@ -1,7 +1,8 @@
 [project]
 name = "llm-tools"
-version = "0.1.0"
+version = "0.2.0"
 description = "Small checks that catch the plot and data bugs seen in the local LLM benchmark"
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = ["numpy", "matplotlib"]
 
