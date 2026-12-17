@@ -1,0 +1,17 @@
+=== baseline reproduction (seed 42, sigma 3.0->0.5) ===
+seed 42 baseline: QE=0.3706 (benchmark 0.3706)  TE=0.0267 (benchmark 0.0267)  nodes_used=35/40  purity=0.9667
+
+=== multi-seed baselines ===
+baseline sigma 3.0->0.5      n= 20  TE mean=0.0157 med=0.0133 max=0.0467 frac(TE>0.0267)=0.20  QE mean=0.3721  nodes_used=35.0  purity=0.9603
+A halved decay exponent sigma 3.0->1.2247 n= 20  TE mean=0.0017 med=0.0000 max=0.0133 frac(TE>0.0267)=0.00  QE mean=0.5185  nodes_used=32.8  purity=0.9590
+   paired vs baseline: wins=2 ties=6 losses=12  dTE=-0.0140  dQE=+0.1463
+B halved final sigma sigma 3.0->0.2500 n= 20  TE mean=0.0390 med=0.0333 max=0.0867 frac(TE>0.0267)=0.60  QE mean=0.3099  nodes_used=35.4  purity=0.9663
+   paired vs baseline: wins=18 ties=0 losses=2  dTE=+0.0233  dQE=-0.0623
+C halved initial sigma sigma 1.5->0.5000 n= 20  TE mean=0.0133 med=0.0133 max=0.0333 frac(TE>0.0267)=0.05  QE mean=0.3516  nodes_used=35.0  purity=0.9640
+   paired vs baseline: wins=7 ties=5 losses=8  dTE=-0.0023  dQE=-0.0205
+
+=== decision (primary reading A: decay exponent halved, sigma 3.0->1.2247) ===
+threshold for 'TE increases': dTE > +1/150 = +0.0067 and win-rate > 0.5 and |dQE| <= 0.05
+A: dTE=-0.0140, win_rate=0.10, dQE=+0.1463, frac(TE>0.0267)=0.00 -> REJECTED
+robustness (other readings): B halved final sigma: dTE=+0.0233, win=0.90, C halved initial sigma: dTE=-0.0023, win=0.35
+RESULT: {"verdict": "REJECTED", "evidence": "Reading tested = decay exponent halved (sigma 3.0->1.2247 vs baseline 3.0->0.5); over 20 seeds TE 0.0017 vs baseline 0.0157 (dTE=-0.0140, win-rate 0.10), QE 0.5185 vs 0.3721 (dQE=+0.1463), only 0% of seeds exceeded the 0.0267 threshold; halving final sigma instead gave dTE=+0.0233.", "numbers": {"baseline_seed42_qe": 0.3706, "baseline_seed42_te": 0.0267, "baseline_te_mean_20seeds": 0.0157, "baseline_qe_mean_20seeds": 0.3721, "A_sigma": [3.0, 1.224744871391589], "A_te_mean": 0.0017, "A_qe_mean": 0.5185, "A_dTE": -0.014, "A_dQE": 0.1463, "A_win_rate": 0.1, "A_frac_TE_gt_0.0267": 0.0, "B_dTE": 0.0233, "C_dTE": -0.0023, "n_seeds": 20}}

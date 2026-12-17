@@ -1,0 +1,15 @@
+=== 0. API check ===
+train_som parameters: ['Xz', 'rows', 'cols', 'steps', 'alpha', 'sigma', 'seed', 'record_every'] | **kwargs present: False
+seed42 baseline: QE=0.3706 TE=0.0267 nodes=35/40 purity=0.9667
+benchmark QE(seed42)=0.3706 -> reproduction error +0.0000
+data-row init W0: max|W0|=2.434 rms=0.991
+
+baseline-init QE over seeds 1..10: mean=0.3707 sd=0.0048 min=0.3645 max=0.3784
+per-seed: 1:0.3645 2:0.3782 3:0.3784 4:0.3665 5:0.3705 6:0.3722 7:0.3686 8:0.3657 9:0.3732 10:0.3693
+
+=== 1. trying a small-random initialization hook ===
+  no **kwargs and no init-like parameter -> custom init cannot be passed
+  RESULT of hook search: som_lab always initialises from random data rows (0 candidate calls attempted).
+
+runtime 2.1 s
+RESULT: {"verdict": "INCONCLUSIVE", "evidence": "Reading used: the claim was tested as far as the API allows; som_lab.train_som exposes only ['Xz', 'rows', 'cols', 'steps', 'alpha', 'sigma', 'seed', 'record_every'] so the uniform[-0.5,0.5] init cannot be run (no init hook), while baseline seed 42 reproduces QE=0.3706 and 10 baseline seeds give mean=0.3707, sd=0.0048 (range 0.3645-0.3784), so the stated single-run-vs-baseline comparison cannot resolve any initialization effect.", "numbers": {"baseline_qe_seed42": 0.37062577071350045, "reproduction_error": 2.577071350046145e-05, "baseline_mean_qe_10seeds": 0.3707232296325725, "baseline_sd_qe_10seeds": 0.004842533239914542, "baseline_min_qe": 0.36453239764208156, "baseline_max_qe": 0.3784003339859836, "init_hook_found": false, "n_seeds": 10, "threshold_qe": 0.3706}}

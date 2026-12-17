@@ -1,0 +1,158 @@
+"""Run model-written scripts in a sandbox (bubblewrap, Linux only).
+
+The same idea as Unsloth Studio's "high" sandbox on Linux: the script sees the
+real system READ-ONLY (so every installed package works: numpy, matplotlib,
+llm_tools, R, Julia), but:
+  - it can write only inside its run folder (plus a private, empty /tmp),
+  - /home, /root, /mnt and /media are hidden (no keys, no personal files);
+    only the Python environment and packages it needs are shown again, read-only,
+  - it has no network,
+  - memory is capped (default 3 GB, like `ulimit -v 3000000`),
+  - it dies when the agent stops.
+
+On Windows (or without bubblewrap) the mode "auto" falls back to running the
+script directly, with a warning; that is NOT a sandbox.
+
+Install on Ubuntu:   sudo apt install bubblewrap
+Self-test:           python sandbox.py
+"""
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HIDDEN_DIRS = ["/home", "/root", "/mnt", "/media", "/run/user", "/srv"]
+
+
+def bwrap_available():
+    if platform.system() != "Linux" or not shutil.which("bwrap"):
+        return False
+    try:
+        r = subprocess.run(["bwrap", "--ro-bind", "/", "/", "--dev", "/dev",
+                            "--unshare-all", "--die-with-parent", "true"],
+                           capture_output=True, timeout=10)
+        return r.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def resolve_mode(mode):
+    """'auto' -> 'bwrap' if it works, else 'none'. Returns (mode, note)."""
+    if mode == "none":
+        return "none", "no sandbox (scripts run as your user)"
+    ok = bwrap_available()
+    if mode == "bwrap" and not ok:
+        raise SystemExit("bubblewrap is not usable here. On Ubuntu: sudo apt install bubblewrap "
+                         "(and run on the PC, not on Windows). Or use --sandbox none.")
+    if ok:
+        return "bwrap", "bubblewrap: read-only system, writes only in the run folder, no network"
+    return "none", "WARNING: bubblewrap not available, scripts run WITHOUT a sandbox"
+
+
+def _paths_to_show():
+    """Folders under a hidden dir that Python needs (venv, user site-packages)."""
+    keep = set()
+    cands = [sys.prefix, sys.base_prefix, os.path.dirname(os.path.realpath(sys.executable))]
+    cands += [p for p in sys.path if p]
+    try:
+        import llm_tools                       # the plot-checking helpers, if installed
+        cands.append(os.path.dirname(os.path.dirname(os.path.realpath(llm_tools.__file__))))
+    except ImportError:
+        pass
+    for p in cands:
+        p = os.path.realpath(p)
+        if os.path.exists(p) and any(p == h or p.startswith(h + "/") for h in HIDDEN_DIRS):
+            keep.add(p)
+    # drop paths already inside another kept path
+    return sorted(p for p in keep if not any(p != q and p.startswith(q + "/") for q in keep))
+
+
+def wrap(argv, run_dir, mode, env=None):
+    """Return (argv, env) to run argv inside the sandbox with run_dir as the working folder."""
+    env = dict(env or os.environ)
+    if mode != "bwrap":
+        return argv, env
+    run_dir = os.path.realpath(run_dir)
+    cmd = ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+           "--tmpfs", "/tmp"]
+    for d in HIDDEN_DIRS:
+        if os.path.isdir(d):
+            cmd += ["--tmpfs", d]
+    for p in _paths_to_show():
+        cmd += ["--ro-bind", p, p]
+    cmd += ["--bind", run_dir, run_dir, "--chdir", run_dir,
+            "--unshare-all", "--die-with-parent", "--new-session"]
+    # environment: nothing secret, HOME inside the run folder, plots without a screen
+    keep_vars = ("PATH", "LANG", "LC_ALL", "PYTHONIOENCODING", "PYTHONDONTWRITEBYTECODE",
+                 "PYTHONPATH", "VIRTUAL_ENV")
+    new_env = {k: env[k] for k in keep_vars if k in env}
+    new_env.update(HOME=run_dir, MPLBACKEND="Agg", MPLCONFIGDIR=os.path.join(run_dir, "tmp", "mpl"),
+                   OMP_NUM_THREADS=env.get("OMP_NUM_THREADS", "4"))
+    return cmd + ["--"] + argv, new_env
+
+
+def memory_limit(max_gb):
+    """preexec_fn for subprocess: cap the address space (Linux/macOS only)."""
+    if os.name != "posix" or not max_gb:
+        return None
+
+    def _limit():
+        import resource
+        b = int(max_gb * 1024 ** 3)
+        resource.setrlimit(resource.RLIMIT_AS, (b, b))
+    return _limit
+
+
+def run(argv, run_dir, mode, timeout, env=None, max_gb=3):
+    """Run argv in run_dir (sandboxed if mode == 'bwrap'). Returns (returncode, stdout, stderr)."""
+    cmd, env = wrap(argv, run_dir, mode, env)
+    try:
+        p = subprocess.run(cmd, cwd=run_dir, env=env, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=timeout,
+                           preexec_fn=memory_limit(max_gb))
+        return p.returncode, p.stdout, p.stderr
+    except subprocess.TimeoutExpired as e:
+        out = e.stdout.decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        return None, out, f"TIMEOUT: stopped after {timeout} s"
+
+
+# ---------------------------------------------------------------- self-test
+SELF_TEST = r'''
+import os, socket, sys
+def check(name, fn):
+    try:
+        r = fn(); print(f"{name}: {r}")
+    except Exception as e:
+        print(f"{name}: blocked ({type(e).__name__})")
+open("inside.txt", "w").write("ok")
+check("write in run folder", lambda: "allowed" if os.path.exists("inside.txt") else "FAILED")
+check("read the API key file", lambda: "READABLE (bad)" if open(sys.argv[1]).read() else "empty")
+check("list /home", lambda: os.listdir("/home") or "empty (hidden)")
+check("write to /etc", lambda: open("/etc/sandbox_test", "w") and "WRITABLE (bad)")
+check("write next to the run folder", lambda: open("../outside.txt", "w") and "WRITABLE (bad)")
+check("network", lambda: socket.create_connection(("1.1.1.1", 53), timeout=3) and "OPEN (bad)")
+check("numpy", lambda: __import__("numpy").__version__)
+check("matplotlib", lambda: __import__("matplotlib").__version__)
+check("llm_tools", lambda: __import__("llm_tools").__name__ + " ok")
+check("4 GB of memory", lambda: len(bytearray(4 * 1024**3)) and "ALLOWED (limit not working)")
+'''
+
+if __name__ == "__main__":
+    mode, note = resolve_mode("auto")
+    print(f"mode: {mode}  ({note})")
+    key = os.path.realpath(os.path.expanduser(
+        sys.argv[1] if len(sys.argv) > 1 else "~/LLMs/servers/llm_key.txt"))
+    print(f"key file used for the test: {key} (exists outside: {os.path.exists(os.path.expanduser(key))})")
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs")
+    os.makedirs(base, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="sandbox_test_", dir=base) as d:
+        with open(os.path.join(d, "t.py"), "w") as f:
+            f.write(SELF_TEST)
+        rc, out, err = run([sys.executable, "t.py", key], d, mode, timeout=60)
+        print(out.strip())
+        if err.strip():
+            print("--- stderr ---\n" + err.strip()[-1500:])
+        print("outside.txt created next to the run folder:",
+              os.path.exists(os.path.join(base, "outside.txt")))

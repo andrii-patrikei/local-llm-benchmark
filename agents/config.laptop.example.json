@@ -1,0 +1,31 @@
+{
+  "researcher": {
+    "url": "http://127.0.0.1:8080/v1",
+    "model": "gemma",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "extra_body": {
+      "top_k": 64,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "coder": {
+    "url": "http://100.y.y.y:8081/v1",
+    "model": "qwen",
+    "sampling": {},
+    "extra_body": {}
+  },
+  "embedder": {
+    "url": "http://127.0.0.1:8083/v1",
+    "model": "embed",
+    "dims": 768,
+    "batch": 32,
+    "query_prefix": "task: search result | query: ",
+    "doc_prefix": "title: {title} | text: "
+  },
+  "api_key_file": "D:/LLMs/servers/llm_key.txt"
+}

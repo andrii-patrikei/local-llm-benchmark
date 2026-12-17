@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\LLMs\local-llm-benchmark\agents\runs\20261217-132541_increasing-the-number-of-training-steps\test.py", line 95, in <module>
+    print('RESULT: {"verdict": "%s", "evidence": "Seed 42 20k-step QE %.4f vs baseline %.4f (delta %+.4f) and paired mean delta %+.4f over 8 seeds with %d/%d seeds improved; strict decrease %s."}'
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: not enough arguments for format string

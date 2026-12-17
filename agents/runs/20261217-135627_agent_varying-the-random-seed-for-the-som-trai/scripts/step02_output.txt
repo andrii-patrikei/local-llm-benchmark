@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+seed 0: QE=0.3732 TE=0.0267 nodes_used=35
+seed 1: QE=0.3645 TE=0.0000 nodes_used=35
+seed 2: QE=0.3782 TE=0.0133 nodes_used=36
+seed 3: QE=0.3784 TE=0.0400 nodes_used=35
+seed 4: QE=0.3665 TE=0.0067 nodes_used=35
+5-seed mean QE = 0.3722, std QE = 0.0065
+5-seed mean TE = 0.0173, std TE = 0.0161
+std TE > std QE ? True
+20-seed mean QE = 0.3721, std QE = 0.0043
+20-seed mean TE = 0.0157, std TE = 0.0150
+20-seed std TE > std QE ? True
+TE range: 0.0 - 0.04666666666666667 | QE range: 0.36453239764208156 - 0.3784003339859836
+
+--- stderr ---

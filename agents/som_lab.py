@@ -61,13 +61,50 @@ def schedule(t, steps, alpha=(0.5, 0.01), sigma=(3.0, 0.5)):
 
 
 # ------------------------------------------------------------- training
+def initial_weights(Xz, rows, cols, init, seed, init_scale=0.05):
+    """Starting weights for the options other than "data".
+
+    Uses its own random stream (seed, 1), so the SAMPLE ORDER in train_som is
+    the same for every init: comparisons between inits are then fair.
+      "uniform": uniform in [-init_scale, init_scale]
+      "normal":  normal with mean 0 and sd init_scale
+      "pca":     a flat sheet spanned by the first two principal components
+                 (rows along PC1, cols along PC2, +-2 sd), no randomness
+      an array:  used as given, shape (rows*cols, n_features)
+    """
+    n_nodes, p = rows * cols, Xz.shape[1]
+    if isinstance(init, np.ndarray):
+        if init.shape != (n_nodes, p):
+            raise ValueError(f"init array must have shape {(n_nodes, p)}, got {init.shape}")
+        return init.astype(float).copy()
+    rng = np.random.default_rng([seed, 1])
+    if init == "uniform":
+        return rng.uniform(-init_scale, init_scale, size=(n_nodes, p))
+    if init == "normal":
+        return rng.normal(0.0, init_scale, size=(n_nodes, p))
+    if init == "pca":
+        mean = Xz.mean(axis=0)
+        _, s, vt = np.linalg.svd(Xz - mean, full_matrices=False)
+        sd = s / np.sqrt(len(Xz))
+        a = np.linspace(-2, 2, rows) if rows > 1 else np.zeros(1)
+        b = np.linspace(-2, 2, cols) if cols > 1 else np.zeros(1)
+        r = np.repeat(a, cols)
+        c = np.tile(b, rows)
+        return mean + np.outer(r * sd[0], vt[0]) + np.outer(c * sd[1], vt[1])
+    raise ValueError(f"unknown init {init!r}: use 'data', 'uniform', 'normal', 'pca' or an array")
+
+
 def train_som(Xz, rows=8, cols=5, steps=10_000, alpha=(0.5, 0.01),
-              sigma=(3.0, 0.5), seed=42, record_every=0):
+              sigma=(3.0, 0.5), seed=42, record_every=0, init="data",
+              init_scale=0.05):
     """Train a SOM. Same random draws and update rule as the benchmark script.
 
     Random draws (in this order, from numpy.random.default_rng(seed)):
       1. rows*cols initial weight rows (random data rows)
       2. one sample index per step
+    Draw 1 happens for every init, so the sample order depends only on the
+    seed. init="data" (default) is the benchmark start; "uniform", "normal",
+    "pca" or an array use initial_weights() instead.
 
     Returns (W, info). W has shape (rows*cols, n_features), node k sits at
     grid row k // cols, column k % cols. info holds W0, the sample order, the
@@ -77,7 +114,10 @@ def train_som(Xz, rows=8, cols=5, steps=10_000, alpha=(0.5, 0.01),
     rng = np.random.default_rng(seed)
     init_rows = rng.integers(0, n, size=rows * cols)
     sample_idx = rng.integers(0, n, size=steps)
-    W0 = Xz[init_rows].astype(float)
+    if isinstance(init, str) and init == "data":
+        W0 = Xz[init_rows].astype(float)          # the benchmark's start
+    else:
+        W0 = initial_weights(Xz, rows, cols, init, seed, init_scale)
 
     W = W0.copy()
     r = np.repeat(np.arange(rows), cols).astype(float)
@@ -97,7 +137,7 @@ def train_som(Xz, rows=8, cols=5, steps=10_000, alpha=(0.5, 0.01),
         if record_every and (t + 1) % record_every == 0:
             qe_trace.append((t + 1, quantisation_error(distances(Xz, W))))
     info = {"W0": W0, "sample_idx": sample_idx, "bmus": bmus,
-            "qe_trace": qe_trace, "rows": rows, "cols": cols}
+            "qe_trace": qe_trace, "rows": rows, "cols": cols, "init": init if isinstance(init, str) else "array"}
     return W, info
 
 

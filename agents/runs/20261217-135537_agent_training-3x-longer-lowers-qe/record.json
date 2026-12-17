@@ -1,0 +1,121 @@
+{
+  "step": 5,
+  "role": "curious data scientist",
+  "dry_run": true,
+  "rag_index": null,
+  "max_steps": 10,
+  "started": "2026-12-17T13:55:37",
+  "researcher": {
+    "model": "dry-run"
+  },
+  "hypothesis": {
+    "hypothesis": "Training 3x longer lowers QE.",
+    "prediction": "30,000 steps give lower QE than 10,000 for at least 4 of 5 seeds."
+  },
+  "coder": {
+    "model": "dry-run"
+  },
+  "steps": [
+    {
+      "turn": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "seconds": 0.0,
+      "thinking_chars": 0,
+      "said": "",
+      "tools": [
+        {
+          "tool": "run_python",
+          "info": {
+            "script": "scripts/step01.py",
+            "exit_code": 0,
+            "seconds": 0.42
+          },
+          "args": {
+            "purpose": "baseline",
+            "code": "<127 chars>"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "seconds": 0.0,
+      "thinking_chars": 0,
+      "said": "",
+      "tools": [
+        {
+          "tool": "run_python",
+          "info": {
+            "script": "scripts/step02.py",
+            "exit_code": 1,
+            "seconds": 0.19
+          },
+          "args": {
+            "purpose": "this one has a bug on purpose",
+            "code": "<70 chars>"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "seconds": 0.0,
+      "thinking_chars": 0,
+      "said": "",
+      "tools": [
+        {
+          "tool": "run_python",
+          "info": {
+            "script": "scripts/step03.py",
+            "exit_code": 0,
+            "seconds": 4.03
+          },
+          "args": {
+            "purpose": "30k vs 10k steps, 5 seeds",
+            "code": "<337 chars>"
+          }
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "seconds": 0.0,
+      "thinking_chars": 0,
+      "said": "",
+      "tools": [
+        {
+          "tool": "submit_verdict",
+          "args": {
+            "verdict": "SUPPORTED",
+            "evidence": "dry run: see step03 output",
+            "numbers": {}
+          }
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "SUPPORTED",
+    "evidence": "dry run: see step03 output",
+    "numbers": {}
+  },
+  "summary": {
+    "turns": 4,
+    "tool_calls": 3,
+    "scripts_run": 3,
+    "scripts_failed": 1,
+    "searches": 0,
+    "files_read": 0,
+    "coder_tokens": 0,
+    "last_prompt_tokens": 0,
+    "seconds_total": 4.6
+  },
+  "finished": "2026-12-17T13:55:42"
+}

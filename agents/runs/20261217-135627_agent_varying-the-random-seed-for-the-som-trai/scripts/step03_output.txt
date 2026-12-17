@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+QE: mean=0.3721 std=0.0043 CV=1.2%
+TE: mean=0.0157 std=0.0150 CV=95.5%
+std TE / std QE ratio = 3.5
+
+--- stderr ---

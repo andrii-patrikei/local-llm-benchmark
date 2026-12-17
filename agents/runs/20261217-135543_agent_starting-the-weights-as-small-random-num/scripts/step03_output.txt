@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+max |W_norm - W_unif| after training (seed 0): 0.0
+scale=0.5: mean QE data=0.3711 small=0.3707 wins=4/10 paired-t=-0.28
+scale=0.005: mean QE data=0.3711 small=0.3707 wins=4/10 paired-t=-0.28
+
+--- stderr ---

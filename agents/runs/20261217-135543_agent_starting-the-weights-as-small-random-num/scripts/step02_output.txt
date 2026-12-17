@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+seed 0: QE data=0.3732 norm=0.3738 unif=0.3738 | TE data=0.0267 norm=0.0267 | purity norm=0.9667
+seed 1: QE data=0.3645 norm=0.3654 unif=0.3654 | TE data=0.0000 norm=0.0067 | purity norm=0.9733
+seed 2: QE data=0.3782 norm=0.3785 unif=0.3785 | TE data=0.0133 norm=0.0133 | purity norm=0.9667
+seed 3: QE data=0.3784 norm=0.3770 unif=0.3770 | TE data=0.0400 norm=0.0600 | purity norm=0.9667
+seed 4: QE data=0.3665 norm=0.3668 unif=0.3668 | TE data=0.0067 norm=0.0133 | purity norm=0.9667
+seed 5: QE data=0.3705 norm=0.3705 unif=0.3705 | TE data=0.0000 norm=0.0000 | purity norm=0.9467
+seed 6: QE data=0.3722 norm=0.3712 unif=0.3712 | TE data=0.0067 norm=0.0067 | purity norm=0.9467
+seed 7: QE data=0.3686 norm=0.3578 unif=0.3578 | TE data=0.0200 norm=0.0067 | purity norm=0.9733
+seed 8: QE data=0.3657 norm=0.3647 unif=0.3647 | TE data=0.0467 norm=0.0467 | purity norm=0.9667
+seed 9: QE data=0.3732 norm=0.3815 unif=0.3815 | TE data=0.0000 norm=0.0067 | purity norm=0.9733
+
+Mean QE: data-rows=0.3711  normal(0,0.05)=0.3707  uniform(-0.05,0.05)=0.3707
+Mean TE: data=0.0160  normal=0.0187
+normal-init lower QE than data-init in 4/10 seeds; uniform in 4/10
+paired diff (norm - data) mean=-0.0004 std=0.0043
+
+--- stderr ---

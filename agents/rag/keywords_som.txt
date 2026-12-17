@@ -1,0 +1,16 @@
+# Keywords for the SOM / clustering index. One per line, case does not matter.
+# An article is kept if its title or text contains any of them.
+self-organizing map
+self-organising map
+kohonen
+quantization error
+quantisation error
+topographic error
+u-matrix
+neighborhood function
+neighbourhood function
+learning rate decay
+k-means
+cluster validity
+silhouette
+iris dataset

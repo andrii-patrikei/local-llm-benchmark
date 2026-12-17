@@ -1,0 +1,15 @@
+Baseline sanity (seed 42, 10k): QE=0.3706 TE=0.0267 nodes=35 purity=0.9667
+
+seed 42   QE: 10k=0.3706  20k=0.3471  40k=0.3361 | dQE(20k-10k)=-0.0235 (-6.35%)
+          still-falling in last 2000 steps: 10k -9.73%  20k -5.84%  40k -3.17%
+          purity 0.9667 -> 0.9667, nodes used 35 -> 36
+seed 7    QE: 10k=0.3686  20k=0.3606  40k=0.3338 | dQE(20k-10k)=-0.0080 (-2.16%)
+          still-falling in last 2000 steps: 10k -10.30%  20k -4.79%  40k -4.82%
+          purity 0.9667 -> 0.9600, nodes used 35 -> 35
+seed 123  QE: 10k=0.3729  20k=0.3539  40k=0.3465 | dQE(20k-10k)=-0.0189 (-5.08%)
+          still-falling in last 2000 steps: 10k -9.78%  20k -5.94%  40k -3.28%
+          purity 0.9733 -> 0.9733, nodes used 35 -> 36
+
+mean dQE(20k-10k) = -0.01681  (mean relative -4.53%), seeds with QE decrease: 3/3
+mean |QE change| over last 2000 steps at 40k (plateau probe) = 3.76%
+RESULT: {"verdict": "SUPPORTED", "evidence": "Reading: QE_20k < QE_10k on the majority of 3 seeds with a >=1% mean drop; observed dQE(20k-10k) mean -0.01681 (-4.53%), 3/3 seeds improved (per-seed -0.0235, -0.0080, -0.0189), so doubling steps does reduce QE.", "numbers": {"seeds": [42, 7, 123], "qe_10k": [0.3706, 0.3686, 0.3729], "qe_20k": [0.3471, 0.3606, 0.3539], "qe_40k": [0.3361, 0.3338, 0.3465], "dQE_20k_minus_10k": [-0.02352, -0.00796, -0.01893], "mean_dQE": -0.01681, "mean_rel_dQE_pct": -4.53, "n_seeds_improved": 3, "mean_abs_tail_change_pct_40k": 3.76}}

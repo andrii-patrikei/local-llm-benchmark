@@ -1,0 +1,20 @@
+Baseline check 8x5 seed42: QE=0.3706 (ref 0.3706)  TE=0.0267 (ref 0.0267)  nodes=35/40  purity=0.9667 (ref 0.9667)
+
+--- per-seed results (10000 steps) ---
+8x5 seed 42: purity=0.9667  QE=0.3706  TE=0.0267  nodes_used=35/40
+8x5 seed  7: purity=0.9667  QE=0.3686  TE=0.0200  nodes_used=35/40
+4x4 seed 42: purity=0.9200  QE=0.5322  TE=0.0000  nodes_used=13/16
+4x4 seed  7: purity=0.9267  QE=0.5410  TE=0.0000  nodes_used=13/16
+
+Mean purity 8x5 (seeds [42, 7]) = 0.9667
+Mean purity 4x4 (seeds [42, 7]) = 0.9233
+Delta (4x4 - 8x5) = -0.0433   per-seed deltas = ['-0.0467', '-0.0400']
+Threshold: SUPPORTED only if delta >= +0.01
+
+8-seed check: mean purity 8x5=0.9617  4x4=0.9333  delta=-0.0283
+per-seed 8x5 purity: [0.9667, 0.9733, 0.96, 0.9733, 0.9667, 0.9467, 0.9667, 0.94]
+per-seed 4x4 purity: [0.92, 0.9467, 0.96, 0.94, 0.9133, 0.9333, 0.9267, 0.9267]
+
+Verdict rule: delta=-0.0433 vs threshold +0.01 -> REJECTED
+(Note [1]: purity here is seed-sensitive, hence the fixed 2-seed protocol; the 8-seed spread above quantifies that noise.)
+RESULT: {"verdict": "REJECTED", "evidence": "Averaging purity over seed 42 and seed 7, 4x4 gives 0.9233 vs 0.9667 for 8x5, delta -0.0433 which is does not meet the required +0.01 increase (8-seed check: 0.9333 vs 0.9617, delta -0.0283)", "numbers": {"purity_8x5_seed42": 0.9667, "purity_8x5_seed7": 0.9667, "purity_4x4_seed42": 0.9200, "purity_4x4_seed7": 0.9267, "mean_purity_8x5": 0.9667, "mean_purity_4x4": 0.9233, "delta_mean": -0.0433, "threshold": 0.01, "mean_delta_8seeds": -0.0283}}

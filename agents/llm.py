@@ -13,22 +13,29 @@ from openai import OpenAI
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def _clean_key(k):
+    """Strip spaces, newlines and surrounding quotes (a pasted "key" keeps them)."""
+    return k.strip().strip('"').strip("'").strip()
+
+
 def _read_key(cfg):
-    """API key from env LLM_API_KEY, else config 'api_key', else 'api_key_file'."""
+    """API key from env LLM_API_KEY, else config 'api_key', else 'api_key_file'
+    (default ~/LLMs/servers/llm_key.txt)."""
     if os.environ.get("LLM_API_KEY"):
-        return os.environ["LLM_API_KEY"].strip()
+        return _clean_key(os.environ["LLM_API_KEY"])
     if cfg.get("api_key"):
-        return cfg["api_key"].strip()
-    path = os.path.expanduser(cfg.get("api_key_file", "~/.llm_key"))
+        return _clean_key(cfg["api_key"])
+    path = os.path.expanduser(cfg.get("api_key_file", "~/LLMs/servers/llm_key.txt"))
     with open(path, encoding="utf-8-sig") as f:   # utf-8-sig drops a Windows BOM
-        return f.read().strip()
+        return _clean_key(f.read())
 
 
 def load_config(path=None):
     path = path or os.path.join(HERE, "config.json")
     if not os.path.exists(path):
         raise SystemExit(
-            f"Missing {path}. Copy config.example.json to config.json and fill it in.")
+            f"Missing {path}. Copy config.pc.example.json or config.laptop.example.json "
+            "to config.json and fill it in.")
     with open(path, encoding="utf-8-sig") as f:
         cfg = json.load(f)
     cfg["_key"] = _read_key(cfg)
@@ -97,6 +104,72 @@ class Model:
                 if attempt < retries:
                     time.sleep(2 * attempt)
         raise RuntimeError(f"{self.name}: all {retries} attempts failed: {last_err}")
+
+
+    def chat_tools(self, messages, tools, max_tokens=16384, retries=3):
+        """One turn of a tool-using conversation.
+
+        messages: the full history so far (llama-server keeps no memory).
+        Returns a dict: message (ready to append to the history), tool_calls
+        (list of {id, name, arguments_text}), answer, thinking, tokens, seconds.
+        """
+        last_err = None
+        for attempt in range(1, retries + 1):
+            try:
+                start = time.time()
+                r = self.client.chat.completions.create(
+                    model=self.model, messages=messages, tools=tools,
+                    max_tokens=max_tokens, extra_body=self.extra_body or None,
+                    **self.sampling)
+                secs = time.time() - start
+                break
+            except Exception as e:
+                last_err = e
+                print(f"  [{self.name}] attempt {attempt} failed: {e}")
+                if attempt < retries:
+                    time.sleep(2 * attempt)
+        else:
+            raise RuntimeError(f"{self.name}: all {retries} attempts failed: {last_err}")
+
+        msg = r.choices[0].message
+        extra = getattr(msg, "model_extra", None) or {}
+        reasoning = (getattr(msg, "reasoning_content", None)
+                     or extra.get("reasoning_content") or "")
+        content, inline = split_thinking(msg.content or "")
+        reasoning = "\n".join(x for x in (reasoning, inline) if x)
+
+        calls = [{"id": tc.id or f"call_{i}", "name": tc.function.name,
+                  "arguments_text": tc.function.arguments or "{}"}
+                 for i, tc in enumerate(msg.tool_calls or [])]
+        if not calls:                       # template fallback: <tool_call>{...}</tool_call> in text
+            for i, m in enumerate(re.finditer(r"<tool_call>\s*(\{.*?\})\s*</tool_call>",
+                                              content, re.S)):
+                try:
+                    obj = json.loads(m.group(1))
+                    calls.append({"id": f"text_call_{i}", "name": obj.get("name", ""),
+                                  "arguments_text": json.dumps(obj.get("arguments", {}))})
+                except json.JSONDecodeError:
+                    pass
+            if calls:
+                content = re.sub(r"<tool_call>.*?</tool_call>", "", content, flags=re.S).strip()
+
+        history_msg = {"role": "assistant", "content": content}
+        if reasoning:
+            history_msg["reasoning_content"] = reasoning   # keeps its thinking across turns
+        if calls:
+            history_msg["tool_calls"] = [
+                {"id": c["id"], "type": "function",
+                 "function": {"name": c["name"], "arguments": c["arguments_text"]}}
+                for c in calls]
+        usage = r.usage
+        out_tokens = usage.completion_tokens if usage else 0
+        return {
+            "message": history_msg, "tool_calls": calls, "answer": content,
+            "thinking": reasoning, "finish_reason": r.choices[0].finish_reason,
+            "prompt_tokens": usage.prompt_tokens if usage else 0,
+            "completion_tokens": out_tokens, "seconds": round(secs, 2),
+            "tokens_per_s": round(out_tokens / secs, 1) if secs > 0 else 0,
+        }
 
 
 def build_models(cfg):

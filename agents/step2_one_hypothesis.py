@@ -10,6 +10,7 @@ Usage:
   python step2_one_hypothesis.py                       # default role
   python step2_one_hypothesis.py --role "skeptical statistician"
   python step2_one_hypothesis.py --dry-run             # no LLMs, tests the runner
+  python step2_one_hypothesis.py --rag ../../indexes/som_stats   # with library search
 
 Safety: the generated script runs as your user, inside its own run folder.
 That is not a real sandbox. Read test.py in the run folder if in doubt, and
@@ -33,19 +34,16 @@ Experiment: a Self-Organizing Map (SOM) trained on the iris data set
 (150 samples, 3 species: setosa, versicolor, virginica; 4 features z-scored).
 
 Baseline setup (from a verified benchmark run):
-- 8 x 5 grid (40 nodes), weights start as random data rows
+- 8 x 5 grid (40 nodes), weights start as random data rows (init="data")
 - 10,000 steps, one random sample per step, Gaussian neighbourhood
 - alpha decays exponentially 0.5 -> 0.01, sigma decays exponentially 3.0 -> 0.5
 - seed 42
 
 Baseline results (seed 42):
 - quantisation error (QE, mean distance sample -> best node): 0.3706
-  (0.3496 at the random start, so the final map is slightly WORSE than its start)
 - topographic error (TE, 1st and 2nd best node not neighbours): 0.0267
 - nodes used: 35 of 40
 - purity (share of samples matching their node's majority species): 0.9667
-- QE was still falling at step 10,000 (0.3877 at 9,500 -> 0.3706), so the map
-  may not be converged. This was listed as NOT tested.
 
 One training run takes about 0.3 seconds, so experiments with many seeds,
 step counts, grid sizes or decay settings are cheap.
@@ -56,10 +54,19 @@ Module som_lab (already in the working folder, import it; do not rewrite it):
 
   load_iris() -> (X, Xz, y)          X raw (150x4), Xz z-scored, y species strings
   train_som(Xz, rows=8, cols=5, steps=10000, alpha=(0.5, 0.01),
-            sigma=(3.0, 0.5), seed=42, record_every=0) -> (W, info)
+            sigma=(3.0, 0.5), seed=42, record_every=0,
+            init="data", init_scale=0.05) -> (W, info)
       W: (rows*cols, 4) weights; node k is at grid row k // cols, col k % cols
+      init: starting weights. "data" = random data rows (the baseline),
+            "uniform" = U(-init_scale, init_scale), "normal" = N(0, init_scale),
+            "pca" = flat sheet on the first two principal components,
+            or a NumPy array of shape (rows*cols, 4).
+      The sample order depends only on seed, the same for every init.
+      alpha and sigma are (start, end) of exponential decays.
       info["W0"]: starting weights, info["sample_idx"], info["bmus"]
       info["qe_trace"]: list of (step, QE) if record_every > 0
+  schedule(t, steps, alpha, sigma) -> (a, s)   learning rate and radius at step t
+  initial_weights(Xz, rows, cols, init, seed, init_scale=0.05) -> W0
   evaluate(Xz, W, y, rows, cols) -> dict(qe, te, nodes_used, nodes_total, purity)
   distances(Xz, W) -> (150, n_nodes) squared distances
   quantisation_error(d2), topographic_error(d2, cols), purity(d2, y)
@@ -131,6 +138,55 @@ print("RESULT: " + json.dumps({
 '''
 
 
+RAG_HEADER = """\
+Background passages from an offline library (Stack Exchange, docs), found by
+meaning-based search. They may be partly irrelevant. If one helps, say which [n].
+"""
+
+# Each run searches the library from a different angle, so the researcher does
+# not always read the same 4 posts. The angle is logged in record.json.
+RESEARCH_ANGLES = [
+    "self-organizing map size: how many nodes for a small dataset",
+    "learning rate and neighbourhood radius decay schedule in SOM training",
+    "initialization of self-organizing map weights: random vs PCA",
+    "topographic error and topology preservation in Kohonen maps",
+    "feature scaling and standardization before clustering",
+    "cluster purity and separating overlapping classes like versicolor and virginica",
+    "stability of clustering results across random seeds",
+    "quantization error versus number of prototypes",
+]
+
+
+def retrieve(rag, query, k):
+    """Search the index; returns (prompt_block, hits_for_the_log)."""
+    from rag.index import format_hits
+    index, embedder = rag
+    hits = index.search(embedder.embed_query(query), k=k)
+    block = RAG_HEADER + "\n" + format_hits(hits)
+    log = [{"title": h["title"], "zim": h["zim"], "path": h["path"],
+            "score": h["score"]} for h in hits]
+    return block, log
+
+
+def tested_so_far(runs_dir, limit=25):
+    """Hypotheses from earlier real runs (newest first), so the researcher can avoid repeats."""
+    import glob
+    out = []
+    for f in sorted(glob.glob(os.path.join(runs_dir, "*", "record.json")), reverse=True):
+        try:
+            with open(f, encoding="utf-8") as fh:
+                rec = json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            continue
+        h = (rec.get("hypothesis") or {}).get("hypothesis")
+        if h and not rec.get("dry_run"):
+            v = (rec.get("result") or {}).get("verdict", "no result")
+            out.append(f"- {h} [{v}]")
+        if len(out) >= limit:
+            break
+    return out
+
+
 # Helpers ----------------------------------------------------------------------
 def extract_json(text):
     """First {...} object in the text, parsed. None if there is none."""
@@ -198,6 +254,38 @@ def run_script(run_dir, code, timeout):
             "stdout": out, "stderr": err}
 
 
+def propose_hypothesis(researcher, role, record, runs_dir, rag=None, rag_k=4,
+                       fresh=False):
+    """Ask the researcher for ONE hypothesis. Logs into record; returns dict or None."""
+    user_msg = SOM_CONTEXT
+    if not fresh:
+        seen = tested_so_far(runs_dir)
+        record["shown_earlier_hypotheses"] = len(seen)
+        if seen:
+            user_msg += ("\nAlready tested by the team (do NOT propose these again; "
+                         "pick a different question):\n" + "\n".join(seen) + "\n")
+            print(f"[memory] researcher sees {len(seen)} earlier hypotheses")
+    if rag:
+        import random
+        angle = random.choice(RESEARCH_ANGLES)
+        record["rag_angle"] = angle
+        print(f"[rag] search angle: {angle}")
+        block, record["rag_researcher"] = retrieve(rag, angle, rag_k)
+        user_msg += "\n" + block
+        print("[rag] researcher got: " + "; ".join(
+            h["title"][:50] for h in record["rag_researcher"]))
+    print(f"[researcher] {role} is thinking ...")
+    r = researcher.chat(RESEARCHER_SYSTEM.format(role=role), user_msg, max_tokens=2048)
+    hyp = extract_json(r["answer"])
+    record["researcher"] = {"model": researcher.model, **r}
+    if not hyp or "hypothesis" not in hyp:
+        print("Researcher did not return usable JSON. Raw answer:\n", r["answer"][:2000])
+        if r["thinking"] and not r["answer"]:
+            print("(It only produced thinking. Try more max_tokens or thinking off.)")
+        return None
+    return hyp
+
+
 # Main -------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -208,10 +296,23 @@ def main():
                     help="use canned answers instead of the LLMs")
     ap.add_argument("--timeout", type=int, default=120, help="seconds for test.py")
     ap.add_argument("--runs-dir", default=os.path.join(HERE, "runs"))
+    ap.add_argument("--rag", default=None,
+                    help="index folder: give both agents library passages")
+    ap.add_argument("--rag-k", type=int, default=4, help="passages per agent")
+    ap.add_argument("--fresh", action="store_true",
+                    help="do not show the researcher earlier hypotheses")
     args = ap.parse_args()
 
-    record = {"step": 2, "role": args.role, "dry_run": args.dry_run,
+    record = {"step": 3 if args.rag else 2, "role": args.role, "dry_run": args.dry_run,
+              "rag_index": args.rag,
               "started": dt.datetime.now().isoformat(timespec="seconds")}
+
+    rag = None
+    if args.rag:
+        from llm import load_config
+        from rag.index import Index, embedder_from_config
+        rag = (Index(args.rag), embedder_from_config(load_config()))
+        print(f"[rag] {len(rag[0].chunks)} chunks loaded from {args.rag}")
 
     # 1. Researcher -------------------------------------------------------------
     if args.dry_run:
@@ -219,18 +320,9 @@ def main():
         record["researcher"] = {"model": "dry-run"}
     else:
         from llm import load_config, build_models
-        cfg = load_config()
-        researcher, coder = build_models(cfg)
-        print(f"[researcher] {args.role} is thinking ...")
-        r = researcher.chat(RESEARCHER_SYSTEM.format(role=args.role), SOM_CONTEXT,
-                            max_tokens=2048)
-        hyp = extract_json(r["answer"])
-        record["researcher"] = {"model": researcher.model, **r}
-        if not hyp or "hypothesis" not in hyp:
-            print("Researcher did not return usable JSON. Raw answer:\n", r["answer"][:2000])
-            if r["thinking"] and not r["answer"]:
-                print("(It only produced thinking. Try more max_tokens or thinking off.)")
-            hyp = None
+        researcher, coder = build_models(load_config())
+        hyp = propose_hypothesis(researcher, args.role, record, args.runs_dir,
+                                 rag=rag, rag_k=args.rag_k, fresh=args.fresh)
     record["hypothesis"] = hyp
 
     run_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -249,6 +341,12 @@ def main():
             print("[coder] writing the test ...")
             task = (f"{SOM_LAB_API}\n{SOM_CONTEXT}\nHypothesis to test:\n"
                     f"{json.dumps(hyp, indent=2)}")
+            if rag:
+                block, record["rag_coder"] = retrieve(
+                    rag, hyp["hypothesis"] + " " + hyp.get("prediction", ""), args.rag_k)
+                task += "\n\n" + block
+                print("[rag] coder got: " + "; ".join(
+                    h["title"][:50] for h in record["rag_coder"]))
             c = coder.chat(CODER_SYSTEM, task, max_tokens=16384)
             code = extract_code(c["answer"])
             record["coder"] = {"model": coder.model, **c}

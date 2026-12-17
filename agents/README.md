@@ -31,19 +31,60 @@ importable and parameterised (grid size, steps, decay, seed). With the defaults 
 reproduces the benchmark run **bit for bit** (QE 0.3706, TE 0.0267, 35/40 nodes,
 purity 0.9667). Check with `python som_lab.py`.
 
+## Folder layout
+
+`agents/` holds what is small and worth keeping in git. Everything big, downloaded or
+secret lives next to the repo in the `LLMs` folder (`~/LLMs` on the PC, `D:\LLMs` on the laptop):
+
+```
+LLMs/
+├── kiwix/                 ZIM files (not in git)
+├── indexes/               built search indexes (not in git)
+├── servers/               start scripts in use + llm_key.txt (not in git)
+└── local-llm-benchmark/   this repo
+    └── agents/
+        ├── config.*.example.json   templates; config.json is per machine, not in git
+        ├── llm.py, som_lab.py, check_servers.py, step2_one_hypothesis.py
+        ├── requirements.txt
+        ├── data/          small datasets (iris.csv)
+        ├── rag/           meaning-based search over the ZIMs
+        ├── prompts/       versioned instructions per role
+        ├── experiments/   one file per setup
+        ├── servers/pc/, servers/laptop/   server profiles (copy to LLMs/servers/)
+        ├── tests/         automatic checks
+        ├── runs/          one folder per run (the evidence)
+        └── results/       all_runs.csv, one row per run
+```
+
+Unsloth Studio and the models stay where Studio put them (`~/.unsloth` on the PC,
+`D:\SOM\Unsloth` on the laptop).
+
 ## Setup
 
-Both servers run `llama-server` with the same `--api-key`, connected over Tailscale.
-Start scripts: `~/start_qwen.sh` on the PC, `start_gemma.bat` on the laptop.
+Both machines use the **same folder layout**, so paths in the docs work on either one:
+
+| | PC (Ubuntu) | Laptop (Windows) |
+|---|---|---|
+| Root | `~/LLMs/` | `D:\LLMs\` |
+| This repo | `~/LLMs/local-llm-benchmark/` | `D:\LLMs\local-llm-benchmark\` |
+| Kiwix ZIM files | `~/LLMs/kiwix/` | `D:\LLMs\kiwix\` |
+| Start scripts + API key | `~/LLMs/servers/` (`start_qwen.sh`, `llm_key.txt`) | `D:\LLMs\servers\` (`start_gemma.bat`, `start_embed.bat`, `llm_key.txt`) |
+| Config (not in git) | `agents/config.json` from `config.pc.example.json` | `agents\config.json` from `config.laptop.example.json` |
+
+The start scripts live in the repo under `servers/pc/` and `servers/laptop/`; copy them
+to the machine's `LLMs/servers/` folder. Unsloth Studio and the models stay where
+Studio installed them (`~/.unsloth` on the PC, `D:\SOM\Unsloth` on the laptop). Both servers run `llama-server` with the same
+`--api-key`, connected over Tailscale.
 
 ```bash
-pip install openai numpy
-cp config.example.json config.json      # then edit: the two 100.x addresses
+pip install -r requirements.txt
+cp config.pc.example.json config.json   # or config.laptop.example.json; then edit the 100.x addresses
 ```
 
 The API key is read from `LLM_API_KEY`, or `api_key` in `config.json`, or the file in
-`api_key_file` (default `~/.llm_key`; on Windows for example `"D:/SOM/llm_key.txt"`).
-`config.json` is in `.gitignore`, so the key never reaches GitHub.
+`api_key_file` (default `~/LLMs/servers/llm_key.txt`). The same key must be in both
+machines' `llm_key.txt`; restart the servers after changing it. `config.json`, ZIM files
+and built indexes are in `.gitignore`.
 
 ## Run
 
@@ -58,20 +99,104 @@ Settings that matter:
   first connection test, thinking used up all 80 tokens and the answers came back empty.
 - Qwen keeps the server's reasoning on; its thinking is saved separately in `record.json`.
 
+## Step 3: meaning-based search (RAG) over the offline library
+
+`rag/` adds search by **meaning** over the Kiwix ZIM archives (Stack Exchange, DevDocs).
+Kiwix's own search matches keywords; this one finds "sensitive dependence on initial
+conditions" when you ask about "chaos".
+
+| Part | What it does |
+|---|---|
+| EmbeddingGemma 2 | Turns text into 768 numbers that capture its meaning. Laptop, `servers/laptop/start_embed.bat`, port 8083 |
+| `rag/zim_text.py` | Reads HTML articles out of ZIM files with `libzim` (no Kiwix app), strips menus and scripts |
+| `rag/build_index.py` | Picks articles by keyword, splits them into ~220-word chunks, embeds them, saves the index |
+| `rag/search.py` | Command-line search, to check an index finds sensible things |
+| `--rag` in the step 2 script | Researcher and coder each get the top passages in their prompt; `record.json` logs which ones |
+
+```bash
+pip install libzim
+python -m rag.build_index --zim /path/stats.stackexchange.com_en_all.zim \
+    --keywords-file rag/keywords_som.txt --scan-only           # count matches first
+python -m rag.build_index --zim /path/stats.stackexchange.com_en_all.zim \
+    --keywords-file rag/keywords_som.txt --max-articles 3000 --out ../../indexes/som_stats
+python -m rag.search ../../indexes/som_stats "why does quantization error go up"
+python step2_one_hypothesis.py --rag ../../indexes/som_stats
+```
+
+The index (`vectors.npy` + `chunks.jsonl` + `meta.json`) is self-contained: after building,
+the ZIM files are not needed for searching. A whole Stack Exchange site is millions of posts,
+so indexes start from a keyword-filtered subset.
+
 ## Safety
 
 `test.py` is written by a model and runs as your user, inside its own run folder.
 That is **not** a real sandbox. The coder prompt forbids files outside the folder,
 network and installs, and there is a time limit, but read `test.py` if in doubt.
-A container (Docker) is on the roadmap.
+On Linux the agent's scripts run in a bubblewrap sandbox (see Step 5).
+
+## Step 5: Qwen as an agent with tools
+
+`step5_agent.py` turns the coder into an agent. Instead of writing one script, Qwen works
+in a loop and picks a tool each turn:
+
+| Tool | What it does |
+|---|---|
+| `run_python(code)` | runs a script in the run folder, returns output and errors |
+| `search_library(query)` | meaning-based search in the offline library (with `--rag`) |
+| `read_file(name)` | reads a file in the run folder (som_lab.py, earlier scripts) |
+| `submit_verdict(...)` | final answer, ends the loop |
+
+So it can reproduce the baseline, run a test, see an error, fix it and run again.
+
+Its system prompt is `prompts/coder_agent_v5.1.md`: the lessons from the benchmark's v5.1
+instructions (`docs/INSTRUCTIONS.md`), cut down to what applies here, plus one new rule from
+the first agent runs: if it writes its own training loop, it must first reproduce `som_lab`
+exactly (same weights), keeping the same random draws. Use `--coder-prompt builtin` for the
+short prompt, or any other file, to compare prompts. The prompt name and a hash go into
+`record.json`.
+
+`som_lab.train_som` has an `init` option (`"data"` = benchmark default, `"uniform"`,
+`"normal"`, `"pca"` or an array). The sample order depends only on the seed, so inits are
+compared fairly. First finding: with this schedule (sigma starts at 3.0), every start gives
+**the same final map up to a mirror flip** (10 of 10 seeds), so the start does not matter. A step
+limit (`--max-steps 10`) and a time limit per script (`--timeout 60`) keep it bounded.
+Each run folder gets `transcript.md` (easy to read), `record.json`, `messages.json` and
+every script it ran in `scripts/`.
+
+```bash
+python step5_agent.py --dry-run                     # no LLMs: scripted fake agent
+python step5_agent.py --role "physicist" --rag ../../indexes/som_stats
+python step5_agent.py --hypothesis "A 4x4 grid gives higher purity than 8x5"   # skip Gemma
+```
+
+### Sandbox (run the agent on the PC)
+
+On Linux, `sandbox.py` runs every script with **bubblewrap**, the same tool Unsloth Studio's
+"high" sandbox uses: the script sees the real system read-only (all installed packages work),
+can write only in its run folder, cannot see `/home` (no keys, no personal files), has no
+network and a 3 GB memory cap. Windows has no bubblewrap, so run the agent on the PC; Gemma
+is reached over Tailscale as before.
+
+```bash
+sudo apt install bubblewrap        # once (Unsloth may have installed it already)
+python sandbox.py ~/LLMs/servers/llm_key.txt   # self-test: every line should say blocked/allowed, none "bad"
+python step5_agent.py --role "physicist"       # --sandbox auto picks bubblewrap
+```
+
+`--vision` lets Qwen make matplotlib plots and look at them with a `view_image` tool (and use
+`llm_tools.check_figure` if installed). Qwen needs its vision file: `start_qwen.sh` adds
+`--mmproj` automatically if an `mmproj*.gguf` sits next to the model.
 
 ## Roadmap
 
 1. Both servers reachable over Tailscale, 5 parallel Gemma slots (done: 5 requests in
    1.7 s vs 8.2 s one by one, ~48 t/s each)
-2. **One hypothesis, one test, one verdict** (this script)
-3. Retry loop: send errors back to Qwen to fix its script
-4. Five researcher roles in parallel, results table, status page
-5. Kiwix search tool for the researchers
-6. EmbeddingGemma meaning-based search (RAG) over the offline docs
-7. Benchmark: Qwen alone vs 5x Gemma E4B vs 1x Gemma 26B A4B
+2. One hypothesis, one test, one verdict (done; first real run: "20k steps lowers QE",
+   SUPPORTED on 5/5 seeds, and Qwen found a confound on its own)
+3. **EmbeddingGemma 2 meaning-based search over the offline library** (this step)
+4. FunctionGemma 270M as a router: picks which tool or agent handles a request
+5. **Qwen as a real agent with tool calling** (`step5_agent.py`): runs and fixes its own scripts, searches the library
+6. Five researcher roles in parallel, results table, status page
+7. Lead researcher (Gemma 4 26B A4B, mostly in laptop RAM) picks the follow-ups
+8. Medical specialist: MedGemma on public medical data (research only, not clinical use)
+9. Benchmark: Qwen alone vs 5x Gemma E4B vs 1x Gemma 26B A4B, and more

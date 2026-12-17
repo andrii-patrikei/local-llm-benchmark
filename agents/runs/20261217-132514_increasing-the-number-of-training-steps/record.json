@@ -1,0 +1,73 @@
+{
+  "step": 2,
+  "role": "curious data scientist",
+  "dry_run": false,
+  "rag_index": null,
+  "started": "2026-12-17T13:25:10",
+  "researcher": {
+    "model": "gemma",
+    "answer": "```json\n{\n  \"hypothesis\": \"Increasing the number of training steps from 10,000 to 20,000 will improve the convergence of the SOM.\",\n  \"prediction\": \"The Quantisation Error (QE) will decrease when comparing the result from 10,000 steps to 20,000 steps (e.g., QE_20k < QE_10k), tested on 3 separate seeds.\",\n  \"why\": \"Since the baseline QE was still decreasing at 10,000 steps, more training time should allow the map to converge further.\"\n}\n```",
+    "thinking": "",
+    "finish_reason": "stop",
+    "prompt_tokens": 473,
+    "completion_tokens": 140,
+    "seconds": 2.44,
+    "tokens_per_s": 57.3
+  },
+  "hypothesis": {
+    "hypothesis": "Increasing the number of training steps from 10,000 to 20,000 will improve the convergence of the SOM.",
+    "prediction": "The Quantisation Error (QE) will decrease when comparing the result from 10,000 steps to 20,000 steps (e.g., QE_20k < QE_10k), tested on 3 separate seeds.",
+    "why": "Since the baseline QE was still decreasing at 10,000 steps, more training time should allow the map to converge further."
+  },
+  "coder": {
+    "model": "qwen",
+    "answer": "```python\nimport numpy as np\nimport som_lab\n\nROWS, COLS = 8, 5\nSEEDS = (42, 7, 123)          # 3 separate seeds as the hypothesis requires\n\nX, Xz, y = som_lab.load_iris()\n\ndef run(steps, seed):\n    W, info = som_lab.train_som(Xz, rows=ROWS, cols=COLS, steps=steps,\n                                alpha=(0.5, 0.01), sigma=(3.0, 0.5),\n                                seed=seed, record_every=500)\n    d2 = som_lab.distances(Xz, W)\n    ev = som_lab.evaluate(Xz, W, y, ROWS, COLS)\n    tr = info[\"qe_trace\"]                       # list of (step, QE)\n    return dict(qe=ev[\"qe\"], te=ev[\"te\"], used=ev[\"nodes_used\"], pur=ev[\"purity\"],\n                trace=tr, qe0=info[\"qe0\"] if \"qe0\" in info else None)\n\ndef tail_drop(res, steps, window=2000):\n    \"\"\"relative change of QE over the last `window` recorded steps (convergence probe)\"\"\"\n    tgt = steps - window\n    prev = [qe for (s, qe) in res[\"trace\"] if s <= tgt]\n    if not prev:\n        return float(\"nan\")\n    return (res[\"qe\"] - prev[-1]) / abs(prev[-1])\n\nprint(\"Baseline sanity (seed 42, 10k): QE=%.4f TE=%.4f nodes=%d purity=%.4f\"\n      % tuple(run(10000, 42)[k] for k in (\"qe\", \"te\", \"used\", \"pur\")))\nprint()\n\nrecs = []\nfor seed in SEEDS:\n    r10 = run(10000, seed)\n    r20 = run(20000, seed)\n    r40 = run(40000, seed)     # diagnostic: is 20k enough to plateau?\n    recs.append(dict(seed=seed, q10=r10[\"qe\"], q20=r20[\"qe\"], q40=r40[\"qe\"],\n                     d20_10=r20[\"qe\"] - r10[\"qe\"],\n                     rel20_10=(r20[\"qe\"] - r10[\"qe\"]) / r10[\"qe\"],\n                     tail10=tail_drop(r10, 10000),\n                     tail20=tail_drop(r20, 20000),\n                     tail40=tail_drop(r40, 40000),\n                     used10=r10[\"used\"], used20=r20[\"used\"],\n                     pur10=r10[\"pur\"], pur20=r20[\"pur\"]))\n    r = recs[-1]\n    print(\"seed %-4d QE: 10k=%.4f  20k=%.4f  40k=%.4f | dQE(20k-10k)=%+.4f (%+.2f%%)\"\n          % (r[\"seed\"], r[\"q10\"], r[\"q20\"], r[\"q40\"], r[\"d20_10\"], 100 * r[\"rel20_10\"]))\n    print(\"          still-falling in last 2000 steps: 10k %+.2f%%  20k %+.2f%%  40k %+.2f%%\"\n          % (100 * r[\"tail10\"], 100 * r[\"tail20\"], 100 * r[\"tail40\"]))\n    print(\"          purity %.4f -> %.4f, nodes used %d -> %d\"\n          % (r[\"pur10\"], r[\"pur20\"], r[\"used10\"], r[\"used20\"]))\nprint()\n\nd = np.array([r[\"d20_10\"] for r in recs])\nrel = np.array([r[\"rel20_10\"] for r in recs])\nn_down = int((d < 0).sum())\nmean_drop = float(d.mean())\nmean_rel = float(rel.mean())\nt40 = np.mean([abs(r[\"tail40\"]) for r in recs])\n\n# Threshold (most reasonable reading): prediction holds if QE_20k < QE_10k on the\n# majority of seeds (>=2 of 3) AND the mean relative drop is >= 1% (i.e. a real\n# effect, not noise).  Convergence probe: |QE change| over last 2000 steps.\nsupported = (n_down >= 2) and (mean_rel <= -0.01)\nverdict = \"SUPPORTED\" if supported else \"REJECTED\"\n\nprint(\"mean dQE(20k-10k) = %+.5f  (mean relative %+.2f%%), seeds with QE decrease: %d/3\"\n      % (mean_drop, 100 * mean_rel, n_down))\nprint(\"mean |QE change| over last 2000 steps at 40k (plateau probe) = %.2f%%\" % (100 * t40))\n\nprint('RESULT: {\"verdict\": \"%s\", \"evidence\": \"Reading: QE_20k < QE_10k on the majority of 3 seeds with a >=1%% mean drop; observed dQE(20k-10k) mean %+.5f (%+.2f%%), %d/3 seeds improved (per-seed %s), so doubling steps does %s QE.\", \"numbers\": {\"seeds\": [%s], \"qe_10k\": [%s], \"qe_20k\": [%s], \"qe_40k\": [%s], \"dQE_20k_minus_10k\": [%s], \"mean_dQE\": %.5f, \"mean_rel_dQE_pct\": %.2f, \"n_seeds_improved\": %d, \"mean_abs_tail_change_pct_40k\": %.2f}}'\n      % (verdict, mean_drop, 100 * mean_rel, n_down,\n         \", \".join(\"%+.4f\" % r[\"d20_10\"] for r in recs),\n         \"reduce\" if supported else \"not reduce\",\n         \", \".join(str(r[\"seed\"]) for r in recs),\n         \", \".join(\"%.4f\" % r[\"q10\"] for r in recs),\n         \", \".join(\"%.4f\" % r[\"q20\"] for r in recs),\n         \", \".join(\"%.4f\" % r[\"q40\"] for r in recs),\n         \", \".join(\"%+.5f\" % r[\"d20_10\"] for r in recs),\n         mean_drop, 100 * mean_rel, n_down, 100 * t40))\n```\n\nTests the stated prediction directly (QE at 20k vs 10k on 3 seeds), adds a 40k run as a plateau/convergence diagnostic, and uses the threshold \"≥2 of 3 seeds improve and mean relative drop ≥1%\".",
+    "thinking": "We need to write a script testing whether doubling steps from 10k to 20k reduces QE on 3 seeds.\n\nKey consideration: the decay schedules alpha (0.5,0.01) and sigma (3.0,0.5) are presumably tied to steps or fixed schedule? Need to check som_lab implementation — but we can't read it? We can import it. We don't know whether decay depends on steps parameter. If the decay schedule is exponential over the total steps, then 20k steps would have a different schedule. Let's just write the test and also record QE traces to see whether QE is still falling at 20k.\n\nLet me write script:\n\n```python\nimport numpy as np\nimport som_lab\n\nROWS, COLS = 8, 5\nSEEDS = [42, 0, 7]  # or 1,2,3\n\ndef run(steps, seed):\n    X, Xz, y = som_lab.load_iris()\n    W, info = som_lab.train_som(Xz, rows=ROWS, cols=COLS, steps=steps,\n                                alpha=(0.5, 0.01), sigma=(3.0, 0.5), seed=seed,\n                                record_every=max(1, steps//20))\n    d2 = som_lab.distances(Xz, W)\n    qe = som_lab.quantisation_error(d2)\n    ev = som_lab.evaluate(Xz, W, y, ROWS, COLS)\n    trace = info[\"qe_trace\"]\n    return qe, ev, trace, info\n```\n\nAlso, to test \"convergence\" more thoroughly, maybe run 40k to check whether it plateaus — but hypothesis specifically 10k vs 20k on 3 seeds. Threshold: QE_20k < QE_10k for majority (≥2 of 3 seeds) and mean decrease. Let's also measure the drop magnitude, e.g., relative decrease > 1%.\n\nAlso check trace: QE at last 1000 steps vs QE at 20000 to determine convergence.\n\nVerdict: SUPPORTED if at least 2/3 seeds show QE_20k < QE_10k (and mean decrease > 0.005 maybe). Otherwise REJECTED. Let's also include a check of a longer run (50k) to characterize convergence—but keep under 60s: 9 runs at 0.3s scaling with steps → 20k steps ~0.6s, so 3 seeds × (10k, 20k, 40k) = 6 runs ≈ 0.3+0.6+1.2 times... total ~ 3*(0.3+0.6+1.2)= 6.3 s. Fine.\n\nBut careful: does train_som's decay schedule depend on steps? If alpha decay is exponential from alpha0 to alpha1 over `steps`, then with 20k the decay is slower per step. Let's inspect at runtime by printing something? We can't rewrite code but we can inspect via introspection maybe print source? That's allowed? It says import som_lab; do not copy or rewrite the SOM code. Reading source with inspect is arguably fine but maybe better avoid. We can just note the results.\n\nAlso careful: record_every with steps//20 gives 20 entries — fine.\n\nAlso note that with random initialization seeds differ, W0 differs.\n\nLet's also compute paired comparison and a \"convergence\" measure: change in QE over last 2000 steps (relative). Define convergence as |QE_final - QE_at(steps-2000)| small relative.\n\nThreshold stated in hypothesis: QE_20k < QE_10k on 3 seeds. So test: majority of seeds (≥2 of 3) with QE decrease; also report mean and max drop.\n\nLet's write final code.\n\nPrint numbers per seed. Then verdict.\n\nEdge case: maybe QE decreases marginally. Decide: SUPPORTED if at least 2/3 seeds decrease and mean decrease > 0 (statistically meaningful?). I'd set threshold: ≥2 of 3 seeds with QE_20k < QE_10k AND mean relative decrease ≥ 1%. Otherwise REJECTED. Let's do that.\n\nAlso include a 40k run as diagnostic for plateau.\n\nLet's write.\n\n```python\nimport numpy as np\nimport som_lab\n\nROWS, COLS = 8, 5\nSEEDS = (42, 7, 123)\n\nX, Xz, y = som_lab.load_iris()\n\ndef run(steps, seed):\n    W, info = som_lab.train_som(Xz, rows=ROWS, cols=COLS, steps=steps,\n                                alpha=(0.5, 0.01), sigma=(3.0, 0.5),\n                                seed=seed, record_every=steps // 10)\n    d2 = som_lab.distances(Xz, W)\n    ev = som_lab.evaluate(Xz, W, y, ROWS, COLS)\n    tr = info[\"qe_trace\"]\n    return ev[\"qe\"], ev, tr, info\n\nrows = []\nfor seed in SEEDS:\n    q10, ev10, tr10, _ = run(10000, seed)\n    q20, ev20, tr20, _ = run(20000, seed)\n    q40, ev40, tr40, _ = run(40000, seed)\n    ...\n```\n\nrecord_every = steps//10 gives 10 trace points; for last-2000 change use trace values near end. Better: use trace to compute QE at ~ (steps-2000). With record_every = steps//20, 20 points spaced 5% of steps → for 10000 steps spacing 500; last-but-one point at 9500. Let's use record_every=500 fixed? For 20000 that's 40 points, fine. Let's set record_every=500.\n\nThen find QE at last recorded step ≤ steps-2000 → compute relative change over last 2000 steps.\n\nAlso compare starting QE (info[\"W0\"]) to final for context.\n\nPrint per-seed table.\n\nNow, careful with runtime: 40k steps ~ 1.2s each; total ~ (0.3+0.6+1.2)*3 = 6.3s plus overhead. Fine.\n\nWrite the JSON numbers dict with keys as strings.\n\nLet's produce the script.",
+    "finish_reason": "stop",
+    "prompt_tokens": 1036,
+    "completion_tokens": 3154,
+    "seconds": 17.73,
+    "tokens_per_s": 177.9
+  },
+  "run": {
+    "returncode": 0,
+    "timed_out": false,
+    "seconds": 5.19
+  },
+  "result": {
+    "verdict": "SUPPORTED",
+    "evidence": "Reading: QE_20k < QE_10k on the majority of 3 seeds with a >=1% mean drop; observed dQE(20k-10k) mean -0.01681 (-4.53%), 3/3 seeds improved (per-seed -0.0235, -0.0080, -0.0189), so doubling steps does reduce QE.",
+    "numbers": {
+      "seeds": [
+        42,
+        7,
+        123
+      ],
+      "qe_10k": [
+        0.3706,
+        0.3686,
+        0.3729
+      ],
+      "qe_20k": [
+        0.3471,
+        0.3606,
+        0.3539
+      ],
+      "qe_40k": [
+        0.3361,
+        0.3338,
+        0.3465
+      ],
+      "dQE_20k_minus_10k": [
+        -0.02352,
+        -0.00796,
+        -0.01893
+      ],
+      "mean_dQE": -0.01681,
+      "mean_rel_dQE_pct": -4.53,
+      "n_seeds_improved": 3,
+      "mean_abs_tail_change_pct_40k": 3.76
+    }
+  },
+  "finished": "2026-12-17T13:25:37"
+}

@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "D:\LLMs\local-llm-benchmark\agents\runs\20261217-135537_agent_training-3x-longer-lowers-qe\scripts\step02.py", line 3, in <module>
+    print(Xz.shapee)
+          ^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'shapee'. Did you mean: 'shape'?

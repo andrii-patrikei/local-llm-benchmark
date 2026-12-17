@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from openai import OpenAI
 
-# Addresses and key come from config.json (see config.example.json).
+# Addresses and key come from config.json (see config.pc.example.json / config.laptop.example.json).
 from llm import load_config
 _cfg = load_config()
 LAPTOP_URL = _cfg["researcher"]["url"]

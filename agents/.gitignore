@@ -5,3 +5,11 @@ llm_key.txt
 
 __pycache__/
 *.pyc
+
+# Kiwix ZIM archives (large, downloaded separately)
+local_libs/
+*.zim
+
+# built search indexes (can be large; rebuild with rag/build_index.py)
+rag/indexes/
+runs/*/tmp/
