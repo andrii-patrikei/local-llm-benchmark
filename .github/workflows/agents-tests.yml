@@ -26,6 +26,7 @@ jobs:
           pip install numpy openai pytest
           sudo apt-get install -y bubblewrap || true
       - name: som_lab reproduces the benchmark
-        run: python som_lab.py | tee /dev/stderr | grep -q "matches benchmark run: True"
+        run: |
+          python som_lab.py | tee /dev/stderr | grep -q "matches benchmark run: True"
       - name: Tests
         run: python -m pytest -v
