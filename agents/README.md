@@ -169,6 +169,26 @@ python step5_agent.py --role "physicist" --rag ../../indexes/som_stats
 python step5_agent.py --hypothesis "A 4x4 grid gives higher purity than 8x5"   # skip Gemma
 ```
 
+### Reviewer and correction round
+
+After `submit_verdict`, a **reviewer** checks the verdict text sentence by sentence
+against every script and output (`prompts/reviewer_v1.md`): numbers with the right
+meaning (per seed vs total, nodes vs samples), method names that match the code, rows vs
+columns, explanations that were actually tested, and whether the verdict follows from the
+hypothesis's exact wording. It is the same Qwen server with different instructions and
+no tools. If it finds problems, Qwen gets one correction round (up to `--fix-steps 4`
+tool calls) and the new verdict is reviewed again. `record.json` keeps both verdicts and
+both reviews. `--no-review` turns it off.
+
+Why: in the first agent runs every measured number was right, but the explaining text had
+slips (a total over 21 seeds reported per seed, Manhattan called Chebyshev, rows called
+columns, an untested "because"). That is what the reviewer is for.
+
+With `--vision`, Qwen must describe every image it views (what it shows, whether it
+matches the numbers, what is wrong with the figure), fix and re-view it if needed, and
+report what it saw in `figure_notes`. Legends go outside, empty and mixed cells must be
+visible.
+
 ### Sandbox (run the agent on the PC)
 
 On Linux, `sandbox.py` runs every script with **bubblewrap**, the same tool Unsloth Studio's

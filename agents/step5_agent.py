@@ -9,7 +9,11 @@ Here Qwen works in a loop and decides each step itself:
       search_library(query)   meaning-based search in the offline library (with --rag)
       read_file(name)         read a file in the run folder (som_lab.py, earlier scripts)
       submit_verdict(...)     final answer, ends the loop
+      view_image(name)        look at a saved plot (with --vision; Qwen needs --mmproj)
   loop: Qwen picks a tool -> our code runs it -> the result goes back to Qwen
+  then a reviewer (Qwen with prompts/reviewer_v1.md, no tools) checks every sentence of
+  the verdict against the scripts and outputs; if it finds problems, Qwen gets one
+  correction round (--fix-steps 4) and the new verdict is reviewed again.
 
 Everything is logged: record.json (machine readable) and transcript.md (easy to read),
 plus every script Qwen ran in scripts/.
@@ -103,6 +107,8 @@ TOOLS = [
                         "description": "how you interpreted the hypothesis"},
             "not_tested": {"type": "string",
                            "description": "what you did not check"},
+            "figure_notes": {"type": "string",
+                             "description": "figures you made and what you saw in them"},
             "numbers": {"type": "object", "description": "the key numbers"}},
             "required": ["verdict", "evidence"]}}},
 ]
@@ -112,15 +118,24 @@ DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v5.1.md")
 
 VISION_ADDON = """
 Plots (this run has view_image):
-- Plots are allowed when a picture helps decide or explain the result. Use matplotlib
-  (no screen: it saves files only). Save PNGs in plots/, at most about 600 px
-  (e.g. figsize=(6, 4), dpi=100), then look at each one with view_image.
-- If llm_tools is installed: from llm_tools import check_figure, grid_imshow,
-  jitter_in_cells. Use grid_imshow(ax, values, origin="lower") for grids, and call
-  check_figure(fig) right before every savefig and fix every problem it lists.
-- Node k of the SOM is at grid row k // cols, column k % cols. Write down the array
-  layout you plot (first row = top or bottom?).
-- After ANY change to a plot, view the new PNG again before relying on it.
+- Make a plot when it helps decide or explain the result. Use matplotlib (no screen:
+  it saves files only). Save PNGs in plots/, at most about 600 px wide
+  (e.g. figsize=(6, 4), dpi=100).
+- If llm_tools is installed: grid_imshow(ax, values, origin="lower") for SOM grids,
+  jitter_in_cells(cells, rng) for samples that share a grid cell, and
+  check_figure(fig) right before every savefig; fix every problem it lists.
+- Every colour must be explained by a legend or colour bar, including empty and
+  mixed cells. Put legends outside the data area: fig.legend(loc="outside lower
+  center") with constrained_layout=True. Use the same axis numbering in every panel.
+- Never let one value hide another: show mixed cells as mixed (their own colour,
+  or plot the samples with jitter_in_cells), and empty cells as empty.
+- Write down the array layout: node k is at grid row k // cols, column k % cols;
+  with origin="lower" row 0 is at the bottom. Say which way up your text grids are.
+- After EVERY view_image, describe the image in 2 to 3 lines in your reply: what it
+  shows, whether it matches your printed numbers, and any problem (missing or
+  unclear legend, hidden values, wrong orientation, unreadable labels). If there is
+  a problem, fix the script, save the PNG again and view the new one.
+- In submit_verdict, fill figure_notes: each figure you made and what you saw in it.
 - Numbers decide the verdict; a plot only supports them.
 """
 
@@ -254,19 +269,20 @@ class Toolbox:
 
 
 # The loop -----------------------------------------------------------------------
-def agent_loop(coder, hyp, box, max_steps, system, log):
-    """Let the coder work until it submits a verdict or runs out of steps."""
-    task = (f"{SOM_LAB_API}\n{SOM_CONTEXT}\nHypothesis to test:\n"
-            f"{json.dumps(hyp, indent=2, ensure_ascii=False)}")
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
+def agent_loop(coder, hyp, box, max_steps, system, log, messages=None, first_turn=1):
+    """Let the coder work until it submits a verdict or runs out of steps.
+    With messages given, it continues that conversation (used for the correction round)."""
+    if messages is None:
+        task = (f"{SOM_LAB_API}\n{SOM_CONTEXT}\nHypothesis to test:\n"
+                f"{json.dumps(hyp, indent=2, ensure_ascii=False)}")
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
+        log(f"## Task\n\n**Hypothesis:** {hyp.get('hypothesis')}\n\n"
+            f"**Prediction:** {hyp.get('prediction', '')}\n")
     tools = box.available()
     steps, verdict, nudges = [], None, 0
     tool_calls_used = 0
 
-    log(f"## Task\n\n**Hypothesis:** {hyp.get('hypothesis')}\n\n"
-        f"**Prediction:** {hyp.get('prediction', '')}\n")
-
-    for turn in range(1, max_steps + 3):          # a few spare turns for nudges
+    for turn in range(first_turn, first_turn + max_steps + 3):   # spare turns for nudges
         last_chance = tool_calls_used >= max_steps
         if last_chance:
             messages.append({"role": "user", "content":
@@ -343,12 +359,73 @@ def agent_loop(coder, hyp, box, max_steps, system, log):
     return verdict, steps, messages
 
 
+# Reviewer ------------------------------------------------------------------------
+REVIEW_PROMPT = os.path.join(HERE, "prompts", "reviewer_v1.md")
+
+
+def review_material(hyp, verdict, run_dir, max_code=4000, max_out=3000):
+    """Everything the reviewer reads: hypothesis, each script + output, the verdict."""
+    import glob
+    parts = [f"HYPOTHESIS:\n{json.dumps(hyp, indent=2, ensure_ascii=False)}\n"]
+    for py in sorted(glob.glob(os.path.join(run_dir, "scripts", "step*.py"))):
+        name = os.path.relpath(py, run_dir)
+        with open(py, encoding="utf-8", errors="replace") as f:
+            code = f.read()
+        out_path = py[:-3] + "_output.txt"
+        out = ""
+        if os.path.exists(out_path):
+            with open(out_path, encoding="utf-8", errors="replace") as f:
+                out = f.read()
+        parts.append(f"=== {name} ===\n```python\n{cut(code, max_code)}\n```\n"
+                     f"--- output ---\n{cut(out, max_out)}\n")
+    parts.append("VERDICT TO CHECK:\n" + json.dumps(verdict, indent=2, ensure_ascii=False))
+    return "\n".join(parts)
+
+
+def review(coder, hyp, verdict, run_dir, prompt_path, log):
+    """One reviewer call (same Qwen server, different instructions, no tools)."""
+    from step2_one_hypothesis import extract_json
+    with open(prompt_path, encoding="utf-8") as f:
+        system = f.read()
+    material = review_material(hyp, verdict, run_dir)
+    print("[reviewer] checking the verdict ...", end=" ", flush=True)
+    r = coder.chat(system, material, max_tokens=16384)
+    rev = extract_json(r["answer"]) or {"status": "BAD_REVIEW", "raw": r["answer"][:2000]}
+    issues = rev.get("issues") or []
+    print(f"{rev.get('status')}, {len(issues)} issue(s), {r['completion_tokens']} tokens, "
+          f"{r['seconds']} s")
+    log(f"## Review ({r['completion_tokens']} tokens, {r['seconds']} s)\n\n"
+        f"**Status:** {rev.get('status')}\n")
+    for i in issues:
+        log(f"- [{i.get('severity', '?')}] **{i.get('claim', '')}**: {i.get('problem', '')} "
+            f"_(evidence: {i.get('evidence', '')})_")
+        print(f"   - [{i.get('severity', '?')}] {i.get('problem', '')[:160]}")
+    log("")
+    return rev, {"completion_tokens": r["completion_tokens"], "seconds": r["seconds"],
+                 "prompt_tokens": r["prompt_tokens"]}
+
+
+def correction_message(rev):
+    lines = [f"- [{i.get('severity', '?')}] {i.get('claim', '')}: {i.get('problem', '')} "
+             f"(evidence: {i.get('evidence', '')})" for i in rev.get("issues", [])]
+    return ("A reviewer checked your verdict against your scripts and outputs and found:\n"
+            + "\n".join(lines) +
+            "\n\nFix every issue you agree with. Use run_python if a number needs checking. "
+            "If you disagree with an issue, show the output that proves it and say so in the "
+            "evidence. Then call submit_verdict again with the corrected text.")
+
+
 # Dry run: a scripted fake coder, to test the loop without any server ----------------
 class FakeCoder:
     model = "dry-run"
 
     def __init__(self):
         self.turn = 0
+
+    def chat(self, system, user, max_tokens=0):
+        answer = json.dumps({"status": "OK", "verdict_ok": True, "issues": []})
+        return {"answer": answer, "thinking": "", "finish_reason": "stop", "prompt_tokens": 0,
+                "completion_tokens": 0, "seconds": 0.0, "tokens_per_s": 0}
 
     def chat_tools(self, messages, tools):
         self.turn += 1
@@ -387,7 +464,7 @@ def main():
     ap.add_argument("--hypothesis", default=None,
                     help="test this hypothesis directly (skips the researcher)")
     ap.add_argument("--dry-run", action="store_true", help="no LLMs: scripted fake coder")
-    ap.add_argument("--max-steps", type=int, default=10, help="tool calls allowed")
+    ap.add_argument("--max-steps", type=int, default=12, help="tool calls allowed")
     ap.add_argument("--timeout", type=int, default=60, help="seconds per script")
     ap.add_argument("--runs-dir", default=os.path.join(HERE, "runs"))
     ap.add_argument("--rag", default=None, help="index folder (enables search_library)")
@@ -399,6 +476,11 @@ def main():
     ap.add_argument("--sandbox", choices=["auto", "bwrap", "none"], default="auto",
                     help="bwrap = bubblewrap sandbox (Linux); auto = bwrap if available")
     ap.add_argument("--max-memory-gb", type=float, default=3, help="memory cap per script")
+    ap.add_argument("--no-review", action="store_true",
+                    help="skip the reviewer step")
+    ap.add_argument("--review-prompt", default=REVIEW_PROMPT)
+    ap.add_argument("--fix-steps", type=int, default=4,
+                    help="tool calls allowed in the correction round")
     ap.add_argument("--vision", action="store_true",
                     help="let the coder make plots and look at them (Qwen needs --mmproj)")
     args = ap.parse_args()
@@ -470,6 +552,21 @@ def main():
     box = Toolbox(run_dir, args.timeout, rag=rag, rag_k=args.rag_k,
                   sandbox_mode=sandbox_mode, max_gb=args.max_memory_gb, vision=args.vision)
     verdict, steps, messages = agent_loop(coder, hyp, box, args.max_steps, system, log)
+    first_verdict, rev, rev_cost, rev2, rev2_cost = verdict, None, None, None, None
+
+    # 3. Reviewer, and one correction round if it found problems
+    if verdict and not args.no_review:
+        rev, rev_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log)
+        if rev.get("status") == "CORRECTIONS" and rev.get("issues"):
+            log("## Correction round\n")
+            messages.append({"role": "user", "content": correction_message(rev)})
+            print("[agent] correction round ...")
+            v2, steps2, messages = agent_loop(coder, hyp, box, args.fix_steps, system, log,
+                                              messages=messages, first_turn=len(steps) + 1)
+            steps += steps2
+            if v2:
+                verdict = v2
+                rev2, rev2_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log)
 
     # 3. Save
     tools_used = [t["tool"] for s in steps for t in s["tools"]]
@@ -479,6 +576,9 @@ def main():
         "coder": {"model": coder.model},
         "steps": steps,
         "result": verdict,
+        "first_verdict": first_verdict if first_verdict is not verdict else None,
+        "review": rev, "review_cost": rev_cost,
+        "review_after_fix": rev2, "review_after_fix_cost": rev2_cost,
         "summary": {
             "turns": len(steps),
             "tool_calls": len([t for t in tools_used if t != "submit_verdict"]),
@@ -487,7 +587,12 @@ def main():
             "searches": tools_used.count("search_library"),
             "files_read": tools_used.count("read_file"),
             "images_viewed": tools_used.count("view_image"),
+            "review_status": (rev or {}).get("status", "skipped"),
+            "review_issues": len((rev or {}).get("issues") or []),
+            "corrected": first_verdict is not verdict,
+            "review_after_fix_status": (rev2 or {}).get("status"),
             "coder_tokens": sum(s["completion_tokens"] for s in steps),
+            "reviewer_tokens": sum(c["completion_tokens"] for c in (rev_cost, rev2_cost) if c),
             "last_prompt_tokens": steps[-1]["prompt_tokens"] if steps else 0,
             "seconds_total": round(time.time() - t0, 1),
         },
@@ -515,8 +620,13 @@ def main():
             print(f"READING: {verdict['reading']}")
         if verdict.get("not_tested"):
             print(f"NOT TESTED: {verdict['not_tested']}")
+        if verdict.get("figure_notes"):
+            print(f"FIGURES: {verdict['figure_notes']}")
+    print(f"REVIEW: {s['review_status']} ({s['review_issues']} issues)"
+          + (f" -> corrected, re-review: {s['review_after_fix_status']}" if s["corrected"] else ""))
     print(f"{s['turns']} turns, {s['scripts_run']} scripts ({s['scripts_failed']} failed), "
-          f"{s['searches']} searches, {s['coder_tokens']} coder tokens, {s['seconds_total']} s")
+          f"{s['searches']} searches, {s['coder_tokens']} coder + {s['reviewer_tokens']} reviewer tokens, "
+          f"{s['seconds_total']} s")
     print(f"Saved in: {run_dir}  (read transcript.md)")
 
 
