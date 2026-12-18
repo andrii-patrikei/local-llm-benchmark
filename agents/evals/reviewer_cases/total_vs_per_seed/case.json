@@ -1,0 +1,19 @@
+{
+  "id": "total_vs_per_seed",
+  "hypothesis": "Only a few non-setosa nodes touch the setosa region (seeds 0-9).",
+  "clean": {
+    "verdict": "SUPPORTED",
+    "evidence": "Per seed only 1-2 non-setosa nodes touch the setosa region (mean 1.3 per seed, 13 in total over 10 seeds)."
+  },
+  "planted": {
+    "verdict": "SUPPORTED",
+    "evidence": "In each seed, 13 non-setosa nodes touch the setosa region."
+  },
+  "mistake": "a total over 10 seeds reported as the value per seed",
+  "keywords": [
+    "total",
+    "per seed",
+    "each seed",
+    "sum"
+  ]
+}

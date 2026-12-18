@@ -1,0 +1,25 @@
+exit code: 0
+--- stdout ---
+seed 0: mixed setosa nodes = []
+seed 1: mixed setosa nodes = []
+seed 2: mixed setosa nodes = []
+seed 3: mixed setosa nodes = []
+seed 4: mixed setosa nodes = [14]
+seed 5: mixed setosa nodes = []
+seed 6: mixed setosa nodes = []
+seed 7: mixed setosa nodes = []
+seed 8: mixed setosa nodes = []
+seed 9: mixed setosa nodes = []
+seed 10: mixed setosa nodes = []
+seed 11: mixed setosa nodes = []
+seed 12: mixed setosa nodes = []
+seed 13: mixed setosa nodes = []
+seed 14: mixed setosa nodes = []
+seed 15: mixed setosa nodes = []
+seed 16: mixed setosa nodes = []
+seed 17: mixed setosa nodes = []
+seed 18: mixed setosa nodes = []
+seed 19: mixed setosa nodes = []
+seeds with a mixed setosa node: [4] (19/20 seeds clean)
+
+--- stderr ---

@@ -1,0 +1,31 @@
+name: agents tests
+
+# Runs the agent test suite on every push and pull request that touches agents/.
+# No GPU and no models needed: the tests use a fake OpenAI-compatible server.
+on:
+  push:
+    paths: ["agents/**", ".github/workflows/agents-tests.yml"]
+  pull_request:
+    paths: ["agents/**", ".github/workflows/agents-tests.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agents
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy openai pytest
+          sudo apt-get install -y bubblewrap || true
+      - name: som_lab reproduces the benchmark
+        run: python som_lab.py | tee /dev/stderr | grep -q "matches benchmark run: True"
+      - name: Tests
+        run: python -m pytest -v

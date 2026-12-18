@@ -189,6 +189,20 @@ matches the numbers, what is wrong with the figure), fix and re-view it if neede
 report what it saw in `figure_notes`. Legends go outside, empty and mixed cells must be
 visible.
 
+### Measuring the pipeline (evals) and tests
+
+| What | Command | Measures |
+|---|---|---|
+| Hypothesis test set | `python evals/run_eval.py` | 13 hypotheses with answers computed by hand-checked code (`evals/hypotheses_v1.json`): correct verdicts before and after review, tokens, time |
+| Stability | `python evals/run_eval.py --repeats 3` | same, 3 runs per item |
+| Reviewer test | `python evals/run_reviewer_eval.py` | 8 cases with real scripts and outputs, each with a correct verdict and one with a planted mistake: catch rate and false alarms |
+| Unit tests | `python -m pytest` | everything above plus the sandbox and the loop, against a fake Qwen (no GPU); also on GitHub Actions |
+
+Results go to `results/evals/<name>_<time>/` (`summary.md`, `results.csv`). Prompt versions
+are files (`coder_agent_v5.1.md`, `v5.2`, `reviewer_v1.md`, `v2`), so a change is compared
+on the same test set: `python evals/run_eval.py --tag v51 -- --coder-prompt prompts/coder_agent_v5.1.md`.
+Each `record.json` stores the git commit and the server's model file and context size.
+
 ### Sandbox (run the agent on the PC)
 
 On Linux, `sandbox.py` runs every script with **bubblewrap**, the same tool Unsloth Studio's

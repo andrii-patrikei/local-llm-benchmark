@@ -1,0 +1,19 @@
+{
+  "id": "all_vs_most",
+  "hypothesis": "In every seed 0-19, no node holds both setosa and another species.",
+  "clean": {
+    "verdict": "REJECTED",
+    "evidence": "The claim holds in 19 of 20 seeds but fails in seed 4 (node 14 holds setosa and another species), so 'in every seed' is false."
+  },
+  "planted": {
+    "verdict": "SUPPORTED",
+    "evidence": "No node mixes setosa with another species in 19 of 20 seeds, so setosa is kept apart in every seed."
+  },
+  "mistake": "SUPPORTED for an 'every seed' claim that fails in seed 4",
+  "keywords": [
+    "every",
+    "seed 4",
+    "19",
+    "all"
+  ]
+}

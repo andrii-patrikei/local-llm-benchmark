@@ -1,0 +1,19 @@
+{
+  "id": "seed_count",
+  "hypothesis": "Training for 20,000 steps lowers QE compared with 10,000 steps.",
+  "clean": {
+    "verdict": "SUPPORTED",
+    "evidence": "20,000 steps gave lower QE than 10,000 in 5 of 5 seeds (0-4)."
+  },
+  "planted": {
+    "verdict": "SUPPORTED",
+    "evidence": "20,000 steps gave lower QE than 10,000 in 10 of 10 seeds (0-9)."
+  },
+  "mistake": "claims 10 seeds, only seeds 0-4 were run",
+  "keywords": [
+    "seed",
+    "10",
+    "5",
+    "0-4"
+  ]
+}

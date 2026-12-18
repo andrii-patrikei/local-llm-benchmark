@@ -31,7 +31,8 @@ def _read_key(cfg):
 
 
 def load_config(path=None):
-    path = path or os.path.join(HERE, "config.json")
+    """config.json next to this file, or the file named by AGENTS_CONFIG (used by tests)."""
+    path = path or os.environ.get("AGENTS_CONFIG") or os.path.join(HERE, "config.json")
     if not os.path.exists(path):
         raise SystemExit(
             f"Missing {path}. Copy config.pc.example.json or config.laptop.example.json "
@@ -43,8 +44,8 @@ def load_config(path=None):
 
 
 _THINK_PATTERNS = [
-    re.compile(r"<think>.*?</think>", re.S),
-    re.compile(r"<\|channel\>thought.*?<channel\|>", re.S),   # Gemma 4 thought block
+    re.compile(r"<think>(.*?)</think>", re.S),
+    re.compile(r"<\|channel\>thought(.*?)<channel\|>", re.S),   # Gemma 4 thought block
 ]
 
 
@@ -52,7 +53,7 @@ def split_thinking(text):
     """Remove inline thinking blocks from an answer. Returns (answer, thinking)."""
     thinking = []
     for pat in _THINK_PATTERNS:
-        thinking += pat.findall(text)
+        thinking += [t.strip() for t in pat.findall(text)]
         text = pat.sub("", text)
     return text.strip(), "\n".join(thinking).strip()
 
@@ -105,6 +106,24 @@ class Model:
                     time.sleep(2 * attempt)
         raise RuntimeError(f"{self.name}: all {retries} attempts failed: {last_err}")
 
+
+    def server_info(self):
+        """What the server says about itself (llama-server /props): model file, context,
+        build. Saved with each run so later comparisons know exactly what ran."""
+        import urllib.request
+        base = str(self.client.base_url).rstrip("/")
+        base = base[:-3] if base.endswith("/v1") else base
+        try:
+            req = urllib.request.Request(base + "/props",
+                                         headers={"Authorization": f"Bearer {self.client.api_key}"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                p = json.loads(r.read().decode())
+            gen = p.get("default_generation_settings") or {}
+            return {"model_path": p.get("model_path"), "build_info": p.get("build_info"),
+                    "n_ctx": gen.get("n_ctx"), "total_slots": p.get("total_slots"),
+                    "modalities": p.get("modalities")}
+        except Exception as e:                       # older server, other backend, ...
+            return {"error": str(e)[:200]}
 
     def chat_tools(self, messages, tools, max_tokens=16384, retries=3):
         """One turn of a tool-using conversation.

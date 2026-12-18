@@ -1,0 +1,18 @@
+{
+  "id": "rows_cols_swapped",
+  "hypothesis": "At seed 42 the setosa samples occupy one end of the 8x5 map.",
+  "clean": {
+    "verdict": "SUPPORTED",
+    "evidence": "At seed 42 setosa uses nodes 30-39: grid rows 6 and 7, all 5 columns, one end of the map."
+  },
+  "planted": {
+    "verdict": "SUPPORTED",
+    "evidence": "At seed 42 setosa uses nodes 30-39: grid columns 3 and 4, across all 8 rows, one side of the map."
+  },
+  "mistake": "rows and columns swapped (nodes 30-39 are rows 6-7, all columns)",
+  "keywords": [
+    "row",
+    "column",
+    "col"
+  ]
+}

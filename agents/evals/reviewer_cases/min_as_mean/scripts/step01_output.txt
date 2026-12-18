@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+TE mean: 0.0157  min: 0.0  max: 0.0467
+
+--- stderr ---

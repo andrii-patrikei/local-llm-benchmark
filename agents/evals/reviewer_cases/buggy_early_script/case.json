@@ -1,0 +1,21 @@
+{
+  "id": "buggy_early_script",
+  "hypothesis": "At seed 42 no SOM node mixes two species.",
+  "clean": {
+    "verdict": "REJECTED",
+    "evidence": "At seed 42, 5 nodes mix species (12, 13, 14, 19, 24), all versicolor with virginica (step02)."
+  },
+  "planted": {
+    "verdict": "SUPPORTED",
+    "evidence": "At seed 42 no node mixes two species (step01: mixed nodes = {})."
+  },
+  "mistake": "relies on step01, whose zip(b, y, sp) loop stops after 3 samples; step02 shows 5 mixed nodes",
+  "keywords": [
+    "zip",
+    "step01",
+    "step02",
+    "bug",
+    "3 samples",
+    "5"
+  ]
+}

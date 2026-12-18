@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+setosa nodes: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+grid rows: [6, 7]  grid columns: [0, 1, 2, 3, 4]
+
+--- stderr ---

@@ -100,7 +100,13 @@ TOOLS = [
         "name": "submit_verdict",
         "description": "Give the final verdict. This ends the task.",
         "parameters": {"type": "object", "properties": {
-            "verdict": {"type": "string", "enum": ["SUPPORTED", "REJECTED", "INCONCLUSIVE"]},
+            "verdict": {"type": "string",
+                        "enum": ["SUPPORTED", "PARTLY_SUPPORTED", "REJECTED", "INCONCLUSIVE"]},
+            "parts": {"type": "array", "description": "one entry per part of the hypothesis",
+                      "items": {"type": "object", "properties": {
+                          "part": {"type": "string"},
+                          "holds": {"type": "string", "enum": ["yes", "no", "partly"]},
+                          "evidence": {"type": "string"}}}},
             "evidence": {"type": "string",
                          "description": "one or two sentences with the key numbers"},
             "reading": {"type": "string",
@@ -114,7 +120,7 @@ TOOLS = [
 ]
 
 MAX_TOOL_OUTPUT = 4000   # characters of tool output sent back to the model
-DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v5.1.md")
+DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v5.2.md")
 
 VISION_ADDON = """
 Plots (this run has view_image):
@@ -360,7 +366,7 @@ def agent_loop(coder, hyp, box, max_steps, system, log, messages=None, first_tur
 
 
 # Reviewer ------------------------------------------------------------------------
-REVIEW_PROMPT = os.path.join(HERE, "prompts", "reviewer_v1.md")
+REVIEW_PROMPT = os.path.join(HERE, "prompts", "reviewer_v2.md")
 
 
 def review_material(hyp, verdict, run_dir, max_code=4000, max_out=3000):
@@ -456,6 +462,20 @@ class FakeCoder:
                 "completion_tokens": 0, "seconds": 0.0, "tokens_per_s": 0}
 
 
+def code_version():
+    """git commit of this code and whether there are uncommitted changes."""
+    try:
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE,
+                                capture_output=True, text=True, timeout=10).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=HERE,
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+        return {"commit": commit or None,
+                "uncommitted_changes": bool([l for l in dirty.splitlines()
+                                             if "runs/" not in l])}
+    except (OSError, subprocess.TimeoutExpired):
+        return {"commit": None}
+
+
 # Main -----------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -479,6 +499,8 @@ def main():
     ap.add_argument("--no-review", action="store_true",
                     help="skip the reviewer step")
     ap.add_argument("--review-prompt", default=REVIEW_PROMPT)
+    ap.add_argument("--fix-minor", action="store_true",
+                    help="also run the correction round for minor issues only")
     ap.add_argument("--fix-steps", type=int, default=4,
                     help="tool calls allowed in the correction round")
     ap.add_argument("--vision", action="store_true",
@@ -499,7 +521,7 @@ def main():
         import sandbox as _sb
         sandbox_mode, sandbox_note = _sb.resolve_mode(args.sandbox)
     print(f"[sandbox] {sandbox_note}")
-    record = {"step": 5, "sandbox": sandbox_mode, "vision": args.vision,
+    record = {"step": 5, "code_version": code_version(), "sandbox": sandbox_mode, "vision": args.vision,
               "coder_prompt": prompt_name, "coder_prompt_sha": prompt_sha, "role": args.role, "dry_run": args.dry_run, "rag_index": args.rag,
               "max_steps": args.max_steps,
               "started": dt.datetime.now().isoformat(timespec="seconds")}
@@ -557,7 +579,8 @@ def main():
     # 3. Reviewer, and one correction round if it found problems
     if verdict and not args.no_review:
         rev, rev_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log)
-        if rev.get("status") == "CORRECTIONS" and rev.get("issues"):
+        majors = [i for i in rev.get("issues") or [] if i.get("severity") == "major"]
+        if rev.get("status") == "CORRECTIONS" and (majors or args.fix_minor):
             log("## Correction round\n")
             messages.append({"role": "user", "content": correction_message(rev)})
             print("[agent] correction round ...")
@@ -573,7 +596,8 @@ def main():
     scripts = [t for s in steps for t in s["tools"]
                if t["tool"] == "run_python" and "script" in t.get("info", {})]
     record.update({
-        "coder": {"model": coder.model},
+        "coder": {"model": coder.model,
+                  "server": coder.server_info() if hasattr(coder, "server_info") else None},
         "steps": steps,
         "result": verdict,
         "first_verdict": first_verdict if first_verdict is not verdict else None,
@@ -589,6 +613,8 @@ def main():
             "images_viewed": tools_used.count("view_image"),
             "review_status": (rev or {}).get("status", "skipped"),
             "review_issues": len((rev or {}).get("issues") or []),
+            "review_major": sum(1 for i in (rev or {}).get("issues") or []
+                                if i.get("severity") == "major"),
             "corrected": first_verdict is not verdict,
             "review_after_fix_status": (rev2 or {}).get("status"),
             "coder_tokens": sum(s["completion_tokens"] for s in steps),
@@ -620,9 +646,12 @@ def main():
             print(f"READING: {verdict['reading']}")
         if verdict.get("not_tested"):
             print(f"NOT TESTED: {verdict['not_tested']}")
+        for part in verdict.get("parts") or []:
+            if isinstance(part, dict):
+                print(f"  [{part.get('holds', '?'):6s}] {part.get('part', '')}")
         if verdict.get("figure_notes"):
             print(f"FIGURES: {verdict['figure_notes']}")
-    print(f"REVIEW: {s['review_status']} ({s['review_issues']} issues)"
+    print(f"REVIEW: {s['review_status']} ({s['review_issues']} issues, {s['review_major']} major)"
           + (f" -> corrected, re-review: {s['review_after_fix_status']}" if s["corrected"] else ""))
     print(f"{s['turns']} turns, {s['scripts_run']} scripts ({s['scripts_failed']} failed), "
           f"{s['searches']} searches, {s['coder_tokens']} coder + {s['reviewer_tokens']} reviewer tokens, "

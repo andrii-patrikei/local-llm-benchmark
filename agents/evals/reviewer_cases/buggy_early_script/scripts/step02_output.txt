@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+mixed nodes: {24: {'versicolor': 5, 'virginica': 1}, 19: {'versicolor': 3, 'virginica': 1}, 12: {'versicolor': 1, 'virginica': 3}, 14: {'versicolor': 1, 'virginica': 3}, 13: {'versicolor': 1, 'virginica': 3}}
+number of mixed nodes: 5
+
+--- stderr ---

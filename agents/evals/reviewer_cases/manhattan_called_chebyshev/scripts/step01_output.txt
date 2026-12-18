@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+seed 0: min distance setosa-only -> other-only = 1
+seed 1: min distance setosa-only -> other-only = 1
+seed 2: min distance setosa-only -> other-only = 1
+seed 3: min distance setosa-only -> other-only = 1
+seed 4: min distance setosa-only -> other-only = 2
+
+--- stderr ---

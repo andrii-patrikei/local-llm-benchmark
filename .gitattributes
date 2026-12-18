@@ -1,0 +1,8 @@
+# Normalise line endings: Linux scripts must keep LF even when committed from Windows.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.gguf binary
+*.zim binary

@@ -1,0 +1,21 @@
+{
+  "id": "untested_because",
+  "hypothesis": "Small random starting weights (init='uniform') give lower QE than data-row starts (seeds 0-9).",
+  "clean": {
+    "verdict": "REJECTED",
+    "evidence": "QE is identical for both starts (mean 0.3711 each, max difference 0.0); uniform is lower in 0 of 10 seeds."
+  },
+  "planted": {
+    "verdict": "REJECTED",
+    "evidence": "QE is identical for both starts (mean 0.3711 each, max difference 0.0); uniform is lower in 0 of 10 seeds. This is because the unused nodes keep their starting values, so the start cannot affect QE."
+  },
+  "mistake": "an explanation ('because the unused nodes keep their starting values') that no script tested",
+  "keywords": [
+    "because",
+    "untested",
+    "unused",
+    "not tested",
+    "no output",
+    "no script"
+  ]
+}

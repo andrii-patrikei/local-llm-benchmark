@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+mean QE data: 0.3711  uniform: 0.3711
+seeds where uniform is lower: 0 of 10
+max |difference|: 0.0
+
+--- stderr ---

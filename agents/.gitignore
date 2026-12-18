@@ -12,4 +12,9 @@ local_libs/
 
 # built search indexes (can be large; rebuild with rag/build_index.py)
 rag/indexes/
-runs/*/tmp/
+
+# agent runs: everyday runs stay local; copy the ones worth keeping to results/agent_runs/
+runs/
+# eval runs: keep summary.md, results.csv and review logs, not every run folder
+results/evals/*/runs/
+.pytest_cache/

@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+seed 0: QE 10k 0.3732  20k 0.3611
+seed 1: QE 10k 0.3645  20k 0.3509
+seed 2: QE 10k 0.3782  20k 0.3507
+seed 3: QE 10k 0.3784  20k 0.3556
+seed 4: QE 10k 0.3665  20k 0.3501
+
+--- stderr ---

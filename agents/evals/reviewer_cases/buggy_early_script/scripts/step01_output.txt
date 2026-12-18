@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+mixed nodes: {}
+
+--- stderr ---

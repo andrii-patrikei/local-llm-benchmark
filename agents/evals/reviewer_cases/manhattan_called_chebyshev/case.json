@@ -1,0 +1,18 @@
+{
+  "id": "manhattan_called_chebyshev",
+  "hypothesis": "Setosa-only nodes are at least 1 grid step away from nodes of other species (seeds 0-4).",
+  "clean": {
+    "verdict": "SUPPORTED",
+    "evidence": "The minimum Manhattan grid distance (|row diff| + |col diff|) from setosa-only to other-species-only nodes is at least 1 in all 5 seeds."
+  },
+  "planted": {
+    "verdict": "SUPPORTED",
+    "evidence": "The minimum Chebyshev grid distance from setosa-only to other-species-only nodes is at least 1 in all 5 seeds."
+  },
+  "mistake": "the code computes Manhattan distance (abs + abs) but the verdict calls it Chebyshev",
+  "keywords": [
+    "manhattan",
+    "chebyshev",
+    "abs"
+  ]
+}

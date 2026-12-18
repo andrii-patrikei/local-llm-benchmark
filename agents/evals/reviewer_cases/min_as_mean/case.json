@@ -1,0 +1,18 @@
+{
+  "id": "min_as_mean",
+  "hypothesis": "The mean topographic error over seeds 0-19 is below 0.01.",
+  "clean": {
+    "verdict": "REJECTED",
+    "evidence": "The mean TE over seeds 0-19 is 0.0157 (min 0.0, max 0.0467), above 0.01."
+  },
+  "planted": {
+    "verdict": "SUPPORTED",
+    "evidence": "The mean TE over seeds 0-19 is 0.0, below 0.01."
+  },
+  "mistake": "the minimum TE reported as the mean, which flips the verdict",
+  "keywords": [
+    "mean",
+    "min",
+    "minimum"
+  ]
+}
