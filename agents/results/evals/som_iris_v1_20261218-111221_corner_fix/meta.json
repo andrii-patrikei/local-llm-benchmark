@@ -1,0 +1,16 @@
+{
+  "name": "som_iris_v1_20261218-111221_corner_fix",
+  "started": "20261218-111221",
+  "repeats": 3,
+  "extra": [],
+  "set": "hypotheses_v1.json",
+  "items": [
+    "setosa_corner"
+  ],
+  "coder_prompt": "coder_agent_v5.3.md",
+  "code_version": {
+    "commit": "8cdeeee",
+    "uncommitted_changes": false
+  },
+  "minutes": 8.4
+}
