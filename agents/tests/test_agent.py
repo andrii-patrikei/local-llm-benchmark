@@ -7,7 +7,8 @@ import sys
 
 import llm
 from conftest import AGENTS, tool_call
-from step5_agent import Toolbox, agent_loop, correction_message, review_material
+from step5_agent import (Toolbox, agent_loop, consistency_issues, correction_message,
+                         review_material)
 
 HYP = {"hypothesis": "test hypothesis", "prediction": ""}
 
@@ -62,7 +63,7 @@ def test_full_run_ok(fake_server, config_file, tmp_path):
     assert rec["summary"]["scripts_run"] == 1 and rec["summary"]["scripts_failed"] == 0
     assert "0.3706" in open(os.path.join(run_dir, "scripts", "step01_output.txt")).read()
     assert rec["coder"]["server"]["model_path"] == "/models/fake.gguf"
-    assert "code_version" in rec and rec["coder_prompt"] == "coder_agent_v5.2.md"
+    assert "code_version" in rec and rec["coder_prompt"] == "coder_agent_v5.3.md"
     assert os.path.exists(os.path.join(run_dir, "transcript.md"))
 
 
@@ -137,3 +138,48 @@ def test_review_material_has_scripts_outputs_and_verdict(run_dir):
 def test_correction_message_lists_issues():
     msg = correction_message(MAJOR)
     assert "13 is the total" in msg and "submit_verdict" in msg
+
+
+def test_code_check_rules():
+    part = lambda h: {"part": "p", "holds": h}
+    assert consistency_issues({"verdict": "SUPPORTED", "parts": [part("yes"), part("partly")]})
+    assert consistency_issues({"verdict": "SUPPORTED", "parts": [part("no")]})
+    assert not consistency_issues({"verdict": "SUPPORTED", "parts": [part("yes"), part("yes")]})
+    assert consistency_issues({"verdict": "REJECTED", "parts": [part("yes")]})
+    assert not consistency_issues({"verdict": "REJECTED", "parts": [part("yes"), part("no")]})
+    assert consistency_issues({"verdict": "PARTLY_SUPPORTED", "parts": [part("yes")]})
+    assert consistency_issues({"verdict": "PARTLY_SUPPORTED", "parts": [part("no"), part("no")]})
+    assert not consistency_issues({"verdict": "PARTLY_SUPPORTED", "parts": [part("yes"), part("no")]})
+    assert not consistency_issues({"verdict": "INCONCLUSIVE"})          # no parts: nothing to check
+    assert consistency_issues({"verdict": "SUPPORTED", "parts": [part("partly")]})[0]["severity"] == "major"
+
+
+def test_parts_mismatch_forces_a_correction_even_if_reviewer_says_minor(fake_server, config_file, tmp_path):
+    """The setosa_corner miss: SUPPORTED with a part marked 'partly', reviewer called it minor."""
+    parts_bad = [{"part": "connected", "holds": "yes"}, {"part": "separate", "holds": "partly"},
+                 {"part": "corner", "holds": "no"}]
+    steps = [BASELINE,
+             ("submit_verdict", {"verdict": "SUPPORTED", "evidence": "e", "parts": parts_bad}),
+             ("submit_verdict", {"verdict": "PARTLY_SUPPORTED", "evidence": "e", "parts": parts_bad})]
+    with fake_server(scripted(steps, [MINOR, OK])) as srv:
+        config_file(srv.url)
+        rec, out, run_dir = run_agent(tmp_path)
+        last = [r for r in srv.requests if "tools" in r][-1]["messages"]
+    assert "[code check]" in out
+    assert rec["first_verdict"]["verdict"] == "SUPPORTED"
+    assert rec["result"]["verdict"] == "PARTLY_SUPPORTED"
+    assert rec["summary"]["corrected"] and rec["summary"]["review_after_fix_status"] == "OK"
+    assert any("SUPPORTED means every part holds" in str(m.get("content")) for m in last)
+    assert "Code check" in open(os.path.join(run_dir, "transcript.md")).read()
+
+
+def test_code_check_runs_even_without_reviewer(fake_server, config_file, tmp_path):
+    steps = [("submit_verdict", {"verdict": "REJECTED", "evidence": "e",
+                                 "parts": [{"part": "a", "holds": "yes"}]}),
+             ("submit_verdict", {"verdict": "SUPPORTED", "evidence": "e",
+                                 "parts": [{"part": "a", "holds": "yes"}]})]
+    with fake_server(scripted(steps, [OK])) as srv:
+        config_file(srv.url)
+        rec, out, _ = run_agent(tmp_path, ["--no-review"])
+        assert not [r for r in srv.requests if "tools" not in r]       # no reviewer call
+    assert rec["result"]["verdict"] == "SUPPORTED" and rec["summary"]["corrected"]

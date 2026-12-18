@@ -120,7 +120,7 @@ TOOLS = [
 ]
 
 MAX_TOOL_OUTPUT = 4000   # characters of tool output sent back to the model
-DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v5.2.md")
+DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v5.3.md")
 
 VISION_ADDON = """
 Plots (this run has view_image):
@@ -365,8 +365,52 @@ def agent_loop(coder, hyp, box, max_steps, system, log, messages=None, first_tur
     return verdict, steps, messages
 
 
+# Code check ----------------------------------------------------------------------
+def consistency_issues(verdict):
+    """Rules that code can check with certainty: the verdict must agree with the
+    agent's own parts list. Returns major issues in the reviewer's format."""
+    if not isinstance(verdict, dict):
+        return []
+    v = verdict.get("verdict")
+    parts = [p for p in verdict.get("parts") or [] if isinstance(p, dict)]
+    holds = [str(p.get("holds", "")).lower() for p in parts]
+    if not holds:
+        return []
+    not_yes = [p.get("part", "?") for p, h in zip(parts, holds) if h != "yes"]
+    problem = None
+    if v == "SUPPORTED" and not_yes:
+        problem = (f"verdict SUPPORTED, but your own parts list says these parts do not fully "
+                   f"hold: {not_yes}. SUPPORTED means every part holds.")
+    elif v == "REJECTED" and all(h == "yes" for h in holds):
+        problem = "verdict REJECTED, but your own parts list says every part holds."
+    elif v == "PARTLY_SUPPORTED" and all(h == "yes" for h in holds):
+        problem = "verdict PARTLY_SUPPORTED, but your own parts list says every part holds."
+    elif v == "PARTLY_SUPPORTED" and all(h == "no" for h in holds):
+        problem = "verdict PARTLY_SUPPORTED, but your own parts list says no part holds."
+    if not problem:
+        return []
+    return [{"claim": f"verdict {v}", "problem": problem,
+             "evidence": "parts: " + json.dumps(parts, ensure_ascii=False)[:400],
+             "severity": "major", "source": "code check"}]
+
+
+def add_code_check(rev, verdict, log):
+    """Merge the code check into a review (or make a review from it)."""
+    auto = consistency_issues(verdict)
+    if not auto:
+        return rev
+    for i in auto:
+        print(f"[code check] major: {i['problem'][:160]}")
+        log(f"**Code check:** [major] {i['problem']}\n")
+    rev = dict(rev or {"issues": []})
+    rev["issues"] = list(rev.get("issues") or []) + auto
+    rev["status"] = "CORRECTIONS"
+    rev["verdict_ok"] = False
+    return rev
+
+
 # Reviewer ------------------------------------------------------------------------
-REVIEW_PROMPT = os.path.join(HERE, "prompts", "reviewer_v2.md")
+REVIEW_PROMPT = os.path.join(HERE, "prompts", "reviewer_v3.md")
 
 
 def review_material(hyp, verdict, run_dir, max_code=4000, max_out=3000):
@@ -467,11 +511,9 @@ def code_version():
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE,
                                 capture_output=True, text=True, timeout=10).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=HERE,
-                               capture_output=True, text=True, timeout=10).stdout.strip()
-        return {"commit": commit or None,
-                "uncommitted_changes": bool([l for l in dirty.splitlines()
-                                             if "runs/" not in l])}
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", "."],
+                               cwd=HERE, capture_output=True, text=True, timeout=10).stdout.strip()
+        return {"commit": commit or None, "uncommitted_changes": bool(dirty)}
     except (OSError, subprocess.TimeoutExpired):
         return {"commit": None}
 
@@ -577,8 +619,11 @@ def main():
     first_verdict, rev, rev_cost, rev2, rev2_cost = verdict, None, None, None, None
 
     # 3. Reviewer, and one correction round if it found problems
-    if verdict and not args.no_review:
-        rev, rev_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log)
+    if verdict:
+        if not args.no_review:
+            rev, rev_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log)
+        rev = add_code_check(rev, verdict, log)
+    if verdict and rev:
         majors = [i for i in rev.get("issues") or [] if i.get("severity") == "major"]
         if rev.get("status") == "CORRECTIONS" and (majors or args.fix_minor):
             log("## Correction round\n")
@@ -589,7 +634,9 @@ def main():
             steps += steps2
             if v2:
                 verdict = v2
-                rev2, rev2_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log)
+                if not args.no_review:
+                    rev2, rev2_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log)
+                rev2 = add_code_check(rev2, verdict, log)
 
     # 3. Save
     tools_used = [t["tool"] for s in steps for t in s["tools"]]

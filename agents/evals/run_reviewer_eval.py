@@ -47,7 +47,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cases", default=os.path.join(HERE, "reviewer_cases"))
-    ap.add_argument("--review-prompt", default=os.path.join(AGENTS, "prompts", "reviewer_v2.md"))
+    ap.add_argument("--review-prompt", default=os.path.join(AGENTS, "prompts", "reviewer_v3.md"))
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--only", default="")
     ap.add_argument("--tag", default="")

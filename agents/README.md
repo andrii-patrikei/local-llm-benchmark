@@ -189,6 +189,17 @@ matches the numbers, what is wrong with the figure), fix and re-view it if neede
 report what it saw in `figure_notes`. Legends go outside, empty and mixed cells must be
 visible.
 
+### Code check: verdict vs parts
+
+Some mistakes code can catch with certainty, so code does it, not a model: if the
+verdict contradicts the agent's own parts list (SUPPORTED with a part marked "partly" or
+"no", REJECTED with every part "yes", ...), that is a major issue and triggers the
+correction round, even if the reviewer called it minor or `--no-review` is set. Found in
+the first eval: on `setosa_corner` Qwen answered SUPPORTED while marking one part
+"partly", and the reviewer flagged it only as minor. Prompts `coder_agent_v5.3.md` and
+`reviewer_v3.md` also ask for words in their normal, strong meaning ("a corner region"
+is not "touches a corner").
+
 ### Measuring the pipeline (evals) and tests
 
 | What | Command | Measures |
