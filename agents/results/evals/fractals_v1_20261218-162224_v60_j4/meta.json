@@ -1,0 +1,30 @@
+{
+  "name": "fractals_v1_20261218-162224_v60_j4",
+  "started": "20261218-162224",
+  "repeats": 1,
+  "extra": [],
+  "task": "fractals",
+  "set": "fractals_v1.json",
+  "items": [
+    "minus1_inside",
+    "cusp_026",
+    "minus2_boundary",
+    "neck_above_300",
+    "area_drops_with_iter",
+    "area_within_1pct",
+    "symmetry_exact",
+    "float32_deep_zoom",
+    "float32_shallow_95",
+    "period3_orbit",
+    "julia0_disk",
+    "deep_zoom_needs_iter",
+    "untestable_gpu"
+  ],
+  "jobs": 4,
+  "coder_prompt": "coder_agent_v6.0.md",
+  "code_version": {
+    "commit": "3b95279",
+    "uncommitted_changes": false
+  },
+  "minutes": 10.6
+}

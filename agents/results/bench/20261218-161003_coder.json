@@ -1,0 +1,80 @@
+{
+  "url": "http://100.64.227.107:8081/v1",
+  "role": "coder",
+  "max_tokens": 400,
+  "cpu_load": 0,
+  "results": [
+    {
+      "parallel": 1,
+      "context": 2000,
+      "ok": 1,
+      "failed": 0,
+      "wall_s": 4.0,
+      "total_gen_tps": 100.7,
+      "per_chat_gen_tps": 167.5,
+      "prompt_tps": 1304.6,
+      "prompt_tokens": 2059,
+      "errors": []
+    },
+    {
+      "parallel": 2,
+      "context": 2000,
+      "ok": 2,
+      "failed": 0,
+      "wall_s": 6.1,
+      "total_gen_tps": 131.3,
+      "per_chat_gen_tps": 105.2,
+      "prompt_tps": 923.2,
+      "prompt_tokens": 2062,
+      "errors": []
+    },
+    {
+      "parallel": 4,
+      "context": 2000,
+      "ok": 4,
+      "failed": 0,
+      "wall_s": 10.5,
+      "total_gen_tps": 152.7,
+      "per_chat_gen_tps": 69.9,
+      "prompt_tps": 455.6,
+      "prompt_tokens": 2060,
+      "errors": []
+    },
+    {
+      "parallel": 1,
+      "context": 30000,
+      "ok": 1,
+      "failed": 0,
+      "wall_s": 14.0,
+      "total_gen_tps": 28.5,
+      "per_chat_gen_tps": 162.5,
+      "prompt_tps": 2622.7,
+      "prompt_tokens": 30082,
+      "errors": []
+    },
+    {
+      "parallel": 2,
+      "context": 30000,
+      "ok": 2,
+      "failed": 0,
+      "wall_s": 28.1,
+      "total_gen_tps": 28.4,
+      "per_chat_gen_tps": 62.5,
+      "prompt_tps": 1699.5,
+      "prompt_tokens": 30080,
+      "errors": []
+    },
+    {
+      "parallel": 4,
+      "context": 30000,
+      "ok": 4,
+      "failed": 0,
+      "wall_s": 57.0,
+      "total_gen_tps": 28.1,
+      "per_chat_gen_tps": 27.3,
+      "prompt_tps": 1179.4,
+      "prompt_tokens": 30081,
+      "errors": []
+    }
+  ]
+}
