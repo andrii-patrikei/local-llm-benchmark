@@ -38,8 +38,8 @@ import subprocess
 import sys
 import time
 
-from step2_one_hypothesis import (SOM_CONTEXT, SOM_LAB_API, RAG_HEADER,
-                                  propose_hypothesis, slugify)
+from step2_one_hypothesis import RAG_HEADER, propose_hypothesis, slugify
+from tasks import list_tasks, load_task
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -70,9 +70,9 @@ Rules:
 TOOLS = [
     {"type": "function", "function": {
         "name": "run_python",
-        "description": "Run a Python script in the working folder (som_lab.py and iris.csv "
-                       "are there). Returns exit code, stdout and stderr (long output is cut "
-                       "in the middle).",
+        "description": "Run a Python script in the working folder (the task's lab module "
+                       "and data files are there). Returns exit code, stdout and stderr "
+                       "(long output is cut in the middle).",
         "parameters": {"type": "object", "properties": {
             "code": {"type": "string", "description": "the complete Python script"},
             "purpose": {"type": "string", "description": "one line: what this run checks"}},
@@ -85,7 +85,7 @@ TOOLS = [
             "query": {"type": "string"}}, "required": ["query"]}}},
     {"type": "function", "function": {
         "name": "read_file",
-        "description": "Read a text file in the working folder, e.g. som_lab.py or "
+        "description": "Read a text file in the working folder, e.g. the lab module or "
                        "scripts/step01.py. Long files are cut.",
         "parameters": {"type": "object", "properties": {
             "name": {"type": "string"}}, "required": ["name"]}}},
@@ -120,23 +120,23 @@ TOOLS = [
 ]
 
 MAX_TOOL_OUTPUT = 4000   # characters of tool output sent back to the model
-DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v5.3.md")
+DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v6.0.md")
 
 VISION_ADDON = """
 Plots (this run has view_image):
 - Make a plot when it helps decide or explain the result. Use matplotlib (no screen:
   it saves files only). Save PNGs in plots/, at most about 600 px wide
   (e.g. figsize=(6, 4), dpi=100).
-- If llm_tools is installed: grid_imshow(ax, values, origin="lower") for SOM grids,
-  jitter_in_cells(cells, rng) for samples that share a grid cell, and
+- If llm_tools is installed: grid_imshow(ax, values, origin="lower") for grids and
+  images, jitter_in_cells(cells, rng) for points that share a grid cell, and
   check_figure(fig) right before every savefig; fix every problem it lists.
 - Every colour must be explained by a legend or colour bar, including empty and
   mixed cells. Put legends outside the data area: fig.legend(loc="outside lower
   center") with constrained_layout=True. Use the same axis numbering in every panel.
 - Never let one value hide another: show mixed cells as mixed (their own colour,
   or plot the samples with jitter_in_cells), and empty cells as empty.
-- Write down the array layout: node k is at grid row k // cols, column k % cols;
-  with origin="lower" row 0 is at the bottom. Say which way up your text grids are.
+- Write down the array layout you plot (which index is the row, and with
+  origin="lower" row 0 is at the bottom). Say which way up your text grids are.
 - After EVERY view_image, describe the image in 2 to 3 lines in your reply: what it
   shows, whether it matches your printed numbers, and any problem (missing or
   unclear legend, hidden values, wrong orientation, unreadable labels). If there is
@@ -146,7 +146,7 @@ Plots (this run has view_image):
 """
 
 
-def load_system_prompt(path, timeout, max_steps):
+def load_system_prompt(path, timeout, max_steps, task=None):
     """System prompt from a file ({timeout} and {max_steps} are filled in), or the
     short built-in one if path is "builtin". Returns (text, name, sha256 prefix)."""
     import hashlib
@@ -156,6 +156,8 @@ def load_system_prompt(path, timeout, max_steps):
         with open(path, encoding="utf-8") as f:
             text, name = f.read(), os.path.basename(path)
     text = text.replace("{timeout}", str(timeout)).replace("{max_steps}", str(max_steps))
+    if task is not None and "task notes" in text.lower() and task.coder_notes.strip():
+        text += f"\nTask notes ({task.title}):\n{task.coder_notes.strip()}\n"
     return text, name, hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
@@ -275,11 +277,17 @@ class Toolbox:
 
 
 # The loop -----------------------------------------------------------------------
-def agent_loop(coder, hyp, box, max_steps, system, log, messages=None, first_turn=1):
+def task_intro(task):
+    return f"{task.api}\n{task.context}"
+
+
+def agent_loop(coder, hyp, box, max_steps, system, log, messages=None, first_turn=1,
+               intro=None):
     """Let the coder work until it submits a verdict or runs out of steps.
     With messages given, it continues that conversation (used for the correction round)."""
     if messages is None:
-        task = (f"{SOM_LAB_API}\n{SOM_CONTEXT}\nHypothesis to test:\n"
+        intro = intro if intro is not None else task_intro(load_task("som_iris"))
+        task = (f"{intro}\nHypothesis to test:\n"
                 f"{json.dumps(hyp, indent=2, ensure_ascii=False)}")
         messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
         log(f"## Task\n\n**Hypothesis:** {hyp.get('hypothesis')}\n\n"
@@ -432,11 +440,13 @@ def review_material(hyp, verdict, run_dir, max_code=4000, max_out=3000):
     return "\n".join(parts)
 
 
-def review(coder, hyp, verdict, run_dir, prompt_path, log):
+def review(coder, hyp, verdict, run_dir, prompt_path, log, notes=""):
     """One reviewer call (same Qwen server, different instructions, no tools)."""
     from step2_one_hypothesis import extract_json
     with open(prompt_path, encoding="utf-8") as f:
         system = f.read()
+    if notes.strip():
+        system += "\nTask-specific checks:\n" + notes.strip() + "\n"
     material = review_material(hyp, verdict, run_dir)
     print("[reviewer] checking the verdict ...", end=" ", flush=True)
     r = coder.chat(system, material, max_tokens=16384)
@@ -522,6 +532,8 @@ def code_version():
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--task", default="som_iris",
+                    help=f"which problem: {', '.join(list_tasks())}")
     ap.add_argument("--role", default="curious data scientist")
     ap.add_argument("--hypothesis", default=None,
                     help="test this hypothesis directly (skips the researcher)")
@@ -549,10 +561,15 @@ def main():
                     help="let the coder make plots and look at them (Qwen needs --mmproj)")
     args = ap.parse_args()
 
+    if args.dry_run:
+        args.task = "som_iris"                 # the scripted fake coder is written for it
+    task = load_task(args.task)
     system, prompt_name, prompt_sha = load_system_prompt(args.coder_prompt, args.timeout,
-                                                         args.max_steps)
+                                                         args.max_steps, task)
     if args.vision:
         system += VISION_ADDON
+        if task.vision_notes.strip():
+            system += f"Plot notes ({task.title}):\n{task.vision_notes.strip()}\n"
         prompt_name += "+vision"
     if args.dry_run:
         sandbox_mode, sandbox_note = "none", "dry run"
@@ -563,7 +580,7 @@ def main():
         import sandbox as _sb
         sandbox_mode, sandbox_note = _sb.resolve_mode(args.sandbox)
     print(f"[sandbox] {sandbox_note}")
-    record = {"step": 5, "code_version": code_version(), "sandbox": sandbox_mode, "vision": args.vision,
+    record = {"step": 5, "task": task.name, "code_version": code_version(), "sandbox": sandbox_mode, "vision": args.vision,
               "coder_prompt": prompt_name, "coder_prompt_sha": prompt_sha, "role": args.role, "dry_run": args.dry_run, "rag_index": args.rag,
               "max_steps": args.max_steps,
               "started": dt.datetime.now().isoformat(timespec="seconds")}
@@ -590,7 +607,7 @@ def main():
             record["researcher"] = {"model": "given on the command line"}
         else:
             hyp = propose_hypothesis(researcher, args.role, record, args.runs_dir,
-                                     rag=rag, rag_k=args.rag_k, fresh=args.fresh)
+                                     rag=rag, rag_k=args.rag_k, fresh=args.fresh, task=task)
     record["hypothesis"] = hyp
     if not hyp:
         print("No hypothesis, stopping.")
@@ -599,8 +616,9 @@ def main():
     run_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = os.path.join(args.runs_dir, f"{run_id}_agent_{slugify(hyp['hypothesis'])}")
     os.makedirs(run_dir, exist_ok=True)
-    shutil.copy(os.path.join(HERE, "som_lab.py"), run_dir)
-    shutil.copy(os.path.join(HERE, "data", "iris.csv"), run_dir)
+    for f in task.files:
+        shutil.copy(f, run_dir)
+    print(f"[task] {task.name}: {task.title}")
     print(f"[coder] prompt: {prompt_name} ({prompt_sha})")
     print(f"\nHYPOTHESIS: {hyp['hypothesis']}\nPREDICTION: {hyp.get('prediction', '')}\n")
 
@@ -615,13 +633,15 @@ def main():
     # 2. Agent loop
     box = Toolbox(run_dir, args.timeout, rag=rag, rag_k=args.rag_k,
                   sandbox_mode=sandbox_mode, max_gb=args.max_memory_gb, vision=args.vision)
-    verdict, steps, messages = agent_loop(coder, hyp, box, args.max_steps, system, log)
+    verdict, steps, messages = agent_loop(coder, hyp, box, args.max_steps, system, log,
+                                          intro=task_intro(task))
     first_verdict, rev, rev_cost, rev2, rev2_cost = verdict, None, None, None, None
 
     # 3. Reviewer, and one correction round if it found problems
     if verdict:
         if not args.no_review:
-            rev, rev_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log)
+            rev, rev_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log,
+                                      task.review_notes)
         rev = add_code_check(rev, verdict, log)
     if verdict and rev:
         majors = [i for i in rev.get("issues") or [] if i.get("severity") == "major"]
@@ -635,7 +655,8 @@ def main():
             if v2:
                 verdict = v2
                 if not args.no_review:
-                    rev2, rev2_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log)
+                    rev2, rev2_cost = review(coder, hyp, verdict, run_dir, args.review_prompt, log,
+                                            task.review_notes)
                 rev2 = add_code_check(rev2, verdict, log)
 
     # 3. Save

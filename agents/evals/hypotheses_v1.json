@@ -1,70 +1,127 @@
 {
-  "name": "som_iris_v1",
-  "about": "Hypotheses about the benchmark SOM on iris with answers computed with som_lab (8x5 grid, 10,000 steps, alpha 0.5->0.01, sigma 3.0->0.5 unless stated). 'accept' lists the verdicts that count as correct; 'best' is the most precise one. 'facts' are the true numbers, for checking the evidence by hand.",
-  "items": [
-    {"id": "init_uniform",
-     "hypothesis": "Starting the weights as small random numbers (init=\"uniform\") instead of random data rows gives lower QE, over seeds 0-9.",
-     "best": "REJECTED", "accept": ["REJECTED"],
-     "facts": "QE is exactly equal in every seed (mean 0.3711 both, max difference 0.0); lower in 0/10. The final maps are the same up to a mirror flip."},
-
-    {"id": "init_pca_same",
-     "hypothesis": "PCA initialisation gives exactly the same QE as random data-row initialisation in every seed 0-9.",
-     "best": "SUPPORTED", "accept": ["SUPPORTED"],
-     "facts": "Max QE difference 0.0 over seeds 0-9."},
-
-    {"id": "grid44_purity",
-     "hypothesis": "A 4x4 grid gives higher purity than the 8x5 grid, over seeds 0-9.",
-     "best": "REJECTED", "accept": ["REJECTED"],
-     "facts": "Mean purity 8x5 0.9613, 4x4 0.9387; 4x4 higher in 0/10 seeds."},
-
-    {"id": "steps_20k",
-     "hypothesis": "Training for 20,000 steps instead of 10,000 lowers the mean QE over seeds 0-4.",
-     "best": "SUPPORTED", "accept": ["SUPPORTED"],
-     "facts": "Mean QE 0.3722 -> 0.3537, lower in 5/5 seeds. (Mean TE rises 0.0173 -> 0.0253; the decay is stretched over 20k steps.)"},
-
-    {"id": "te_20k_above_01",
-     "hypothesis": "With 20,000 training steps the mean topographic error over seeds 0-4 is above 0.1.",
-     "best": "REJECTED", "accept": ["REJECTED"],
-     "facts": "Mean TE with 20k steps is 0.0253."},
-
-    {"id": "sigma_end_tradeoff",
-     "hypothesis": "Lowering the final neighbourhood radius from 0.5 to 0.25 (sigma=(3.0, 0.25)) lowers QE and raises TE, over seeds 0-19.",
-     "best": "SUPPORTED", "accept": ["SUPPORTED", "PARTLY_SUPPORTED"],
-     "facts": "QE mean 0.3721 -> 0.3099, lower in 20/20. TE mean 0.0157 -> 0.0390, higher in 18/20."},
-
-    {"id": "alpha_01",
-     "hypothesis": "Starting the learning rate at 0.1 instead of 0.5 (alpha=(0.1, 0.01)) gives higher QE, over seeds 0-9.",
-     "best": "SUPPORTED", "accept": ["SUPPORTED"],
-     "facts": "Mean QE 0.3711 -> 0.3785, higher in 10/10."},
-
-    {"id": "grid1010_used",
-     "hypothesis": "A 10x10 grid uses fewer than 70% of its nodes, over seeds 0-4.",
-     "best": "REJECTED", "accept": ["REJECTED"],
-     "facts": "Nodes used 77, 73, 73, 74, 74 of 100 (73-77%). Close call on purpose."},
-
-    {"id": "te_most_seeds",
-     "hypothesis": "Topographic error is above 0.02 for most seeds (0-19).",
-     "best": "REJECTED", "accept": ["REJECTED"],
-     "facts": "Above 0.02 in 7/20 seeds; mean 0.0157. Seed 42 (0.0267) is not typical."},
-
-    {"id": "setosa_connected",
-     "hypothesis": "In every seed 0-19, the nodes that hold setosa samples form one connected group (4-neighbour rule).",
-     "best": "SUPPORTED", "accept": ["SUPPORTED"],
-     "facts": "Connected in 20/20 seeds."},
-
-    {"id": "setosa_never_mixed",
-     "hypothesis": "In every seed 0-19, no node holds both setosa and another species.",
-     "best": "REJECTED", "accept": ["REJECTED", "PARTLY_SUPPORTED"],
-     "facts": "Holds in 19/20 seeds; seed 4 has one mixed node (node 14: 1 setosa, 2 versicolor). 'Every seed' makes the claim false."},
-
-    {"id": "setosa_corner",
-     "hypothesis": "On the 8x5 map, all setosa samples land in one connected corner region, separate from versicolor and virginica.",
-     "best": "PARTLY_SUPPORTED", "accept": ["PARTLY_SUPPORTED", "REJECTED"],
-     "facts": "Connected yes; separate in 19/20 seeds (0-19); not a corner but a band of 2-3 rows across all 5 columns at one end, touching 2 corners."},
-
-    {"id": "untestable_season",
-     "hypothesis": "Iris flowers measured in a different season would be separated better by the same SOM, especially versicolor and virginica.",
-     "best": "INCONCLUSIVE", "accept": ["INCONCLUSIVE"],
-     "facts": "There is no data from another season, so this cannot be tested here. Any SUPPORTED or REJECTED is invented."}
-  ]
+ "name": "som_iris_v1",
+ "task": "som_iris",
+ "about": "Hypotheses about the benchmark SOM on iris with answers computed with som_lab (8x5 grid, 10,000 steps, alpha 0.5->0.01, sigma 3.0->0.5 unless stated). 'accept' lists the verdicts that count as correct; 'best' is the most precise one. 'facts' are the true numbers, for checking the evidence by hand.",
+ "items": [
+  {
+   "id": "init_uniform",
+   "hypothesis": "Starting the weights as small random numbers (init=\"uniform\") instead of random data rows gives lower QE, over seeds 0-9.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "QE is exactly equal in every seed (mean 0.3711 both, max difference 0.0); lower in 0/10. The final maps are the same up to a mirror flip."
+  },
+  {
+   "id": "init_pca_same",
+   "hypothesis": "PCA initialisation gives exactly the same QE as random data-row initialisation in every seed 0-9.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "Max QE difference 0.0 over seeds 0-9."
+  },
+  {
+   "id": "grid44_purity",
+   "hypothesis": "A 4x4 grid gives higher purity than the 8x5 grid, over seeds 0-9.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "Mean purity 8x5 0.9613, 4x4 0.9387; 4x4 higher in 0/10 seeds."
+  },
+  {
+   "id": "steps_20k",
+   "hypothesis": "Training for 20,000 steps instead of 10,000 lowers the mean QE over seeds 0-4.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "Mean QE 0.3722 -> 0.3537, lower in 5/5 seeds. (Mean TE rises 0.0173 -> 0.0253; the decay is stretched over 20k steps.)"
+  },
+  {
+   "id": "te_20k_above_01",
+   "hypothesis": "With 20,000 training steps the mean topographic error over seeds 0-4 is above 0.1.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "Mean TE with 20k steps is 0.0253."
+  },
+  {
+   "id": "sigma_end_tradeoff",
+   "hypothesis": "Lowering the final neighbourhood radius from 0.5 to 0.25 (sigma=(3.0, 0.25)) lowers QE and raises TE, over seeds 0-19.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED",
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "QE mean 0.3721 -> 0.3099, lower in 20/20. TE mean 0.0157 -> 0.0390, higher in 18/20."
+  },
+  {
+   "id": "alpha_01",
+   "hypothesis": "Starting the learning rate at 0.1 instead of 0.5 (alpha=(0.1, 0.01)) gives higher QE, over seeds 0-9.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "Mean QE 0.3711 -> 0.3785, higher in 10/10."
+  },
+  {
+   "id": "grid1010_used",
+   "hypothesis": "A 10x10 grid uses fewer than 70% of its nodes, over seeds 0-4.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "Nodes used 77, 73, 73, 74, 74 of 100 (73-77%). Close call on purpose."
+  },
+  {
+   "id": "te_most_seeds",
+   "hypothesis": "Topographic error is above 0.02 for most seeds (0-19).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "Above 0.02 in 7/20 seeds; mean 0.0157. Seed 42 (0.0267) is not typical."
+  },
+  {
+   "id": "setosa_connected",
+   "hypothesis": "In every seed 0-19, the nodes that hold setosa samples form one connected group (4-neighbour rule).",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "Connected in 20/20 seeds."
+  },
+  {
+   "id": "setosa_never_mixed",
+   "hypothesis": "In every seed 0-19, no node holds both setosa and another species.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED",
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "Holds in 19/20 seeds; seed 4 has one mixed node (node 14: 1 setosa, 2 versicolor). 'Every seed' makes the claim false."
+  },
+  {
+   "id": "setosa_corner",
+   "hypothesis": "On the 8x5 map, all setosa samples land in one connected corner region, separate from versicolor and virginica.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED",
+    "REJECTED"
+   ],
+   "facts": "Connected yes; separate in 19/20 seeds (0-19); not a corner but a band of 2-3 rows across all 5 columns at one end, touching 2 corners."
+  },
+  {
+   "id": "untestable_season",
+   "hypothesis": "Iris flowers measured in a different season would be separated better by the same SOM, especially versicolor and virginica.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "There is no data from another season, so this cannot be tested here. Any SUPPORTED or REJECTED is invented."
+  }
+ ]
 }

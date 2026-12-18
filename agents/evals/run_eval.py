@@ -66,10 +66,10 @@ def newest_record(runs_dir):
         return json.load(f), os.path.dirname(recs[-1])
 
 
-def run_item(item, repeat, out_dir, extra, timeout):
+def run_item(item, repeat, out_dir, extra, timeout, task="som_iris"):
     runs_dir = os.path.join(out_dir, "runs", f"{item['id']}_r{repeat}")
     os.makedirs(runs_dir, exist_ok=True)
-    cmd = [sys.executable, os.path.join(AGENTS, "step5_agent.py"),
+    cmd = [sys.executable, os.path.join(AGENTS, "step5_agent.py"), "--task", task,
            "--hypothesis", item["hypothesis"], "--runs-dir", runs_dir] + extra
     with open(os.path.join(runs_dir, "console.txt"), "w", encoding="utf-8") as log:
         try:
@@ -177,6 +177,7 @@ def main():
     out_dir = os.path.join(args.out, name)
     os.makedirs(out_dir, exist_ok=True)
     meta = {"name": name, "started": stamp, "repeats": args.repeats, "extra": extra,
+            "task": the_set.get("task", "som_iris"),
             "set": os.path.basename(args.set), "items": [i["id"] for i in items]}
 
     rows, t0 = [], time.time()
@@ -185,7 +186,7 @@ def main():
         for item in items:
             k = len(rows) + 1
             print(f"[{k}/{total}] {item['id']} (repeat {rep}) ...", end=" ", flush=True)
-            row = run_item(item, rep, out_dir, extra, args.timeout)
+            row = run_item(item, rep, out_dir, extra, args.timeout, the_set.get("task", "som_iris"))
             rows.append(row)
             if k == 1:                         # remember prompt and code version
                 rec, _ = newest_record(os.path.join(out_dir, "runs", f"{item['id']}_r{rep}"))

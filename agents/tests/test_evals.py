@@ -14,13 +14,16 @@ import run_reviewer_eval   # noqa: E402
 VERDICTS = {"SUPPORTED", "PARTLY_SUPPORTED", "REJECTED", "INCONCLUSIVE"}
 
 
-def test_hypothesis_set_is_well_formed():
-    s = json.load(open(os.path.join(AGENTS, "evals", "hypotheses_v1.json")))
-    ids = [i["id"] for i in s["items"]]
-    assert len(ids) == len(set(ids)) >= 10
-    for i in s["items"]:
-        assert i["best"] in i["accept"] and set(i["accept"]) <= VERDICTS
-        assert i["hypothesis"] and i["facts"]
+def test_hypothesis_sets_are_well_formed():
+    sets = ["hypotheses_v1.json", "fractals_v1.json"]
+    for name in sets:
+        s = json.load(open(os.path.join(AGENTS, "evals", name)))
+        assert s["task"] in ("som_iris", "fractals")
+        ids = [i["id"] for i in s["items"]]
+        assert len(ids) == len(set(ids)) >= 10, name
+        for i in s["items"]:
+            assert i["best"] in i["accept"] and set(i["accept"]) <= VERDICTS
+            assert i["hypothesis"] and i["facts"]
 
 
 def test_eval_scoring():

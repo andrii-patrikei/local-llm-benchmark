@@ -44,7 +44,9 @@ LLMs/
 └── local-llm-benchmark/   this repo
     └── agents/
         ├── config.*.example.json   templates; config.json is per machine, not in git
-        ├── llm.py, som_lab.py, check_servers.py, step2_one_hypothesis.py
+        ├── llm.py, som_lab.py, fractal_lab.py, sandbox.py, step2_one_hypothesis.py, step5_agent.py
+        ├── tasks/         one folder per problem (som_iris, fractals)
+        ├── evals/         test sets with known answers + runners
         ├── requirements.txt
         ├── data/          small datasets (iris.csv)
         ├── rag/           meaning-based search over the ZIMs
@@ -188,6 +190,33 @@ With `--vision`, Qwen must describe every image it views (what it shows, whether
 matches the numbers, what is wrong with the figure), fix and re-view it if needed, and
 report what it saw in `figure_notes`. Legends go outside, empty and mixed cells must be
 visible.
+
+### Tasks: more than one problem
+
+The pipeline is not tied to the SOM. Each problem is a folder in `tasks/`:
+
+| File | What |
+|---|---|
+| `task.json` | name, files copied into each run folder, the lab module, its eval set, library search angles |
+| `context.md` | what every agent knows (rules, baseline facts) |
+| `api.md` | the lab module's functions, as the coder sees them |
+| `coder_notes.md` | rules for this problem (baseline check, timings, pitfalls), added to the generic coder prompt `coder_agent_v6.0.md` |
+| `vision_notes.md`, `review_notes.md` | optional plot rules and extra reviewer checks |
+
+| Task | Lab | Eval set |
+|---|---|---|
+| `som_iris` | `som_lab.py` (the benchmark SOM) | `evals/hypotheses_v1.json`, 13 items |
+| `fractals` | `fractal_lab.py` (Mandelbrot and Julia escape counts, float32/float64/decimal) | `evals/fractals_v1.json`, 13 items |
+
+```bash
+python step5_agent.py --task fractals --hypothesis "c = 0.26 stays bounded for 1,000 iterations"
+python evals/run_eval.py --set evals/fractals_v1.json
+```
+
+The fractal set has traps a careless agent falls into: the image is not *exactly*
+symmetric (2 of 160,801 pixels differ because `numpy.linspace` is not mirror-exact), float32
+already changes 12% of pixels at a width of 0.01, and c = -2 never escapes (|z| stays at
+exactly 2 and the rule is > 2). `tests/test_tasks.py` recomputes the whole answer key.
 
 ### Code check: verdict vs parts
 

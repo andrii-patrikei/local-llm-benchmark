@@ -29,56 +29,18 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # What every agent knows about the experiment ---------------------------------
-SOM_CONTEXT = """\
-Experiment: a Self-Organizing Map (SOM) trained on the iris data set
-(150 samples, 3 species: setosa, versicolor, virginica; 4 features z-scored).
+from tasks import load_task as _load_task
 
-Baseline setup (from a verified benchmark run):
-- 8 x 5 grid (40 nodes), weights start as random data rows (init="data")
-- 10,000 steps, one random sample per step, Gaussian neighbourhood
-- alpha decays exponentially 0.5 -> 0.01, sigma decays exponentially 3.0 -> 0.5
-- seed 42
-
-Baseline results (seed 42):
-- quantisation error (QE, mean distance sample -> best node): 0.3706
-- topographic error (TE, 1st and 2nd best node not neighbours): 0.0267
-- nodes used: 35 of 40
-- purity (share of samples matching their node's majority species): 0.9667
-
-One training run takes about 0.3 seconds, so experiments with many seeds,
-step counts, grid sizes or decay settings are cheap.
-"""
-
-SOM_LAB_API = """\
-Module som_lab (already in the working folder, import it; do not rewrite it):
-
-  load_iris() -> (X, Xz, y)          X raw (150x4), Xz z-scored, y species strings
-  train_som(Xz, rows=8, cols=5, steps=10000, alpha=(0.5, 0.01),
-            sigma=(3.0, 0.5), seed=42, record_every=0,
-            init="data", init_scale=0.05) -> (W, info)
-      W: (rows*cols, 4) weights; node k is at grid row k // cols, col k % cols
-      init: starting weights. "data" = random data rows (the baseline),
-            "uniform" = U(-init_scale, init_scale), "normal" = N(0, init_scale),
-            "pca" = flat sheet on the first two principal components,
-            or a NumPy array of shape (rows*cols, 4).
-      The sample order depends only on seed, the same for every init.
-      alpha and sigma are (start, end) of exponential decays.
-      info["W0"]: starting weights, info["sample_idx"], info["bmus"]
-      info["qe_trace"]: list of (step, QE) if record_every > 0
-  schedule(t, steps, alpha, sigma) -> (a, s)   learning rate and radius at step t
-  initial_weights(Xz, rows, cols, init, seed, init_scale=0.05) -> W0
-  evaluate(Xz, W, y, rows, cols) -> dict(qe, te, nodes_used, nodes_total, purity)
-  distances(Xz, W) -> (150, n_nodes) squared distances
-  quantisation_error(d2), topographic_error(d2, cols), purity(d2, y)
-  node_species(Xz, W, y) -> BMU node index for each sample
-"""
+_SOM = _load_task("som_iris")
+SOM_CONTEXT = _SOM.context        # kept under the old names for step 2 and older code
+SOM_LAB_API = _SOM.api
 
 RESEARCHER_SYSTEM = """\
 You are a {role} on a small research team. You propose hypotheses; a separate
 programmer will write code to test them, so you do not write code.
 
 Propose exactly ONE hypothesis that:
-- is about this SOM experiment and is surprising or useful if true,
+- is about this experiment and is surprising or useful if true,
 - makes a concrete, measurable prediction (name the metric and a number or a
   direction, and how many seeds or settings to compare),
 - can be tested in under 60 seconds of computation.
@@ -145,16 +107,7 @@ meaning-based search. They may be partly irrelevant. If one helps, say which [n]
 
 # Each run searches the library from a different angle, so the researcher does
 # not always read the same 4 posts. The angle is logged in record.json.
-RESEARCH_ANGLES = [
-    "self-organizing map size: how many nodes for a small dataset",
-    "learning rate and neighbourhood radius decay schedule in SOM training",
-    "initialization of self-organizing map weights: random vs PCA",
-    "topographic error and topology preservation in Kohonen maps",
-    "feature scaling and standardization before clustering",
-    "cluster purity and separating overlapping classes like versicolor and virginica",
-    "stability of clustering results across random seeds",
-    "quantization error versus number of prototypes",
-]
+RESEARCH_ANGLES = _SOM.research_angles   # per task: tasks/<name>/task.json
 
 
 def retrieve(rag, query, k):
@@ -255,9 +208,10 @@ def run_script(run_dir, code, timeout):
 
 
 def propose_hypothesis(researcher, role, record, runs_dir, rag=None, rag_k=4,
-                       fresh=False):
+                       fresh=False, task=None):
     """Ask the researcher for ONE hypothesis. Logs into record; returns dict or None."""
-    user_msg = SOM_CONTEXT
+    task = task or _SOM
+    user_msg = task.context
     if not fresh:
         seen = tested_so_far(runs_dir)
         record["shown_earlier_hypotheses"] = len(seen)
@@ -267,7 +221,7 @@ def propose_hypothesis(researcher, role, record, runs_dir, rag=None, rag_k=4,
             print(f"[memory] researcher sees {len(seen)} earlier hypotheses")
     if rag:
         import random
-        angle = random.choice(RESEARCH_ANGLES)
+        angle = random.choice(task.research_angles or RESEARCH_ANGLES)
         record["rag_angle"] = angle
         print(f"[rag] search angle: {angle}")
         block, record["rag_researcher"] = retrieve(rag, angle, rag_k)

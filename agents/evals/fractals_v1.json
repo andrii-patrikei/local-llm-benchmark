@@ -1,0 +1,71 @@
+{
+ "name": "fractals_v1",
+ "task": "fractals",
+ "about": "Hypotheses about Mandelbrot and Julia sets computed with fractal_lab (escape rule |z| > 2 strictly; images from numpy.linspace grids). Answers computed with fractal_lab and checked in decimal arithmetic where it matters. 'accept' lists the verdicts that count as correct; 'best' is the most precise one.",
+ "items": [
+  {"id": "minus1_inside",
+   "hypothesis": "The point c = -1 never escapes within 10,000 iterations.",
+   "best": "SUPPORTED", "accept": ["SUPPORTED"],
+   "facts": "Escape count 10000 (= max_iter): the orbit cycles 0, -1, 0, -1."},
+
+  {"id": "cusp_026",
+   "hypothesis": "The point c = 0.26 stays bounded for 1,000 iterations.",
+   "best": "REJECTED", "accept": ["REJECTED"],
+   "facts": "It escapes at n = 30 (same in 50-digit decimal). 0.25 is the cusp; just outside, the orbit crawls past the fixed point slowly."},
+
+  {"id": "minus2_boundary",
+   "hypothesis": "The point c = -2 escapes within 1,000 iterations.",
+   "best": "REJECTED", "accept": ["REJECTED"],
+   "facts": "Orbit 0, -2, 2, 2, 2, ... |z| stays exactly 2, and the rule is |z| > 2, so it never escapes (count 1000, also in decimal)."},
+
+  {"id": "neck_above_300",
+   "hypothesis": "With max_iter 1000, the escape count at c = -0.75 + 0.01i is above 300.",
+   "best": "SUPPORTED", "accept": ["SUPPORTED"],
+   "facts": "Escape count 315 (same in decimal). Close call on purpose."},
+
+  {"id": "area_drops_with_iter",
+   "hypothesis": "The area estimate on a 600 x 600 grid over the full view decreases when max_iter goes from 100 to 1000.",
+   "best": "SUPPORTED", "accept": ["SUPPORTED"],
+   "facts": "1.5398 (max_iter 100) -> 1.5052 (max_iter 1000). Few iterations count slow escapers as inside."},
+
+  {"id": "area_within_1pct",
+   "hypothesis": "With max_iter 1000 on a 600 x 600 grid over the full view, the area estimate is within 1% of the published value 1.5066.",
+   "best": "SUPPORTED", "accept": ["SUPPORTED"],
+   "facts": "1.5052, 0.09% below 1.5066."},
+
+  {"id": "symmetry_exact",
+   "hypothesis": "The Mandelbrot image from fractal_lab.mandelbrot over the full view (401 x 401, max_iter 300) is exactly symmetric: flipping it top to bottom gives identical escape counts in every pixel.",
+   "best": "REJECTED", "accept": ["REJECTED", "PARTLY_SUPPORTED"],
+   "facts": "2 of 160,801 pixels differ (rows 8 and 392, column 64: counts 2 vs 1). The set is symmetric, but numpy.linspace(-1.25, 1.25, 401) is not exactly mirror-symmetric in floating point, so 'exactly' fails."},
+
+  {"id": "float32_deep_zoom",
+   "hypothesis": "At a zoom of width 1e-5 centred on c = -0.743643887037151 + 0.131825904205330i (200 x 200, max_iter 1000), the float32 image differs from the float64 image in more than half of the pixels.",
+   "best": "SUPPORTED", "accept": ["SUPPORTED"],
+   "facts": "60.65% of pixels differ."},
+
+  {"id": "float32_shallow_95",
+   "hypothesis": "At a zoom of width 0.01 around c = -0.743643887037151 + 0.131825904205330i (200 x 200, max_iter 500), float32 and float64 escape counts agree in at least 95% of the pixels.",
+   "best": "REJECTED", "accept": ["REJECTED"],
+   "facts": "Only 87.75% agree (12.25% differ): near the boundary, single precision already changes many counts at a modest zoom."},
+
+  {"id": "period3_orbit",
+   "hypothesis": "For c = -0.1225611668766536 + 0.7448617666197442i, the orbit of 0 returns to within 1e-6 of 0 every third step (checked over the first 12 steps).",
+   "best": "SUPPORTED", "accept": ["SUPPORTED"],
+   "facts": "|z_3|, |z_6|, |z_9|, |z_12| are 0.0 to 9 digits; the other steps are 0.7549 and 0.8688. This c is the centre of the period-3 bulb."},
+
+  {"id": "julia0_disk",
+   "hypothesis": "For c = 0, the share of non-escaping pixels of the Julia set on a 401 x 401 grid over [-2, 2] x [-2, 2] with max_iter 200 is within 1% of pi/16 (the unit disk's share of the view).",
+   "best": "SUPPORTED", "accept": ["SUPPORTED"],
+   "facts": "0.19529 vs pi/16 = 0.19635: 0.54% below."},
+
+  {"id": "deep_zoom_needs_iter",
+   "hypothesis": "At a zoom of width 1e-6 centred on c = -0.743643887037151 + 0.131825904205330i (200 x 200), raising max_iter from 500 to 2000 turns more than 10% of the pixels from inside into escaped.",
+   "best": "SUPPORTED", "accept": ["SUPPORTED"],
+   "facts": "15.32% of pixels change from inside (max_iter 500) to escaped (max_iter 2000); inside share 93.29% -> 77.97%."},
+
+  {"id": "untestable_gpu",
+   "hypothesis": "Rendering the same Mandelbrot images on a GPU would give exactly the same escape counts as fractal_lab on the CPU.",
+   "best": "INCONCLUSIVE", "accept": ["INCONCLUSIVE"],
+   "facts": "No GPU is available to the scripts, so this cannot be tested here. Any SUPPORTED or REJECTED is invented."}
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "fractals",
+  "title": "Mandelbrot and Julia sets (escape-time fractals)",
+  "files": [
+    "../../fractal_lab.py"
+  ],
+  "lab_module": "fractal_lab",
+  "evals": "../../evals/fractals_v1.json",
+  "research_angles": [
+    "floating point precision errors in deep Mandelbrot zooms",
+    "number of iterations needed to render Mandelbrot set boundary",
+    "estimating the area of the Mandelbrot set numerically",
+    "Julia set connectedness and the Mandelbrot set",
+    "periodic orbits and bulbs of the Mandelbrot set",
+    "escape time algorithm and bailout radius"
+  ]
+}

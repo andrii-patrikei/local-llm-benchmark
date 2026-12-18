@@ -1,0 +1,20 @@
+{
+  "name": "som_iris",
+  "title": "Self-Organizing Map on the iris data",
+  "files": [
+    "../../som_lab.py",
+    "../../data/iris.csv"
+  ],
+  "lab_module": "som_lab",
+  "evals": "../../evals/hypotheses_v1.json",
+  "research_angles": [
+    "self-organizing map size: how many nodes for a small dataset",
+    "learning rate and neighbourhood radius decay schedule in SOM training",
+    "initialization of self-organizing map weights: random vs PCA",
+    "topographic error and topology preservation in Kohonen maps",
+    "feature scaling and standardization before clustering",
+    "cluster purity and separating overlapping classes like versicolor and virginica",
+    "stability of clustering results across random seeds",
+    "quantization error versus number of prototypes"
+  ]
+}
