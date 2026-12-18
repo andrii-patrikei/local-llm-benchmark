@@ -51,3 +51,7 @@ def test_bwrap_blocks_what_it_should(tmp_path):
     rc, out, err = sandbox.run([sys.executable, "t.py", str(key)], str(d), "bwrap", timeout=60)
     assert "write in run folder: allowed" in out
     assert "(bad)" not in out, out
+    # The script may "write next to the run folder" inside its private view (a tmpfs that
+    # vanishes); what matters is that nothing appears on the real disk.
+    assert not (tmp_path / "outside.txt").exists(), "a write escaped the sandbox"
+    assert (d / "inside.txt").exists()                  # writes in the run folder do persist

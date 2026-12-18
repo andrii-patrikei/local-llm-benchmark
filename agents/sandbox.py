@@ -131,7 +131,8 @@ check("write in run folder", lambda: "allowed" if os.path.exists("inside.txt") e
 check("read the API key file", lambda: "READABLE (bad)" if open(sys.argv[1]).read() else "empty")
 check("list /home", lambda: os.listdir("/home") or "empty (hidden)")
 check("write to /etc", lambda: open("/etc/sandbox_test", "w") and "WRITABLE (bad)")
-check("write next to the run folder", lambda: open("../outside.txt", "w") and "WRITABLE (bad)")
+check("write next to the run folder", lambda: open("../outside.txt", "w") and
+      "written inside the sandbox view only; the real-disk check below decides")
 check("network", lambda: socket.create_connection(("1.1.1.1", 53), timeout=3) and "OPEN (bad)")
 check("numpy", lambda: __import__("numpy").__version__)
 check("matplotlib", lambda: __import__("matplotlib").__version__)
@@ -154,5 +155,6 @@ if __name__ == "__main__":
         print(out.strip())
         if err.strip():
             print("--- stderr ---\n" + err.strip()[-1500:])
-        print("outside.txt created next to the run folder:",
-              os.path.exists(os.path.join(base, "outside.txt")))
+        leaked = os.path.exists(os.path.join(base, "outside.txt"))
+        print("outside.txt on the REAL disk next to the run folder:",
+              "YES (bad)" if leaked else "no (blocked)")
