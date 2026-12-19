@@ -72,3 +72,41 @@ def test_step5_dry_run(tmp_path):
                         "--dry-run", "--runs-dir", str(tmp_path)],
                        cwd=AGENTS, capture_output=True, text=True, timeout=120)
     assert p.returncode == 0 and "VERDICT: SUPPORTED" in p.stdout and "REVIEW: OK" in p.stdout
+
+
+def test_parallel_eval_runs(fake_server, config_file, tmp_path):
+    """--jobs 3 runs items at the same time; rows still come out in item order."""
+    import csv
+    from conftest import tool_call
+
+    def reply(body, srv):
+        if "tools" not in body:
+            return {"role": "assistant", "content": '{"status": "OK", "issues": []}'}
+        n_tool = sum(1 for m in body["messages"] if m["role"] == "tool")
+        if n_tool == 0:
+            return tool_call("run_python", {"code": "import time; time.sleep(1); print(1)"})
+        return tool_call("submit_verdict", {"verdict": "REJECTED", "evidence": "e"}, 2)
+    with fake_server(reply) as srv:
+        config_file(srv.url)
+        out = tmp_path / "evals"
+        p = subprocess.run([sys.executable, os.path.join(AGENTS, "evals", "run_eval.py"),
+                            "--only", "init_uniform,grid44_purity,steps_20k", "--jobs", "3",
+                            "--out", str(out), "--", "--sandbox", "none"],
+                           cwd=AGENTS, capture_output=True, text=True, timeout=300)
+    assert p.returncode == 0, p.stdout + p.stderr
+    rows = list(csv.DictReader(open(glob.glob(str(out / "*" / "results.csv"))[0])))
+    assert [r["item"] for r in rows] == ["init_uniform", "grid44_purity", "steps_20k"]
+    assert [r["correct_final"] for r in rows] == ["1", "1", "0"]
+    assert "3 at a time" in p.stdout
+
+
+def test_bench_against_fake_server(fake_server):
+    sys.path.insert(0, os.path.join(AGENTS, "evals"))
+    import bench_server
+    with fake_server(lambda b, s: {"role": "assistant", "content": "x" * 10}) as srv:
+        r = bench_server.run_case(srv.url, "k", "qwen", 3, 500, 50)
+        assert len(srv.requests) == 3
+        assert all(q["ignore_eos"] and q["max_tokens"] == 50 for q in srv.requests)
+        firsts = {q["messages"][0]["content"].split("\n")[0] for q in srv.requests}
+    assert r["ok"] == 3 and r["failed"] == 0 and r["parallel"] == 3
+    assert len(firsts) == 3                            # every prompt unique: no shared cache

@@ -183,3 +183,17 @@ def test_code_check_runs_even_without_reviewer(fake_server, config_file, tmp_pat
         rec, out, _ = run_agent(tmp_path, ["--no-review"])
         assert not [r for r in srv.requests if "tools" not in r]       # no reviewer call
     assert rec["result"]["verdict"] == "SUPPORTED" and rec["summary"]["corrected"]
+
+
+def test_context_budget_forces_a_verdict(fake_server, run_dir):
+    """The fake server reports 11 + 7 = 18 tokens per turn; a budget of 10 is hit at once."""
+    def reply(body, srv):
+        if "Context budget reached" in str(body["messages"][-1].get("content")):
+            return tool_call("submit_verdict", {"verdict": "INCONCLUSIVE", "evidence": "budget"})
+        return tool_call("run_python", {"code": "print(1)"})
+    with fake_server(reply) as srv:
+        coder = llm.Model("coder", srv.url, "k", "qwen")
+        b = Toolbox(run_dir, timeout=30, sandbox_mode="none")
+        verdict, steps, _ = agent_loop(coder, HYP, b, 10, "system", lambda t: None, max_context=10)
+    assert verdict["verdict"] == "INCONCLUSIVE"
+    assert sum(1 for s in steps for t in s["tools"] if t["tool"] == "run_python") == 1

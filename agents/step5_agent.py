@@ -282,7 +282,7 @@ def task_intro(task):
 
 
 def agent_loop(coder, hyp, box, max_steps, system, log, messages=None, first_turn=1,
-               intro=None):
+               intro=None, max_context=0):
     """Let the coder work until it submits a verdict or runs out of steps.
     With messages given, it continues that conversation (used for the correction round)."""
     if messages is None:
@@ -296,20 +296,27 @@ def agent_loop(coder, hyp, box, max_steps, system, log, messages=None, first_tur
     steps, verdict, nudges = [], None, 0
     tool_calls_used = 0
 
+    context_used = 0                               # prompt + answer tokens of the last turn
     for turn in range(first_turn, first_turn + max_steps + 3):   # spare turns for nudges
-        last_chance = tool_calls_used >= max_steps
+        over_budget = bool(max_context) and context_used >= max_context
+        last_chance = tool_calls_used >= max_steps or over_budget
         if last_chance:
+            why = (f"Context budget reached ({context_used} of {max_context} tokens)"
+                   if over_budget else "Step limit reached")
             messages.append({"role": "user", "content":
-                             "Step limit reached. Call submit_verdict now with what you have "
+                             f"{why}. Call submit_verdict now with what you have "
                              "(INCONCLUSIVE if the numbers do not decide it)."})
+            if over_budget:
+                log(f"_Context budget reached: {context_used} tokens._\n")
         print(f"[agent] turn {turn} ...", end=" ", flush=True)
         r = coder.chat_tools(messages, tools)
         messages.append(r["message"])
+        context_used = r["prompt_tokens"] + r["completion_tokens"]
         step = {"turn": turn, "prompt_tokens": r["prompt_tokens"],
                 "completion_tokens": r["completion_tokens"], "seconds": r["seconds"],
                 "thinking_chars": len(r["thinking"]), "said": r["answer"][:2000],
                 "tools": []}
-        print(f"{r['completion_tokens']} tokens, {r['seconds']} s")
+        print(f"{r['completion_tokens']} tokens, {r['seconds']} s, context {context_used}")
         log(f"## Turn {turn}  ({r['completion_tokens']} tokens, {r['seconds']} s)\n")
         if r["answer"]:
             log(f"Qwen says: {r['answer'][:1500]}\n")
@@ -550,6 +557,9 @@ def main():
     ap.add_argument("--sandbox", choices=["auto", "bwrap", "none"], default="auto",
                     help="bwrap = bubblewrap sandbox (Linux); auto = bwrap if available")
     ap.add_argument("--max-memory-gb", type=float, default=3, help="memory cap per script")
+    ap.add_argument("--max-context", type=int, default=60000,
+                    help="token budget per run (prompt + answer); 0 = no limit. With 4 runs at "
+                         "once on a 262K pool, keep it at 60K or below")
     ap.add_argument("--no-review", action="store_true",
                     help="skip the reviewer step")
     ap.add_argument("--review-prompt", default=REVIEW_PROMPT)
@@ -634,7 +644,7 @@ def main():
     box = Toolbox(run_dir, args.timeout, rag=rag, rag_k=args.rag_k,
                   sandbox_mode=sandbox_mode, max_gb=args.max_memory_gb, vision=args.vision)
     verdict, steps, messages = agent_loop(coder, hyp, box, args.max_steps, system, log,
-                                          intro=task_intro(task))
+                                          intro=task_intro(task), max_context=args.max_context)
     first_verdict, rev, rev_cost, rev2, rev2_cost = verdict, None, None, None, None
 
     # 3. Reviewer, and one correction round if it found problems
@@ -650,7 +660,8 @@ def main():
             messages.append({"role": "user", "content": correction_message(rev)})
             print("[agent] correction round ...")
             v2, steps2, messages = agent_loop(coder, hyp, box, args.fix_steps, system, log,
-                                              messages=messages, first_turn=len(steps) + 1)
+                                              messages=messages, first_turn=len(steps) + 1,
+                                              max_context=args.max_context)
             steps += steps2
             if v2:
                 verdict = v2
@@ -676,6 +687,8 @@ def main():
             "tool_calls": len([t for t in tools_used if t != "submit_verdict"]),
             "scripts_run": len(scripts),
             "scripts_failed": sum(1 for t in scripts if t["info"].get("exit_code") != 0),
+            "scripts_timed_out": sum(1 for t in scripts if t["info"].get("exit_code") is None),
+            "script_seconds": round(sum(t["info"].get("seconds") or 0 for t in scripts), 1),
             "searches": tools_used.count("search_library"),
             "files_read": tools_used.count("read_file"),
             "images_viewed": tools_used.count("view_image"),
@@ -688,6 +701,10 @@ def main():
             "coder_tokens": sum(s["completion_tokens"] for s in steps),
             "reviewer_tokens": sum(c["completion_tokens"] for c in (rev_cost, rev2_cost) if c),
             "last_prompt_tokens": steps[-1]["prompt_tokens"] if steps else 0,
+            "max_context_used": max((s["prompt_tokens"] + s["completion_tokens"] for s in steps),
+                                    default=0),
+            "hit_context_budget": any("Context budget reached" in str(m.get("content"))
+                                      for m in messages if m.get("role") == "user"),
             "seconds_total": round(time.time() - t0, 1),
         },
         "finished": dt.datetime.now().isoformat(timespec="seconds"),

@@ -86,32 +86,42 @@ def wrap(argv, run_dir, mode, env=None):
             "--unshare-all", "--die-with-parent", "--new-session"]
     # environment: nothing secret, HOME inside the run folder, plots without a screen
     keep_vars = ("PATH", "LANG", "LC_ALL", "PYTHONIOENCODING", "PYTHONDONTWRITEBYTECODE",
-                 "PYTHONPATH", "VIRTUAL_ENV")
+                 "PYTHONPATH", "VIRTUAL_ENV", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+                 "MKL_NUM_THREADS")
     new_env = {k: env[k] for k in keep_vars if k in env}
     new_env.update(HOME=run_dir, MPLBACKEND="Agg", MPLCONFIGDIR=os.path.join(run_dir, "tmp", "mpl"),
-                   OMP_NUM_THREADS=env.get("OMP_NUM_THREADS", "4"))
+                   OMP_NUM_THREADS=env.get("OMP_NUM_THREADS", "2"),
+                   OPENBLAS_NUM_THREADS=env.get("OPENBLAS_NUM_THREADS", "2"),
+                   MKL_NUM_THREADS=env.get("MKL_NUM_THREADS", "2"))
     return cmd + ["--"] + argv, new_env
 
 
-def memory_limit(max_gb):
-    """preexec_fn for subprocess: cap the address space (Linux/macOS only)."""
-    if os.name != "posix" or not max_gb:
+def memory_limit(max_gb, niceness=10):
+    """preexec_fn for subprocess (Linux/macOS only): cap the address space and run at
+    lower CPU priority, so the model server (which also uses the CPU for MoE experts
+    kept in RAM) is not slowed down by the agents' scripts."""
+    if os.name != "posix" or (not max_gb and not niceness):
         return None
 
     def _limit():
         import resource
-        b = int(max_gb * 1024 ** 3)
-        resource.setrlimit(resource.RLIMIT_AS, (b, b))
+        if max_gb:
+            b = int(max_gb * 1024 ** 3)
+            resource.setrlimit(resource.RLIMIT_AS, (b, b))
+        if niceness:
+            os.nice(niceness)
     return _limit
 
 
-def run(argv, run_dir, mode, timeout, env=None, max_gb=3):
+def run(argv, run_dir, mode, timeout, env=None, max_gb=3, niceness=10):
     """Run argv in run_dir (sandboxed if mode == 'bwrap'). Returns (returncode, stdout, stderr)."""
     cmd, env = wrap(argv, run_dir, mode, env)
+    env.setdefault("OMP_NUM_THREADS", "2")        # also without the sandbox
+    env.setdefault("OPENBLAS_NUM_THREADS", "2")
     try:
         p = subprocess.run(cmd, cwd=run_dir, env=env, capture_output=True, text=True,
                            encoding="utf-8", errors="replace", timeout=timeout,
-                           preexec_fn=memory_limit(max_gb))
+                           preexec_fn=memory_limit(max_gb, niceness))
         return p.returncode, p.stdout, p.stderr
     except subprocess.TimeoutExpired as e:
         out = e.stdout.decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")

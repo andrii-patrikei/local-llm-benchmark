@@ -30,7 +30,8 @@ AGENTS = os.path.dirname(HERE)
 FIELDS = ["item", "repeat", "expected_best", "accept", "verdict_first", "verdict_final",
           "correct_first", "correct_final", "best_final", "review_status", "review_issues",
           "review_major", "corrected", "turns", "scripts_run", "scripts_failed",
-          "coder_tokens", "reviewer_tokens", "seconds", "error", "run_dir"]
+          "coder_tokens", "reviewer_tokens", "seconds", "script_seconds", "scripts_timed_out",
+          "max_context_used", "error", "run_dir"]
 
 
 def load_set(path):
@@ -54,6 +55,8 @@ def score(item, rec, repeat, run_dir, error=""):
         "turns": s.get("turns"), "scripts_run": s.get("scripts_run"),
         "scripts_failed": s.get("scripts_failed"), "coder_tokens": s.get("coder_tokens"),
         "reviewer_tokens": s.get("reviewer_tokens"), "seconds": s.get("seconds_total"),
+        "script_seconds": s.get("script_seconds"), "scripts_timed_out": s.get("scripts_timed_out"),
+        "max_context_used": s.get("max_context_used"),
         "error": error, "run_dir": os.path.relpath(run_dir, AGENTS) if run_dir else "",
     }
 
@@ -109,7 +112,10 @@ def summarize(rows, the_set, out_dir, meta):
              f"| Runs with a major review issue | {sum(1 for r in rows if (r['review_major'] or 0) > 0)} |",
              f"| Runs with errors | {sum(1 for r in rows if r['error'])} |",
              f"| Mean coder / reviewer tokens | {mean('coder_tokens')} / {mean('reviewer_tokens')} |",
-             f"| Mean seconds per run | {mean('seconds')} |", "",
+             f"| Mean seconds per run | {mean('seconds')} |",
+             f"| Wall-clock minutes (runs at once) | {meta.get('minutes', '?')} ({meta.get('jobs', 1)}) |",
+             f"| Script timeouts / mean largest context | "
+             f"{sum(r['scripts_timed_out'] or 0 for r in rows)} / {mean('max_context_used')} |", "",
              "| Item | Expected | Verdicts (first -> final) | Correct |", "|---|---|---|---|"]
     for item in the_set["items"]:
         rs = [r for r in rows if r["item"] == item["id"]]
@@ -145,6 +151,8 @@ def main():
     ap.add_argument("--only", default="", help="comma-separated item ids")
     ap.add_argument("--tag", default="", help="added to the output folder name")
     ap.add_argument("--timeout", type=int, default=1200, help="seconds per run")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="runs at the same time (the Qwen server has 4 slots)")
     ap.add_argument("--out", default=os.path.join(AGENTS, "results", "evals"))
     ap.add_argument("--score-only", default=None, help="re-score an existing eval folder")
     args = ap.parse_args(argv)
@@ -181,23 +189,39 @@ def main():
             "set": os.path.basename(args.set), "items": [i["id"] for i in items]}
 
     rows, t0 = [], time.time()
-    total = len(items) * args.repeats
-    for rep in range(1, args.repeats + 1):
-        for item in items:
-            k = len(rows) + 1
-            print(f"[{k}/{total}] {item['id']} (repeat {rep}) ...", end=" ", flush=True)
-            row = run_item(item, rep, out_dir, extra, args.timeout, the_set.get("task", "som_iris"))
-            rows.append(row)
-            if k == 1:                         # remember prompt and code version
-                rec, _ = newest_record(os.path.join(out_dir, "runs", f"{item['id']}_r{rep}"))
-                if rec:
-                    meta["coder_prompt"] = rec.get("coder_prompt")
-                    meta["code_version"] = rec.get("code_version")
-            mark = "ok" if row["correct_final"] else "WRONG"
-            print(f"{row['verdict_first']} -> {row['verdict_final']} "
-                  f"(expected {row['expected_best']}) {mark}, {row['seconds']} s"
-                  + (f"  [{row['error']}]" if row["error"] else ""))
-            write_csv(rows, out_dir)           # save as we go
+    work = [(rep, item) for rep in range(1, args.repeats + 1) for item in items]
+    total = len(work)
+    meta["jobs"] = args.jobs
+    order = {(w[0], w[1]["id"]): i for i, w in enumerate(work)}
+
+    def one(w):
+        rep, item = w
+        return run_item(item, rep, out_dir, extra, args.timeout, the_set.get("task", "som_iris"))
+
+    def report(row):
+        rows.append(row)
+        rows.sort(key=lambda r: order[(r["repeat"], r["item"])])
+        if "coder_prompt" not in meta:          # remember prompt and code version
+            rec, _ = newest_record(os.path.join(out_dir, "runs", f"{row['item']}_r{row['repeat']}"))
+            if rec:
+                meta["coder_prompt"] = rec.get("coder_prompt")
+                meta["code_version"] = rec.get("code_version")
+        mark = "ok" if row["correct_final"] else "WRONG"
+        print(f"[{len(rows)}/{total}] {row['item']} (repeat {row['repeat']}): "
+              f"{row['verdict_first']} -> {row['verdict_final']} "
+              f"(expected {row['expected_best']}) {mark}, {row['seconds']} s"
+              + (f"  [{row['error']}]" if row["error"] else ""), flush=True)
+        write_csv(rows, out_dir)               # save as we go
+
+    if args.jobs <= 1:
+        for w in work:
+            report(one(w))
+    else:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        print(f"Running {total} runs, {args.jobs} at a time ...")
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            for fut in as_completed([pool.submit(one, w) for w in work]):
+                report(fut.result())
     meta["minutes"] = round((time.time() - t0) / 60, 1)
     with open(os.path.join(out_dir, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)

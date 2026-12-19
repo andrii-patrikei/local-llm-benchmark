@@ -229,6 +229,21 @@ the first eval: on `setosa_corner` Qwen answered SUPPORTED while marking one par
 `reviewer_v3.md` also ask for words in their normal, strong meaning ("a corner region"
 is not "touches a corner").
 
+### Several agents at once
+
+One Qwen server, several chats: `--parallel 4` gives 4 slots that share the loaded model
+and one 262K-token context pool. Each chat is its own agent (own conversation, tools, run
+folder, sandbox). Settings that keep this safe:
+
+- `--max-context 60000` (default): token budget per run; when it is reached the agent must
+  submit its verdict. 4 runs x 60K fit in the 262K pool.
+- Scripts run at low CPU priority (`nice 10`) with 2 threads each, because the server
+  itself uses the CPU for the MoE experts kept in RAM.
+- `python evals/run_eval.py --jobs 4` runs eval items 4 at a time.
+- `python evals/bench_server.py [--cpu-load 4]` measures speed with 1, 2 and 4 chats, short
+  and long histories, with and without busy scripts. It also works for any other server
+  (`--role researcher`, or `--url`).
+
 ### Measuring the pipeline (evals) and tests
 
 | What | Command | Measures |
