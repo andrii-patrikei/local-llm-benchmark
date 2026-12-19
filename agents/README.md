@@ -244,6 +244,69 @@ folder, sandbox). Settings that keep this safe:
   and long histories, with and without busy scripts. It also works for any other server
   (`--role researcher`, or `--url`).
 
+### Performance: measured on the PC (Dec 18)
+
+Setup: Qwen4-35B-A3B IQ3_XXS (MoE, experts in system RAM, the rest on an RTX 4070 Ti SUPER
+16 GB), llama-server with MTP drafting, `--parallel 4`, 262K shared context pool, Ryzen 9
+9950X. Each request writes exactly 400 tokens (`bench_server.py`, `ignore_eos`); every
+prompt is new, so nothing comes from the cache (the worst case).
+
+**Several chats at once (262K pool)**
+
+| Chats | History | Writing, each chat | Writing, all chats | Wall time |
+|---|---|---|---|---|
+| 1 | 2K | 168 t/s | 168 t/s | 4.0 s |
+| 2 | 2K | 105 t/s | 210 t/s | 6.1 s |
+| 4 | 2K | 70 t/s | **280 t/s (1.7x)** | 10.5 s |
+| 1 | 30K | 163 t/s | 163 t/s | 14.0 s |
+| 2 | 30K | 63 t/s | | 28.1 s |
+| 4 | 30K | 27 t/s | | 57.0 s (no gain) |
+
+- Short histories: 4 chats give 1.7x the output of one. Not 4x, because each chat's next
+  word needs different MoE experts, which sit in slow system RAM, so little is shared; and
+  the single-chat speed already includes the MTP speed-up, which helps less on a busy GPU.
+- Long new histories: no gain at all. Reading the history (about 2,600 t/s for one chat)
+  already fills the GPU, so four chats just read one after another.
+- Real agent turns are closer to the short case: the server reuses each chat's cached
+  history and reads only the new part (the last script and its output).
+
+**Busy scripts on the CPU:** with 4 low-priority scripts running (`--cpu-load 4`), writing
+speed was unchanged (162 / 108 / 70 t/s for 1 / 2 / 4 chats). The GPU sets the pace; the
+16-core CPU stayed mostly idle in the system monitor.
+
+**Full evals, 4 agents at once (`--jobs 4`)**
+
+| Task | One at a time | 4 at a time | Speed-up | Verdicts |
+|---|---|---|---|---|
+| SOM (13 items) | ~13 min | 9.0 min | **1.5x** | identical, 13/13 |
+| Fractals (13 items) | ~12.6 min | 10.6 min | **1.2x** | identical, 13/13 |
+
+No script timeouts; the largest context per run averaged about 8,500 tokens (budget 60K).
+Fractal runs gain less: their scripts print more, so each turn adds more new text to read,
+and the reviewer reads more (about 5,500 tokens per run vs 3,800 for SOM). Part of the gap
+is also the last batch: 13 runs in groups of 4 leave one slow run alone at the end.
+
+**Experiment: doubling the context pool to 524K**
+
+| | 262K | 524K | Change |
+|---|---|---|---|
+| Writing, 1 chat | 168 t/s | 59 t/s | 2.8x slower |
+| Writing, 4 chats each | 70 t/s | 20 t/s | 3.5x slower |
+| Reading a 30K history | 2,623 t/s | 1,080 t/s | 2.4x slower |
+| 1 chat with 30K history | 14 s | 36.5 s | 2.6x longer |
+
+The GPU stays full either way (`--fit` leaves about 1 GB free), so the bigger context pool
+took the place of model parts: the server log reported that the dense layers no longer fit
+("not using a MoE cache") and moved a layer to the CPU, dropping the 4.5 GB expert cache.
+Every word then makes a detour through system RAM, short requests included. The agents never
+need it (peak about 25K tokens per run), so 262K is the right size for a 16 GB GPU: more
+context does not add capacity, it takes it away from the model.
+
+Memory note: with mmap, the expert weights show up as file cache (`free -h`: 9 GB used,
+20 GB cache, 19 GB "available"), not as used memory. Under memory pressure Linux can drop
+those pages and the server would re-read them from disk; `--load-mode none` (suggested in
+the server log) keeps them in normal memory. Not tested yet.
+
 ### Measuring the pipeline (evals) and tests
 
 | What | Command | Measures |
