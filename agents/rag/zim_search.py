@@ -26,6 +26,7 @@ Try it:
 import argparse
 import json
 import os
+import re
 import time
 import urllib.request
 
@@ -63,7 +64,8 @@ def _results(search, n):
 
 class ZimLibrary:
     def __init__(self, zims, per_source=6, chunks_per_article=2, reranker=None,
-                 max_article_words=6000, max_hits_per_source=2):
+                 max_article_words=6000, max_hits_per_source=2, min_score=0.05,
+                 min_candidates=8):
         from libzim.reader import Archive
         self.sources, self.skipped = [], []
         for p in zims:
@@ -81,12 +83,15 @@ class ZimLibrary:
         self.reranker = reranker
         self.max_article_words = max_article_words
         self.max_hits_per_source = max_hits_per_source   # mix docs, Q&A and Wikipedia
+        self.min_score = min_score          # reranker scores below this are off-topic
+        self.min_candidates = min_candidates  # fewer -> retry with a shorter query
         self.last = {}
 
-    def candidates(self, query):
+    def candidates(self, query, seen=None):
         """Keyword hits from every ZIM, cut into the best-matching passages."""
         from libzim.search import Query, Searcher
         out = []
+        seen = set() if seen is None else seen
         for name, a in self.sources:
             try:
                 s = Searcher(a).search(Query().set_query(query))
@@ -95,6 +100,9 @@ class ZimLibrary:
                 self.last.setdefault("errors", []).append(f"{name}: {str(e)[:120]}")
                 continue
             for path in paths:
+                if (name, path) in seen:
+                    continue
+                seen.add((name, path))
                 if is_junk({"path": path, "title": ""}):
                     continue                          # tag lists, "page=5" listings
                 try:
@@ -125,7 +133,13 @@ class ZimLibrary:
     def search(self, query, k=4):
         t0 = time.time()
         self.last = {"query": query}
-        cands = self.candidates(query)
+        seen = set()
+        cands = self.candidates(query, seen)
+        short = short_query(query)
+        if len(cands) < self.min_candidates and short and short != query:
+            # long questions match few pages in keyword search: retry with the key words
+            cands += self.candidates(short, seen)
+            self.last["short_query"] = short
         self.last["candidates"] = len(cands)
         self.last["keyword_seconds"] = round(time.time() - t0, 2)
         if not cands:
@@ -148,6 +162,8 @@ class ZimLibrary:
         for i in order:
             c = cands[i]
             key = (c["zim"], c["path"])
+            if how == "rerank" and self.min_score and scores[i] < self.min_score:
+                break                                     # the rest are off-topic too
             if per_page.get(key, 0) >= 1:                 # one passage per article
                 continue
             if self.max_hits_per_source and per_zim.get(c["zim"], 0) >= self.max_hits_per_source:
@@ -162,6 +178,18 @@ class ZimLibrary:
         return hits
 
 
+_STOP = set("""a an the of in on at to for from by with and or not is are be been was were
+what which how why when does do did can could should would will this that these those it its
+first second than then as into about between over under per vs versus""".split())
+
+
+def short_query(query, n=4):
+    """The first n content words of a long query, e.g. for keyword search."""
+    words = [w for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9_.+-]*", query)
+             if w.lower() not in _STOP]
+    return " ".join(words[:n])
+
+
 def library_from_config(cfg, use_reranker=True):
     lib = cfg.get("library")
     if not lib or not lib.get("zims"):
@@ -172,7 +200,8 @@ def library_from_config(cfg, use_reranker=True):
         rr = Reranker(r["url"], cfg["_key"], r.get("model", "rerank"))
     return ZimLibrary(lib["zims"], per_source=lib.get("per_source", 6),
                       chunks_per_article=lib.get("chunks_per_article", 2), reranker=rr,
-                      max_hits_per_source=lib.get("max_hits_per_source", 2))
+                      max_hits_per_source=lib.get("max_hits_per_source", 2),
+                      min_score=lib.get("min_score", 0.05))
 
 
 def main():

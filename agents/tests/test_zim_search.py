@@ -135,3 +135,23 @@ def test_at_most_two_hits_per_source(tmp_path):
     hits = ZimLibrary([a, b], per_source=6).search("argmin along axis", k=4)
     by = [h["zim"] for h in hits]
     assert by.count("docs.zim") == 2 and "qa.zim" in by
+
+
+def test_short_query_keeps_key_words():
+    from rag.zim_search import short_query
+    q = "topographic error self-organizing map definition first and second best matching units"
+    assert short_query(q) == "topographic error self-organizing map"
+
+
+def test_off_topic_hits_are_dropped(zim):
+    with FakeRerank() as fr:
+        lib = ZimLibrary([zim], per_source=5, chunks_per_article=1,
+                         reranker=Reranker(fr.url, "k"), min_score=0.5)
+        hits = lib.search("topographic error map", k=4)
+    assert hits and all(h["score"] >= 0.5 for h in hits)
+
+
+def test_long_query_retries_with_key_words(zim):
+    lib = ZimLibrary([zim], per_source=5, chunks_per_article=1, min_candidates=50)
+    lib.search("what is the neighbourhood function in a self-organizing map exactly", k=2)
+    assert lib.last.get("short_query") == "neighbourhood function self-organizing map"
