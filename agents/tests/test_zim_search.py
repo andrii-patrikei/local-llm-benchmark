@@ -126,3 +126,12 @@ def test_agent_tool_uses_the_library(zim, tmp_path):
     assert "Self-organizing map" in text and info["sources"] == ["wiki.zim"] * len(info["titles"])
     text, info = box.search_library("zzzz qqqq")
     assert text.startswith("No passages found")
+
+
+def test_at_most_two_hits_per_source(tmp_path):
+    pages = {f"p{i}": (f"argmin variant {i}", "argmin along an axis returns indices") for i in range(5)}
+    a = make_zim(tmp_path / "docs.zim", pages)
+    b = make_zim(tmp_path / "qa.zim", {"q": ("How to use argmin", "argmin along axis, answer")})
+    hits = ZimLibrary([a, b], per_source=6).search("argmin along axis", k=4)
+    by = [h["zim"] for h in hits]
+    assert by.count("docs.zim") == 2 and "qa.zim" in by

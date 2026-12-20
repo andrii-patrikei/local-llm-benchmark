@@ -63,7 +63,7 @@ def _results(search, n):
 
 class ZimLibrary:
     def __init__(self, zims, per_source=6, chunks_per_article=2, reranker=None,
-                 max_article_words=6000):
+                 max_article_words=6000, max_hits_per_source=2):
         from libzim.reader import Archive
         self.sources, self.skipped = [], []
         for p in zims:
@@ -80,6 +80,7 @@ class ZimLibrary:
         self.chunks_per_article = chunks_per_article
         self.reranker = reranker
         self.max_article_words = max_article_words
+        self.max_hits_per_source = max_hits_per_source   # mix docs, Q&A and Wikipedia
         self.last = {}
 
     def candidates(self, query):
@@ -143,13 +144,16 @@ class ZimLibrary:
         if how == "bm25":
             scores = BM25([c["title"] + " " + c["text"] for c in cands]).scores(query).tolist()
         order = sorted(range(len(cands)), key=lambda i: -scores[i])
-        hits, per_page = [], {}
+        hits, per_page, per_zim = [], {}, {}
         for i in order:
             c = cands[i]
             key = (c["zim"], c["path"])
             if per_page.get(key, 0) >= 1:                 # one passage per article
                 continue
+            if self.max_hits_per_source and per_zim.get(c["zim"], 0) >= self.max_hits_per_source:
+                continue                                  # e.g. not 4x numpy argmin variants
             per_page[key] = 1
+            per_zim[c["zim"]] = per_zim.get(c["zim"], 0) + 1
             hits.append({**c, "score": round(float(scores[i]), 4), "mode": how})
             if len(hits) >= k:
                 break
@@ -167,7 +171,8 @@ def library_from_config(cfg, use_reranker=True):
         r = lib["reranker"]
         rr = Reranker(r["url"], cfg["_key"], r.get("model", "rerank"))
     return ZimLibrary(lib["zims"], per_source=lib.get("per_source", 6),
-                      chunks_per_article=lib.get("chunks_per_article", 2), reranker=rr)
+                      chunks_per_article=lib.get("chunks_per_article", 2), reranker=rr,
+                      max_hits_per_source=lib.get("max_hits_per_source", 2))
 
 
 def main():
