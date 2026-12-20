@@ -121,7 +121,7 @@ TOOLS = [
 ]
 
 MAX_TOOL_OUTPUT = 4000   # characters of tool output sent back to the model
-DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v6.1.md")
+DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v6.2.md")
 
 VISION_ADDON = """
 Plots (this run has view_image):

@@ -63,7 +63,7 @@ def test_full_run_ok(fake_server, config_file, tmp_path):
     assert rec["summary"]["scripts_run"] == 1 and rec["summary"]["scripts_failed"] == 0
     assert "0.3706" in open(os.path.join(run_dir, "scripts", "step01_output.txt")).read()
     assert rec["coder"]["server"]["model_path"] == "/models/fake.gguf"
-    assert "code_version" in rec and rec["coder_prompt"] == "coder_agent_v6.1.md"
+    assert "code_version" in rec and rec["coder_prompt"] == "coder_agent_v6.2.md"
     assert os.path.exists(os.path.join(run_dir, "transcript.md"))
 
 
