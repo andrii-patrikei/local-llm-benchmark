@@ -29,7 +29,7 @@ import os
 import time
 import urllib.request
 
-from rag.index import BM25
+from rag.index import BM25, is_junk
 from rag.zim_text import chunk_text, html_to_text
 
 
@@ -94,10 +94,14 @@ class ZimLibrary:
                 self.last.setdefault("errors", []).append(f"{name}: {str(e)[:120]}")
                 continue
             for path in paths:
+                if is_junk({"path": path, "title": ""}):
+                    continue                          # tag lists, "page=5" listings
                 try:
                     entry = a.get_entry_by_path(path)
                     if entry.is_redirect:
                         entry = entry.get_redirect_entry()
+                    if is_junk({"path": entry.path, "title": entry.title or ""}):
+                        continue
                     item = entry.get_item()
                     if not item.mimetype.startswith("text/html"):
                         continue
@@ -175,8 +179,17 @@ def main():
     ap.add_argument("query")
     ap.add_argument("-k", type=int, default=4)
     ap.add_argument("--no-rerank", action="store_true")
+    ap.add_argument("--sanity", action="store_true",
+                    help="also score two made-up passages (one on topic, one not) to see "
+                         "whether the reranker separates them")
     args = ap.parse_args()
     lib = library_from_config(load_config(), use_reranker=not args.no_rerank)
+    if args.sanity and lib.reranker:
+        probe = [f"This passage answers the question: {args.query}. It explains it step by step.",
+                 "Bread is baked from flour, water, salt and yeast in a hot oven."]
+        sc = lib.reranker.scores(args.query, probe)
+        print(f"reranker sanity: on-topic {sc[0]:.4f}  off-topic {sc[1]:.4f}  "
+              f"({'OK, clearly separated' if sc[0] - sc[1] > 0.5 else 'WEAK separation, check the GGUF/template'})")
     for p, why in lib.skipped:
         print(f"skipped {p}: {why}")
     print(f"{len(lib.sources)} ZIMs: " + ", ".join(n for n, _ in lib.sources))

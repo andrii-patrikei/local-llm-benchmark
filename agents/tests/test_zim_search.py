@@ -16,6 +16,8 @@ PAGES = {
     "kmeans": ("K-means clustering", "K-means assigns each sample to the nearest centroid. "
                "It has no neighbourhood function."),
     "bread": ("Bread", "Bread is baked from flour and water."),
+    "questions/tagged/som_page=5": ("questions/tagged/som_page=5",
+                                    "neighbourhood function neighbourhood function list page"),
 }
 
 
@@ -96,6 +98,7 @@ def test_keyword_search_and_best_chunks(zim):
     hits = lib.search("neighbourhood function", k=3)
     titles = [h["title"] for h in hits]
     assert "Bread" not in titles and "Self-organizing map" in titles
+    assert not any("tagged" in h["path"] for h in hits)             # listing pages skipped
     assert all(h["mode"] == "bm25" for h in hits)
     assert lib.last["candidates"] >= 2
 
