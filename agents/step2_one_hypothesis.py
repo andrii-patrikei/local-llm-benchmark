@@ -113,8 +113,11 @@ RESEARCH_ANGLES = _SOM.research_angles   # per task: tasks/<name>/task.json
 def retrieve(rag, query, k):
     """Search the index; returns (prompt_block, hits_for_the_log)."""
     from rag.index import format_hits
-    index, embedder = rag
-    hits = index.search(embedder.embed_query(query), k=k)
+    if isinstance(rag, tuple):
+        index, embedder = rag
+        hits = index.search(embedder.embed_query(query), k=k)
+    else:                                            # rag.zim_search.ZimLibrary
+        hits = rag.search(query, k=k)
     block = RAG_HEADER + "\n" + format_hits(hits)
     log = [{"title": h["title"], "zim": h["zim"], "path": h["path"],
             "score": h["score"]} for h in hits]

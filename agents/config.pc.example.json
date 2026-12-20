@@ -19,6 +19,16 @@
     "sampling": {},
     "extra_body": {}
   },
+  "lead": {
+    "url": "http://100.x.x.x:8084/v1",
+    "model": "lead",
+    "sampling": {},
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
   "embedder": {
     "url": "http://100.x.x.x:8083/v1",
     "model": "embed",
@@ -27,5 +37,24 @@
     "query_prefix": "task: search result | query: ",
     "doc_prefix": "title: {title} | text: "
   },
-  "api_key_file": "~/LLMs/servers/llm_key.txt"
+  "api_key_file": "~/LLMs/servers/llm_key.txt",
+  "library": {
+    "zims": [
+      "~/Kiwix/wikipedia_en_all_maxi_2026-08.zim",
+      "~/Kiwix/stackoverflow.com_en_all_2026-07.zim",
+      "~/Kiwix/stats.stackexchange.com_en_all_2026-10.zim",
+      "~/Kiwix/scicomp.stackexchange.com_en_all_2026-10.zim",
+      "~/Kiwix/devdocs_en_python_2026-10.zim",
+      "~/Kiwix/devdocs_en_numpy_2026-10.zim",
+      "~/Kiwix/devdocs_en_scikit-learn_2026-10.zim",
+      "~/Kiwix/devdocs_en_matplotlib_2026-10.zim",
+      "~/Kiwix/devdocs_en_cpp_2026-10.zim"
+    ],
+    "per_source": 6,
+    "chunks_per_article": 2,
+    "reranker": {
+      "url": "http://100.127.4.59:8085/v1",
+      "model": "rerank"
+    }
+  }
 }

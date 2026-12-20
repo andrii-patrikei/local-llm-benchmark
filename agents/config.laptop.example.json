@@ -19,6 +19,16 @@
     "sampling": {},
     "extra_body": {}
   },
+  "lead": {
+    "url": "http://127.0.0.1:8084/v1",
+    "model": "lead",
+    "sampling": {},
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
   "embedder": {
     "url": "http://127.0.0.1:8083/v1",
     "model": "embed",

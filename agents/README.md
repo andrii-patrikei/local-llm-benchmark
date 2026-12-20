@@ -286,16 +286,22 @@ Fractal runs gain less: their scripts print more, so each turn adds more new tex
 and the reviewer reads more (about 5,500 tokens per run vs 3,800 for SOM). Part of the gap
 is also the last batch: 13 runs in groups of 4 leave one slow run alone at the end.
 
-**Experiment: doubling the context pool to 524K**
+**Experiment: a bigger context pool (300K and 524K)**
 
-| | 262K | 524K | Change |
+| | 262K | 300K | 524K |
 |---|---|---|---|
-| Writing, 1 chat | 168 t/s | 59 t/s | 2.8x slower |
-| Writing, 4 chats each | 70 t/s | 20 t/s | 3.5x slower |
-| Reading a 30K history | 2,623 t/s | 1,080 t/s | 2.4x slower |
-| 1 chat with 30K history | 14 s | 36.5 s | 2.6x longer |
+| Writing, 1 chat | 168 t/s | 136 t/s (-19%) | 59 t/s (2.8x slower) |
+| Writing, 4 chats each | 70 t/s | 46 t/s (-34%) | 20 t/s (3.5x slower) |
+| Reading a 30K history | 2,623 t/s | 2,290 t/s (-13%) | 1,080 t/s (2.4x slower) |
+| 1 chat with 30K history | 14 s | 16.1 s | 36.5 s |
 
-The GPU stays full either way (`--fit` leaves about 1 GB free), so the bigger context pool
+The cost starts right away: 15% more context (300K) already costs 20 to 35% of the speed,
+most with 4 chats at once. At 262K the server keeps a 4.5 GB cache of frequently used MoE
+experts on the GPU (`moe cache auto: ... cache budget 4559 MiB`); a bigger context takes GPU
+memory from that cache first, so more words need the slow path through system RAM. At 524K
+the cache is gone completely and whole layers move off the GPU.
+
+The GPU stays full in every case (`--fit` leaves about 1 GB free), so the bigger context pool
 took the place of model parts: the server log reported that the dense layers no longer fit
 ("not using a MoE cache") and moved a layer to the CPU, dropping the 4.5 GB expert cache.
 Every word then makes a detour through system RAM, short requests included. The agents never

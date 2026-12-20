@@ -1,0 +1,189 @@
+"""Search huge ZIM files (full Wikipedia, Stack Overflow, DevDocs) without embedding them.
+
+Embedding all of Wikipedia would take days and tens of GB. Instead:
+
+  1. keyword search   each ZIM's own full-text index (built into the file by Kiwix;
+                      the same index the openzim-mcp tool uses), top `per_source`
+                      articles per file, so Wikipedia cannot crowd out the docs
+  2. best passages    each article is cut into ~220-word chunks; BM25 keeps the
+                      `chunks_per_article` chunks that match the query best
+  3. rerank           a reranker model (e.g. Qwen3-Reranker-0.6B on llama-server
+                      --reranking) reads query + passage together and scores how
+                      well the passage answers it; the top k are returned.
+                      Without a reranker the BM25 order is kept.
+
+Config (config.json, on the machine that runs the agent):
+  "library": {
+    "zims": ["~/Kiwix/wikipedia_en_all_maxi_2026-08.zim", "~/kiwix/stackoverflow.com_en_all_2026-07.zim", ...],
+    "per_source": 6, "chunks_per_article": 2,
+    "reranker": {"url": "http://100.x.x.x:8085/v1", "model": "rerank"}
+  }
+
+Try it:
+  python -m rag.zim_search "numpy argmin along axis returns wrong shape"
+  python -m rag.zim_search "self-organizing map neighbourhood function" --no-rerank
+"""
+import argparse
+import json
+import os
+import time
+import urllib.request
+
+from rag.index import BM25
+from rag.zim_text import chunk_text, html_to_text
+
+
+class Reranker:
+    """Client for llama-server started with --reranking (POST /v1/rerank)."""
+
+    def __init__(self, url, key, model="rerank", timeout=120):
+        self.url = url.rstrip("/")
+        self.url = self.url if self.url.endswith("/v1") else self.url + "/v1"
+        self.key, self.model, self.timeout = key, model, timeout
+
+    def scores(self, query, documents):
+        body = json.dumps({"model": self.model, "query": query, "documents": documents,
+                           "top_n": len(documents)}).encode()
+        req = urllib.request.Request(self.url + "/rerank", data=body, headers={
+            "Content-Type": "application/json", "Authorization": f"Bearer {self.key}"})
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            data = json.loads(r.read().decode())
+        out = [0.0] * len(documents)
+        for row in data.get("results", data.get("data", [])):
+            out[row["index"]] = float(row.get("relevance_score", row.get("score", 0.0)))
+        return out
+
+
+def _results(search, n):
+    """libzim >= 3.x: get_results; older: getResults. Items are SearchResult or str."""
+    get = getattr(search, "get_results", None) or getattr(search, "getResults")
+    for r in get(0, n):
+        yield r if isinstance(r, str) else r.path
+
+
+class ZimLibrary:
+    def __init__(self, zims, per_source=6, chunks_per_article=2, reranker=None,
+                 max_article_words=6000):
+        from libzim.reader import Archive
+        self.sources, self.skipped = [], []
+        for p in zims:
+            path = os.path.expanduser(p)
+            if not os.path.exists(path):
+                self.skipped.append((p, "file not found"))
+                continue
+            a = Archive(path)
+            if not a.has_fulltext_index:
+                self.skipped.append((p, "no full-text index inside"))
+                continue
+            self.sources.append((os.path.basename(path), a))
+        self.per_source = per_source
+        self.chunks_per_article = chunks_per_article
+        self.reranker = reranker
+        self.max_article_words = max_article_words
+        self.last = {}
+
+    def candidates(self, query):
+        """Keyword hits from every ZIM, cut into the best-matching passages."""
+        from libzim.search import Query, Searcher
+        out = []
+        for name, a in self.sources:
+            try:
+                s = Searcher(a).search(Query().set_query(query))
+                paths = list(_results(s, self.per_source))
+            except Exception as e:                    # broken index, odd query, ...
+                self.last.setdefault("errors", []).append(f"{name}: {str(e)[:120]}")
+                continue
+            for path in paths:
+                try:
+                    entry = a.get_entry_by_path(path)
+                    if entry.is_redirect:
+                        entry = entry.get_redirect_entry()
+                    item = entry.get_item()
+                    if not item.mimetype.startswith("text/html"):
+                        continue
+                    text = html_to_text(bytes(item.content).decode("utf-8", "replace"))
+                except Exception:
+                    continue
+                words = text.split()
+                text = " ".join(words[:self.max_article_words])
+                chunks = chunk_text(text) if text else []
+                if not chunks:
+                    continue
+                if len(chunks) > self.chunks_per_article:
+                    sc = BM25(chunks).scores(query)
+                    best = sorted(range(len(chunks)), key=lambda i: -sc[i])[:self.chunks_per_article]
+                    chunks = [chunks[i] for i in sorted(best)]
+                for c in chunks:
+                    out.append({"zim": name, "path": path, "title": entry.title or path, "text": c})
+        return out
+
+    def search(self, query, k=4):
+        t0 = time.time()
+        self.last = {"query": query}
+        cands = self.candidates(query)
+        self.last["candidates"] = len(cands)
+        self.last["keyword_seconds"] = round(time.time() - t0, 2)
+        if not cands:
+            return []
+        how = "bm25"
+        if self.reranker is not None:
+            t1 = time.time()
+            try:
+                docs = [f"{c['title']}\n{c['text']}" for c in cands]
+                scores = self.reranker.scores(query, docs)
+                how = "rerank"
+            except Exception as e:
+                self.last["rerank_error"] = str(e)[:200]
+                scores = None
+            self.last["rerank_seconds"] = round(time.time() - t1, 2)
+        if how == "bm25":
+            scores = BM25([c["title"] + " " + c["text"] for c in cands]).scores(query).tolist()
+        order = sorted(range(len(cands)), key=lambda i: -scores[i])
+        hits, per_page = [], {}
+        for i in order:
+            c = cands[i]
+            key = (c["zim"], c["path"])
+            if per_page.get(key, 0) >= 1:                 # one passage per article
+                continue
+            per_page[key] = 1
+            hits.append({**c, "score": round(float(scores[i]), 4), "mode": how})
+            if len(hits) >= k:
+                break
+        self.last["ranking"] = how
+        self.last["seconds"] = round(time.time() - t0, 2)
+        return hits
+
+
+def library_from_config(cfg, use_reranker=True):
+    lib = cfg.get("library")
+    if not lib or not lib.get("zims"):
+        raise SystemExit('config.json has no "library" section with "zims" (see config.pc.example.json)')
+    rr = None
+    if use_reranker and lib.get("reranker"):
+        r = lib["reranker"]
+        rr = Reranker(r["url"], cfg["_key"], r.get("model", "rerank"))
+    return ZimLibrary(lib["zims"], per_source=lib.get("per_source", 6),
+                      chunks_per_article=lib.get("chunks_per_article", 2), reranker=rr)
+
+
+def main():
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from llm import load_config
+    from rag.index import format_hits
+    ap = argparse.ArgumentParser(description="Keyword search in big ZIMs + reranking.")
+    ap.add_argument("query")
+    ap.add_argument("-k", type=int, default=4)
+    ap.add_argument("--no-rerank", action="store_true")
+    args = ap.parse_args()
+    lib = library_from_config(load_config(), use_reranker=not args.no_rerank)
+    for p, why in lib.skipped:
+        print(f"skipped {p}: {why}")
+    print(f"{len(lib.sources)} ZIMs: " + ", ".join(n for n, _ in lib.sources))
+    hits = lib.search(args.query, k=args.k)
+    print(json.dumps({k: v for k, v in lib.last.items()}, indent=1))
+    print(format_hits(hits))
+
+
+if __name__ == "__main__":
+    main()

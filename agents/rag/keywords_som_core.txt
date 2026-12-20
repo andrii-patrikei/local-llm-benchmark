@@ -1,0 +1,21 @@
+# Core SOM keywords: only articles that are really about self-organizing maps.
+# Use with a high --max-articles so nothing SOM-related is cut off by the limit
+# (keywords_som.txt also matches k-means/silhouette, which filled the 2,000 cap
+# and left only 87 SOM articles in som_stats).
+self-organizing map
+self-organising map
+self organizing map
+self organising map
+kohonen
+topographic error
+quantization error
+quantisation error
+u-matrix
+unified distance matrix
+neighborhood function
+neighbourhood function
+best matching unit
+minisom
+kohonen network
+growing neural gas
+neural gas

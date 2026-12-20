@@ -79,8 +79,9 @@ TOOLS = [
             "required": ["code"]}}},
     {"type": "function", "function": {
         "name": "search_library",
-        "description": "Meaning-based search in an offline library (Stack Exchange posts, "
-                       "docs). Returns short passages. Use it for background, not for numbers.",
+        "description": "Search the offline library (Wikipedia, Stack Overflow, Stack Exchange, "
+                       "library docs). Returns short passages. Use it for background, methods "
+                       "and API questions, not for this experiment's numbers.",
         "parameters": {"type": "object", "properties": {
             "query": {"type": "string"}}, "required": ["query"]}}},
     {"type": "function", "function": {
@@ -239,10 +240,17 @@ class Toolbox:
         if not self.rag:
             return "search_library is not available in this run.", {}
         from rag.index import format_hits
-        index, embedder = self.rag
-        hits = index.search(embedder.embed_query(query), k=self.rag_k)
-        return (RAG_HEADER + "\n" + format_hits(hits),
-                {"titles": [h["title"] for h in hits]})
+        if getattr(self.rag, "search", None) and not isinstance(self.rag, tuple):
+            hits = self.rag.search(query, k=self.rag_k)          # big ZIMs + reranker
+            info = {"titles": [h["title"] for h in hits],
+                    "sources": [h["zim"] for h in hits], **getattr(self.rag, "last", {})}
+        else:
+            index, embedder = self.rag                          # small embedding index
+            hits = index.search(embedder.embed_query(query), k=self.rag_k)
+            info = {"titles": [h["title"] for h in hits]}
+        if not hits:
+            return "No passages found. Try other words (short keyword queries work best).", info
+        return RAG_HEADER + "\n" + format_hits(hits), info
 
     def read_file(self, name):
         root = os.path.realpath(self.run_dir)
@@ -549,6 +557,8 @@ def main():
     ap.add_argument("--timeout", type=int, default=60, help="seconds per script")
     ap.add_argument("--runs-dir", default=os.path.join(HERE, "runs"))
     ap.add_argument("--rag", default=None, help="index folder (enables search_library)")
+    ap.add_argument("--library", action="store_true",
+                    help='search_library over the big ZIMs in config "library" (keyword + reranker)')
     ap.add_argument("--rag-k", type=int, default=4)
     ap.add_argument("--fresh", action="store_true",
                     help="do not show the researcher earlier hypotheses")
@@ -591,17 +601,27 @@ def main():
         sandbox_mode, sandbox_note = _sb.resolve_mode(args.sandbox)
     print(f"[sandbox] {sandbox_note}")
     record = {"step": 5, "task": task.name, "code_version": code_version(), "sandbox": sandbox_mode, "vision": args.vision,
-              "coder_prompt": prompt_name, "coder_prompt_sha": prompt_sha, "role": args.role, "dry_run": args.dry_run, "rag_index": args.rag,
+              "coder_prompt": prompt_name, "coder_prompt_sha": prompt_sha, "role": args.role, "dry_run": args.dry_run, "rag_index": args.rag or ("library" if args.library else None),
               "max_steps": args.max_steps,
               "started": dt.datetime.now().isoformat(timespec="seconds")}
     t0 = time.time()
 
     rag = None
+    if args.rag and args.library:
+        raise SystemExit("Use either --rag (small index) or --library (big ZIMs), not both.")
     if args.rag:
         from llm import load_config
         from rag.index import Index, embedder_from_config
         rag = (Index(args.rag), embedder_from_config(load_config()))
         print(f"[rag] {len(rag[0].chunks)} chunks loaded from {args.rag}")
+    elif args.library:
+        from llm import load_config
+        from rag.zim_search import library_from_config
+        rag = library_from_config(load_config())
+        for pth, why in rag.skipped:
+            print(f"[library] skipped {pth}: {why}")
+        print(f"[library] {len(rag.sources)} ZIMs, reranker "
+              f"{'on' if rag.reranker else 'off'}: " + ", ".join(n for n, _ in rag.sources))
 
     # 1. Hypothesis
     if args.dry_run:
