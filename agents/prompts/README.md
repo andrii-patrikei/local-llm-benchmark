@@ -14,3 +14,9 @@ module's code, not the library (Wikipedia's SOM article has no TE definition, so
 searches for it returned the update rule); the search is about known effects and
 trade-offs instead; and never retype earlier numbers into a script (a run copied
 20 TE values by hand and once imported a made-up "scipy_stub").
+
+coder_agent_v6.3.md (default): v6.2 plus one verdict rule. In the 2026-12-20 batch
+both runs of "init=normal gives lower, more stable TE than data" found the two
+inits identical per seed, but one said PARTLY_SUPPORTED because the prediction
+(mean TE < 0.0267, seed 42's value) held, the other REJECTED. The hypothesis
+compares two settings, so the comparison on the same seeds decides.
