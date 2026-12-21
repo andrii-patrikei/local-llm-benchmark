@@ -277,6 +277,9 @@ def main():
     ap.add_argument("--checker", default="coder", help="config section of the checker")
     ap.add_argument("--no-check", action="store_true", help="skip the checker (no PC needed)")
     ap.add_argument("--checker-thinking", choices=["on", "off", "config"], default="off")
+    ap.add_argument("--swarm-thinking", choices=["on", "off", "config"], default="config",
+                    help="for a thinking model as the swarm, e.g. --swarm coder (Qwen): "
+                         "off = short answers like the small swarm, on = think first")
     ap.add_argument("--jobs", type=int, default=4, help="checker requests at once (PC slots)")
     ap.add_argument("--no-embed", action="store_true", help="find duplicates by word overlap")
     ap.add_argument("--dup", type=float, help="similarity for 'same idea' (default 0.90 embedding)")
@@ -289,7 +292,9 @@ def main():
     cfg = load_config()
     roles = [r.strip() for r in args.roles.split(",")] if args.roles else ROLES
     tested = tested_claims(args.task, task.evals)
-    swarm = make_model(cfg, args.swarm)
+    swarm = make_model(cfg, args.swarm, None if args.swarm_thinking == "config"
+                       else args.swarm_thinking == "on")
+    swarm_tokens = 8000 if args.swarm_thinking == "on" else 1200
     checker = None if args.no_check else make_model(
         cfg, args.checker, None if args.checker_thinking == "config"
         else args.checker_thinking == "on")
@@ -319,7 +324,7 @@ def main():
     jobs = [(rep, role) for rep in range(1, args.repeats + 1) for role in roles]
     ideas, failed, raw_log = [], [], []
     with ThreadPoolExecutor(max_workers=max(1, len(roles))) as pool:
-        futs = {pool.submit(propose, swarm, role, args.per_role, task, tested): (rep, role)
+        futs = {pool.submit(propose, swarm, role, args.per_role, task, tested, swarm_tokens): (rep, role)
                 for rep, role in jobs}
         for fut, (rep, role) in futs.items():
             try:
