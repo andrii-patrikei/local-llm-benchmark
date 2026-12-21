@@ -281,6 +281,9 @@ def main():
                     help="for a thinking model as the swarm, e.g. --swarm coder (Qwen): "
                          "off = short answers like the small swarm, on = think first")
     ap.add_argument("--jobs", type=int, default=4, help="checker requests at once (PC slots)")
+    ap.add_argument("--swarm-jobs", type=int, default=0,
+                    help="idea requests at once (default: all roles); 1 for a one-slot server "
+                         "such as the CPU lead, so no request waits in a queue until it times out")
     ap.add_argument("--no-embed", action="store_true", help="find duplicates by word overlap")
     ap.add_argument("--dup", type=float, help="similarity for 'same idea' (default 0.90 embedding)")
     ap.add_argument("--tag", default="")
@@ -323,7 +326,7 @@ def main():
     t0 = time.time()
     jobs = [(rep, role) for rep in range(1, args.repeats + 1) for role in roles]
     ideas, failed, raw_log = [], [], []
-    with ThreadPoolExecutor(max_workers=max(1, len(roles))) as pool:
+    with ThreadPoolExecutor(max_workers=args.swarm_jobs or max(1, len(roles))) as pool:
         futs = {pool.submit(propose, swarm, role, args.per_role, task, tested, swarm_tokens): (rep, role)
                 for rep, role in jobs}
         for fut, (rep, role) in futs.items():
