@@ -14,6 +14,7 @@ Embedding all of Wikipedia would take days and tens of GB. Instead:
 
 Config (config.json, on the machine that runs the agent):
   "library": {
+    "papers": ["~/LLMs/papers/som"],          # optional, from python -m rag.openalex fetch
     "zims": ["~/Kiwix/wikipedia_en_all_maxi_2026-08.zim", "~/kiwix/stackoverflow.com_en_all_2026-07.zim", ...],
     "per_source": 6, "chunks_per_article": 2,
     "reranker": {"url": "http://100.x.x.x:8085/v1", "model": "rerank"}
@@ -65,7 +66,7 @@ def _results(search, n):
 class ZimLibrary:
     def __init__(self, zims, per_source=6, chunks_per_article=2, reranker=None,
                  max_article_words=6000, max_hits_per_source=2, min_score=0.05,
-                 min_candidates=8):
+                 min_candidates=8, extra=None):
         from libzim.reader import Archive
         self.sources, self.skipped = [], []
         for p in zims:
@@ -85,6 +86,7 @@ class ZimLibrary:
         self.max_hits_per_source = max_hits_per_source   # mix docs, Q&A and Wikipedia
         self.min_score = min_score          # reranker scores below this are off-topic
         self.min_candidates = min_candidates  # fewer -> retry with a shorter query
+        self.extra = list(extra or [])        # other sources, e.g. OpenAlex papers
         self.last = {}
 
     def candidates(self, query, seen=None):
@@ -128,6 +130,11 @@ class ZimLibrary:
                     chunks = [chunks[i] for i in sorted(best)]
                 for c in chunks:
                     out.append({"zim": name, "path": path, "title": entry.title or path, "text": c})
+        for src in self.extra:
+            try:
+                out += src.candidates(query, seen)
+            except Exception as e:
+                self.last.setdefault("errors", []).append(f"{src.name}: {str(e)[:120]}")
         return out
 
     def search(self, query, k=4):
@@ -192,16 +199,27 @@ def short_query(query, n=4):
 
 def library_from_config(cfg, use_reranker=True):
     lib = cfg.get("library")
-    if not lib or not lib.get("zims"):
-        raise SystemExit('config.json has no "library" section with "zims" (see config.pc.example.json)')
+    if not lib or not (lib.get("zims") or lib.get("papers")):
+        raise SystemExit('config.json has no "library" section with "zims" or "papers" '
+                         '(see config.pc.example.json)')
     rr = None
     if use_reranker and lib.get("reranker"):
         r = lib["reranker"]
         rr = Reranker(r["url"], cfg["_key"], r.get("model", "rerank"))
-    return ZimLibrary(lib["zims"], per_source=lib.get("per_source", 6),
+    from rag.openalex import PaperLibrary
+    extra, skipped = [], []
+    for folder in lib.get("papers", []):
+        try:
+            extra.append(PaperLibrary(folder, per_source=lib.get("per_source", 6),
+                                      chunks_per_article=lib.get("chunks_per_article", 2)))
+        except FileNotFoundError:
+            skipped.append((folder, "no works.jsonl (run python -m rag.openalex fetch)"))
+    z = ZimLibrary(lib.get("zims", []), per_source=lib.get("per_source", 6),
                       chunks_per_article=lib.get("chunks_per_article", 2), reranker=rr,
                       max_hits_per_source=lib.get("max_hits_per_source", 2),
-                      min_score=lib.get("min_score", 0.05))
+                      min_score=lib.get("min_score", 0.05), extra=extra)
+    z.skipped += skipped
+    return z
 
 
 def main():
@@ -227,6 +245,8 @@ def main():
     for p, why in lib.skipped:
         print(f"skipped {p}: {why}")
     print(f"{len(lib.sources)} ZIMs: " + ", ".join(n for n, _ in lib.sources))
+    for p in lib.extra:
+        print(f"papers {p.name}: {p.papers} papers, {p.fulltexts} with full text")
     hits = lib.search(args.query, k=args.k)
     print(json.dumps({k: v for k, v in lib.last.items()}, indent=1))
     print(format_hits(hits))

@@ -39,6 +39,9 @@
   },
   "api_key_file": "~/LLMs/servers/llm_key.txt",
   "library": {
+    "papers": [
+      "~/LLMs/papers/som"
+    ],
     "zims": [
       "~/Kiwix/wikipedia_en_all_maxi_2026-08.zim",
       "~/Kiwix/stackoverflow.com_en_all_2026-07.zim",

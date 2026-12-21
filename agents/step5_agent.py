@@ -79,7 +79,7 @@ TOOLS = [
             "required": ["code"]}}},
     {"type": "function", "function": {
         "name": "search_library",
-        "description": "Search the offline library (Wikipedia, Stack Overflow, Stack Exchange, "
+        "description": "Search the offline library (Wikipedia, Stack Overflow, Stack Exchange, papers, "
                        "library docs). Returns short passages. Use it for background, methods "
                        "and API questions, not for this experiment's numbers.",
         "parameters": {"type": "object", "properties": {
@@ -552,6 +552,7 @@ def main():
     ap.add_argument("--role", default="curious data scientist")
     ap.add_argument("--hypothesis", default=None,
                     help="test this hypothesis directly (skips the researcher)")
+    ap.add_argument("--prediction", default="", help="with --hypothesis: its prediction")
     ap.add_argument("--dry-run", action="store_true", help="no LLMs: scripted fake coder")
     ap.add_argument("--max-steps", type=int, default=12, help="tool calls allowed")
     ap.add_argument("--timeout", type=int, default=60, help="seconds per script")
@@ -633,7 +634,7 @@ def main():
         from llm import load_config, build_models
         researcher, coder = build_models(load_config())
         if args.hypothesis:
-            hyp = {"hypothesis": args.hypothesis, "prediction": ""}
+            hyp = {"hypothesis": args.hypothesis, "prediction": args.prediction}
             record["researcher"] = {"model": "given on the command line"}
         else:
             hyp = propose_hypothesis(researcher, args.role, record, args.runs_dir,
