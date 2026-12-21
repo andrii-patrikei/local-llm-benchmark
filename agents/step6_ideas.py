@@ -52,10 +52,11 @@ ROLES = [
 ]
 
 RESEARCHER_SYSTEM = """\
-You are a {role} on a small research team. You propose hypotheses; a separate
-programmer tests them with code, so you do not write code.
+You are a member of a small research team. You propose hypotheses; a separate
+programmer tests them with code, so you do not write code. Your role on the team
+is given at the end of the message: think like that role.
 
-Propose exactly {n} DIFFERENT hypotheses about this experiment. Each one must:
+Propose exactly the number of DIFFERENT hypotheses asked for at the end. Each one must:
 - be surprising or useful if true (not a textbook fact),
 - make a concrete, measurable prediction: name the metric, a number or direction,
   and how many seeds or settings to compare,
@@ -112,8 +113,11 @@ def tested_claims(task_name, eval_set=""):
 def propose(model, role, n, task, tested, max_tokens=1200):
     user = (task.context.strip() + "\n\nWhat the lab functions can change:\n" + task.api.strip()
             + "\n\nAlready tested by the team (do NOT propose these again):\n"
-            + "\n".join(f"- {h} [{v}]" for h, v in tested) + "\n")
-    r = model.chat(RESEARCHER_SYSTEM.format(role=role, n=n), user, max_tokens=max_tokens)
+            + "\n".join(f"- {h} [{v}]" for h, v in tested) + "\n"
+            # role and count LAST: the long shared part above is the same for every
+            # role, so a one-slot server (the CPU lead) reads it once and reuses it
+            + f"\nYour role: {role}. Propose exactly {n} hypotheses.\n")
+    r = model.chat(RESEARCHER_SYSTEM, user, max_tokens=max_tokens)
     parsed = extract_json(r["answer"])
     ideas = []
     if isinstance(parsed, dict):

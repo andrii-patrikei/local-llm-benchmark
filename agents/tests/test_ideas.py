@@ -40,7 +40,8 @@ def reply(body, srv):
             {"testable": "season" not in h, "how": "train_som rows=6", "new": True,
              "repeats": "", "specific": 2, "interest": 1,
              "predicted_verdict": "supported", "confidence": conf})}
-    role = system.split("You are a ")[1].split(" on a small")[0]
+    user = body["messages"][1]["content"]
+    role = user.split("Your role: ")[1].split(". Propose")[0]       # role comes last
     if "minimalist" in role:
         return {"role": "assistant", "content": "I cannot decide."}     # broken answer
     ideas = [{"hypothesis": "A 6x6 grid lowers QE over seeds 0-9.", "prediction": "lower", "why": "x"},
@@ -82,3 +83,25 @@ def test_no_check_needs_no_checker(fake_server, config_file, tmp_path, monkeypat
                                           "--no-embed", "--out", str(tmp_path)])
         s6.main()
     assert glob.glob(os.path.join(str(tmp_path), "*", "summary.md"))
+
+
+def test_shared_prompt_part_is_identical_for_every_role():
+    """The role is at the end, so a one-slot server can reuse the long shared start."""
+    import step6_ideas as s6
+
+    class Rec:
+        def __init__(self):
+            self.calls = []
+
+        def chat(self, system, user, max_tokens=0):
+            self.calls.append(system + user)
+            return {"answer": "{}"}
+
+    class T:
+        context, api = "CONTEXT " * 50, "API"
+    m = Rec()
+    for role in ("skeptic", "minimalist"):
+        s6.propose(m, role, 3, T, [("h", "REJECTED")])
+    a, b = m.calls
+    shared = len(a) - len(a.split("Your role:")[1])
+    assert a[:shared] == b[:shared] and "skeptic" not in a[:shared]

@@ -1,0 +1,33 @@
+import json
+import os
+
+import step6_compare as c6
+
+GOOD = {"ok": True, "testable": True, "new": True, "consistent": True, "specific": 2,
+        "interest": 2, "predicted_verdict": "SUPPORTED", "confidence": 0.5}
+
+
+def write_run(folder, hyps):
+    os.makedirs(folder)
+    with open(os.path.join(folder, "ideas.jsonl"), "w") as f:
+        for h in hyps:
+            f.write(json.dumps({"hypothesis": h, "prediction": "p", "role": "r", "dup_of": None,
+                                "near_tested": "", "check": GOOD}) + "\n")
+
+
+def test_own_angles_overlap_and_merged_queue(tmp_path):
+    a, b = str(tmp_path / "qwen_20261220"), str(tmp_path / "bolt_20261220")
+    write_run(a, ["Unused nodes sit on the map corners across ten seeds",
+                  "Final sigma 1.0 lowers topographic error over ten seeds"])
+    write_run(b, ["Final sigma 1.0 lowers topographic error across ten seeds",
+                  "Raw unscaled features let sepal length dominate the map layout"])
+    runs = [c6.load_run(a), c6.load_run(b)]
+    how, own, pair = c6.compare(runs)
+    assert how == "word overlap"
+    own_b = [i["hypothesis"] for i in runs[1][1] if i["own_angle"]]
+    assert own_b == ["Raw unscaled features let sepal length dominate the map layout"]
+    assert pair[0][1] == 0.5 and pair[1][0] == 0.5
+    text = c6.report(runs, how, own, pair)
+    assert "Own angles of bolt_20261220" in text and "sepal length" in text
+    q = c6.merged_queue(runs)
+    assert len(q) == 3 and {x["source"] for x in q} == {"qwen_20261220", "bolt_20261220"}
