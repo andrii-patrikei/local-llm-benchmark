@@ -37,5 +37,19 @@
     "query_prefix": "task: search result | query: ",
     "doc_prefix": "title: {title} | text: "
   },
-  "api_key_file": "D:/LLMs/servers/llm_key.txt"
+  "api_key_file": "D:/LLMs/servers/llm_key.txt",
+  "nemochonk": {
+    "url": "http://127.0.0.1:8086/v1",
+    "model": "nemochonk",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 1.0
+    },
+    "extra_body": {
+      "min_p": 0.005,
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    }
+  }
 }

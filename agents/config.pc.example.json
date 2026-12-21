@@ -59,5 +59,19 @@
       "url": "http://100.127.4.59:8085/v1",
       "model": "rerank"
     }
+  },
+  "nemochonk": {
+    "url": "http://100.x.x.x:8086/v1",
+    "model": "nemochonk",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 1.0
+    },
+    "extra_body": {
+      "min_p": 0.005,
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    }
   }
 }

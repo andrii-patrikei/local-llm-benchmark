@@ -285,6 +285,10 @@ def main():
                     help="for a thinking model as the swarm, e.g. --swarm coder (Qwen): "
                          "off = short answers like the small swarm, on = think first")
     ap.add_argument("--jobs", type=int, default=4, help="checker requests at once (PC slots)")
+    ap.add_argument("--swarm-max-tokens", type=int, default=0,
+                    help="answer limit per role incl. thinking (default 1200, 8000 with "
+                         "--swarm-thinking on); e.g. 3500 for NemoChonk with a 1500-token "
+                         "thinking budget on the server")
     ap.add_argument("--swarm-jobs", type=int, default=0,
                     help="idea requests at once (default: all roles); 1 for a one-slot server "
                          "such as the CPU lead, so no request waits in a queue until it times out")
@@ -301,7 +305,7 @@ def main():
     tested = tested_claims(args.task, task.evals)
     swarm = make_model(cfg, args.swarm, None if args.swarm_thinking == "config"
                        else args.swarm_thinking == "on")
-    swarm_tokens = 8000 if args.swarm_thinking == "on" else 1200
+    swarm_tokens = args.swarm_max_tokens or (8000 if args.swarm_thinking == "on" else 1200)
     checker = None if args.no_check else make_model(
         cfg, args.checker, None if args.checker_thinking == "config"
         else args.checker_thinking == "on")
