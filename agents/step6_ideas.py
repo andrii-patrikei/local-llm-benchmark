@@ -59,6 +59,9 @@ Propose exactly {n} DIFFERENT hypotheses about this experiment. Each one must:
 - be surprising or useful if true (not a textbook fact),
 - make a concrete, measurable prediction: name the metric, a number or direction,
   and how many seeds or settings to compare,
+- compare over at least 5 seeds (a single seed, such as seed 42 alone, says
+  nothing: results change a lot from seed to seed),
+- have a prediction that agrees with the hypothesis (same direction),
 - be testable with the lab functions listed below, in under 60 seconds,
 - not repeat a claim the team already tested.
 
@@ -84,7 +87,8 @@ Answer with ONLY a JSON object, no other text:
   "how": "which settings or measurements a test would use, or why it cannot be tested",
   "new": true or false (false if it repeats or barely rephrases an already tested claim),
   "repeats": "the tested claim it repeats, or empty",
-  "specific": 0, 1 or 2 (0 vague, 1 has a metric and direction, 2 also has a threshold and seeds),
+  "consistent": true or false (false if the prediction contradicts the hypothesis, e.g. one says higher and the other lower),
+  "specific": 0, 1 or 2 (0 vague, 1 has a metric and direction, 2 also has a threshold and at least 5 seeds; a single seed is at most 1),
   "interest": 0, 1 or 2 (0 obvious or trivial, 1 useful, 2 surprising or insightful if true),
   "predicted_verdict": one of "SUPPORTED", "PARTLY_SUPPORTED", "REJECTED", "INCONCLUSIVE",
   "confidence": a number from 0 to 1 (how sure you are of that verdict)}}
@@ -184,6 +188,7 @@ def check(checker, idea, system, max_tokens=900):
     out = {"ok": bool(p), "testable": flag(p.get("testable")), "new": flag(p.get("new")),
            "how": str(p.get("how", ""))[:400], "repeats": str(p.get("repeats", ""))[:300],
            "specific": level(p.get("specific")), "interest": level(p.get("interest")),
+           "consistent": p.get("consistent") is None or flag(p.get("consistent")),
            "predicted_verdict": normalize_verdict(p.get("predicted_verdict")),
            "confidence": conf}
     return out, r
@@ -192,7 +197,8 @@ def check(checker, idea, system, max_tokens=900):
 def worth_testing(idea):
     c = idea.get("check") or {}
     return (idea.get("dup_of") is None and not idea.get("near_tested") and c.get("ok")
-            and c.get("testable") and c.get("new") and (c.get("specific") or 0) >= 1)
+            and c.get("testable") and c.get("new") and c.get("consistent", True)
+            and (c.get("specific") or 0) >= 1)
 
 
 # 4. report ----------------------------------------------------------------------

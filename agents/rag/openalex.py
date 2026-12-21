@@ -113,8 +113,10 @@ def tei_sections(xml_bytes):
     return out
 
 
-def get_with_backoff(url, tries=5, log=print, sleep=time.sleep):
-    """GET, waiting 2, 4, 8, 16 s after "429 Too Many Requests" (OpenAlex's advice)."""
+def get_with_backoff(url, tries=8, log=print, sleep=time.sleep, state=None):
+    """GET, waiting after "429 Too Many Requests": the server's Retry-After if it
+    sends one, else 2, 4, 8, ... s. state["wait"] keeps the last wait, so the
+    caller can slow down for the next files instead of hitting the limit again."""
     for n in range(tries):
         try:
             return _get(url, timeout=120)
@@ -125,6 +127,8 @@ def get_with_backoff(url, tries=5, log=print, sleep=time.sleep):
             ra = (e.headers or {}).get("Retry-After") if hasattr(e, "headers") else None
             if ra and str(ra).isdigit():
                 wait = max(wait, int(ra))
+            if state is not None:
+                state["wait"] = wait
             log(f"[openalex] rate limited, waiting {wait} s")
             sleep(wait)
 
@@ -201,7 +205,7 @@ def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
             for w in works:
                 f.write(json.dumps(w, ensure_ascii=False) + "\n")
 
-    got, failed = 0, 0
+    got, failed, rate = 0, 0, {}
     for w in works:
         if got >= fulltext:
             break
@@ -217,7 +221,11 @@ def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
         spent += COST_CONTENT                    # count the attempt: safer for the budget
         try:
             raw = get_with_backoff(f"{CONTENT}/works/{w['id']}.grobid-xml?api_key={key}",
-                                   log=log, sleep=time.sleep)
+                                   log=log, sleep=time.sleep, state=rate)
+            if rate.get("wait") and rate["wait"] > pause:
+                pause = rate["wait"]               # the server wants us slower: stay slower
+                log(f"[openalex] slowing down: {pause} s between downloads "
+                    f"(~{round(pause * max(1, fulltext - got) / 60)} min left at most)")
             secs = tei_sections(raw)
         except urllib.error.HTTPError as e:
             failed += 1
