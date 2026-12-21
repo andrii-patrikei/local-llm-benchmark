@@ -161,3 +161,17 @@ def test_expert_full_run_checks_citations(fake_server, config_file, tmp_path, mo
     assert "1 invented ids" in open(os.path.join(out, "summary.md")).read()
     from step6_compare import load_run
     assert len(load_run(out)[1]) == 1
+
+
+def test_a_book_may_give_two_different_passages(tmp_path):
+    d = tmp_path / "books"
+    (d / "text").mkdir(parents=True)
+    (d / "works.jsonl").write_text(json.dumps({"id": "PDF-b", "title": "Book", "year": 2001,
+                                               "cited_by": None, "abstract": ""}) + "\n")
+    (d / "text" / "PDF-b.json").write_text(json.dumps({"id": "PDF-b", "sections": [
+        ["p. 1", "radius shrinks slowly"], ["p. 2", "convergence proof martingale"],
+        ["p. 3", "energy function missing"]]}))
+    e = {"name": "x", "libraries": ["books"],
+         "queries": ["radius shrinks", "convergence proof", "energy function"]}
+    got = s6.expert_passages(e, str(tmp_path), k=6, log=lambda *a: None)
+    assert [c["path"] for c in got] == ["PDF-b", "PDF-b"] and got[0]["text"] != got[1]["text"]

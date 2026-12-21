@@ -139,9 +139,11 @@ def load_expert(name, folder=os.path.join(HERE, "prompts", "roles")):
     return e
 
 
-def expert_passages(expert, papers_dir=None, k=6, max_chars=900, cache=None, log=print):
-    """The expert's reading: k passages from k different papers, taking turns over its
-    queries and libraries so that one big library cannot fill the list."""
+def expert_passages(expert, papers_dir=None, k=6, max_chars=900, cache=None, log=print,
+                    per_book=2):
+    """The expert's reading: k passages, one per paper (up to per_book different ones from
+    a book added with add-pdf), taking turns over its queries and libraries so that one
+    big library cannot fill the list."""
     from rag.openalex import PAPERS_DIR, PaperLibrary
     cache = {} if cache is None else cache
     libs = []
@@ -160,12 +162,14 @@ def expert_passages(expert, papers_dir=None, k=6, max_chars=900, cache=None, log
     if not libs or not expert["queries"]:
         return []
     lists = [[lib.candidates(q) for lib in libs] for q in expert["queries"]]
-    out, seen = [], set()
+    out, used = [], {}
     for rnd in range(len(libs) * k):              # round 1: query i asks library i, then shift
         for qi, per_lib in enumerate(lists):
             for c in per_lib[(qi + rnd) % len(libs)]:
-                if c["path"] not in seen:
-                    seen.add(c["path"])
+                texts = used.setdefault(c["path"], [])
+                limit = per_book if c["path"].startswith("PDF-") else 1
+                if len(texts) < limit and c["text"] not in texts:
+                    texts.append(c["text"])
                     out.append({**c, "text": c["text"][:max_chars]})
                     break
             if len(out) >= k:
