@@ -9,7 +9,8 @@ ideas are mostly own angles is worth keeping in the team even if it is slow.
   python step6_compare.py runs/ideas/A runs/ideas/B runs/ideas/C --queue-out runs/ideas/panel.json
 
 --queue-out writes one merged queue (worth-testing ideas of all runs, taken in
-turn from each run, near-duplicates dropped) for step5b_batch.py --queue.
+turn from each run, near-duplicates dropped) for step5b_batch.py --queue;
+with --own-only it keeps only the own angles.
 Similarity: word overlap (Jaccard of content words) by default; --embed uses
 EmbeddingGemma from config.json "embedder" if it is running.
 """
@@ -98,9 +99,14 @@ def report(runs, how, own, pair):
     return "\n".join(L) + "\n"
 
 
-def merged_queue(runs, own_sim=0.6, embedder=None):
-    """Worth-testing ideas of all runs, one from each run in turn, near-duplicates dropped."""
-    lists = [[dict(i, source=n) for i in ideas if worth(i)] for n, ideas in runs]
+def merged_queue(runs, dup=None, embedder=None, own_only=False):
+    """Worth-testing ideas of all runs, one from each run in turn, near-duplicates dropped.
+    dup: same-idea similarity (0.90 embedding, as in step 6; 0.6 word overlap).
+    own_only: only ideas no other run had (needs compare() first)."""
+    if dup is None:
+        dup = 0.90 if embedder is not None else 0.6
+    lists = [[dict(i, source=n) for i in ideas
+              if worth(i) and (i.get("own_angle") or not own_only)] for n, ideas in runs]
     out, texts = [], []
     while any(lists):
         for lst in lists:
@@ -109,7 +115,7 @@ def merged_queue(runs, own_sim=0.6, embedder=None):
             i = lst.pop(0)
             if texts:
                 sims, _ = sim_matrix(texts + [i["hypothesis"]], embedder)
-                if max(sims[-1][:-1]) >= own_sim:
+                if max(sims[-1][:-1]) >= dup:
                     continue
             texts.append(i["hypothesis"])
             c = i.get("check") or {}
@@ -126,6 +132,8 @@ def main():
     ap.add_argument("--embed", action="store_true", help="EmbeddingGemma instead of word overlap")
     ap.add_argument("--own", type=float, help="below this similarity = own angle")
     ap.add_argument("--queue-out", help="write a merged queue.json here")
+    ap.add_argument("--own-only", action="store_true",
+                    help="queue only own angles (ideas no other model had)")
     a = ap.parse_args()
     folders = []
     for r in a.runs:
@@ -146,7 +154,7 @@ def main():
     open(out, "w", encoding="utf-8").write(text)
     print(text + f"\nSaved: {out}")
     if a.queue_out:
-        q = merged_queue(runs, embedder=embedder)
+        q = merged_queue(runs, embedder=embedder, own_only=a.own_only)
         json.dump(q, open(a.queue_out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
         print(f"Merged queue: {len(q)} ideas -> {a.queue_out}")
 

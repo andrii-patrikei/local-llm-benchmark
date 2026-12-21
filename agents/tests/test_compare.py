@@ -39,3 +39,25 @@ def test_rows_without_a_hypothesis_are_skipped(tmp_path):
     with open(os.path.join(a, "ideas.jsonl"), "a") as f:
         f.write(json.dumps({"role": "broken", "error": "no usable answer"}) + "\n")
     assert [i["hypothesis"] for i in c6.load_run(a)[1]] == ["One real idea about grids"]
+
+
+def test_queue_dedup_threshold_and_own_only(tmp_path):
+    a, b = str(tmp_path / "qwen_x"), str(tmp_path / "bolt_x")
+    write_run(a, ["Unused nodes sit on the map corners across ten seeds",
+                  "Final sigma 1.0 lowers topographic error over ten seeds"])
+    write_run(b, ["Final sigma 1.0 lowers topographic error across ten seeds",
+                  "Raw unscaled features let sepal length dominate the map layout"])
+    runs = [c6.load_run(a), c6.load_run(b)]
+    c6.compare(runs)
+
+    class FakeEmb:                     # every pair looks 0.7 alike, like real embeddings
+        def embed_docs(self, docs):
+            import numpy as np
+            n = len(docs)
+            v = np.full((n, n), 0.7) + 0.3 * np.eye(n)
+            return np.linalg.cholesky(v)
+    assert len(c6.merged_queue(runs, embedder=FakeEmb())) == 4       # 0.7 < 0.90: all kept
+    own = c6.merged_queue(runs, own_only=True)
+    assert [x["hypothesis"] for x in own] == [
+        "Unused nodes sit on the map corners across ten seeds",
+        "Raw unscaled features let sepal length dominate the map layout"]
