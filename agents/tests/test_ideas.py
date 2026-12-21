@@ -105,3 +105,59 @@ def test_shared_prompt_part_is_identical_for_every_role():
     a, b = m.calls
     shared = len(a) - len(a.split("Your role:")[1])
     assert a[:shared] == b[:shared] and "skeptic" not in a[:shared]
+
+
+def make_library(tmp_path, name, papers):
+    d = tmp_path / name
+    (d / "text").mkdir(parents=True)
+    with open(d / "works.jsonl", "w") as f:
+        for wid, title, text in papers:
+            f.write(json.dumps({"id": wid, "title": title, "year": 1990, "cited_by": 5,
+                                "abstract": text}) + "\n")
+
+
+def test_expert_files_are_complete():
+    from rag.openalex import load_sets
+    known = {s["name"] for s in load_sets()} | {"som", "books"}
+    for name in ("biologist", "mathematician"):
+        e = s6.load_expert(name)
+        assert e["queries"] and e["text"] and e["title"] != name
+        assert e["libraries"] and set(e["libraries"]) <= known
+    assert s6.load_expert("skeptic") is None
+
+
+def test_expert_passages_take_turns_and_skip_missing(tmp_path):
+    make_library(tmp_path, "big", [(f"W{n}", f"Map {n}", f"cortical map growth {n}") for n in range(9)])
+    make_library(tmp_path, "small", [("W99", "Iris", "iris hybrid cortical flowers")])
+    e = {"name": "x", "libraries": ["big", "small", "gone"], "queries": ["cortical map", "iris hybrid"]}
+    log = []
+    got = s6.expert_passages(e, str(tmp_path), k=3, log=log.append)
+    ids = [c["path"] for c in got]
+    assert len(set(ids)) == len(ids) and "W99" in ids and len(ids) == 3
+    assert any("gone" in t for t in log)
+
+
+def test_expert_full_run_checks_citations(fake_server, config_file, tmp_path, monkeypatch):
+    make_library(tmp_path, "iris_botany", [("W7", "Iris species", "iris versicolor hybrid origin setosa")])
+
+    def expert_reply(body, srv):
+        if "You review hypotheses" in body["messages"][0]["content"]:
+            return reply(body, srv)
+        assert "[W7] Iris species" in body["messages"][1]["content"]
+        return {"role": "assistant", "content": json.dumps({"ideas": [
+            {"hypothesis": "Versicolor lies between.", "prediction": "18 of 20 seeds.", "why": "w",
+             "wrong_if": "under 12 seeds", "sources": ["[W7]", "W666"]}]})}
+    with fake_server(expert_reply) as srv:
+        config_file(srv.url)
+        monkeypatch.setattr(sys, "argv", ["step6_ideas.py", "--roles", "biologist", "--no-embed",
+                                          "--papers-dir", str(tmp_path), "--out", str(tmp_path / "o"),
+                                          "--tag", "t"])
+        s6.main()
+    out = glob.glob(str(tmp_path / "o" / "t_*"))[0]
+    q = json.load(open(os.path.join(out, "queue.json")))[0]
+    assert q["sources"] == ["W7"] and q["role"] == "biologist"
+    assert q["prediction"] == "18 of 20 seeds. Wrong if: under 12 seeds"
+    assert "1/1 ideas cite" in open(os.path.join(out, "summary.md")).read()
+    assert "1 invented ids" in open(os.path.join(out, "summary.md")).read()
+    from step6_compare import load_run
+    assert len(load_run(out)[1]) == 1

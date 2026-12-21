@@ -121,7 +121,7 @@ def merged_queue(runs, dup=None, embedder=None, own_only=False):
             texts.append(i["hypothesis"])
             c = i.get("check") or {}
             out.append({"hypothesis": i["hypothesis"], "prediction": i.get("prediction", ""),
-                        "role": i.get("role"), "source": i["source"],
+                        "role": i.get("role"), "sources": i.get("sources", []), "source": i["source"],
                         "checker_predicts": c.get("predicted_verdict"),
                         "checker_confidence": c.get("confidence")})
     return out
