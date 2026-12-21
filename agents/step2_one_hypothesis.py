@@ -214,7 +214,7 @@ def propose_hypothesis(researcher, role, record, runs_dir, rag=None, rag_k=4,
                        fresh=False, task=None):
     """Ask the researcher for ONE hypothesis. Logs into record; returns dict or None."""
     task = task or _SOM
-    user_msg = task.context
+    user_msg = task.full_context
     if not fresh:
         seen = tested_so_far(runs_dir)
         record["shown_earlier_hypotheses"] = len(seen)

@@ -123,3 +123,23 @@ def test_fractal_answer_key_still_holds():
     assert max(back) < 1e-6                                               # period3_orbit
     share = fl.inside_share(fl.julia(0, 0, -2, 2, -2, 2, 401, 401, 200), 200)
     assert abs(share - np.pi / 16) / (np.pi / 16) < 0.01                  # julia0_disk
+
+
+def test_findings_reach_researchers_but_not_evals():
+    t = load_task("som_iris")
+    assert "Established findings" in t.findings and "Established findings" not in t.context
+    assert "Established findings" in step5_agent.task_intro(t)
+    assert "Established findings" not in step5_agent.task_intro(t, findings=False)
+    assert "Baseline results" in step5_agent.task_intro(t, findings=False)
+    import evals.run_eval as ev
+    seen = []
+
+    class Done:
+        returncode = 0
+    import tempfile
+    from unittest import mock
+    with mock.patch.object(ev.subprocess, "run", lambda cmd, **k: seen.append(cmd) or Done()):
+        for show in (False, True):
+            ev.run_item({"id": "x", "hypothesis": "h", "accept": ["REJECTED"], "best": "REJECTED"},
+                        1, tempfile.mkdtemp(), [], 5, findings=show)
+    assert "--no-findings" in seen[0] and "--no-findings" not in seen[1]

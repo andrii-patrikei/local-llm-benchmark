@@ -199,6 +199,7 @@ The pipeline is not tied to the SOM. Each problem is a folder in `tasks/`:
 |---|---|
 | `task.json` | name, files copied into each run folder, the lab module, its eval set, library search angles |
 | `context.md` | what every agent knows (rules, baseline facts) |
+| `findings.md` | optional: what the team already found out; hidden during evals because it holds answers |
 | `api.md` | the lab module's functions, as the coder sees them |
 | `coder_notes.md` | rules for this problem (baseline check, timings, pitfalls), added to the generic coder prompt `coder_agent_v6.0.md` |
 | `vision_notes.md`, `review_notes.md` | optional plot rules and extra reviewer checks |

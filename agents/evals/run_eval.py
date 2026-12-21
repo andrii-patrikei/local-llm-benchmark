@@ -69,11 +69,13 @@ def newest_record(runs_dir):
         return json.load(f), os.path.dirname(recs[-1])
 
 
-def run_item(item, repeat, out_dir, extra, timeout, task="som_iris"):
+def run_item(item, repeat, out_dir, extra, timeout, task="som_iris", findings=False):
     runs_dir = os.path.join(out_dir, "runs", f"{item['id']}_r{repeat}")
     os.makedirs(runs_dir, exist_ok=True)
     cmd = [sys.executable, os.path.join(AGENTS, "step5_agent.py"), "--task", task,
            "--hypothesis", item["hypothesis"], "--runs-dir", runs_dir] + extra
+    if not findings and "--no-findings" not in cmd:
+        cmd.append("--no-findings")          # findings.md holds answers to some items
     with open(os.path.join(runs_dir, "console.txt"), "w", encoding="utf-8") as log:
         try:
             p = subprocess.run(cmd, cwd=AGENTS, stdout=log, stderr=subprocess.STDOUT,
@@ -102,7 +104,9 @@ def summarize(rows, the_set, out_dir, meta):
              f"Set: `{the_set['name']}`, {len(meta.get('items') or the_set['items'])} of "
              f"{len(the_set['items'])} items, "
              f"{meta['repeats']} repeat(s). Agent args: `{' '.join(meta['extra']) or '(defaults)'}`.",
-             f"Coder prompt: {meta.get('coder_prompt')}, code: {meta.get('code_version')}", "",
+             f"Coder prompt: {meta.get('coder_prompt')}, code: {meta.get('code_version')}. "
+             f"Established findings shown to the coder: "
+             f"{ {True: 'yes', False: 'no'}.get(meta.get('findings_shown'), 'not recorded') }.", "",
              "| Measure | Result |", "|---|---|",
              f"| Correct verdict before review | {pct('correct_first')} |",
              f"| Correct verdict after review | {pct('correct_final')} |",
@@ -154,6 +158,8 @@ def main():
     ap.add_argument("--jobs", type=int, default=1,
                     help="runs at the same time (the Qwen server has 4 slots)")
     ap.add_argument("--out", default=os.path.join(AGENTS, "results", "evals"))
+    ap.add_argument("--with-findings", action="store_true",
+                    help="show the coder the task's findings.md (it holds answers: scores too high)")
     ap.add_argument("--score-only", default=None, help="re-score an existing eval folder")
     args = ap.parse_args(argv)
 
@@ -186,6 +192,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     meta = {"name": name, "started": stamp, "repeats": args.repeats, "extra": extra,
             "task": the_set.get("task", "som_iris"),
+            "findings_shown": args.with_findings,
             "set": os.path.basename(args.set), "items": [i["id"] for i in items]}
 
     rows, t0 = [], time.time()
@@ -196,7 +203,8 @@ def main():
 
     def one(w):
         rep, item = w
-        return run_item(item, rep, out_dir, extra, args.timeout, the_set.get("task", "som_iris"))
+        return run_item(item, rep, out_dir, extra, args.timeout, the_set.get("task", "som_iris"),
+                        args.with_findings)
 
     def report(row):
         rows.append(row)

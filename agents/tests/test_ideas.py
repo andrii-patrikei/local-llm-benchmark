@@ -98,7 +98,7 @@ def test_shared_prompt_part_is_identical_for_every_role():
             return {"answer": "{}"}
 
     class T:
-        context, api = "CONTEXT " * 50, "API"
+        full_context, api = "CONTEXT " * 50, "API"
     m = Rec()
     for role in ("skeptic", "minimalist"):
         s6.propose(m, role, 3, T, [("h", "REJECTED")])

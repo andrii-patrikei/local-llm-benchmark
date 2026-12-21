@@ -237,6 +237,7 @@ def main():
     task = load_task(evalset.get("task", "som_iris"))
     cfg = load_config()
     lead = lead_model(cfg, args.role, args.thinking)
+    # task.context, not full_context: findings.md holds answers to some items
     system = LEAD_SYSTEM.format(context=task.context.strip())
 
     rag = None

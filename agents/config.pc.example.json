@@ -40,7 +40,13 @@
   "api_key_file": "~/LLMs/servers/llm_key.txt",
   "library": {
     "papers": [
-      "~/LLMs/papers/som"
+      "~/LLMs/papers/som",
+      "~/LLMs/papers/kohonen",
+      "~/LLMs/papers/brain_classics",
+      "~/LLMs/papers/brain_maps",
+      "~/LLMs/papers/kohonen_in_biology",
+      "~/LLMs/papers/iris_botany",
+      "~/LLMs/papers/books"
     ],
     "zims": [
       "~/Kiwix/wikipedia_en_all_maxi_2026-08.zim",

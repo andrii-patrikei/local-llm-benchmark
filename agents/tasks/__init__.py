@@ -4,6 +4,9 @@ tasks/<name>/
   task.json         name, title, files to copy into each run folder, lab module,
                     eval set, research angles for the library search
   context.md        what every agent knows about the experiment (baseline, results)
+  findings.md       (optional) what the team has already found out. Shown to
+                    researchers, checker and coder, but NOT in evals: it holds
+                    answers to some eval items
   api.md            the lab module's functions, as the coder sees them
   coder_notes.md    task rules for the coder (baseline check, timings, pitfalls)
   vision_notes.md   (optional) plot rules for this task
@@ -12,7 +15,7 @@ tasks/<name>/
 Usage:
   from tasks import load_task
   t = load_task("som_iris")
-  t.context, t.api, t.files, t.coder_notes ...
+  t.context, t.full_context (context + findings), t.api, t.files, t.coder_notes ...
 """
 import json
 import os
@@ -35,6 +38,12 @@ class Task:
     lab_module: str = ""
     evals: str = ""                                  # absolute path or ""
     research_angles: list = field(default_factory=list)
+    findings: str = ""
+
+    @property
+    def full_context(self):
+        """Context plus the established findings (never use it to score answers)."""
+        return self.context.rstrip() + ("\n\n" + self.findings.strip() if self.findings.strip() else "") + "\n"
 
 
 def list_tasks():
@@ -67,4 +76,5 @@ def load_task(name="som_iris"):
                 review_notes=_read(d, "review_notes.md"), files=files,
                 lab_module=meta.get("lab_module", ""),
                 evals=os.path.normpath(os.path.join(d, ev)) if ev else "",
-                research_angles=meta.get("research_angles", []))
+                research_angles=meta.get("research_angles", []),
+                findings=_read(d, "findings.md"))

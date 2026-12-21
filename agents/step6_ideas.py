@@ -111,7 +111,7 @@ def tested_claims(task_name, eval_set=""):
 
 
 def propose(model, role, n, task, tested, max_tokens=1200):
-    user = (task.context.strip() + "\n\nWhat the lab functions can change:\n" + task.api.strip()
+    user = (task.full_context.strip() + "\n\nWhat the lab functions can change:\n" + task.api.strip()
             + "\n\nAlready tested by the team (do NOT propose these again):\n"
             + "\n".join(f"- {h} [{v}]" for h, v in tested) + "\n"
             # role and count LAST: the long shared part above is the same for every
@@ -369,7 +369,7 @@ def main():
     # 3. check
     t0 = time.time()
     if checker:
-        system = CHECKER_SYSTEM.format(context=task.context.strip(), api=task.api.strip(),
+        system = CHECKER_SYSTEM.format(context=task.full_context.strip(), api=task.api.strip(),
                                        tested="\n".join(f"- {h} [{v}]" for h, v in tested))
         with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
             futs = {pool.submit(check, checker, i, system): i for i in uniq}

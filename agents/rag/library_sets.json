@@ -1,0 +1,56 @@
+{
+  "about": "Paper libraries for python -m rag.openalex sets. Fetched in this order with one shared budget. Kohonen ids: author A5008174011; W65738273 = 1982 paper, W1990517717 = 1990 paper, W1679913846 = Self-Organizing Maps (book).",
+  "sets": [
+    {
+      "name": "kohonen",
+      "what": "Teuvo Kohonen's own papers and books",
+      "filter": "author.id:A5008174011",
+      "types": "article|review|book-chapter|preprint|book|conference-paper",
+      "top": 200, "fulltext": 15
+    },
+    {
+      "name": "brain_classics",
+      "what": "hand-picked biology behind the SOM: how brain maps look and how they form",
+      "fulltext": 16,
+      "dois": [
+        {"doi": "10.1093/brain/60.4.389", "title": "Somatic motor and sensory representation in the cerebral cortex of man"},
+        {"doi": "10.1098/rstb.1952.0012", "title": "The chemical basis of morphogenesis"},
+        {"doi": "10.1152/jn.1957.20.4.408", "title": "Modality and topographic properties of single neurons of cat's somatic sensory cortex"},
+        {"doi": "10.1113/jphysiol.1962.sp006837", "title": "Receptive fields, binocular interaction and functional architecture in the cat's visual cortex"},
+        {"doi": "10.1113/jphysiol.1968.sp008455", "title": "Receptive fields and functional architecture of monkey striate cortex"},
+        {"doi": "10.1007/bf00288907", "title": "Self-organization of orientation sensitive cells in the striate cortex"},
+        {"doi": "10.1098/rspb.1976.0087", "title": "How patterned neural connections can be set up by self-organization"},
+        {"doi": "10.1007/bf00337259", "title": "Dynamics of pattern formation in lateral-inhibition type neural fields"},
+        {"doi": "10.1007/bf02460791", "title": "Topographic organization of nerve fields"},
+        {"doi": "10.1002/cne.902240408", "title": "Somatosensory cortical map changes following digit amputation in adult monkeys"},
+        {"doi": "10.1073/pnas.83.22.8779", "title": "From basic network principles to neural architecture: emergence of orientation columns"},
+        {"doi": "10.1073/pnas.87.21.8345", "title": "A principle for the formation of the spatial structure of cortical feature maps"},
+        {"doi": "10.1038/343644a0", "title": "A dimension reduction framework for understanding cortical maps"},
+        {"doi": "10.1038/nature03721", "title": "Microstructure of a spatial map in the entorhinal cortex"},
+        {"doi": "10.1111/j.1469-1809.1936.tb02137.x", "title": "The use of multiple measurements in taxonomic problems"},
+        {"doi": "10.2307/2394164", "title": "The species problem in Iris"}
+      ]
+    },
+    {
+      "name": "brain_maps",
+      "what": "most cited neuroscience papers on cortical and topographic maps",
+      "search": "\"cortical map\" OR \"cortical maps\" OR \"topographic map\" OR \"topographic maps\" OR \"orientation columns\" OR \"ocular dominance columns\"",
+      "filter": "primary_topic.field.id:28",
+      "top": 200, "fulltext": 25
+    },
+    {
+      "name": "kohonen_in_biology",
+      "what": "most cited neuroscience and biology papers that cite Kohonen and are about self-organization or maps",
+      "search": "\"self-organizing map\" OR \"self-organizing maps\" OR \"self-organization\" OR \"Kohonen\" OR \"topographic\"",
+      "filter": "cites:W65738273|W1990517717|W1679913846,primary_topic.field.id:28|11|13",
+      "top": 200, "fulltext": 20
+    },
+    {
+      "name": "iris_botany",
+      "what": "the real plants behind the iris data",
+      "search": "\"Iris versicolor\" OR \"Iris virginica\" OR \"Iris setosa\"",
+      "filter": "primary_topic.field.id:11",
+      "top": 100, "fulltext": 10
+    }
+  ]
+}

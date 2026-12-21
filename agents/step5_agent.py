@@ -285,8 +285,8 @@ class Toolbox:
 
 
 # The loop -----------------------------------------------------------------------
-def task_intro(task):
-    return f"{task.api}\n{task.context}"
+def task_intro(task, findings=True):
+    return f"{task.api}\n{task.full_context if findings else task.context}"
 
 
 def agent_loop(coder, hyp, box, max_steps, system, log, messages=None, first_turn=1,
@@ -571,6 +571,8 @@ def main():
     ap.add_argument("--max-context", type=int, default=60000,
                     help="token budget per run (prompt + answer); 0 = no limit. With 4 runs at "
                          "once on a 262K pool, keep it at 60K or below")
+    ap.add_argument("--no-findings", action="store_true",
+                    help="hide the task's findings.md from the coder (evals: it holds answers)")
     ap.add_argument("--no-review", action="store_true",
                     help="skip the reviewer step")
     ap.add_argument("--review-prompt", default=REVIEW_PROMPT)
@@ -603,7 +605,7 @@ def main():
     print(f"[sandbox] {sandbox_note}")
     record = {"step": 5, "task": task.name, "code_version": code_version(), "sandbox": sandbox_mode, "vision": args.vision,
               "coder_prompt": prompt_name, "coder_prompt_sha": prompt_sha, "role": args.role, "dry_run": args.dry_run, "rag_index": args.rag or ("library" if args.library else None),
-              "max_steps": args.max_steps,
+              "max_steps": args.max_steps, "findings_shown": bool(task.findings.strip()) and not args.no_findings,
               "started": dt.datetime.now().isoformat(timespec="seconds")}
     t0 = time.time()
 
@@ -665,7 +667,8 @@ def main():
     box = Toolbox(run_dir, args.timeout, rag=rag, rag_k=args.rag_k,
                   sandbox_mode=sandbox_mode, max_gb=args.max_memory_gb, vision=args.vision)
     verdict, steps, messages = agent_loop(coder, hyp, box, args.max_steps, system, log,
-                                          intro=task_intro(task), max_context=args.max_context)
+                                          intro=task_intro(task, not args.no_findings),
+                                          max_context=args.max_context)
     first_verdict, rev, rev_cost, rev2, rev2_cost = verdict, None, None, None, None
 
     # 3. Reviewer, and one correction round if it found problems
