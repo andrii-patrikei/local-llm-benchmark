@@ -32,3 +32,19 @@ propose them again):
   mismatches over 40 seeds, about two thirds of them virginica samples in
   versicolor nodes. The one exception is setosa sample 41 (0-based).
 - Starting sigma 5.0 instead of 3.0 also has no hidden purity cost (40 seeds).
+- Critical period: if one species is no longer shown, the others take over its nodes
+  as long as sigma is large, but not late in training. Share of its nodes a species
+  keeps after 2,000 steps without it (20 seeds; setosa / virginica): lesion at step
+  6,000: 0.33 / 0.61; 8,000: 0.84 / 0.79; 9,000: 0.99 / 0.94. The window closes around
+  sigma 0.6 to 0.7. Mostly sigma, not alpha: a finished map with alpha 0.01 and sigma
+  raised to 1.0 reorganises again (setosa keeps 0.50), with alpha 0.05 and sigma 0.5
+  it does not (0.98).
+- A species shown 4x as often wins about twice as many nodes (setosa 10 -> 21, 10 seeds).
+- A finished map never settles at constant alpha: at sigma 0.5 the RMS distance it moves
+  grows like alpha^0.5 (4x alpha: about 2.3x), 20 seeds. The ratio alpha/sigma^2 does
+  not control it: movement grows with both alpha and sigma.
+- Maps from different seeds are mostly mirror images of one map: the best of 4
+  reflections cuts the median RMS weight difference from about 1.5 to 0.21 (two sets
+  of 20 seeds); a minority (10 to 27% of pairs) still differs by more than 0.25.
+- Nodes are denser where samples are denser (20 seeds, clearly above chance), but the
+  power-law exponent depends on how density is estimated (0.25 to 0.73): do not claim one.
