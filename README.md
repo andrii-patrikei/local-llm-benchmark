@@ -25,6 +25,8 @@ The goal was practical: find the best model, quantization and settings for **rea
 - [Skills demonstrated](#skills-demonstrated)
 - [Next steps](#next-steps)
 
+**[Results page: a small AI research team on two home computers](https://andrii-patrikei.github.io/local-llm-benchmark/results/)** (interactive charts; the multi-agent part of this project, code in [agents/](agents/README.md))
+
 Detailed pages: [Setup](docs/SETUP.md) · [MCP / offline docs](docs/MCP.md) · [Tools used and what helped](docs/TOOLS.md) · [llm_tools plot checks](tools/README.md) · [All prompts](docs/PROMPTS.md) · [Custom instructions](docs/INSTRUCTIONS.md) · [Full results log](docs/RESULTS.md) · [Local vs Claude](docs/CLAUDE_COMPARISON.md)
 
 ---

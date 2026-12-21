@@ -1,0 +1,44 @@
+{
+  "about": "Numbers for docs/results/index.html that are not in results/evals or experiments (their run folders stay on the PC). Copied from the runs' summary files; the source folder is named with each block.",
+  "updated": "2026-12-21",
+  "guess_vs_run": {
+    "source": "runs/lead_rag, 18 to 19 Dec 2026, 13 SOM claims with known answers, 1 run each",
+    "rows": [
+      ["Always answer \"rejected\"", 7, "baseline"],
+      ["Small model (4B) guesses", 7, "guess"],
+      ["Qwen guesses", 9, "guess"],
+      ["Qwen guesses, reads papers and forums", 8, "guess"],
+      ["Qwen guesses, reads our own past results", 8, "guess"],
+      ["Qwen writes and runs an experiment", 13, "run"]
+    ]
+  },
+  "researchers": {
+    "source": "runs/ideas, 20 to 21 Dec 2026, 5 general roles x 3 ideas, one run per model, scored by Qwen",
+    "rows": [
+      ["Qwen4-35B-A3B", "PC", 14, 15, "23 s"],
+      ["NemoChonk 95B-A7B", "laptop", 12, 15, "10.8 min"],
+      ["Nemotron Bolt 74B-A9B", "laptop", 11, 13, "20.5 min"],
+      ["Nemotron Bolt E4B x5", "laptop", 11, 15, "42 s"]
+    ]
+  },
+  "reading": {
+    "source": "runs/ideas read3_qwen and noread3_qwen, 21 Dec 2026",
+    "with": [15, 19], "without": [13, 15], "overlap": 89
+  },
+  "checker": {
+    "source": "runs/batch, 20 to 21 Dec 2026",
+    "rows": [["Qwen's own ideas", 4, 4], ["Expert roles", 5, 7], ["Bolt 74B", 3, 5], ["NemoChonk, general roles", 1, 4]]
+  },
+  "evals_extra": [
+    {"name": "som_iris_v1_20261221-100702_v63_nofindings", "prompt": "v6.3", "correct": "13/13", "best": "12/13", "tokens": 3634, "seconds": 136.5, "jobs": 4},
+    {"name": "fractals_v1_20261221-102201_v63", "prompt": "v6.3", "correct": "13/13", "best": "13/13", "tokens": 3845, "seconds": 159.0, "jobs": 4}
+  ],
+  "findings": [
+    ["The map has a critical period", "Late in training a species keeps its nodes even if it is never shown again. See the charts above.", "30 seeds"],
+    ["More exposure, more space", "Show setosa four times as often and it wins about twice as many nodes (10 to 21).", "10 seeds"],
+    ["A finished map never sits still", "At a constant learning rate it keeps moving. Four times the rate moves it about 2.3 times as far: a square-root law.", "20 seeds"],
+    ["Different seeds, mirrored maps", "Most maps are flipped copies of each other. After the best flip the typical difference drops from 1.5 to 0.21.", "2 x 20 seeds"],
+    ["Accuracy and order trade off", "Ending with a larger neighbourhood gives a tidier map but a less exact one. No tested setting escaped the trade-off.", "20 to 30 seeds"],
+    ["Mistakes sit at one border", "232 of 233 misplaced flowers are versicolor and virginica confused with each other.", "40 seeds"]
+  ]
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local AI research team: results</title>
+<meta name="description" content="Language models on two home computers propose hypotheses, test them with code and review the results.">
+<style>
+:root{color-scheme:light;--bg:#f6f7f5;--card:#fff;--ink:#191919;--ink2:#5c5f5c;--line:#dfe2dd;--grid:#e9ebe7;--s1:#257de0;--s2:#f47230;--s3:#00b894;--mute:#a4a8a3;--link:#1a62b5}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111211;--card:#191919;--ink:#efefef;--ink2:#a3a6a3;--line:#30332f;--grid:#272927;--s1:#338ced;--s2:#e76624;--s3:#00a888;--mute:#747873;--link:#7db5f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header,footer{max-width:940px;margin:0 auto;padding:0 20px}
+header{padding-top:56px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px;max-width:17em;text-wrap:balance}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.01em;margin:72px 0 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 2px}
+p{margin:0 0 14px;max-width:42em}
+.lead{font-size:20px;color:var(--ink2);max-width:36em}
+.note,figcaption{font-size:14px;color:var(--ink2)}
+a{color:var(--link)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:32px 0 0}
+.tile{background:var(--card);padding:16px 18px}
+.tile b{display:block;font-size:29px;line-height:1.2;font-weight:650}
+.tile span{font-size:14px;color:var(--ink2);line-height:1.4;display:block}
+ol.flow{list-style:none;padding:0;margin:22px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.flow li{border-top:3px solid var(--s1);padding-top:10px;font-size:15px;line-height:1.45}
+.flow b{display:block}
+.flow span{color:var(--ink2)}
+figure{margin:22px 0;background:var(--card);border:1px solid var(--line);padding:18px 18px 14px}
+figure p{margin:0 0 10px;font-size:15px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two figure{margin:0}
+.plot{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2)}
+svg text.d{fill:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:7px 10px;border-radius:4px;white-space:nowrap;opacity:0;z-index:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--ink2)}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--link)}
+.bars{display:grid;grid-template-columns:minmax(150px,19em) 1fr;gap:9px 14px;align-items:center;font-size:15px;line-height:1.3}
+.bars div.t{display:flex;align-items:center;gap:9px}
+.bars i{display:block;height:18px;border-radius:0 4px 4px 0}
+.bars b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sq i{width:13px;height:13px;border:0}
+.mix{background:repeating-linear-gradient(45deg,var(--mute) 0 2px,transparent 2px 5px)}
+.none{box-shadow:inset 0 0 0 1px var(--line)}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin:16px 0 14px}
+.pair{display:grid;grid-template-columns:1fr 24px 1fr;gap:4px 8px;align-items:center;font-size:14px;text-align:center;color:var(--ink2)}
+.pair b{grid-column:1/-1;color:var(--ink);font-size:15px;text-align:left}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.map i{aspect-ratio:1}
+.finds{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px;margin-top:22px}
+.finds p{margin:0;font-size:16px}
+.heat{display:grid;gap:2px;font-size:14px;min-width:460px}
+.heat div{padding:9px 4px;text-align:center;font-variant-numeric:tabular-nums}
+.heat .h{color:var(--ink2)}
+.pick{display:flex;gap:6px;margin:14px 0 6px}
+.pick button{font:inherit;font-size:14px;padding:5px 13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+footer{padding-top:48px;padding-bottom:64px}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}ol.flow,.two,.finds,.maps{grid-template-columns:minmax(0,1fr)}.two>*{min-width:0}h2{margin-top:54px}.bars{grid-template-columns:1fr;gap:3px}.bars div.t{margin-bottom:9px}}
+</style>
+</head>
+<body>
+<header>
+<h1>A small AI research team on two home computers</h1>
+<p class="lead">Local language models propose hypotheses, test them with real code, and review each other's work. No cloud models run in the pipeline. I built it to find out what such a team can do, and to measure it.</p>
+<p><a href="https://github.com/andrii-patrikei/local-llm-benchmark/tree/main/agents">Code and documentation on GitHub</a></p>
+<div class="tiles" id="tiles"></div>
+</header>
+<main>
+<h2>How it works</h2>
+<p>The test problem is a self-organizing map (SOM): a small neural network that arranges data, here 150 iris flowers, on a grid so that similar flowers sit close together.</p>
+<ol class="flow">
+<li><b>Propose</b><span>Models play roles, such as biologist or mathematician, and suggest testable ideas.</span></li>
+<li><b>Filter</b><span>Code removes repeats. A checker drops ideas that are vague or cannot be tested.</span></li>
+<li><b>Test</b><span>Qwen writes and runs experiments in a sandbox with no network access.</span></li>
+<li><b>Review</b><span>A second pass checks each claim against the output. Code checks the verdict.</span></li>
+<li><b>Look it up</b><span>A scout searches a local paper library. Its quotes are verified by code.</span></li>
+</ol>
+
+<h2>Main result: the map has a critical period</h2>
+<p>Think of the map as 40 seats shared by three kinds of flower. What happens to the seats of one kind if it never shows up again? That depends on when it leaves.</p>
+<figure>
+<h3>The same map, with setosa removed early or late</h3>
+<p>Each square is one node. The colour shows which species it belongs to.</p>
+<div class="legend sq"><span><i style="background:var(--s1)"></i>Setosa</span><span><i style="background:var(--s2)"></i>Versicolor</span><span><i style="background:var(--s3)"></i>Virginica</span><span><i class="mix"></i>Shared</span><span><i class="none"></i>Empty</span></div>
+<div class="maps" id="maps"></div>
+<figcaption>One real run (seed 0). After the early removal, setosa flowers have no nodes of their own left and must share with the others.</figcaption>
+</figure>
+<p>Early on, the other two species take the empty seats. Late in training they cannot: the map has locked. Young brains show a similar effect, where early experience shapes a sensory map more easily than later experience.</p>
+<figure>
+<h3>After step 9,000 a species keeps its place, even if it is never shown again</h3>
+<p>Share of a species' own nodes it still holds after 2,000 more steps</p>
+<div class="legend" id="lgA"></div><div class="plot" id="chA"></div>
+<figcaption id="capA"></figcaption>
+<details><summary>Show the numbers</summary><div class="scroll" id="tbA"></div></details>
+</figure>
+<p>What closes the window? Not the clock. The neighbourhood width, sigma, sets how far each update spreads across the map. Shrink it sooner and the map locks sooner. Stop shrinking it at 1.0 and the map is still half open at the end.</p>
+<div class="two">
+<figure>
+<h3>The window moves with sigma</h3>
+<p>Share of nodes kept, by step at which the species is removed</p>
+<div class="legend" id="lgB"></div><div class="plot" id="chB"></div>
+<details><summary>Show the numbers</summary><div class="scroll" id="tbB"></div></details>
+</figure>
+<figure>
+<h3>Both knobs can unlock a finished map</h3>
+<p>Share of nodes kept (%). Dark means locked.</p>
+<div class="scroll"><div class="heat" id="heat"></div></div>
+<figcaption>Rows: learning rate, alpha. Columns: neighbourhood width, sigma. Doubling sigma from 0.5 to 1.0 does about as much as raising alpha 20 times.</figcaption>
+</figure>
+</div>
+<p class="note" style="margin-top:14px">The idea came from the models: two biologist runs gave results that seemed to contradict each other. This controlled experiment, designed afterwards, explains both. A SOM is built to settle down, so some locking is expected. The new part here is measuring when it happens and what controls it.</p>
+
+<h2>What I learned about AI agents</h2>
+<h3 style="margin-top:22px">Running an experiment beats guessing</h3>
+<p>Thirteen claims about the map have known answers. Asked to predict them, even the best local model was not far above a trivial baseline, and extra reading did not help. Once it could run code, it got all thirteen right.</p>
+<figure><h3>Correct answers out of 13</h3><div class="bars" id="guess" style="margin-top:14px"></div><figcaption id="capG" style="margin-top:12px"></figcaption></figure>
+
+<h3 style="margin-top:34px">Papers did not give the models better ideas</h3>
+<p id="reading"></p>
+
+<h3 style="margin-top:34px">A model is a poor judge of its own ideas</h3>
+<p>Before each test, Qwen predicts the outcome. It was wrong on all four of its own ideas. That is one reason to mix models from different families. The samples are small, so treat this as a hint and not as proof.</p>
+<figure><h3>How often Qwen's prediction was wrong</h3><div class="bars" id="checker" style="margin-top:14px"></div></figure>
+
+<h3 style="margin-top:34px">Bigger models were not better researchers</h3>
+<div class="scroll"><table id="res"></table></div>
+<p class="note" id="resnote" style="margin-top:8px"></p>
+
+<h2>What the team found out about the map</h2>
+<p>Each result was measured over many random seeds.</p>
+<div class="finds" id="finds"></div>
+
+<h2>Test scores of the coding agent</h2>
+<p>Every change to the prompts is checked against claims with known answers. The reviewer has its own test: it caught 8 of 8 planted mistakes with no false alarms.</p>
+<div class="pick" id="pick"></div>
+<div class="scroll"><table id="evals"></table></div>
+<p class="note" style="margin-top:8px">"Most precise" means the best possible verdict, for example "partly supported" where that is the exact answer. The set is now too easy to show further progress, so harder questions come next.</p>
+
+<h2>Hardware and limits</h2>
+<p><b>PC:</b> Ryzen 9 9950X, RTX 4070 Ti SUPER (16 GB), running Qwen4-35B-A3B in a 3-bit version at about 170 to 190 tokens per second. <b>Laptop:</b> RTX 3070 (8 GB), 64 GB RAM, running the second researcher and the search models.</p>
+<p>Most comparisons between models are single runs with 13 to 19 ideas. Everything here uses one small data set, so the results may not carry over to other problems. Some experiments and parts of the code were developed with help from Claude, a cloud model that is not part of the running system.</p>
+</main>
+<footer><p class="note" id="foot"></p></footer>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id),pc=x=>Math.round(x*100)+"%",C=n=>`var(--${n})`;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const latest={};D.evals.forEach(e=>latest[e.task]=e);
+const ok=Object.values(latest).map(e=>e.correct.split("/").map(Number));
+$("tiles").innerHTML=[[ok.reduce((a,b)=>a+b[0],0)+" / "+ok.reduce((a,b)=>a+b[1],0),"known claims judged correctly by the current agent"],["8 / 8","planted mistakes caught by the reviewer"],[D.findings.length,"main findings, each over 10 to 40 seeds"],["690","papers and books searchable offline"]].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
+
+function legend(id,ss){$(id).innerHTML=ss.map(s=>`<span><i style="border-color:${s.c}"></i>${s.name}</span>`).join("")}
+function lines(id,ss,w,h){
+ const L=44,R=14,T=10,B=44,xs=ss[0].pts.map(p=>p.step),x=v=>L+(v-xs[0])/(xs.at(-1)-xs[0])*(w-L-R),y=v=>T+(1-v)*(h-T-B);
+ let g="";for(const v of [0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v?"grid":"mute"})"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${pc(v)}</text>`;
+ const every=w<500?2:1;xs.forEach((v,i)=>{if(i%every==0)g+=`<text x="${x(v)}" y="${h-B+20}" text-anchor="middle">${v.toLocaleString("en")}</text>`});
+ g+=`<text x="${(L+w-R)/2}" y="${h-4}" text-anchor="middle">Training step when the species is removed</text>`;
+ for(const s of ss){if(s.band)g+=`<path fill="${s.c}" opacity=".15" d="M${s.pts.map(p=>x(p.step)+","+y(Math.min(1,p.v+p.ci))).join("L")}L${[...s.pts].reverse().map(p=>x(p.step)+","+y(Math.max(0,p.v-p.ci))).join("L")}Z"/>`;
+  g+=`<path fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" d="M${s.pts.map(p=>x(p.step)+","+y(p.v)).join("L")}"/>`+s.pts.map(p=>`<circle cx="${x(p.step)}" cy="${y(p.v)}" r="4" fill="${s.c}" stroke="var(--card)" stroke-width="2"/>`).join("")}
+ const el=$(id);el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Line chart, numbers in the table below"><line class="x" y1="${T}" y2="${h-B}" stroke="var(--mute)" opacity="0"/>${g}</svg><div class="tip"></div>`;
+ const svg=el.firstChild,tip=el.lastChild,cr=svg.querySelector(".x");
+ el.onpointermove=e=>{const b=svg.getBoundingClientRect(),m=(e.clientX-b.left)*w/b.width;let i=0;xs.forEach((v,k)=>{if(Math.abs(x(v)-m)<Math.abs(x(xs[i])-m))i=k});
+  cr.setAttribute("x1",x(xs[i]));cr.setAttribute("x2",x(xs[i]));cr.setAttribute("opacity",1);
+  tip.innerHTML=`<b>Step ${xs[i].toLocaleString("en")}</b><br>`+ss.map(s=>`${s.name}: ${pc(s.pts[i].v)}${s.sig?" (sigma "+s.pts[i].sigma.toFixed(2)+")":""}`).join("<br>");
+  tip.style.opacity=1;const px=x(xs[i])*b.width/w;tip.style.left=Math.max(0,Math.min(px+12,b.width-tip.offsetWidth))+"px";tip.style.top="8px"};
+ el.onpointerleave=()=>{tip.style.opacity=0;cr.setAttribute("opacity",0)}}
+const M={s:"background:var(--s1)",e:"background:var(--s2)",g:"background:var(--s3)"},draw=(m,t)=>`<div class="map" role="img" aria-label="${t}">${[...m].map(k=>M[k]?`<i style="${M[k]}"></i>`:`<i class="${k=="m"?"mix":"none"}"></i>`).join("")}</div>`;
+$("maps").innerHTML=D.maps.maps.map((m,i)=>`<div class="pair"><b>Removed ${i?"late":"early"}, at step ${m.step.toLocaleString("en")}: ${i?"it keeps its place":"its place is taken"}</b>${draw(m.before,"map before")}<span aria-hidden="true">&rarr;</span>${draw(m.after,"map after")}<span>Before</span><span></span><span>2,000 steps later</span></div>`).join("");
+const cp=D.cp,P=(k,f)=>cp[k].map(p=>({step:p.step,sigma:p.sigma,v:p[f],ci:p.ci}));
+const sa=[{name:"Species removed",c:C("s1"),pts:P("normal","lesion"),band:1},{name:"Nothing removed (control)",c:C("mute"),pts:P("normal","control")}];
+const sb=[{name:"Falls fast",c:C("s2"),pts:P("fast","lesion"),sig:1},{name:"Normal",c:C("s1"),pts:P("normal","lesion"),sig:1},{name:"Stops at 1.0",c:C("s3"),pts:P("slow","lesion"),sig:1}];
+legend("lgA",sa);legend("lgB",sb);
+const small=innerWidth<760;lines("chA",sa,small?400:860,small?290:330);lines("chB",sb,430,310);
+$("capA").textContent=`Average of the three species over ${cp.seeds} random seeds; the band is a 95% interval. Learning rate and sigma are held at the values they had at that step.`;
+$("tbA").innerHTML=`<table><tr><th>Step<th class="n">Sigma<th class="n">Species removed<th class="n">Control</tr>${cp.normal.map(p=>`<tr><td>${p.step.toLocaleString("en")}<td class="n">${p.sigma.toFixed(2)}<td class="n">${pc(p.lesion)}<td class="n">${pc(p.control)}</tr>`).join("")}</table>`;
+$("tbB").innerHTML=`<table><tr><th>Step<th class="n">Fast<th class="n">Normal<th class="n">Stops at 1.0</tr>${cp.normal.map((p,i)=>`<tr><td>${p.step.toLocaleString("en")}<td class="n">${pc(cp.fast[i].lesion)}<td class="n">${pc(p.lesion)}<td class="n">${pc(cp.slow[i].lesion)}</tr>`).join("")}</table>`;
+const heat=$("heat");heat.style.gridTemplateColumns=`64px repeat(${cp.sigmas.length},1fr)`;
+heat.innerHTML=`<div class="h">&alpha; \\ &sigma;</div>`+cp.sigmas.map(s=>`<div class="h">${s}</div>`).join("")+cp.alphas.map((a,i)=>`<div class="h">${a}</div>`+cp.grid[i].map((v,j)=>`<div title="alpha ${a}, sigma ${cp.sigmas[j]}: ${pc(v)} kept" style="background:rgb(${[226,238,251].map((c,k)=>Math.round(c+([20,82,156][k]-c)*v))});color:${v>.5?"#fff":"#191919"}">${Math.round(v*100)}</div>`).join("")).join("");
+const bars=(id,rows,max)=>$(id).innerHTML=rows.map(r=>`<div>${esc(r[0])}</div><div class="t"><i style="width:${r[1]/max*78}%;background:${r[2]}"></i><b>${r[3]}</b></div>`).join("");
+bars("guess",D.guess_vs_run.rows.map(r=>[r[0],r[1],r[2]=="run"?C("s1"):C("mute"),r[1]]),13);$("capG").textContent="One run per row.";
+bars("checker",D.checker.rows.map(r=>[r[0],r[1]/r[2],C("s1"),`${r[1]} of ${r[2]}`]),1);
+const rd=D.reading;$("reading").textContent=`I gave the expert roles passages from a library of papers and compared them with the same roles without any reading. With papers, ${rd.with[0]} of ${rd.with[1]} ideas were worth testing. Without, ${rd.without[0]} of ${rd.without[1]}. ${rd.overlap}% of the ideas were the same either way. So I moved the library to a later step, where it answers a better question: is this result already known?`;
+$("res").innerHTML=`<tr><th>Model<th>Machine<th class="n">Ideas worth testing<th class="n">Time</tr>`+D.researchers.rows.map(r=>`<tr><td>${esc(r[0])}<td>${r[1]}<td class="n">${r[2]} of ${r[3]}<td class="n">${r[4]}</tr>`).join("");
+$("resnote").textContent="Same five roles and the same checker for all. The checker is Qwen, so it may favour its own ideas.";
+$("finds").innerHTML=D.findings.map(f=>`<div><h3>${esc(f[0])}</h3><p>${esc(f[1])} <span class="note">${f[2]}</span></p></div>`).join("");
+function evals(task){$("pick").innerHTML=["All","SOM","Fractals"].map(t=>`<button aria-pressed="${t==task}">${t}</button>`).join("");
+ [...$("pick").children].forEach(b=>b.onclick=()=>evals(b.textContent));
+ $("evals").innerHTML=`<tr><th>Date<th>Task<th>Prompt<th class="n">Correct<th class="n">Most precise<th class="n">Tokens per test</tr>`+D.evals.filter(e=>task=="All"||e.task==task).map(e=>`<tr><td>${e.date}<td>${e.task}<td>${e.prompt}<td class="n">${e.correct}<td class="n">${e.best}<td class="n">${e.tokens.toLocaleString("en")}</tr>`).join("")}
+evals("All");
+$("foot").innerHTML=`Andrii Patrikei. Updated ${D.updated}. This page is built from the result files in the repository by <code>agents/tools/build_results_page.py</code>.`;
+</script>
+</body>
+</html>

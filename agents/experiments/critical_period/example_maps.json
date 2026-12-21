@@ -1,0 +1,18 @@
+{
+ "seed": 0,
+ "removed": "setosa",
+ "rows": 8,
+ "cols": 5,
+ "maps": [
+  {
+   "step": 5000,
+   "before": "ggggggggggmmgeee-eeemeeeee----ssss-sssss",
+   "after": "gggggggg-gg-geegg-eegemgem-eemeeeemmmmmm"
+  },
+  {
+   "step": 9000,
+   "before": "ggggggggggmmgmem-eeemeeeee----ssssssssss",
+   "after": "ggggggggggmmgmem-eeemeeeeee---ssssssssss"
+  }
+ ]
+}
