@@ -84,3 +84,29 @@ def test_papers_join_the_zim_library(tmp_path, monkeypatch):
     hits = lib.search("topographic error adjacent", k=2)
     assert hits and hits[0]["zim"] == "openalex:som"
     assert any("missing" in p for p, _ in lib.skipped)
+
+
+def test_401_on_a_later_page_keeps_what_was_listed(tmp_path, monkeypatch):
+    import io
+    import urllib.error
+    get, _ = fake_api([[work(1, 9, False)], [work(2, 8, False)]])
+
+    def flaky(url, timeout=60):
+        if "cursor=c1" in url:
+            raise urllib.error.HTTPError(url, 401, "Unauthorized", {}, io.BytesIO(b"bad key"))
+        return get(url, timeout)
+    monkeypatch.setattr(oa, "_get", flaky)
+    r = fetch("p", "q", top=2, fulltext=0, out_root=str(tmp_path), key="k", per_page=1,
+              log=lambda *a: None)
+    assert r["works"] == 1 and os.path.exists(tmp_path / "p" / "works.jsonl")
+
+
+def test_bad_key_is_explained(monkeypatch):
+    import io
+    import urllib.error
+
+    def deny(url, timeout=60):
+        raise urllib.error.HTTPError(url, 401, "Unauthorized", {}, io.BytesIO(b""))
+    monkeypatch.setattr(oa, "_get", deny)
+    with pytest.raises(SystemExit, match="Activate"):
+        oa.check_key("abc123")

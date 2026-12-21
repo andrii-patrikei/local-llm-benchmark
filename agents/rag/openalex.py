@@ -30,6 +30,7 @@ import gzip
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -108,10 +109,28 @@ def tei_sections(xml_bytes):
     return out
 
 
+def check_key(key):
+    """Ask OpenAlex whether the key works, before spending anything."""
+    try:
+        data = json.loads(_get(f"{API}/rate-limit?api_key={key}"))
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            raise SystemExit(
+                f"OpenAlex says the key is not valid (HTTP {e.code}). Check that\n"
+                "  1. you clicked the 'Activate your OpenAlex API key' link in the email,\n"
+                "  2. the file holds only the key from openalex.org/settings/api,\n"
+                f"     it has {len(key)} characters and starts with {key[:3]!r}.")
+        raise
+    return data
+
+
 # ------------------------------------------------------------------ fetch
 def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
           key=None, per_page=100, extra_filter="", log=print):
-    key = key or read_key()
+    if key is None:
+        key = read_key()
+        info = check_key(key)
+        log(f"[openalex] key OK: {json.dumps(info)[:200]}")
     folder = os.path.join(os.path.expanduser(out_root), name)
     os.makedirs(os.path.join(folder, "text"), exist_ok=True)
     spent = 0.0
@@ -120,7 +139,11 @@ def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
     works = []
     if os.path.exists(works_path):
         works = [json.loads(l) for l in open(works_path, encoding="utf-8") if l.strip()]
-        log(f"[openalex] {len(works)} works already in {works_path} (delete it to refetch)")
+        if len(works) < top:
+            log(f"[openalex] only {len(works)} of {top} works saved before, listing again")
+            works = []
+        else:
+            log(f"[openalex] {len(works)} works already in {works_path} (delete it to refetch)")
     if not works:
         cursor = "*"
         filt = "type:article|review|book-chapter|preprint" + (f",{extra_filter}" if extra_filter else "")
@@ -131,7 +154,12 @@ def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
             q = {"search": search, "sort": "cited_by_count:desc", "filter": filt,
                  "per_page": min(per_page, top - len(works)),
                  "cursor": cursor, "api_key": key}
-            data = json.loads(_get(f"{API}/works?" + urllib.parse.urlencode(q)))
+            try:
+                data = json.loads(_get(f"{API}/works?" + urllib.parse.urlencode(q)))
+            except urllib.error.HTTPError as e:
+                log(f"[openalex] listing stopped at {len(works)} works: HTTP {e.code} "
+                    f"{e.read()[:200]!r}")
+                break
             spent += COST_SEARCH_PAGE
             for w in data.get("results", []):
                 works.append({
@@ -169,6 +197,13 @@ def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
         try:
             raw = _get(f"{CONTENT}/works/{w['id']}.grobid-xml?api_key={key}", timeout=120)
             secs = tei_sections(raw)
+        except urllib.error.HTTPError as e:
+            failed += 1
+            log(f"[openalex] {w['id']}: HTTP {e.code}")
+            if e.code in (401, 402, 403, 429):
+                log("[openalex] stopping downloads (key, budget or rate limit); run again later")
+                break
+            continue
         except Exception as e:
             failed += 1
             log(f"[openalex] {w['id']}: {str(e)[:100]}")
