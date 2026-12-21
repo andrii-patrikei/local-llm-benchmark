@@ -82,7 +82,10 @@ def extract_json(text):
                 depth -= 1
                 if depth == 0:
                     raw = text[start:i + 1]
-                    for cand in (raw, re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', raw)):
+                    latex = re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', raw)
+                    # 3rd try: a stray quote between two fields:  "...",\n" "why": -> "...", "why":
+                    stray = re.sub(r'",\s*"\s*"(\w+)"\s*:', r'", "\1":', latex)
+                    for cand in (raw, latex, stray):
                         try:                       # 2nd try: LaTeX like $\alpha$ -> $\\alpha$
                             return json.loads(cand)
                         except json.JSONDecodeError:
