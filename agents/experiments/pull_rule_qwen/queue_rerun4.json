@@ -1,0 +1,9 @@
+[
+  {
+    "hypothesis": "What decides whether a finished map gives up a removed class's nodes is the total pull over the whole period without it (pull x number of steps), not the pull per step.",
+    "prediction": "Train baseline maps (8x5, default settings) for seeds 100-109. From each finished map, continue training on the 100 non-setosa flowers only, with alpha and sigma held constant and sigma = 1.0. Here pull = alpha * exp(-1 / (2 * sigma^2)), so alpha = pull / exp(-0.5). Measure the share of setosa's own nodes (nodes that win setosa flowers and no other flower, judged on all 150 flowers) that still belong only to setosa afterwards. Pull 0.008 for 2,000 steps (alpha 0.01319) and pull 0.004 for 4,000 steps (alpha 0.006595) keep shares within 0.15 of each other, while pull 0.004 for 2,000 steps keeps at least 0.15 more than pull 0.008 for 2,000 steps. Wrong if the equal-total pair differs by more than 0.15.",
+    "why": "Blind replication: is the threshold a rate or a total?",
+    "role": "replication",
+    "source": "pull_rule_check"
+  }
+]
