@@ -29,3 +29,14 @@ propose them again):
   but raises QE (about 0.37 -> 0.48): a trade-off, not a free improvement.
 - A 10x4 grid instead of 8x5 (both 40 nodes): no consistent TE difference over
   30 seeds.
+- Nodes used varies only 34 to 37 of 40 across seeds and is unrelated to TE
+  (r about 0 over 60 seeds).
+- Unused nodes mostly lie outside the versicolor + virginica region (about 20%
+  inside it vs 70% of used nodes, 25 seeds): they are not wasted at that boundary.
+- A wider starting sigma (5.0 instead of 3.0): versicolor still forms one
+  connected region in 20/20 seeds, TE unchanged, QE slightly higher (+0.011).
+- The QE/TE trade-off is robust: no tested mix of final sigma (0.75, 1.0, constant
+  1.0) and alpha schedules reached QE <= 0.39 with TE <= 0.008. With final sigma
+  1.0 nodes move MORE in the last 1,000 steps, so low TE is not from nodes freezing.
+- Final sigma 1.5: TE near 0, but QE +0.20 and versicolor + virginica purity
+  drops (0.942 -> 0.922, 25 seeds): wider is not better for separating them.

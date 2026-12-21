@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def load_run(folder):
     ideas = [json.loads(l) for l in open(os.path.join(folder, "ideas.jsonl"), encoding="utf-8")
              if l.strip()]
-    ideas = [i for i in ideas if i.get("dup_of") is None]
+    ideas = [i for i in ideas if i.get("dup_of") is None and str(i.get("hypothesis") or "").strip()]
     name = os.path.basename(folder.rstrip("/\\"))
     return name, ideas
 

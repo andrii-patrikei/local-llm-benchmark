@@ -31,3 +31,11 @@ def test_own_angles_overlap_and_merged_queue(tmp_path):
     assert "Own angles of bolt_20261220" in text and "sepal length" in text
     q = c6.merged_queue(runs)
     assert len(q) == 3 and {x["source"] for x in q} == {"qwen_20261220", "bolt_20261220"}
+
+
+def test_rows_without_a_hypothesis_are_skipped(tmp_path):
+    a = str(tmp_path / "r")
+    write_run(a, ["One real idea about grids"])
+    with open(os.path.join(a, "ideas.jsonl"), "a") as f:
+        f.write(json.dumps({"role": "broken", "error": "no usable answer"}) + "\n")
+    assert [i["hypothesis"] for i in c6.load_run(a)[1]] == ["One real idea about grids"]
