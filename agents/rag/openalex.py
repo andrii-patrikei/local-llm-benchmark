@@ -8,9 +8,13 @@ then everything is searched offline like the ZIMs:
   text/W*.json  full text of the open-access ones that OpenAlex has parsed with
                 Grobid (TEI XML): sections with headings and paragraphs
 
-Costs (free API key = $1 of use per day, 2026 prices): one search page
-$0.001, one full-text file $0.01. So 500 abstracts + 80 full texts is about
-$0.81. The script counts and stops at --budget.
+Costs (free API key = $1 of use per day, 2026 prices): one search page of
+200 works $0.001, one full-text file $0.01. So 500 abstracts + 80 full texts is
+about $0.80. The script counts and stops at --budget; run it again the next day
+and it only downloads what is missing.
+
+The search words must be in the title or abstract (--field all also searches
+full texts, which pulls in big reviews that only mention the topic once).
 
 Key: env OPENALEX_API_KEY, else ~/LLMs/servers/openalex_key.txt
 (free at openalex.org/settings/api; never put it in config.json or git).
@@ -109,6 +113,22 @@ def tei_sections(xml_bytes):
     return out
 
 
+def get_with_backoff(url, tries=5, log=print, sleep=time.sleep):
+    """GET, waiting 2, 4, 8, 16 s after "429 Too Many Requests" (OpenAlex's advice)."""
+    for n in range(tries):
+        try:
+            return _get(url, timeout=120)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or n == tries - 1:
+                raise
+            wait = 2 ** (n + 1)
+            ra = (e.headers or {}).get("Retry-After") if hasattr(e, "headers") else None
+            if ra and str(ra).isdigit():
+                wait = max(wait, int(ra))
+            log(f"[openalex] rate limited, waiting {wait} s")
+            sleep(wait)
+
+
 def check_key(key):
     """Ask OpenAlex whether the key works, before spending anything."""
     try:
@@ -126,7 +146,7 @@ def check_key(key):
 
 # ------------------------------------------------------------------ fetch
 def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
-          key=None, per_page=100, extra_filter="", log=print):
+          key=None, per_page=200, extra_filter="", log=print, field="title_abstract", pause=0.3):
     if key is None:
         key = read_key()
         info = check_key(key)
@@ -151,7 +171,8 @@ def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
             if spent + COST_SEARCH_PAGE > budget:
                 log("[openalex] budget reached while listing")
                 break
-            q = {"search": search, "sort": "cited_by_count:desc", "filter": filt,
+            param = "search" if field == "all" else "search.title_and_abstract"
+            q = {param: search, "sort": "cited_by_count:desc", "filter": filt,
                  "per_page": min(per_page, top - len(works)),
                  "cursor": cursor, "api_key": key}
             try:
@@ -195,7 +216,8 @@ def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
             break
         spent += COST_CONTENT                    # count the attempt: safer for the budget
         try:
-            raw = _get(f"{CONTENT}/works/{w['id']}.grobid-xml?api_key={key}", timeout=120)
+            raw = get_with_backoff(f"{CONTENT}/works/{w['id']}.grobid-xml?api_key={key}",
+                                   log=log, sleep=time.sleep)
             secs = tei_sections(raw)
         except urllib.error.HTTPError as e:
             failed += 1
@@ -214,7 +236,7 @@ def fetch(name, search, top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
         json.dump({"id": w["id"], "sections": secs}, open(path, "w", encoding="utf-8"),
                   ensure_ascii=False)
         got += 1
-        time.sleep(0.05)
+        time.sleep(pause)                        # gentle: the content server rate-limits
     n_abs = sum(1 for w in works if w.get("abstract"))
     log(f"[openalex] {name}: {len(works)} works, {n_abs} with abstract, {got} full texts "
         f"({failed} failed), about ${spent:.3f} spent this run -> {folder}")
@@ -289,6 +311,9 @@ def main():
     f.add_argument("--budget", type=float, default=0.9, help="stop before spending this ($)")
     f.add_argument("--filter", default="", help='extra OpenAlex filter, e.g. "publication_year:>2000"')
     f.add_argument("--out", default=PAPERS_DIR)
+    f.add_argument("--field", default="title_abstract", choices=["title_abstract", "all"],
+                   help="where the search words must appear (all = also full text: many "
+                        "off-topic papers that only mention the topic)")
     s = sub.add_parser("search")
     s.add_argument("name")
     s.add_argument("query")
@@ -296,7 +321,8 @@ def main():
     s.add_argument("--out", default=PAPERS_DIR)
     a = ap.parse_args()
     if a.cmd == "fetch":
-        fetch(a.name, a.search, a.top, a.fulltext, a.budget, a.out, extra_filter=a.filter)
+        fetch(a.name, a.search, a.top, a.fulltext, a.budget, a.out, extra_filter=a.filter,
+              field=a.field)
     else:
         lib = PaperLibrary(os.path.join(os.path.expanduser(a.out), a.name), per_source=a.k)
         print(f"{lib.papers} papers ({lib.fulltexts} full text), {len(lib.chunks)} passages")

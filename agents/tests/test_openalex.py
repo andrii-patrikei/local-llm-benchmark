@@ -110,3 +110,26 @@ def test_bad_key_is_explained(monkeypatch):
     monkeypatch.setattr(oa, "_get", deny)
     with pytest.raises(SystemExit, match="Activate"):
         oa.check_key("abc123")
+
+
+def test_rate_limit_waits_and_retries(monkeypatch):
+    import io
+    import urllib.error
+    calls, waits = [], []
+
+    def busy(url, timeout=60):
+        calls.append(url)
+        if len(calls) < 3:
+            raise urllib.error.HTTPError(url, 429, "Too Many", {}, io.BytesIO(b""))
+        return b"ok"
+    monkeypatch.setattr(oa, "_get", busy)
+    assert oa.get_with_backoff("u", log=lambda *a: None, sleep=waits.append) == b"ok"
+    assert waits == [2, 4]
+
+
+def test_title_abstract_search_is_the_default(tmp_path, monkeypatch):
+    get, calls = fake_api([[work(1, 9, False)]])
+    monkeypatch.setattr(oa, "_get", get)
+    fetch("t", "self-organizing map", top=1, fulltext=0, out_root=str(tmp_path), key="k",
+          log=lambda *a: None)
+    assert "search.title_and_abstract=" in calls[0]
