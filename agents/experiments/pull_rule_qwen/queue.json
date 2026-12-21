@@ -1,0 +1,30 @@
+[
+  {
+    "hypothesis": "On a finished iris map, how fast it can still change after setosa disappears depends only on how hard a node's direct neighbour is pulled per step, pull = alpha * exp(-1 / (2 * sigma^2)), and not on the mix of alpha and sigma that gives it.",
+    "prediction": "Train baseline maps (8x5, default settings) for seeds 100-109. From each finished map, continue training for 2,000 steps on the 100 non-setosa flowers only, with alpha and sigma held constant. Measure the share of setosa's own nodes (nodes that win setosa flowers and no other flower, judged on all 150 flowers) that still belong only to setosa afterwards. At pull = 0.008, made with sigma = 0.7, 1.0 and 1.5 (alpha = pull / exp(-1 / (2 * sigma^2))), the three mean shares differ by less than 0.15. Wrong if two of them differ by more than 0.15.",
+    "why": "Blind replication of a team result: test whether one number explains the effect of both knobs.",
+    "role": "replication",
+    "source": "pull_rule_check"
+  },
+  {
+    "hypothesis": "On a finished iris map, how fast it can still change after setosa disappears depends only on alpha * sigma^3, not on the mix of alpha and sigma that gives it.",
+    "prediction": "Train baseline maps (8x5, default settings) for seeds 100-109. From each finished map, continue training for 2,000 steps on the 100 non-setosa flowers only, with alpha and sigma held constant. Measure the share of setosa's own nodes (nodes that win setosa flowers and no other flower, judged on all 150 flowers) that still belong only to setosa afterwards. With alpha * sigma^3 = 0.0125, made with sigma = 0.7, 1.0 and 1.5 (alpha = 0.0125 / sigma^3), the three mean shares differ by less than 0.15, and all three lie between 0.3 and 0.7. Wrong if two of them differ by more than 0.15.",
+    "why": "Held-out test of a candidate rule found after the first one failed.",
+    "role": "replication",
+    "source": "pull_rule_check"
+  },
+  {
+    "hypothesis": "The pull at which a finished map stops giving up a removed class's nodes does not depend on the size of the map.",
+    "prediction": "Same procedure as above (remove setosa, continue 2,000 steps, sigma = 1.0, alpha = pull / exp(-0.5)), seeds 100-109, on an 8x5 and a 16x10 grid trained with default settings. At pull = 0.008 the mean share of setosa's own nodes kept differs by less than 0.15 between the two grids. Wrong if it differs by more than 0.15.",
+    "why": "Blind replication: does the threshold carry over to a bigger map?",
+    "role": "replication",
+    "source": "pull_rule_check"
+  },
+  {
+    "hypothesis": "What decides whether a finished map gives up a removed class's nodes is the total pull over the whole period without it (pull x number of steps), not the pull per step.",
+    "prediction": "Same procedure as above on 8x5 iris maps, seeds 100-109, sigma = 1.0. Pull 0.008 for 2,000 steps and pull 0.004 for 4,000 steps (same total) keep shares of setosa's own nodes within 0.15 of each other, while pull 0.004 for 2,000 steps keeps at least 0.15 more than pull 0.008 for 2,000 steps. Wrong if the equal-total pair differs by more than 0.15.",
+    "why": "Blind replication: is the threshold a rate or a total?",
+    "role": "replication",
+    "source": "pull_rule_check"
+  }
+]

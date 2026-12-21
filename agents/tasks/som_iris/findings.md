@@ -39,10 +39,14 @@ propose them again):
   0.92; 10,000: 0.98 (without a lesion 0.94 to 0.99). The step number is not the cause:
   if sigma falls faster the map locks at about step 5,000 to 6,000, if it stops at 1.0
   the map is still half open at the end (0.54).
-- One number predicts the lock for every schedule and knob setting: how hard an
-  adjacent node is pulled per step, alpha * exp(-1 / (2 sigma^2)). The map is half
-  locked at about 0.008 (iris 0.0081, wine 0.0083, breast cancer 0.0087; 30 seeds each,
-  same 8x5 grid). Digits (10 classes) locks only at about 0.004.
+- What locks a finished map is alpha * sigma^3, not alpha or sigma alone (2,000 steps
+  without one class, 8x5 grid, 20 seeds): equal values give equal shares kept (it explains
+  97 to 99% of the variation on iris, wine and breast cancer); half locked near 0.0125 on
+  all three. An earlier guess, the pull on an adjacent node alpha * exp(-1/(2 sigma^2)),
+  failed: at the same pull a large sigma keeps far less (spread up to 0.88).
+  The threshold is NOT universal: it rises on bigger grids (iris 16x10 locks only at about
+  4x the pull of 8x5) and falls with a longer lesion (neither the pull per step nor the
+  total pull stays constant).
 - Both knobs lock the map, sigma is the stronger one: on a finished map (alpha 0.01,
   sigma 0.5: 0.98) doubling sigma gives 0.51, alpha needs about 20x (0.42). Raising
   both a little adds up (alpha 0.05, sigma 0.7: 0.40).
