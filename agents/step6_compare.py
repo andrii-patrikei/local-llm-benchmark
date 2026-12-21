@@ -93,7 +93,8 @@ def report(runs, how, own, pair):
             c = i.get("check") or {}
             L.append(f"- {'**worth testing** ' if worth(i) else ''}({i.get('role', '')[:24]}, "
                      f"nearest {i['nearest_sim']}, interest {c.get('interest', '-')}): "
-                     f"{i['hypothesis']}")
+                     f"{i['hypothesis']}"
+                     + (f"\n  - predicts: {i['prediction']}" if i.get("prediction") else ""))
         if not o:
             L.append("- none")
     return "\n".join(L) + "\n"

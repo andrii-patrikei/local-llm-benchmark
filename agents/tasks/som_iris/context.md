@@ -40,3 +40,13 @@ propose them again):
   1.0 nodes move MORE in the last 1,000 steps, so low TE is not from nodes freezing.
 - Final sigma 1.5: TE near 0, but QE +0.20 and versicolor + virginica purity
   drops (0.942 -> 0.922, 25 seeds): wider is not better for separating them.
+- More steps give clear diminishing returns in QE (one full training per length,
+  20 seeds): 500 / 2,000 / 5,000 / 10,000 / 20,000 steps give about 0.51 / 0.43 /
+  0.40 / 0.37 / 0.35, while TE rises from about 0.005 to 0.026.
+- A final alpha of 0.1 instead of 0.01 lowers QE (about 0.372 -> 0.332, 40 seeds)
+  but doubles TE (about 0.017 -> 0.033); purity does not change reliably. Final
+  alpha is a second knob on the same QE/TE trade-off.
+- Classification errors are a versicolor/virginica boundary problem: 232 of 233
+  mismatches over 40 seeds, about two thirds of them virginica samples in
+  versicolor nodes. The one exception is setosa sample 41 (0-based).
+- Starting sigma 5.0 instead of 3.0 also has no hidden purity cost (40 seeds).
