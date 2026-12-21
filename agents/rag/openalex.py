@@ -59,6 +59,7 @@ SETS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "library_se
 TYPES = "article|review|book-chapter|preprint"
 COST_SEARCH_PAGE = 0.001
 COST_CONTENT = 0.01
+MAX_WAIT = 300          # s; a longer "Retry-After" means: stop and run again later
 TEI = "{http://www.tei-c.org/ns/1.0}"
 
 
@@ -139,6 +140,10 @@ def get_with_backoff(url, tries=8, log=print, sleep=time.sleep, state=None):
             ra = (e.headers or {}).get("Retry-After") if hasattr(e, "headers") else None
             if ra and str(ra).isdigit():
                 wait = max(wait, int(ra))
+            if wait > MAX_WAIT:
+                log(f"[openalex] the server asks to wait {wait // 60} min: today's allowance is "
+                    "probably used up. Stopping; run the same command later, it continues.")
+                raise
             if state is not None:
                 state["wait"] = wait
             log(f"[openalex] rate limited, waiting {wait} s")
@@ -203,6 +208,15 @@ def list_dois(picks, key, log=print):
     return sorted(out, key=lambda r: -(r["cited_by"] or 0))
 
 
+def cap_budget(budget, info, log=print):
+    """Never plan to spend more than what is left of today's free allowance."""
+    left = (info.get("rate_limit") or {}).get("daily_remaining_usd")
+    if isinstance(left, (int, float)) and left < budget:
+        log(f"[openalex] only ${left:.3f} left today, using that instead of ${budget:.2f}")
+        return max(0.0, float(left))
+    return budget
+
+
 # ------------------------------------------------------------------ fetch
 def fetch(name, search="", top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR,
           key=None, per_page=200, extra_filter="", log=print, field="title_abstract", pause=0.3,
@@ -212,7 +226,8 @@ def fetch(name, search="", top=500, fulltext=80, budget=0.9, out_root=PAPERS_DIR
     if key is None:
         key = read_key()
         info = check_key(key)
-        log(f"[openalex] key OK: {json.dumps(info)[:200]}")
+        log("[openalex] key OK")
+        budget = cap_budget(budget, info, log)
     folder = os.path.join(os.path.expanduser(out_root), name)
     os.makedirs(os.path.join(folder, "text"), exist_ok=True)
     spent = 0.0
@@ -324,7 +339,9 @@ def fetch_sets(only=None, budget=0.9, out_root=PAPERS_DIR, key=None, sets_file=S
         sets = [s for s in sets if s["name"] in only]
     if key is None:
         key = read_key()
-        log(f"[openalex] key OK: {json.dumps(check_key(key))[:200]}")
+        info = check_key(key)
+        log("[openalex] key OK")
+        budget = cap_budget(budget, info, log)
     left, results = budget, {}
     for s in sets:
         log(f"\n=== {s['name']}: {s['what']}")

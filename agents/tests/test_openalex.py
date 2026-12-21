@@ -184,3 +184,19 @@ def test_add_pdf_as_new_book_and_as_text_of_a_listed_paper(tmp_path, monkeypatch
     monkeypatch.setattr(oa, "pdf_pages", lambda p: ["", ""])
     with pytest.raises(SystemExit, match="OCR"):
         oa.add_pdf("scan.pdf", "books", title="Scan", **q)
+
+
+def test_long_wait_stops_and_budget_follows_the_allowance(monkeypatch):
+    import urllib.error
+    waits = []
+
+    def used_up(url, timeout=60):
+        raise urllib.error.HTTPError(url, 429, "Too Many", {"Retry-After": "4986"}, None)
+    monkeypatch.setattr(oa, "_get", used_up)
+    with pytest.raises(urllib.error.HTTPError):
+        oa.get_with_backoff("u", log=lambda *a: None, sleep=waits.append)
+    assert waits == []
+    quiet = lambda *a: None
+    assert oa.cap_budget(0.9, {"rate_limit": {"daily_remaining_usd": 0.1}}, quiet) == 0.1
+    assert oa.cap_budget(0.9, {"rate_limit": {"daily_remaining_usd": 1}}, quiet) == 0.9
+    assert oa.cap_budget(0.9, {}, quiet) == 0.9
