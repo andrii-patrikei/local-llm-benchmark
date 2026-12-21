@@ -14,6 +14,8 @@ without a lesion are the control: nodes also change hands when nothing is remove
   C  a finished map, alpha and sigma set separately: which one unlocks it?
 
   python experiments/critical_period.py            # 30 seeds, writes experiments/critical_period/
+  python experiments/critical_period.py --data wine   # or breast_cancer, digits (sklearn, offline)
+                                                       # -> experiments/critical_period_wine/
 """
 import argparse
 import csv
@@ -29,11 +31,29 @@ sys.path.insert(0, os.path.dirname(HERE))
 from som_lab import distances, load_iris, schedule, train_som  # noqa: E402
 
 ROWS, COLS, T, AFTER = 8, 5, 10_000, 2_000
-SPECIES = ("setosa", "versicolor", "virginica")
 TIMES = [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
 ALPHAS = [0.01, 0.02, 0.05, 0.1, 0.2]
 SIGMAS = [0.5, 0.6, 0.7, 0.85, 1.0, 1.25, 1.5]
 _, XZ, Y = load_iris()
+SPECIES = tuple(sorted(set(Y)))
+DATA = "iris"
+
+
+def set_data(name):
+    """Swap in another data set: z-scored like iris (ddof=0), labels as strings."""
+    global XZ, Y, SPECIES, DATA
+    DATA = name
+    if name == "iris":
+        _, XZ, Y = load_iris()
+    else:
+        from sklearn import datasets
+        d = getattr(datasets, "load_" + name)()
+        X = d.data.astype(float)
+        sd = X.std(0)
+        XZ = (X - X.mean(0)) / np.where(sd > 0, sd, 1.0)       # digits has constant pixels
+        names = getattr(d, "target_names", None)
+        Y = np.array([str(names[t]) if names is not None else str(t) for t in d.target])
+    SPECIES = tuple(sorted(set(Y)))
 _r, _c = np.repeat(np.arange(ROWS), COLS), np.tile(np.arange(COLS), ROWS)
 GRID2 = (_r[:, None] - _r) ** 2 + (_c[:, None] - _c) ** 2
 
@@ -108,7 +128,8 @@ def one_seed(seed):
 def example_maps(seed=0, sp="setosa", times=(5000, 9000)):
     """What one map looks like before and after the lesion. One letter per node:
     s, e, g = only setosa, versicolor, virginica; m = mixed; - = wins no flower."""
-    letter = {"setosa": "s", "versicolor": "e", "virginica": "g"}
+    letter = {"setosa": "s", "versicolor": "e", "virginica": "g"} if DATA == "iris" else \
+        {c: "abcdefghijklmnopqrstuvwxyz"[i] for i, c in enumerate(SPECIES)}
 
     def draw(W):
         b = distances(XZ, W).argmin(1)
@@ -146,9 +167,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--seeds", type=int, default=30)
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
-    ap.add_argument("--out", default=os.path.join(HERE, "critical_period"))
+    ap.add_argument("--data", default="iris", choices=["iris", "wine", "breast_cancer", "digits"])
+    ap.add_argument("--out")
     a = ap.parse_args()
-    with ProcessPoolExecutor(a.jobs) as pool:
+    a.out = a.out or os.path.join(HERE, "critical_period" + ("" if a.data == "iris" else "_" + a.data))
+    set_data(a.data)
+    print(f"{a.data}: {XZ.shape[0]} samples, {XZ.shape[1]} features, {len(SPECIES)} classes")
+    with ProcessPoolExecutor(a.jobs, initializer=set_data, initargs=(a.data,)) as pool:
         rows = [r for part in pool.map(one_seed, range(a.seeds)) for r in part]
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "results.csv"), "w", newline="", encoding="utf-8") as f:
@@ -156,7 +181,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     with open(os.path.join(a.out, "example_maps.json"), "w", encoding="utf-8") as f:
-        json.dump(example_maps(), f, indent=1)
+        json.dump(example_maps(sp=SPECIES[0]), f, indent=1)
     sched = [r for r in rows if r["part"] == "schedules"]
     for kind in ("normal", "fast", "slow"):
         sel = [r for r in sched if r["schedule"] == kind]
@@ -173,7 +198,7 @@ def main():
     print("\nper species, normal schedule:")
     for sp in SPECIES:
         g = table([r for r in sched if r["schedule"] == "normal" and r["species"] == sp], ["step"])
-        print(f"  {sp:<11}", "  ".join(f"{g[t,][0]:.2f}" for t in TIMES))
+        print(f"  {sp:<11}", "  ".join(f"{g[t,][0]:.2f}" if (t,) in g else "  - " for t in TIMES))
 
 
 if __name__ == "__main__":

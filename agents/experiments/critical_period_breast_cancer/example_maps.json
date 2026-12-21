@@ -1,0 +1,18 @@
+{
+ "seed": 0,
+ "removed": "benign",
+ "rows": 8,
+ "cols": 5,
+ "maps": [
+  {
+   "step": 5000,
+   "before": "aaammaaaamaaaamaaammmammbmmmbbmbbbbmbbbb",
+   "after": "mmmmmmbbbbmbbbbmmbbbmmbbbmmbbbmmbbbmbbbb"
+  },
+  {
+   "step": 9000,
+   "before": "aaammaaaamaaaamaammmammbbmmbbbabbbbmbbbb",
+   "after": "aaammaaaamaaaamammmmambbbmbbbbmbbbbmbbbb"
+  }
+ ]
+}

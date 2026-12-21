@@ -1,0 +1,18 @@
+{
+ "seed": 0,
+ "removed": "class_0",
+ "rows": 8,
+ "cols": 5,
+ "maps": [
+  {
+   "step": 5000,
+   "before": "baaaaaaaaabmaaabbbambbbm-bbbccb-mccmmccc",
+   "after": "bmmmmb-bmm-bbmmb-b-bbbbccbmccc-cc-cmcccc"
+  },
+  {
+   "step": 9000,
+   "before": "baaaa-aaaabbmaabbbmmbbbmbbbb-cbbmccmcmcc",
+   "after": "baaaa-aaaabbbaabbbbmbbbmbbbbccbbmccmcmcc"
+  }
+ ]
+}
