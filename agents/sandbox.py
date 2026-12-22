@@ -19,6 +19,7 @@ Self-test:           python sandbox.py
 import os
 import platform
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -113,19 +114,47 @@ def memory_limit(max_gb, niceness=10):
     return _limit
 
 
+RUNNING = set()                                   # the scripts that run at this moment
+
+
+def kill(p):
+    """Stop a script and everything it has started."""
+    try:
+        os.killpg(p.pid, signal.SIGKILL) if os.name == "posix" else p.kill()
+    except (ProcessLookupError, PermissionError):
+        pass                                      # it was already gone
+
+
+def stop_all():
+    """For a program that has to end at once."""
+    for p in list(RUNNING):
+        kill(p)
+
+
 def run(argv, run_dir, mode, timeout, env=None, max_gb=3, niceness=10):
-    """Run argv in run_dir (sandboxed if mode == 'bwrap'). Returns (returncode, stdout, stderr)."""
+    """Run argv in run_dir (sandboxed if mode == 'bwrap'). Returns (returncode, stdout, stderr).
+
+    The script has its own session: Ctrl+C in the terminal stops the program that started it, not
+    the script, so step 10 can finish the ideas in work."""
     cmd, env = wrap(argv, run_dir, mode, env)
     env.setdefault("OMP_NUM_THREADS", "2")        # also without the sandbox
     env.setdefault("OPENBLAS_NUM_THREADS", "2")
+    p = subprocess.Popen(cmd, cwd=run_dir, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         text=True, encoding="utf-8", errors="replace", preexec_fn=memory_limit(max_gb, niceness),
+                         start_new_session=True)
+    RUNNING.add(p)
     try:
-        p = subprocess.run(cmd, cwd=run_dir, env=env, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", timeout=timeout,
-                           preexec_fn=memory_limit(max_gb, niceness))
-        return p.returncode, p.stdout, p.stderr
-    except subprocess.TimeoutExpired as e:
-        out = e.stdout.decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
-        return None, out, f"TIMEOUT: stopped after {timeout} s"
+        out, err = p.communicate(timeout=timeout)
+        return p.returncode, out, err
+    except subprocess.TimeoutExpired:
+        kill(p)
+        return None, p.communicate()[0] or "", f"TIMEOUT: stopped after {timeout} s"
+    except BaseException:
+        kill(p)
+        p.wait()
+        raise
+    finally:
+        RUNNING.discard(p)
 
 
 # ---------------------------------------------------------------- self-test

@@ -32,18 +32,22 @@ looks at the two feature sets that still have room. --task movement is the first
            writes every such look into results/locked_log.md and keeps the method it tested.
 
   python step10_improve.py --ideas 2                      # short test, about 15 minutes
-  python step10_improve.py --hours 8 --agents 3           # a night
+  python step10_improve.py --hours 2 --roles all          # a block with expert roles (day.sh does this)
   python step10_improve.py --hours 1 --agents 0           # only the dice, needs no server
-  python step10_improve.py --roles all --hours 8          # a night with expert roles
   python step10_improve.py --final                        # the honest number, use it rarely
+
+Ctrl+C ends a run early: the ideas in work are finished first (a few minutes) and saved. Ctrl+C
+twice ends it at once. The next run goes on with the same history, best method and waiting ideas,
+so short blocks add up.
 
 Output: runs/improve/<time>/summary.md (rewritten after every idea) and one folder per idea.
 results/improve_own/ (first night: results/improve/) keeps what belongs in git: history.jsonl
-(every idea with its scores), best.py, accepted/.
+(every idea with its scores and the clock limit), best.py, accepted/, waiting.json, experts.md.
 """
 import argparse
 import ast
 import datetime as dt
+import glob
 import hashlib
 import inspect
 import itertools
@@ -52,14 +56,17 @@ import os
 import queue
 import re
 import shutil
+import signal
 import sys
 import threading
 import time
+from collections import Counter
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import machine  # noqa: E402
 import movement_lab as lab  # noqa: E402
 import roles  # noqa: E402
 import sandbox  # noqa: E402
@@ -464,6 +471,41 @@ def read_best():
     return {"code": START, "name": "vote_links"}
 
 
+def read_proposals(out):
+    """Every idea that was written for this task: from the runs on this machine, else from their copies in git."""
+    files = {os.path.basename(os.path.dirname(p)): p for folder in (os.path.join(HERE, "results", "improve_runs"), out)
+             for p in glob.glob(os.path.join(folder, "*", "proposals.jsonl"))}
+    rows = []
+    for name in sorted(files):
+        with open(files[name], encoding="utf-8") as f:
+            rows += [json.loads(x) for x in f if x.strip()]
+    return [r for r in rows if r.get("task") == TASK]
+
+
+def experts(out, per_hour=0):
+    """Writes experts.md, the comparison over all blocks. Returns its lines (empty without roles)."""
+    L = roles.so_far(read_history(), read_proposals(out), per_hour)
+    if L:
+        with open(os.path.join(KEEP, "experts.md"), "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(L) + "\n")
+    return L
+
+
+def waiting(ideas=None):
+    """Ideas that were written but not built when a run ended. With a list: keep them for the next run."""
+    path = os.path.join(KEEP, "waiting.json")
+    if ideas:
+        os.makedirs(KEEP, exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(ideas, f, ensure_ascii=False, indent=1)
+    elif os.path.exists(path):
+        if ideas is None:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        os.remove(path)
+    return []
+
+
 def control(rows):
     """Models against dice: how many looks, how many kept, the best gain on the search seeds."""
     L = ["## Were the models better than chance?", "", "| Ideas from | Ideas | Looks | Better on the search seeds | Kept | Best gain on the search seeds |", "|---|---|---|---|---|---|"]
@@ -478,11 +520,11 @@ def summary(folder, rows, start, best, info, proposals=()):
     everything, rows = rows, [h for h in rows if h["by"] != "dice" or h["accepted"] or h.get("fresh")]
     who = roles.table(everything, proposals)
     if who:
-        who = ["## Who had the good ideas?", "", *who, "", roles.NOTE, "", *roles.table(everything, proposals, "role"), "",
-               *roles.table(everything, proposals, "part"), ""]
+        who = ["## Who had the good ideas in this run?", "", *who, "", roles.NOTE + " All runs together: experts.md in the results.", "",
+               *roles.table(everything, proposals, "role"), "", *roles.table(everything, proposals, "part"), ""]
     L = [f"# Improvement run {os.path.basename(folder)}", "",
-         f"{len(everything)} ideas in {info['minutes']} minutes, {info['agents']} agents, ideas by {info['ideas_from']}. "
-         f"Start {start['mean']:.4f}, best now {best['mean']:.4f} (search seeds; this number is optimistic, --final is the honest one).", "",
+         f"{len(everything)} ideas in {info['minutes']} minutes ({info['per_hour']:.0f} of the models per hour), {info['agents']} agents, ideas by {info['ideas_from']}. "
+         f"Start {start['mean']:.4f}, best now {best['mean']:.4f} (search seeds; this number is optimistic, --final is the honest one). {info['machine']}".rstrip(), "",
          *control(everything), *who, "## Ideas", "",
          "| # | Idea | By | Looks | Search seeds | Fresh seeds (standard error) | Children better / worse | Kept |", "|---|---|---|---|---|---|---|---|"]
     for h in rows:
@@ -497,7 +539,7 @@ def summary(folder, rows, start, best, info, proposals=()):
 
 def log_proposals(folder, proposals, lock, tag, new, old, twins, view):
     """Every idea that was written, also the repeats: runs/improve/<time>/proposals.jsonl"""
-    rows = [{**tag, "status": s, **i} for s, ideas in (("new", new), ("repeat", old), ("twin", twins)) for i in ideas]
+    rows = [{"task": TASK, **tag, "status": s, **i} for s, ideas in (("new", new), ("repeat", old), ("twin", twins)) for i in ideas]
     with lock:
         proposals += rows
         with open(os.path.join(folder, "proposals.jsonl"), "a", encoding="utf-8") as f:
@@ -506,6 +548,29 @@ def log_proposals(folder, proposals, lock, tag, new, old, twins, view):
 
 
 def improve(args):
+    """One run. Ctrl+C ends it cleanly from the first second on."""
+    todo, halt = queue.Queue(), threading.Event()
+
+    def ctrl_c(*_):
+        if halt.is_set():
+            if not todo.empty():
+                waiting(list(todo.queue))
+            print("\n[stop] At once. Unfinished work is lost, everything else is saved.", flush=True)
+            sandbox.stop_all()
+            os._exit(130)
+        halt.set()
+        print("\n[stop] " + ("The ideas in work are finished first, which takes a few minutes. Ctrl+C again stops at once." if args.agents else
+                             "The dice end here. Their finished settings are saved."), flush=True)
+    if threading.current_thread() is not threading.main_thread():
+        return run(args, todo, halt)
+    before = signal.signal(signal.SIGINT, ctrl_c)
+    try:
+        return run(args, todo, halt)
+    finally:
+        signal.signal(signal.SIGINT, before)
+
+
+def run(args, todo, halt):
     from llm import load_config
     from step6_ideas import make_model
     from tasks import load_task
@@ -536,17 +601,21 @@ def improve(args):
         raise SystemExit(f"The current best does not run:\n{first['error']}")
     best["mean"] = first["mean"]
     print(f"[start] {TASK}: {best['mean']:.4f} on the search seeds ({', '.join(SEARCH_SETS)}), {first['seconds']} s per look")
-    t0, todo, stop, rows, given = time.time(), queue.Queue(), threading.Event(), [], [0]
-    turns = roles.Turns(roles.teams(args.roles), seed=len(history)) if args.roles else None
+    t0, stop, rows, given = time.time(), threading.Event(), [], [0]
+    turns = roles.Turns(roles.teams(args.roles), len(history), Counter(h.get("role") for h in history)) if args.roles else None
     batch, proposals, again = args.batch or (2 if turns else 4), [], []
-    info = {"agents": args.agents, "ideas_from": ", ".join([n for n, _ in writers] + (["dice"] if args.dice else []))}
+    info = {"agents": args.agents, "ideas_from": ", ".join([n for n, _ in writers] + (["dice"] if args.dice else [])), "machine": ""}
+    if args.agents:
+        for i in waiting():                                 # written in an earlier run, not built yet
+            todo.put(i)
+        waiting([])
 
     def time_left():
-        return time.time() - t0 < args.hours * 3600 if args.hours else True
+        return not halt.is_set() and (not args.hours or time.time() - t0 < args.hours * 3600)
 
     def writer(k, name, model):
         fails = 0
-        while not stop.is_set() and fails < 15:             # nothing new 15 times: out of ideas, or the server is gone
+        while not stop.is_set() and time_left() and fails < 15:         # nothing new 15 times: out of ideas, or the server is gone
             if todo.qsize() >= args.agents:
                 stop.wait(1)
                 continue
@@ -593,6 +662,8 @@ def improve(args):
             h["fresh"] = fresh_test(judge, top["code"], now["code"], number, args.fresh_seeds, args.max_fresh, args.z)
             h["accepted"] = bool(h["fresh"]) and h["fresh"]["diff"] > args.z * h["fresh"]["se"]
         h["minutes"] = round((time.time() - t1) / 60, 1)
+        if who == "dice" and halt.is_set():
+            return                                          # not finished after Ctrl+C. It comes up again in the next run
         with lock:
             if h["accepted"] and best["code"] != now["code"]:
                 h["accepted"] = False                       # somebody else won first: it must be built on the new best
@@ -612,7 +683,8 @@ def improve(args):
             if os.path.isdir(os.path.join(folder, f"idea_{number:03d}")):
                 with open(os.path.join(folder, f"idea_{number:03d}", "result.json"), "w", encoding="utf-8") as f:
                     json.dump(h, f, ensure_ascii=False, indent=1)
-            info["minutes"] = round((time.time() - t0) / 60, 1)
+            info.update(minutes=round((time.time() - t0) / 60, 1), machine=watch.text(),
+                        per_hour=sum(r["by"] != "dice" for r in rows) * 3600 / (time.time() - t0))
             summary(folder, sorted(rows, key=lambda r: r["id"]), first, best, info, proposals)
         if who != "dice" or h["fresh"]:
             print(f"[{who}] idea {number}: search {h['search'] or outcome(h)} (best {h['search_best']}), "
@@ -654,17 +726,27 @@ def improve(args):
             (now, entry), t1 = register(idea), time.time()
             settle(idea, entry, now, {"versions": [{"code": code, "result": judge.run(code, SEARCH_SEEDS)}], "summary": "", "tokens": 0}, t1, "dice")
 
+    def wait_for(threads, patient=True):
+        while any(t.is_alive() for t in threads) and (patient or not halt.is_set()):
+            time.sleep(0.2)                                 # short waits, so that Ctrl+C is noticed
+
     threads_w = [threading.Thread(target=writer, args=(k, n, m), daemon=True) for k, (n, m) in enumerate(writers)]
-    workers = [threading.Thread(target=worker, args=(w,)) for w in range(1, args.agents + 1)]
-    control_worker = [threading.Thread(target=roll)] if args.dice else []
-    for t in threads_w + workers + control_worker:
-        t.start()
-    for t in workers or control_worker:
-        t.join()
-    stop.set()
-    for t in control_worker:                                # finishes its last setting
-        t.join()
-    print(f"\n{len(rows)} ideas, {sum(h['accepted'] for h in rows)} kept. Read {os.path.join(folder, 'summary.md')}")
+    workers = [threading.Thread(target=worker, args=(w,), daemon=True) for w in range(1, args.agents + 1)]
+    control_worker = [threading.Thread(target=roll, daemon=True)] if args.dice else []
+    with machine.Watch(every=10, warn_at=92) as watch:
+        for t in threads_w + workers + control_worker:
+            t.start()
+        wait_for(workers)                                   # after Ctrl+C: until the ideas in work are finished
+        if workers:
+            stop.set()                                      # the dice finish their last setting, but not after Ctrl+C
+        wait_for(control_worker, patient=False)
+    sandbox.stop_all()
+    if args.agents:
+        waiting(list(todo.queue))
+    print(f"\n{len(rows)} ideas, {sum(h['accepted'] for h in rows)} kept. {info['machine']}" + (f" Read {os.path.join(folder, 'summary.md')}" if rows else ""))
+    if args.roles:
+        L = experts(args.out, info.get("per_hour", 0))
+        print(f"Experts, all blocks together: {L[2].strip('*')} Read {os.path.join(KEEP, 'experts.md')}" if L else "No idea of the experts was built.")
 
 
 def final(args):

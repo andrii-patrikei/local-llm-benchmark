@@ -4,6 +4,7 @@ import json
 import random
 import re
 import sys
+from collections import Counter
 
 import numpy as np
 import pytest
@@ -53,29 +54,67 @@ def test_turns_are_fair_in_every_round():
     assert [t for t, _ in got[:7]] != [t for t, _ in got[7:14]]           # not always the same order
 
 
+def test_the_next_block_goes_on_with_those_who_had_few_turns():
+    """Short blocks by day: without this the same biologists could play twice and others never."""
+    used = Counter()
+    for block in range(4):
+        turns = roles.Turns(roles.teams("all"), seed=block, used=used)
+        used.update(turns.next()[1]["name"] for _ in range(7 * 5 + 3))    # a block ends in the middle of a round
+    bio = [n for r, n in used.items() if r.startswith("bio")]
+    assert len(bio) == 7 and max(bio) - min(bio) <= 1
+
+
 def built(team, role, gain, fresh=None, accepted=False, part="links"):
     return {"team": team, "role": role, "part": part, "search": None if gain is None else 0.89 + gain / 100, "search_best": 0.89,
             "fresh": None if fresh is None else {"diff": fresh, "se": 0.002}, "accepted": accepted, "looks": 1}
 
 
-def test_table_counts_hits_against_the_general_writer():
-    rows = [built("general", "general", -1) for _ in range(18)] + [built("general", "general", 1, 0.001), built("general", "general", 1, 0.003)]
-    rows += [built("bio", "bio_cells", 1, 0.004) for _ in range(10)] + [built("bio", "bio_cells", None)] * 10 + [built("lit", "lit_metaphor", 2, 0.01, True)]
+def test_table_counts_hits():
+    rows = [built("general", "general", -1) for _ in range(18)] + [built("general", "general", 1, 0.003), built("general", "general", 1, 0.005)]
+    rows += [built("bio", "bio_cells", 1, 0.005) for _ in range(10)] + [built("bio", "bio_cells", None)] * 10 + [built("lit", "lit_metaphor", 2, 0.01, True)]
     rows += [{"by": "dice", "search": 0.9, "search_best": 0.89, "fresh": None}]
     L = roles.table(rows, [{"team": "bio", "status": "repeat"}, {"team": "bio", "status": "new"}])
     line = {x.split(" | ")[0].strip("| "): [c.strip() for c in x.strip("| ").split(" | ")] for x in L if x.startswith("|")}
     assert line["general"][3:5] == ["20", "**1** (5%)"] and line["bio"][1:5] == ["2", "1", "20", "**10** (50%)"]
     assert line["all experts"][3:6] == ["21", "**11** (52%)", "1"]
-    assert float(line["bio"][-1]) == pytest.approx(roles.fisher(10, 20, 1, 20), abs=1e-3) and float(line["bio"][-1]) < 0.01
-    assert L[2].startswith("| lit") and "only 1 built ideas" in L[-1]
+    assert L[2].startswith("| lit") and "only 1 built ideas" in L[-1] and " p " not in L[0]     # no p before the verdict is due
     assert roles.table([{"by": "coder", "search": 0.9, "search_best": 0.89}]) == []
     assert roles.fisher(3, 10, 3, 10) == 1 and roles.fisher(1, 9, 11, 14) == pytest.approx(0.002759, abs=2e-5)     # textbook example 1/9 against 11/14
 
 
-def test_planning_table_shows_what_one_night_can_prove():
-    small, big = roles.power(42, 90, 0.1, 0.3, 0.01), roles.power(128, 260, 0.1, 0.3, 0.01)
-    assert 0.4 < small < 0.75 and big > 0.95 and roles.power(100, 100, 0.1, 0.1, 0.05) < 0.06
-    assert roles.plan(300)[0].startswith("300 built ideas, 5 teams: 90 from the general writer, 42 from each team")
+def many(n, experts, general):
+    """n built ideas, 5 of 7 from experts. The first ideas of each side are the hits."""
+    rows = [built("general" if i % 7 < 2 else "bio", "r", 1, 0.0) for i in range(n)]
+    for team, hits in (("bio", experts), ("general", general)):
+        for h in [h for h in rows if h["team"] == team][:hits]:
+            h["fresh"]["diff"] = 0.01
+    return rows
+
+
+def test_the_verdict_comes_after_300_and_600_ideas_and_not_before():
+    assert roles.verdict(many(299, 80, 0)) == (False, "299 of 300 ideas are built. No verdict yet.")     # however clear it looks
+    done, text = roles.verdict(many(340, 40, 2))
+    assert done and "40 hits in 214 ideas of the experts (18.7%), 2 in 86" in text and text.endswith("The experts are better.")
+    done, text = roles.verdict(many(300, 4, 3))
+    assert done and "not ahead" in text                                   # 4 of 214 against 3 of 86: no reason to go on
+    done, text = roles.verdict(many(412, 14, 3))
+    assert not done and text.endswith("412 of 600 ideas are built. Still open.") and "p = 0." in text
+    assert roles.verdict(many(700, 40, 6))[1].endswith("The experts are better.") and roles.verdict(many(600, 20, 7))[1].endswith("No clear difference.")
+    assert roles.verdict(many(300, 0, 12))[1].endswith("The general writer is better.")
+
+
+def test_without_a_difference_the_verdict_is_rarely_wrong():
+    for p in (0.02, 0.04, 0.1):
+        assert roles.chances(p, p)[2] < 0.05
+    early, stopped, seen = roles.chances(0.04, 0.12)
+    assert early < 0.5 and stopped < 0.02 and seen > 0.8
+    assert "| 4% (no difference) |" in "\n".join(roles.plan())
+
+
+def test_blocks_add_up():
+    L = roles.so_far(many(120, 5, 1), per_hour=45)
+    assert L[2] == "**120 of 300 ideas are built. No verdict yet. About 4.0 more hours.**" and any(x.startswith("| general |") for x in L)
+    assert roles.so_far([{"by": "dice", "search": 0.9, "search_best": 0.89}]) == []
 
 
 # step 11 ------------------------------------------------------------------------------
@@ -88,6 +127,14 @@ def test_pairs_and_right_order():
     ideas[3]["search_best"] = 0.90                                        # another method to beat: not comparable
     assert s11.pairs(ideas)[3].sum() == 0
     assert s11.effect(built("", "", None)) is None                        # crashed: says nothing about the idea
+
+
+def test_talent_is_told_from_luck():
+    ideas = [built("", "", g) for g in np.random.default_rng(0).normal(-2, 3, 80)]
+    W, truth, rng = s11.pairs(ideas), np.array([100 * (h["search"] - h["search_best"]) for h in ideas]), np.random.default_rng(1)
+    lucky = np.mean([s11.steady(W, rng.normal(size=(21, 80)), 40) for _ in range(12)])
+    skill = np.linspace(0, 1.5, 21)[:, None]                              # from no idea at all to rather good
+    assert abs(lucky) < 0.12 and s11.steady(W, skill * truth / 3 + rng.normal(size=(21, 80)), 40) > 0.6
 
 
 def fake_ideas(names):
@@ -149,7 +196,7 @@ def test_rate_finds_the_one_who_knows_and_shows_no_results(fake_server, config_f
     text = (run / "summary.md").read_text()
     first = text[text.index("| Expert | Pairs in the right order |"):].splitlines()[2]
     assert first == "| math_graphs | 100% |" and "100% of the guesses usable" in text
-    assert "The best of the 21 experts: 100%" in text and len((run / "ratings.jsonl").read_text().splitlines()) == 42
+    assert "The best of the 21 experts: 100%" in text and "**Talent or luck?**" in text and len((run / "ratings.jsonl").read_text().splitlines()) == 42
 
 
 def test_rate_needs_a_night_of_ideas(tmp_path, monkeypatch):
@@ -186,6 +233,10 @@ def test_step10_with_roles_notes_who_had_the_idea_and_does_not_tell_the_builder(
     assert "YOUR FIELD" not in told and not [r["title"] for r in known.values() if r["title"] in told]
     run = next((tmp_path / "runs").iterdir())
     text = (run / "summary.md").read_text()
-    assert "## Who had the good ideas?" in text and "| Role | Proposed |" in text and "Do not rank yet" in text
-    status = [json.loads(x)["status"] for x in (run / "proposals.jsonl").read_text().splitlines()]
-    assert status[:3] == ["new", "new", "repeat"] and "0 new, 1 tried before" in capsys.readouterr().out
+    assert "## Who had the good ideas in this run?" in text and "| Role | Proposed |" in text and "Do not rank yet" in text
+    together = (tmp_path / "keep" / "experts.md").read_text()             # this run and all others
+    assert "**4 of 300 ideas are built. No verdict yet. About" in together and "| all experts |" in together
+    written = [json.loads(x) for x in (run / "proposals.jsonl").read_text().splitlines()]
+    assert [x["status"] for x in written[:3]] == ["new", "new", "repeat"] and written[0]["task"] == "movement_own"
+    out = capsys.readouterr().out
+    assert "0 new, 1 tried before" in out and "Experts, all blocks together: 4 of 300" in out

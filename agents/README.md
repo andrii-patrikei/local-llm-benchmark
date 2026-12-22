@@ -69,7 +69,9 @@ than chance?**
 
 - **77 ideas of the models never got a score:** the agents dropped 73 after their own tests, 4 crashed.
 - **The models did not clearly beat the dice** (p = 0.3 for the small gains). Each side found one
-  gain that was large enough to keep.
+  gain that was large enough to keep. Some of the 27 small gains are luck: 8 other ideas of the
+  models came out worse by as much, but none of the dice. So both sides found real small gains in
+  about 5 of 100 tries.
 - **The kept idea** replaces every feature by normal scores. NemoChonk had it first, at 00:20, and was
   turned down with bad luck: five seeds are a coarse ruler. Qwen's version passed at 01:55. On 7 and
   12 new seeds both are 0.7 points better than before. On the 27 locked children the two kept
@@ -79,7 +81,7 @@ than chance?**
 - **The best hint came from what could not be built.** About 35 ideas needed to know which recordings
   belong to the same child.
 
-So three things changed for the next night: every child is compared with itself first; an idea that
+So three things changed after it: every child is compared with itself first; an idea that
 was tried before in other words is not built again; and a promising idea gets up to 20 fresh seeds
 instead of 5, which doubles the chance that a real gain of half a point is kept (26% to 52% in a
 simulation). The writers now also see the code of the best method, not only its name.
@@ -95,11 +97,16 @@ A search that runs all night finds every hole in its scorer, so the holes are cl
 - 27 children are never used in the search. `--final` tests the best method on them, and
   [every such look](results/locked_log.md) is written down, with the method it tested.
 
+**Since Dec 22 it works in blocks by day.** Ctrl+C ends a block at any time: the ideas in work are
+finished first, and the next block goes on with the same history, best method and waiting ideas.
+Every idea is saved with the clock limit of the processor, because run times depend on it
+([SPEED.md](SPEED.md#the-processor-clock-limit-time-and-heat)).
+
 ```bash
-python step10_improve.py --agents 0 --hours 1  # only the dice, needs no model
+bash day.sh                                    # a block of 2 hours with expert roles, then save the evidence
+bash day.sh tests                              # the two role tests of step 11, about 40 minutes
 python step10_improve.py --ideas 2             # a short test with the models, about 15 minutes
-bash night.sh                                  # evals, then 8 hours of step 10, then save the evidence
-bash night.sh 8 --roles all                    # only step 10, with expert roles (see step 11)
+python step10_improve.py --agents 0 --hours 1  # only the dice, needs no model
 python step10_improve.py --final               # the honest number, use it rarely
 ```
 
@@ -116,14 +123,22 @@ expert is right, but whether experts find improvements that a general writer mis
 | Test | Question | Time |
 |---|---|---|
 | `step11_roles.py write` | Who has more really different ideas? And is the name of a role enough, or does its text matter? Nothing is built | about 15 minutes |
-| `step11_roles.py rate` | Who can tell good ideas from bad ones, without seeing the results of the past nights? | about 15 minutes |
-| `step10_improve.py --roles all --hours 8` | Whose ideas improve the method? | nights |
+| `step11_roles.py rate --task movement` | Who can tell good ideas from bad ones, without seeing the results of the first night? And is that talent or luck? | about 15 minutes |
+| `day.sh` | Whose ideas improve the method? | 300 ideas, about 6 hours in blocks by day. 600 if it is still open |
 
-The general writer always plays along as the control, the agent that builds an idea is not told
-who had it, and what counts as a hit was written down before the first run ([roles.py](roles.py)).
-`python roles.py --plan 300` shows what a night can prove. With 300 built ideas and a general
-writer who hits 10%, all experts together must hit 25% to be noticed almost surely (88%); one single
-field would need 40%. **Not run yet.**
+The general writer always plays along as the control, and the agent that builds an idea is not told
+who had it. **The rules were fixed before the first block** ([roles.py](roles.py)):
+
+- A hit is an idea that beats the best method and does it again on up to 20 fresh seeds by more than
+  two standard errors. An idea without any effect passes in about 1 of 100 cases.
+- The verdict comes after 300 built ideas, and after 600 if it is still open. If the experts are not
+  ahead after 300, the test ends. No p-value is shown in between, because whoever looks after every
+  block finds a difference sooner or later.
+- Good ideas are rare, so only a large difference can be seen: if the general writer hits 4 times in
+  100, the experts have to hit about 12 times to be noticed almost surely (90%).
+  `python roles.py --plan` shows the whole table.
+
+**Not run yet.**
 
 ## The other steps
 

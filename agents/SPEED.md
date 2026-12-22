@@ -72,3 +72,32 @@ minute and the agents settled for 5 to 40. `som_core.c` does the same steps with
 result to the last bit** in about 2.5 ms (measured on a small cloud machine, one thread), and
 `train_many` uses several threads. `python som_core.py` checks both on your machine. What more
 seeds changed: [experiments/findings_recheck/report.md](experiments/findings_recheck/report.md).
+
+## The processor: clock limit, time and heat
+
+At full speed the Ryzen 9 9950X reached 96 °C, one degree more than it should. So it runs with a
+clock limit, and that limit is part of every time measured here. Since Dec 22 every result saves it
+(`clock_limit_ghz` in `history.jsonl` and `verdict.json`), and every run of step 10 also notes the
+real clock and the temperature in its `summary.md`.
+
+| When | Limit | Temperature |
+|---|---|---|
+| Until the evening of Dec 21 | none | up to 96 °C |
+| The night of Dec 21 to 22 | 4.2 GHz, set shortly after the start | about 65 °C |
+| Blocks by day since Dec 22 | up to 5.0 GHz | 80 to 90 °C are fine |
+
+```bash
+python machine.py               # limit, real clock and temperature now
+python machine.py --limit 5.0   # set the limit, a restart removes it
+python evals/bench_clock.py     # the clock test, about 16 minutes
+```
+
+The clock test runs the same fixed job at 4.2, 4.6, 4.8 and 5.0 GHz and saves time, real clock,
+temperature and power for git ([results/bench](results/bench)). It stops when a limit gets hotter than
+88 °C and leaves the fastest one that stayed cooler. It also checks that every round gives the same
+result to the last bit: a processor that is too fast for its cooling or voltage makes mistakes before
+it crashes. **Not run yet.**
+
+What to expect: in the night one idea took 3.7 minutes, and roughly half of that was processor work
+(scripts and scores), the rest was Qwen on the graphics card. So 5.0 instead of 4.2 GHz (+19%) should
+give about 8% more ideas per hour, and up to 19% more settings of the dice.

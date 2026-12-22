@@ -28,6 +28,7 @@ import uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 AGENTS = os.path.dirname(HERE)
 sys.path.insert(0, AGENTS)
+import machine  # noqa: E402
 
 FILLER = ("The self-organizing map places similar inputs on nearby nodes. A Mandelbrot "
           "point escapes when the orbit leaves the circle of radius two. ")   # ~30 tokens
@@ -154,7 +155,8 @@ def main():
         (f"_cpu{args.cpu_load}" if args.cpu_load else "")
     with open(os.path.join(out_dir, name + ".json"), "w") as f:
         json.dump({"url": re.sub(r"//[^:/]+", "//host", url), "role": args.role, "max_tokens": args.max_tokens,
-                   "cpu_load": args.cpu_load, "results": results}, f, indent=2)
+                   "cpu_load": args.cpu_load, "clock_limit_ghz": machine.limit_ghz(),        # of the machine this script runs on
+                   "results": results}, f, indent=2)
     print(f"\nSaved: results/bench/{name}.json")
 
 

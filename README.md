@@ -345,7 +345,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 ## Next steps
 
 **Research team**
-- Nights with expert roles: do 21 experts from five fields find improvements that a general writer misses (`agents/night.sh 8 --roles all`)?
+- Expert roles, in blocks by day: do 21 experts from five fields find improvements that a general writer misses (`agents/day.sh`)?
 - Close the last gap in the movement data: two tasks still share one group in the recurrence features.
 - Try Muse Glimmer 1.5 30B as the coder on the same claims: another model family that fits on the GPU as a whole.
 

@@ -1,7 +1,10 @@
 """step10_improve.py without a model: the judge, the rules for keeping an idea, a full run."""
 import json
 import os
+import signal
+import subprocess
 import sys
+import time
 
 import numpy as np
 import pytest
@@ -229,3 +232,79 @@ def test_idea_writers_learn_why_an_idea_failed():
     assert "dropped by the agent after its own tests" in lines[0] and lines[1] == "  The builder says: Most likely reason: ranks destroy the size of the outliers."
     assert "[crashed]" in lines[2] and "[run failed]" in lines[3] and "[being built]" in lines[4] and "[waiting]" in lines[5]
     assert "[-0.0100 on the search seeds]" in lines[6] and lines[7].endswith("No.")
+
+
+# short blocks by day -------------------------------------------------------------------
+DRIVER = "import sys, step10_improve as s10\ns10.KEEP = sys.argv.pop(1)\ns10.SEARCH_SEEDS = (1,)\ns10.main()\n"
+SLOW = "import os, time\nopen('started.txt', 'w').write(str(os.getpid()))\ntime.sleep(3)\nprint('slept well')\n"
+
+
+def slow_reply(body, srv):
+    """Two new ideas each time. The builder first runs a script that takes three seconds."""
+    if "tools" not in body:
+        if "New proposal:" in body["messages"][1]["content"]:
+            return {"role": "assistant", "content": '{"same_as": ""}'}
+        srv.state["n"] = n = srv.state.get("n", 0) + 1
+        return {"role": "assistant", "content": json.dumps({"ideas": [
+            {"title": f"idea {n}{k}", "change": " ".join(f"{k}{n}x{i}" for i in range(9)), "why": "w"} for k in "ab"]})}
+    turn = sum(m["role"] == "assistant" for m in body["messages"])
+    return [tool_call("run_python", {"code": SLOW, "purpose": "wait"}, 1), tool_call("score", {"code": KMEANS, "note": "n"}, 2),
+            tool_call("finish", {"summary": "done"}, 3)][min(turn, 2)]
+
+
+def wait_until(what, seconds=60):
+    end = time.time() + seconds
+    while time.time() < end:
+        found = what()
+        if found:
+            return found
+        time.sleep(0.05)
+    raise AssertionError("it did not happen in time")
+
+
+@pytest.mark.skipif(os.name != "posix", reason="Ctrl+C for a group of programs")
+def test_ctrl_c_ends_a_block_cleanly_and_the_next_one_goes_on(fake_server, config_file, tmp_path):
+    keep = tmp_path / "keep"
+
+    def start(name, *args):
+        """Like a program in a terminal: Ctrl+C reaches the whole group."""
+        return subprocess.Popen([sys.executable, "-c", DRIVER, str(keep), "--agents", "1", "--ideas-from", "coder", "--no-dice", "--batch", "2", "--sandbox", "none",
+                                 "--judge-threads", "2", "--out", str(tmp_path / name), *args], cwd=s10.HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, start_new_session=True)
+
+    def history():
+        return [json.loads(x) for x in (keep / "history.jsonl").read_text().splitlines()]
+
+    def running(name):
+        return wait_until(lambda: [p.read_text() for p in (tmp_path / name).glob("*/idea_*/started.txt") if p.read_text()])[0]
+    with fake_server(slow_reply) as srv:
+        config_file(srv.url)
+        p = start("one", "--hours", "1")
+        running("one")
+        os.killpg(p.pid, signal.SIGINT)                                    # once: the idea in work is finished
+        out = p.communicate(timeout=60)[0]
+        assert p.returncode == 0 and "[stop] The ideas in work are finished first" in out
+        assert [h["title"] for h in history()] == ["idea 1a"] and history()[0]["looks"] == 1 and history()[0]["search"] is not None
+        assert "slept well" in next((tmp_path / "one").glob("*/idea_001/transcript.md")).read_text()
+        left = [i["title"] for i in json.loads((keep / "waiting.json").read_text())]
+        assert left[0] == "idea 1b"
+
+        p = start("two", "--ideas", "1")                                   # the next block builds what was waiting
+        p.communicate(timeout=60)
+        assert [h["title"] for h in history()] == ["idea 1a", "idea 1b"]
+
+        p = start("three", "--hours", "1")
+        pid = int(running("three"))
+        os.killpg(p.pid, signal.SIGINT)
+        time.sleep(0.5)
+        os.killpg(p.pid, signal.SIGINT)                                    # twice: at once
+        t = time.time()
+        assert "everything else is saved" in p.communicate(timeout=60)[0] and p.returncode == 130 and time.time() - t < 2
+        assert len(history()) == 2 and json.loads((keep / "waiting.json").read_text())
+
+        def gone():
+            try:
+                return open(f"/proc/{pid}/stat").read().split(")")[1].split()[0] == "Z"
+            except OSError:
+                return True
+        wait_until(gone, 2)                                                # nothing goes on in the background

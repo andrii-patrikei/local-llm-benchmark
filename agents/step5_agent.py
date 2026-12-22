@@ -38,6 +38,7 @@ import subprocess
 import sys
 import time
 
+import machine
 from step2_one_hypothesis import RAG_HEADER, propose_hypothesis, slugify
 from tasks import list_tasks, load_task
 
@@ -535,15 +536,18 @@ class FakeCoder:
 
 
 def code_version():
-    """git commit of this code and whether there are uncommitted changes."""
+    """What a result depends on: git commit of this code, uncommitted changes, and the clock limit
+    of the processor (run times change with it; left out where it is unknown)."""
+    limit = machine.limit_ghz()
+    clock = {"clock_limit_ghz": limit} if limit else {}
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE,
                                 capture_output=True, text=True, timeout=10).stdout.strip()
         dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", "."],
                                cwd=HERE, capture_output=True, text=True, timeout=10).stdout.strip()
-        return {"commit": commit or None, "uncommitted_changes": bool(dirty)}
+        return {"commit": commit or None, "uncommitted_changes": bool(dirty), **clock}
     except (OSError, subprocess.TimeoutExpired):
-        return {"commit": None}
+        return {"commit": None, **clock}
 
 
 # Main -----------------------------------------------------------------------------

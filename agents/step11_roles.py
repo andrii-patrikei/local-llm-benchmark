@@ -1,18 +1,20 @@
-"""Step 11: do expert roles help? Two quick tests before a night is spent on them.
+"""Step 11: do expert roles help? Two quick tests before hours are spent on them.
 
   write   Who has more different ideas: the general writer, or 21 experts who take turns? And
           does the text of a role matter, or is its name enough? Every side gets the same
           number of turns and sees its own list of earlier ideas, as in step 10. Nothing is
           built. Then the model looks at every idea again, without knowing the side, and marks
           those that are an earlier idea in other words.
-  rate    Who can tell good ideas from bad ones? The ideas of the past nights are built and
+  rate    Who can tell good ideas from bad ones? The ideas of the first night are built and
           measured. Every expert guesses their effect without seeing the results, and the
           general writer does the same just as often. The spread of its guesses shows what is
           only luck. If the experts together are good at it, they can choose what gets built.
-  report  What the experts brought in the nights with step10_improve.py --roles (roles.py).
+  report  What the experts brought in step 10, all blocks together, and the verdict when it is
+          due (rules in roles.py). Also written to results/improve_own/experts.md after every block.
 
-  python step11_roles.py write            # about 15 minutes, needs only Qwen on the PC
-  python step11_roles.py rate             # about 15 minutes, after a night of step 10
+  bash day.sh tests                             # both tests, one after the other
+  python step11_roles.py write                  # about 15 minutes, needs only Qwen on the PC
+  python step11_roles.py rate --task movement   # about 15 minutes, with the ideas of the first night
   python step11_roles.py report
 
 Output: runs/roles/<time>_<test>/ with summary.md and every idea or guess.
@@ -40,7 +42,7 @@ def prompt(name):
 
 
 def model_ideas():
-    """Ideas of the models from the past nights, and the settings of the dice that were kept."""
+    """Ideas of the models from earlier runs, and the settings of the dice that were kept."""
     return [h for h in s10.read_history() if h["by"] != "dice" or h.get("accepted")]
 
 
@@ -195,31 +197,47 @@ def together(G):
     return np.mean((G - G.mean(1, keepdims=True)) / (G.std(1, keepdims=True) + 1e-9), axis=0)
 
 
+def steady(W, G, splits=200, seed=0):
+    """Talent or luck? The mean correlation, over the raters, between their success on one random half
+    of the ideas and on the other. 0: those at the top were lucky. Close to 1: they are really better."""
+    rng, out = np.random.default_rng(seed), []
+    for _ in range(splits):
+        k = rng.permutation(G.shape[1])
+        halves = [(W[np.ix_(h, h)], G[:, h]) for h in (k[:len(k) // 2], k[len(k) // 2:])]
+        if all(w.sum() for w, _ in halves):
+            x, y = (np.array([right_order(w, row) for row in g]) for w, g in halves)
+            if x.std() > 0 and y.std() > 0:
+                out.append(np.corrcoef(x, y)[0, 1])
+    return float(np.mean(out)) if out else 0.0
+
+
 def rate_summary(raters, G, ideas):
     """raters: list of roles, G: their guesses (raters x ideas), nan where one is missing."""
     W, full = pairs(ideas), np.where(np.isnan(G), np.nanmean(G, axis=1, keepdims=True), G)
     alone = np.array([right_order(W, g) for g in full])
     control = np.array([r["group"] == roles.CONTROL for r in raters])
-    hits = np.array([roles.is_hit(h) for h in ideas])
+    gains = np.array([roles.is_hit(h, 1) for h in ideas])                     # the first night had five fresh seeds only: one standard error
 
     def line(name, sel):
         g = together(G[sel])
         lo, hi = interval(W, g)
         top = np.argsort(-g, kind="stable")[:max(1, len(ideas) // 3)]
         return (f"| {name} | {sel.sum()} | {alone[sel].mean():.0%} ({alone[sel].min():.0%} to {alone[sel].max():.0%}) | **{right_order(W, g):.0%}** ({lo:.0%} to {hi:.0%}) | "
-                f"{hits[top].sum()} of {hits.sum()} |")
-    L = ["| Who | Raters | Each alone, mean (lowest to highest) | All together (90% interval) | Hits in the best third |", "|---|---|---|---|---|",
+                f"{gains[top].sum()} of {gains.sum()} |")
+    L = ["| Who | Raters | Each alone, mean (lowest to highest) | All together (90% interval) | Gains in the best third |", "|---|---|---|---|---|",
          line("general writer, again and again", control), line("experts", ~control)]
     for g, title in roles.FIELDS.items():
         sel = np.array([r["group"] == g for r in raters])
         L += [line(title, sel)] if sel.any() else []
-    L += ["", f"Pairs in the right order: 50% is guessing, 100% is perfect. {int(W.sum())} pairs of {len(ideas)} ideas that differ by at least half a point. By luck a "
-          "third of the hits are in the best third.", "",
+    L += ["", f"Pairs in the right order: 50% is guessing, 100% is perfect. {int(W.sum())} pairs of {len(ideas)} ideas that differ by at least half a point. A gain: "
+          "better again on fresh seeds, by more than one standard error. By luck a third of the gains are in the best third.", "",
           "| Expert | Pairs in the right order |", "|---|---|"]
     L += [f"| {raters[i]['name']} | {alone[i]:.0%} |" for i in np.argsort(-alone, kind="stable") if not control[i]]
     best = alone[~control].max(), alone[control].max()
     return L + ["", f"The best of the {(~control).sum()} experts: {best[0]:.0%}. The best of {control.sum()} guesses of the general writer, who is always the same: {best[1]:.0%}. "
-                "Only a clear distance between these two speaks for a special talent."]
+                "Somebody is always at the top, also by luck.", "",
+                f"**Talent or luck?** Are the experts who do well on one half of the ideas the same who do well on the other half? Correlation {steady(W, full[~control]):+.2f} "
+                f"(general writer: {steady(W, full[control]):+.2f}). By luck alone it lies between -0.3 and +0.3, with real talents it is close to 1."]
 
 
 def ask(model, task, role, bar, code, batch):
@@ -243,7 +261,7 @@ def rate(args):
     ideas = [h for h in history if h["by"] != "dice" and effect(h)]
     ideas = random.Random(0).sample(ideas, min(args.ideas, len(ideas)))
     if len(ideas) < 20 or pairs(ideas).sum() < 50:
-        raise SystemExit(f"Only {len(ideas)} built ideas in results/improve/history.jsonl. Run a night of step 10 first.")
+        raise SystemExit(f"Only {len(ideas)} built ideas in {os.path.relpath(s10.KEEP, HERE)}. The first night is there: --task movement")
     model, task, folder = start(args)
     bars, batches = {}, []
     for h in ideas:
@@ -283,15 +301,13 @@ def rate(args):
 
 
 def report(args):
-    rows = s10.read_history()
-    lines = [x for key in ("team", "role", "part") for x in roles.table(rows, key=key) + [""]]
-    print("\n".join(lines + [roles.NOTE]) if any(lines) else "No ideas with roles yet. First: python step10_improve.py --roles all --hours 8")
+    print("\n".join(s10.experts(os.path.join(HERE, "runs", "improve"))) or "No ideas with roles yet. First: bash day.sh")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("test", choices=["write", "rate", "report"])
-    ap.add_argument("--task", default="movement_own", help="which nights and which method: movement_own, or movement for the night of Dec 21")
+    ap.add_argument("--task", default="movement_own", help="whose ideas and which method: movement_own, or movement for the night of Dec 21")
     ap.add_argument("--rounds", type=int, default=2, help="write: independent lists per side")
     ap.add_argument("--batch", type=int, default=2, help="write: ideas per turn")
     ap.add_argument("--ideas", type=int, default=120, help="rate: at most so many ideas, drawn at random")
@@ -300,7 +316,10 @@ def main():
     args = ap.parse_args()
     if args.task != s10.TASK:
         s10.setup(args.task)
-    {"write": write, "rate": rate, "report": report}[args.test](args)
+    try:
+        {"write": write, "rate": rate, "report": report}[args.test](args)
+    except KeyboardInterrupt:
+        raise SystemExit("\nStopped. This test is not saved, it has to start again.")
 
 
 if __name__ == "__main__":
