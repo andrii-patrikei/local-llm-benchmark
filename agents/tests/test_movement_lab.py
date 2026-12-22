@@ -71,3 +71,14 @@ def test_scorer_rules():
 def test_reading_through_links_beats_the_prototypes():
     r = [lab.score(f, sets=("autocorr",), seeds=(1,))["mean"] for f in (lab.robust_map, lab.robust_links)]
     assert r[1] > r[0]
+
+
+def test_every_child_compared_with_itself_gives_better_groups():
+    """experiments/child_zscore.py: no label is used, and it still works when recordings are missing."""
+    from experiments import child_zscore as cz
+    ok = {scale: cz.job(("dev", scale, "kmeans_7", "autocorr", 1))[1] for scale in cz.SCALES}
+    assert ok["own"].mean() > ok["all"].mean() + 0.08
+    few = cz.missing((6, "kmeans_7", "autocorr", 1))[1]
+    assert len(few) == 54 * 6 and few.mean() > ok["all"].mean()
+    A, y = np.vstack([np.eye(3) * 4 + d for d in np.random.default_rng(0).normal(0, .3, (20, 3, 3))]), np.tile([1, 2, 3], 20)
+    assert (cz.lda(A, A, y) == y).all()

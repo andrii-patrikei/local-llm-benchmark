@@ -1,0 +1,44 @@
+# Every look at the 27 locked children
+
+27 of the 81 children were set aside on Dec 21, 2026, before anything was tried: the first 27 names in the
+order of sha256("locked-v1:" + name). Nothing is chosen on them. Each look makes the next one a little less
+honest, so every one is written down here.
+
+## Look 1: Dec 21, experiments/movement_reading.py
+
+Six methods, fixed in advance. Reading the groups from the links: +4.2 points. Ten small maps that vote: +6.5.
+[Report](../experiments/movement_reading/report.md)
+
+## Look 2: Dec 22, step 10 after the first night (features compared over all children)
+
+| Method | rqa | autocorr | spectr | mix | tsfresh | Mean |
+|---|---|---|---|---|---|---|
+| robust_map | 0.377 | 0.794 | 0.972 | 0.942 | 0.926 | 0.802 |
+| vote_links | 0.589 | 0.839 | 0.984 | 0.960 | 0.968 | 0.868 |
+| best of the night (idea 504) | 0.648 | 0.851 | 0.960 | 0.957 | 0.977 | 0.879 |
+
+best of the night against vote_links: +1.0 points (standard error 0.6), children better / worse 19 / 8
+
+## Look 3: Dec 22, experiments/child_zscore.py
+
+Six methods with both scales, fixed in advance. Every child compared with itself: published map +19.4 points
+(27 of 27 children better), vote_links +7.7 (26 of 27). [Report](../experiments/child_zscore/report.md)
+
+## Look 4: 2026-12-22 07:13, step 10, task movement_own, commit ba5aa8d
+
+| Method | rqa | autocorr | spectr | mix | tsfresh | Mean |
+|---|---|---|---|---|---|---|
+| published map, as in the article | 0.370 | 0.654 | 0.795 | 0.893 | 0.905 | 0.723 |
+| robust_map | 0.664 | 0.926 | 0.997 | 0.975 | 0.984 | 0.909 |
+| vote_links | 0.777 | 0.969 | 0.998 | 0.995 | 1.000 | 0.948 |
+| best.py | 0.785 | 0.963 | 1.000 | 0.991 | 0.995 | 0.947 |
+
+best.py against published map, as in the article: +22.4 points (standard error 0.9), children better / worse 27 / 0
+
+best.py against robust_map: +3.8 points (standard error 0.5), children better / worse 24 / 2
+
+best.py against vote_links: -0.1 points (standard error 0.5), children better / worse 13 / 10
+
+This look only tested the program, before the first night on this task. The method that is called best.py here was
+not kept, and nothing was chosen from it. Five guesses at what it was did not match (the program showed only "same"
+or "different"). From now on every look saves its method in locked_looks/.

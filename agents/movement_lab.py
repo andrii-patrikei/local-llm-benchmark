@@ -51,6 +51,19 @@ def standardize(A, B):
     return np.ascontiguousarray((A - mu) / sd), np.ascontiguousarray((B - mu) / sd)
 
 
+def own_scale(X, child):
+    """Every child compared with itself: mean and sd of a feature come from the child's own
+    recordings, not from all children. No label is used, but the child must have done several
+    different tasks. In R: ave(x, child, FUN = scale)"""
+    Z = np.zeros_like(X, dtype=float)
+    for c in np.unique(child):
+        r = child == c
+        if r.sum() > 1:
+            sd = X[r].std(0, ddof=1)
+            Z[r] = (X[r] - X[r].mean(0)) / np.where(sd > 0, sd, 1)
+    return Z
+
+
 class RRandom:
     """set.seed(), runif() and sample() of R 3.6 and later."""
 

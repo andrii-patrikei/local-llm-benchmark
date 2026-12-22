@@ -5,6 +5,7 @@ a report. No language model is needed to repeat them.
 
 | Script | Question | Answer |
 |---|---|---|
+| `child_zscore.py` | What if every child is compared with itself instead of with all children? | The published map rises from 73% to 92%, all methods that see no labels gain 7 to 19 points, also on 27 children set aside. [Report](child_zscore/report.md) |
 | `movement_reading.py` | Can the groups in a map of children's movements be read better? | Yes: +4 to +5 points with the same map, also on 27 children set aside. [Report](movement_reading/report.md) |
 | `meanfield.py` | Can forgetting be forecast without fitting anything? | Yes, up to a learning rate of 0.05: R² 0.993 over 359 settings. [Report](meanfield/report.md) |
 | `findings_recheck.py` | Do the team's findings hold with 1,000 random seeds? | The effects do. All three "no difference" findings were wrong. [Report](findings_recheck/report.md) |

@@ -1,7 +1,7 @@
 """Build docs/results/index.html: one self-contained page (no external files).
 
 Reads results/evals/*/summary.md, the result files of experiments/ (critical_period,
-pull_rule, meanfield, movement_reading) and results/page_data.json, and fills
+pull_rule, meanfield, child_zscore) and results/page_data.json, and fills
 tools/results_page.html.
 
   python tools/build_results_page.py        # from the agents folder
@@ -41,7 +41,7 @@ def eval_rows(folder, extra=()):
     out = []
     for r in rows.values():
         d = re.search(r"_(\d{4})(\d\d)(\d\d)-(\d{6})", r["name"])
-        out.append({**r, "task": "SOM" if r["name"].startswith("som") else "Fractals",
+        out.append({**r, "task": {"som": "SOM", "movement": "Movement"}.get(r["name"].split("_")[0], "Fractals"),
                     "date": f"{d[1]}-{d[2]}-{d[3]}", "order": d[0]})
     return sorted(out, key=lambda r: r["order"])
 
@@ -84,16 +84,18 @@ def rule_test(path, pull=0.008):
 
 
 MOVE = [("The published map (2026)", "classical_map", 1), ("My robust map", "robust_map", 1),
-        ("Same robust map, better reading", "robust_links", 1), ("Ten small maps vote", "vote_links", 1),
+        ("Robust map, better reading", "robust_links", 1), ("Ten small maps vote", "vote_links", 1),
         ("No map: k-means", "kmeans_7", 0), ("No map: spectral clustering", "spectral_7", 0)]
 
 
 def movement(path):
-    """Accuracy per method: the article's protocol, and the mean on the 27 locked children."""
+    """Accuracy per method with both scales (all children, the child itself): the article's
+    protocol, and the mean on the 27 locked children."""
     with open(path, encoding="utf-8") as f:
-        rows = {(r["part"], r["method"]): r for r in csv.DictReader(f)}
+        rows = {(r["part"], r["scale"], r["method"]): r for r in csv.DictReader(f)}
     return {"sets": ["rqa", "autocorr", "spectr", "mix", "tsfresh"],
-            "rows": [[t, rows["paper", m], is_map, rows["locked", m]["mean"]] for t, m, is_map in MOVE]}
+            "rows": [{"name": t, "map": is_map, **{s: rows["paper", s, m] for s in ("all", "own")},
+                      "locked": [rows["locked", s, m]["mean"] for s in ("all", "own")]} for t, m, is_map in MOVE]}
 
 
 def data_name(key):
@@ -128,7 +130,7 @@ def build(out=os.path.join(AGENTS, "..", "docs", "results", "index.html")):
                                                "example_maps.json"), encoding="utf-8"))
     data["sets"] = datasets()
     data["rule"] = rule_test(os.path.join(AGENTS, "experiments", "pull_rule", "results.csv"))
-    data["move"] = movement(os.path.join(AGENTS, "experiments", "movement_reading", "accuracy.csv"))
+    data["move"] = movement(os.path.join(AGENTS, "experiments", "child_zscore", "accuracy.csv"))
     data["forecast"] = forecast(os.path.join(AGENTS, "experiments", "meanfield", "conditions.csv"))
     page = open(os.path.join(HERE, "results_page.html"), encoding="utf-8").read()
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")

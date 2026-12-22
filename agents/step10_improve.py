@@ -1,11 +1,14 @@
 """Step 10: the team improves a real method, and a fixed scorer decides.
 
 Until now the agents tested claims about a toy map. Here they work on the problem of the
-paper (tasks/movement): a better cluster() function for children nobody has seen.
+paper: a better cluster() function for children nobody has seen. --task movement_own (the
+default since Dec 22) compares every child with itself first (experiments/child_zscore) and
+looks at the two feature sets that still have room. --task movement is the first night.
 
   ideas    a model proposes changes, one mechanism each. It sees the code of the best method so
            far and what was tried, with results. The laptop model writes the next ideas while
-           the PC works on the current ones, so neither machine waits.
+           the PC works on the current ones, so neither machine waits. An idea that is an
+           earlier one in other words is not built again: the first night had far too many.
   build    --agents Qwen agents work side by side, each on its own idea, in its own folder
            and sandbox. Tools: run_python, read_file, score (--scores looks per idea), finish.
   judge    code, no model: runs cluster() in the sandbox on features WITHOUT labels and
@@ -14,7 +17,10 @@ paper (tasks/movement): a better cluster() function for children nobody has seen
            the same group when it comes with fewer others, the same input must give the same
            groups, and a file full of fitted numbers is refused.
   keep     an idea becomes the new best only if it wins again on fresh seeds (new folds, new
-           starts), child by child, by more than --z standard errors.
+           starts) and all feature sets, child by child, by more than --z standard errors. If
+           five seeds say "promising" (more than one standard error), it gets five more, up to
+           --max-fresh. That doubles the chance of a real gain of half a point (26% to 52%);
+           an idea without any effect passes in 0.4% instead of 0.2% of the tests.
   roles    --roles all: experts from five fields and a general writer take turns (roles.py,
            prompts/experts/). The builder is not told who had the idea, and the summary counts
            what each field brought. Without --roles all ideas come from the general prompt.
@@ -23,7 +29,7 @@ paper (tasks/movement): a better cluster() function for children nobody has seen
            on CPU cores that would be idle. If the models find nothing better than the dice,
            they were not needed.
   locked   27 children are never used here. --final scores the best method on them and
-           writes every such look into results/improve/locked_log.md.
+           writes every such look into results/locked_log.md and keeps the method it tested.
 
   python step10_improve.py --ideas 2                      # short test, about 15 minutes
   python step10_improve.py --hours 8 --agents 3           # a night
@@ -32,8 +38,8 @@ paper (tasks/movement): a better cluster() function for children nobody has seen
   python step10_improve.py --final                        # the honest number, use it rarely
 
 Output: runs/improve/<time>/summary.md (rewritten after every idea) and one folder per idea.
-results/improve/ keeps what belongs in git: history.jsonl (every idea with its scores),
-best.py, accepted/.
+results/improve_own/ (first night: results/improve/) keeps what belongs in git: history.jsonl
+(every idea with its scores), best.py, accepted/.
 """
 import argparse
 import ast
@@ -59,10 +65,20 @@ import roles  # noqa: E402
 import sandbox  # noqa: E402
 from step5_agent import Toolbox, code_version, cut  # noqa: E402
 
-KEEP = os.path.join(HERE, "results", "improve")
 FILES = {p: os.path.join(HERE, "data", f"movement_{p}.npz") for p in ("dev", "locked")}
 START = "from movement_lab import vote_links as cluster\n"
-SEARCH_SEEDS = (1, 2)
+
+
+def setup(name="movement_own"):
+    """Takes the rules of a task from tasks/<name>/task.json."""
+    global TASK, KEEP, SCALE, SEARCH_SETS, SEARCH_SEEDS
+    from tasks import load_task
+    rules = load_task(name).improve
+    TASK, SCALE, KEEP = name, rules["scale"], os.path.join(HERE, "results", rules["keep"])
+    SEARCH_SETS, SEARCH_SEEDS = tuple(rules["search_sets"]), tuple(rules["search_seeds"])
+
+
+setup()
 
 RUNNER = r'''
 import subprocess, sys
@@ -111,21 +127,27 @@ def refuse(code):
     return None
 
 
+def features(name, part="dev", scale=None):
+    """(X, y, child) of a feature set; scale "own": every child compared with itself."""
+    X, y, child = lab.load(name, FILES[part])
+    return (lab.own_scale(X, child) if (scale or SCALE) == "own" else X), y, child
+
+
 class Judge:
     """Runs a cluster.py on fixed splits and counts hits. The code only gets features."""
 
-    def __init__(self, folder, mode="none", threads=2, timeout=300, sets=lab.SETS):
+    def __init__(self, folder, mode="none", threads=2, timeout=300, sets=None):
         self.folder, self.mode, self.threads, self.timeout, self.sets = folder, mode, threads, timeout, sets
         self.cache, self.lock, self.count = {}, threading.Lock(), 0
         os.makedirs(folder, exist_ok=True)
 
-    def splits(self, seeds, part):
+    def splits(self, seeds, part, sets=None, scale=None):
         """(set, Ztr, Zte, seed, ytr, yte, test children) for every set, seed and fold. The rows
         are shuffled: in the files they lie in task order, so a row number would give the task."""
-        for name in self.sets:
-            X, y, child = lab.load(name, FILES["dev"])
+        for name in sets or self.sets or SEARCH_SETS:
+            X, y, child = features(name, "dev", scale)
             if part == "locked":
-                T, yt, ct = lab.load(name, FILES["locked"])
+                T, yt, ct = features(name, "locked", scale)
                 for s in seeds:
                     r = np.random.default_rng([s, 99])
                     tr, te = r.permutation(len(y)), r.permutation(len(yt))
@@ -137,9 +159,10 @@ class Judge:
                     tr, te = r.permutation(np.setdiff1d(np.arange(len(y)), te)), r.permutation(te)
                     yield (name, *lab.standardize(X[tr], X[te]), s, y[tr], y[te], child[te])
 
-    def run(self, code, seeds, part="dev"):
+    def run(self, code, seeds, part="dev", sets=None, scale=None):
         """{ok, mean, sets, child: {name: accuracy}, seconds} or {ok: False, error}"""
-        key = (hashlib.sha256(code.encode()).hexdigest()[:12], tuple(seeds), part)
+        used = tuple(sets or self.sets or SEARCH_SETS)
+        key = (hashlib.sha256(code.encode()).hexdigest()[:12], tuple(seeds), part, used, scale)
         with self.lock:
             if key in self.cache:
                 return self.cache[key]
@@ -150,7 +173,7 @@ class Judge:
             self.count += 1
             d = os.path.join(self.folder, f"judge_{self.count:03d}")
         os.makedirs(d)
-        jobs = list(self.splits(seeds, part))
+        jobs = list(self.splits(seeds, part, used, scale))
         arrays = {"seed": np.array([j[3] for j in jobs])}
         for i, j in enumerate(jobs):
             arrays[f"a{i}"], arrays[f"b{i}"] = j[1], j[2]
@@ -158,7 +181,7 @@ class Judge:
         for name, text in (("cluster.py", code), ("runner.py", RUNNER)):
             with open(os.path.join(d, name), "w", encoding="utf-8") as f:
                 f.write(text)
-        for f in lab_files(data=False):
+        for f in lab_files():
             shutil.copy(f, d)
         t = time.time()
         env = dict(os.environ, PYTHONPATH=os.path.realpath(d), PYTHONDONTWRITEBYTECODE="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
@@ -171,7 +194,7 @@ class Judge:
                     with np.load(os.path.join(d, f"groups_{k}.npz")) as f:
                         g.update({n: f[n] for n in f.files})
                 hit = [lab.hits(g[f"a{i}"], g[f"b{i}"], j[4], j[5]) for i, j in enumerate(jobs)]
-                sets = {s: float(np.concatenate([h for h, j in zip(hit, jobs) if j[0] == s]).mean()) for s in self.sets}
+                sets = {s: float(np.concatenate([h for h, j in zip(hit, jobs) if j[0] == s]).mean()) for s in used}
                 names, h = np.concatenate([j[6] for j in jobs]), np.concatenate(hit)
                 out = {"ok": True, "mean": float(np.mean(list(sets.values()))), "sets": sets, "seconds": out["seconds"],
                        "child": {str(c): float(h[names == c].mean()) for c in sorted(set(names))}}
@@ -183,17 +206,45 @@ class Judge:
         return out
 
 
-def lab_files(data=True):
+def lab_files():
     import som_core
     so = som_core.library_path()
-    return ([os.path.join(HERE, "movement_lab.py"), os.path.join(HERE, "som_core.py")] + ([so] if so else [])
-            + ([FILES["dev"]] if data else []))
+    return [os.path.join(HERE, "movement_lab.py"), os.path.join(HERE, "som_core.py")] + ([so] if so else [])
+
+
+def write_data(folder):
+    """The data file of the agents: the 54 children for work, scaled as in the judge."""
+    path = os.path.join(folder, "movement_dev.npz")
+    with np.load(FILES["dev"]) as f:
+        np.savez_compressed(path, **{k: features(k[2:])[0] if k.startswith("X_") else f[k] for k in f.files})
+    return path
 
 
 def compare(new, old):
     """Paired over the children: mean difference, its standard error, children better / worse."""
     d = np.array([new["child"][c] - old["child"][c] for c in new["child"]])
-    return {"diff": float(d.mean()), "se": float(d.std(ddof=1) / len(d) ** 0.5), "better": int((d > 0).sum()), "worse": int((d < 0).sum())}
+    return {"diff": float(d.mean()), "se": float(d.std(ddof=1) / len(d) ** 0.5), "better": int((d > 1e-9).sum()), "worse": int((d < -1e-9).sum())}
+
+
+def merge(results):
+    """Several looks at the same method on different seeds as one result."""
+    return {"mean": float(np.mean([r["mean"] for r in results])), "child": {c: float(np.mean([r["child"][c] for r in results])) for c in results[0]["child"]}}
+
+
+def fresh_test(judge, code, old, number, step=5, most=20, z=3):
+    """New seeds and all feature sets. A promising result gets more seeds instead of being thrown away."""
+    A, B, out = [], [], None
+    for k in range(0, most, step):
+        seeds = range(1000 + 100 * number + k, 1000 + 100 * number + k + step)
+        a, b = (judge.run(c, seeds, sets=lab.SETS) for c in (code, old))
+        if not (a["ok"] and b["ok"]):
+            break
+        A, B = A + [a], B + [b]
+        c = compare(merge(A), merge(B))
+        out = {**{n: round(v, 5) for n, v in c.items()}, "seeds": [1000 + 100 * number, seeds[-1]], "mean": round(merge(A)["mean"], 5), "best": round(merge(B)["mean"], 5)}
+        if not c["se"] < c["diff"] <= z * c["se"]:
+            break
+    return out
 
 
 # ideas --------------------------------------------------------------------------------
@@ -208,9 +259,13 @@ def outcome(h):
     return "run failed" if h.get("summary", "").startswith("run failed") else "dropped by the agent after its own tests"
 
 
-def tried_text(history, limit=40):
-    """The list the idea writers see. The reason an idea failed is worth more than its score."""
-    lines = []
+def tried_text(history, limit=25, titles=200):
+    """The list the idea writers see. The reason an idea failed is worth more than its score.
+    Older ideas are listed with their title only, so that they are not proposed again."""
+    lines, older = [], history[:-limit][-titles:]
+    if older:
+        lines = ["Older ideas, title and result:", *(f"- {h['title']}{': ' + h['change'][:90] if h.get('by') == 'dice' else ''} [{outcome(h)}{', KEPT' if h.get('accepted') else ''}]"
+                                                     for h in older), "The latest ideas:"]
     for h in history[-limit:]:
         r = outcome(h) if "looks" in h or h.get("running") else "waiting"
         r += " on the search seeds" if h.get("search") is not None else ""
@@ -237,7 +292,26 @@ def method_text(code):
     return f"```python\n{code}\n```" + (f"\nThe lab functions it uses:\n```python\n{chr(10).join(known[n] for n in used)}```" if used else "")
 
 
-def propose(model, n, task, best_code, best_mean, history, max_tokens=3500, role=None):
+def twin(model, idea, earlier, near=4):
+    """The earlier idea that is the same change in other words, or None. Shared words find the
+    nearest ones, the model decides."""
+    from rag.notebook import similarity
+    from step7_lead_rag import extract_json
+
+    def text(h):
+        return f"{h['title']}. {h['change']}"
+    close = sorted(earlier, key=lambda h: -similarity(text(idea), text(h)))[:near]
+    if not close:
+        return None
+    with open(os.path.join(HERE, "prompts", "twins_v1.md"), encoding="utf-8") as f:
+        system = f.read()
+    user = "Earlier proposals:\n" + "\n".join(f"{c}: {text(h)}" for c, h in zip("ABCDEFGH", close)) + f"\n\nNew proposal: {text(idea)}"
+    a = extract_json(model.chat(system, user, max_tokens=200)["answer"])
+    k = "ABCDEFGH".find((str(a.get("same_as") or "") if isinstance(a, dict) else "").strip().upper()[:1] or "-")
+    return close[k] if 0 <= k < len(close) else None
+
+
+def propose(model, n, task, best_code, best_mean, history, max_tokens=3500, role=None, again=()):
     """Asks a model for n ideas. Returns (new ideas, ideas that repeat earlier ones, the view of the role)."""
     from rag.notebook import similarity
     from step7_lead_rag import extract_json
@@ -245,6 +319,8 @@ def propose(model, n, task, best_code, best_mean, history, max_tokens=3500, role
         system = f.read().replace("{n}", str(n))
     user = (f"{task.full_context}\n{task.api}\n\nCurrent best method, mean accuracy {best_mean:.4f}:\n{method_text(best_code)}\n\n"
             f"Already tried (difference to the best at that time):\n{tried_text(history)}\n\n")
+    if again:
+        user += "These were proposed again in other words and not built. Do not propose them a third time:\n" + "\n".join(f"- {t}" for t in again) + "\n\n"
     if role:                                        # last, so that the server reads the shared part only once
         user += f"{roles.field_text(role)}\n\n"
     r = model.chat(system, user + f"Propose exactly {n} new ideas.", max_tokens=max_tokens)
@@ -263,9 +339,10 @@ def propose(model, n, task, best_code, best_mean, history, max_tokens=3500, role
 
 def dice(done):
     """The next random setting of the voting maps that is not in `done`, as (idea, code)."""
-    grid = list(itertools.product((5, 10, 20, 30), (4, 5, 6, 7, 8), (50, 100, 200, 400), (0, 2, 3, 4)))
+    limits = (0, 1, 1.5, 2) if SCALE == "own" else (0, 2, 3, 4)         # own scale: no value is larger than 2.5
+    grid = list(itertools.product((5, 10, 20, 30), (4, 5, 6, 7, 8), (50, 100, 200, 400), limits))
     np.random.default_rng(0).shuffle(grid)
-    for maps, size, passes, limit in (tuple(int(v) for v in g) for g in grid):
+    for maps, size, passes, limit in (tuple(int(v) if v == int(v) else float(v) for v in g) for g in grid):
         text = f"vote_links with maps={maps}, size={size}, passes={passes}, features {f'limited to {limit} sd' if limit else 'as they are'}"
         if text not in done:
             code = ("import numpy as np\nfrom movement_lab import vote_links\n\n\ndef cluster(Ztr, Zte, seed):\n"
@@ -294,13 +371,13 @@ TOOLS = [
 def build(coder, idea, best, judge, folder, args, task, mode):
     """One agent works on one idea. Returns {versions: [...], summary, tokens}."""
     box = Toolbox(folder, args.timeout, sandbox_mode=mode, threads=2)
-    for f in lab_files():
+    for f in [*lab_files(), args.data]:
         shutil.copy(f, folder)
     with open(os.path.join(folder, "best.py"), "w", encoding="utf-8") as f:
         f.write(best["code"])
-    with open(os.path.join(HERE, "prompts", "improver_v1.md"), encoding="utf-8") as f:
+    with open(os.path.join(HERE, "prompts", "improver_v2.md"), encoding="utf-8") as f:
         system = f.read()
-    for k, v in (("max_steps", args.max_steps), ("scores", args.scores), ("timeout", args.timeout)):
+    for k, v in (("max_steps", args.max_steps), ("scores", args.scores), ("timeout", args.timeout), ("sets", ", ".join(SEARCH_SETS))):
         system = system.replace("{" + k + "}", str(v))
     log = open(os.path.join(folder, "transcript.md"), "w", encoding="utf-8")
     log.write(f"# {idea['title']}\n\n{idea['change']}\n\nWhy: {idea['why']}\n\n")
@@ -383,7 +460,7 @@ def read_best():
     path = os.path.join(KEEP, "best.py")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
-            return {"code": f.read(), "name": "results/improve/best.py"}
+            return {"code": f.read(), "name": os.path.relpath(path, HERE)}
     return {"code": START, "name": "vote_links"}
 
 
@@ -418,9 +495,9 @@ def summary(folder, rows, start, best, info, proposals=()):
         f.write("\n".join(L) + "\n")
 
 
-def log_proposals(folder, proposals, lock, tag, new, old, view):
+def log_proposals(folder, proposals, lock, tag, new, old, twins, view):
     """Every idea that was written, also the repeats: runs/improve/<time>/proposals.jsonl"""
-    rows = [{**tag, "status": s, **i} for s, ideas in (("new", new), ("repeat", old)) for i in ideas]
+    rows = [{**tag, "status": s, **i} for s, ideas in (("new", new), ("repeat", old), ("twin", twins)) for i in ideas]
     with lock:
         proposals += rows
         with open(os.path.join(folder, "proposals.jsonl"), "a", encoding="utf-8") as f:
@@ -434,7 +511,7 @@ def improve(args):
     from tasks import load_task
     mode, note = sandbox.resolve_mode(args.sandbox)
     print(f"[sandbox] {note}")
-    writers, coder, task = [], None, load_task("movement")
+    writers, coder, task = [], None, load_task(TASK)
     if args.agents:
         cfg = load_config()
         coder = make_model(cfg, "coder", None)
@@ -446,9 +523,11 @@ def improve(args):
                 print(f"[ideas] {name}: not in config.json or not running, skipped")
             else:
                 writers.append((name, m))
-        writers = writers or [("coder", make_model(cfg, "coder", False))]
+        helper = make_model(cfg, "coder", False)            # finds ideas that were tried in other words
+        writers = writers or [("coder", helper)]
     folder = os.path.join(args.out, dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
     os.makedirs(folder)
+    args.data = write_data(folder)
     judge = Judge(os.path.join(folder, "judge"), mode, args.judge_threads, args.judge_timeout)
     history, best, lock = read_history(), read_best(), threading.Lock()
     print(f"[start] scoring the current best ({best['name']}) ...", flush=True)
@@ -456,10 +535,10 @@ def improve(args):
     if not first["ok"]:
         raise SystemExit(f"The current best does not run:\n{first['error']}")
     best["mean"] = first["mean"]
-    print(f"[start] {best['mean']:.4f} on the search seeds, {first['seconds']} s per look")
+    print(f"[start] {TASK}: {best['mean']:.4f} on the search seeds ({', '.join(SEARCH_SETS)}), {first['seconds']} s per look")
     t0, todo, stop, rows, given = time.time(), queue.Queue(), threading.Event(), [], [0]
     turns = roles.Turns(roles.teams(args.roles), seed=len(history)) if args.roles else None
-    batch, proposals = args.batch or (2 if turns else 4), []
+    batch, proposals, again = args.batch or (2 if turns else 4), [], []
     info = {"agents": args.agents, "ideas_from": ", ".join([n for n, _ in writers] + (["dice"] if args.dice else []))}
 
     def time_left():
@@ -475,17 +554,24 @@ def improve(args):
                 code, mean = best["code"], best["mean"]
                 seen = [h for h in history if h["by"] != "dice" or h.get("accepted")] + list(todo.queue)
                 team, role = turns.next() if turns else ("", None)
-            tag = {"by": name, "team": team, "role": role["name"]} if role else {"by": name}
+            tag, ideas, twins = {"by": name, "team": team, "role": role["name"]} if role else {"by": name}, [], []
             try:
-                ideas, repeats, view = propose(model, batch, task, code, mean, seen, args.idea_tokens, role)
+                found, repeats, view = propose(model, batch, task, code, mean, seen, args.idea_tokens, role, again[-15:])
+                for i in found:
+                    old = twin(helper, i, [h for h in seen if h["by"] != "dice"] + ideas)
+                    if old:
+                        twins.append({**i, "twin_of": old["title"]})
+                        again.append(f"{i['title']}: the same as \"{old['title']}\" [{outcome(old) if 'looks' in old else 'waiting'}]")
+                    else:
+                        ideas.append({**i, **tag})
             except Exception as e:
-                ideas, repeats, view = [], [], ""
+                repeats, view = [], ""
                 print(f"[ideas] {name}: {str(e)[:150]}")
             fails = 0 if ideas else fails + 1
-            log_proposals(folder, proposals, lock, tag, ideas, repeats, view)
+            log_proposals(folder, proposals, lock, tag, ideas, repeats, twins, view)
             for i in ideas:
-                todo.put({**i, **tag})
-            print(f"[ideas] {name}{' as ' + role['name'] if role else ''}: {len(ideas)} new, {len(repeats)} repeats", flush=True)
+                todo.put(i)
+            print(f"[ideas] {name}{' as ' + role['name'] if role else ''}: {len(ideas)} new, {len(repeats) + len(twins)} tried before", flush=True)
 
     def register(idea):
         """Returns the best method at this moment and the idea's entry in the history."""
@@ -502,14 +588,10 @@ def improve(args):
              "search": round(top["result"]["mean"], 5) if top else None, "search_best": round(now["mean"], 5), "fresh": None,
              "accepted": False, "summary": res["summary"], "tokens": res["tokens"], **code_version()}
         if top and top["result"]["mean"] > now["mean"]:
-            seeds = range(1000 + 10 * number, 1000 + 10 * number + args.fresh_seeds)
             with lock:
                 now = dict(best)                            # it may have changed meanwhile
-            a, b = judge.run(top["code"], seeds), judge.run(now["code"], seeds)
-            if a["ok"] and b["ok"]:
-                h["fresh"] = {**{k: round(v, 5) for k, v in compare(a, b).items()}, "seeds": [seeds[0], seeds[-1]],
-                              "mean": round(a["mean"], 5), "best": round(b["mean"], 5)}
-                h["accepted"] = h["fresh"]["diff"] > args.z * h["fresh"]["se"]
+            h["fresh"] = fresh_test(judge, top["code"], now["code"], number, args.fresh_seeds, args.max_fresh, args.z)
+            h["accepted"] = bool(h["fresh"]) and h["fresh"]["diff"] > args.z * h["fresh"]["se"]
         h["minutes"] = round((time.time() - t1) / 60, 1)
         with lock:
             if h["accepted"] and best["code"] != now["code"]:
@@ -527,6 +609,9 @@ def improve(args):
             os.makedirs(KEEP, exist_ok=True)
             with open(os.path.join(KEEP, "history.jsonl"), "a", encoding="utf-8") as f:
                 f.write(json.dumps(h, ensure_ascii=False) + "\n")
+            if os.path.isdir(os.path.join(folder, f"idea_{number:03d}")):
+                with open(os.path.join(folder, f"idea_{number:03d}", "result.json"), "w", encoding="utf-8") as f:
+                    json.dump(h, f, ensure_ascii=False, indent=1)
             info["minutes"] = round((time.time() - t0) / 60, 1)
             summary(folder, sorted(rows, key=lambda r: r["id"]), first, best, info, proposals)
         if who != "dice" or h["fresh"]:
@@ -584,36 +669,40 @@ def improve(args):
 
 def final(args):
     """The best method on the 27 locked children, next to the two maps it started from."""
-    path = os.path.join(KEEP, "locked_log.md")
-    old = open(path, encoding="utf-8").read() if os.path.exists(path) else (
-        "# Every look at the 27 locked children\n\nEach look makes the next one a little less honest. "
-        "The first two were made on Dec 21, 2026 with experiments/movement_reading.py (methods fixed in advance).\n")
-    looks = old.count("\n## ")
+    path = os.path.join(os.path.dirname(KEEP), "locked_log.md")
+    old = open(path, encoding="utf-8").read() if os.path.exists(path) else "# Every look at the 27 locked children\n"
+    looks = old.count("\n## Look ")
     best = read_best()
     if best["name"] == "vote_links" and not args.force:
         raise SystemExit("Nothing new to test: the best method is still vote_links.")
     mode, _ = sandbox.resolve_mode(args.sandbox)
     judge = Judge(os.path.join(args.out, "final"), mode, args.judge_threads, args.judge_timeout)
     seeds = range(301, 321)
-    res = {n: judge.run(c, seeds, "locked") for n, c in (("robust_map", "from movement_lab import robust_map as cluster\n"),
-                                                         ("vote_links", START), ("best.py", best["code"]))}
+    res = {n: judge.run(c, seeds, "locked", lab.SETS, sc) for n, c, sc in (
+        ("published map, as in the article", "from movement_lab import classical_map as cluster\n", "all"),
+        ("robust_map", "from movement_lab import robust_map as cluster\n", None), ("vote_links", START, None), ("best.py", best["code"], None))}
     bad = [f"{n}: {r['error']}" for n, r in res.items() if not r["ok"]]
     if bad:
         raise SystemExit("\n".join(bad))
-    L = [f"\n## Look {looks + 1}: {dt.datetime.now():%Y-%m-%d %H:%M}, commit {code_version()['commit']}", "",
+    L = [f"\n## Look {looks + 1}: {dt.datetime.now():%Y-%m-%d %H:%M}, step 10, task {TASK}, commit {code_version()['commit']}", "",
          "| Method | " + " | ".join(lab.SETS) + " | Mean |", "|---|" + "---|" * (len(lab.SETS) + 1)]
     L += [f"| {n} | " + " | ".join(f"{r['sets'][s]:.3f}" for s in lab.SETS) + f" | {r['mean']:.3f} |" for n, r in res.items()]
-    for n in ("robust_map", "vote_links"):
+    for n in list(res)[:-1]:
         c = compare(res["best.py"], res[n])
         L.append(f"\nbest.py against {n}: {100 * c['diff']:+.1f} points (standard error {100 * c['se']:.1f}), children better / worse {c['better']} / {c['worse']}")
-    os.makedirs(KEEP, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    code = os.path.join(os.path.dirname(KEEP), "locked_looks", f"look_{looks + 1}.py")       # best.py changes, the look stays
+    os.makedirs(os.path.dirname(code), exist_ok=True)
+    with open(code, "w", encoding="utf-8", newline="\n") as f:
+        f.write(best["code"])
+    L.append(f"\nbest.py as it was at this look: [{os.path.basename(code)}](locked_looks/{os.path.basename(code)})")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(old + "\n".join(L) + "\n")
     print("\n".join(L) + f"\n\nWritten to {path}")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--task", default="movement_own", help="movement_own: every child compared with itself; movement: as in the article")
     ap.add_argument("--hours", type=float, default=0, help="stop starting new ideas after this time")
     ap.add_argument("--ideas", type=int, default=0, help="stop after this many ideas of the models (with --agents 0: of the dice)")
     ap.add_argument("--agents", type=int, default=3, help="ideas built at the same time (Qwen has 4 slots); 0: only the dice")
@@ -624,7 +713,8 @@ def main():
     ap.add_argument("--idea-tokens", type=int, default=3500)
     ap.add_argument("--max-steps", type=int, default=14, help="tool calls per idea")
     ap.add_argument("--scores", type=int, default=3, help="looks at the search seeds per idea")
-    ap.add_argument("--fresh-seeds", type=int, default=5)
+    ap.add_argument("--fresh-seeds", type=int, default=5, help="seeds per step of the second test")
+    ap.add_argument("--max-fresh", type=int, default=20, help="a promising idea gets up to so many fresh seeds")
     ap.add_argument("--z", type=float, default=3, help="standard errors an idea must win by on fresh seeds")
     ap.add_argument("--timeout", type=int, default=120, help="seconds per script of the agent")
     ap.add_argument("--judge-timeout", type=int, default=600)
@@ -635,6 +725,8 @@ def main():
     ap.add_argument("--final", action="store_true", help="score the best method on the locked children")
     ap.add_argument("--force", action="store_true", help="with --final: also if nothing is new")
     args = ap.parse_args()
+    if args.task != TASK:
+        setup(args.task)
     if args.final:
         return final(args)
     if not args.hours and not args.ideas:

@@ -6,15 +6,15 @@ What can language models do on ordinary hardware, without a cloud? This reposito
 |---|---|---|
 | **What** | Local models on two home computers propose ideas, test them with code in a sandbox and review each other. Plain code does the scoring | One local model writes, runs and checks scientific code in Python, C++, R and Julia |
 | **Models** | Qwen4-35B-A3B (PC, 16 GB GPU), NemoChonk 95B-A7B (laptop, 8 GB GPU + RAM) | Qwen4-35B-A3B in several versions, compared with Claude models |
-| **Best result** | Groups of children's movements read from the same map with 87% instead of 82% accuracy, on real data from my research | 9 to 9.5 out of 10 on most tasks at about 170 tokens/s |
+| **Best result** | Children's movements sorted into the right group: 92% instead of 73% with the same published map, on real data from my research | 9 to 9.5 out of 10 on most tasks at about 170 tokens/s |
 | **Most useful lesson** | "No difference" from 30 random seeds was wrong 3 times out of 3 | A second language found a precision bug that every other check had missed |
 | **Look** | **[Results page with charts](https://andrii-patrikei.github.io/local-llm-benchmark/results/)** · [How it works](agents/README.md) | This page, below |
 
 <p align="center">
-  <img src="images/agents_results.png" width="920" alt="Left: share of movement recordings of unseen children in the right group for six methods, from 73.4% for the published map to 88.1% for ten small maps that vote. Right: forecast against experiment for 359 settings, all close to the diagonal.">
+  <img src="images/agents_results.png" width="920" alt="Left: share of movement recordings of unseen children in the right group for six methods. Every method gains when a child is compared with itself instead of with all children, the published map from 73% to 92%. Right: forecast against experiment for 359 settings, all close to the diagonal.">
 </p>
 
-*Left: 81 children, seven movement tasks, no labels used ([report](agents/experiments/movement_reading/report.md)). Clustering without any map is as good as the best map. Right: a calculation with nothing to tune forecasts how much a map forgets ([report](agents/experiments/meanfield/report.md)). Claude, a cloud model that is not part of the local system, proposed and ran these two experiments; the [agents page](agents/README.md) says who did what.*
+*Left: 81 children, seven movement tasks, no labels used ([report](agents/experiments/child_zscore/report.md)). The hint came from a night in which the local models worked through 389 ideas. Clustering without any map is nearly as good as the best map. Right: a calculation with nothing to tune forecasts how much a map forgets ([report](agents/experiments/meanfield/report.md)). Claude, a cloud model that is not part of the local system, ran both experiments; the [agents page](agents/README.md) says who did what.*
 
 ---
 
@@ -345,8 +345,8 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 ## Next steps
 
 **Research team**
-- Let it improve the movement method overnight: ideas from the laptop, three agents on the PC, a fixed scorer (`agents/night.sh`).
-- Run the harder claim sets (24 about the iris map, 12 about the movement data) and see whether the reviewer is worth its tokens.
+- Nights with expert roles: do 21 experts from five fields find improvements that a general writer misses (`agents/night.sh 8 --roles all`)?
+- Close the last gap in the movement data: two tasks still share one group in the recurrence features.
 - Try Muse Glimmer 1.5 30B as the coder on the same claims: another model family that fits on the GPU as a whole.
 
 **Benchmark**

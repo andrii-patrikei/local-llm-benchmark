@@ -14,17 +14,21 @@ my research, children's movement recordings
 
 | Result | Numbers | Check it |
 |---|---|---|
-| **A better way to read a trained map.** Same map, but the groups are read from the links between its nodes instead of from the nodes alone | 81.6% to 86.6% of the recordings of unseen children in the right group. On 27 children set aside first: +4.2 points, better for 26 of them | [movement_reading](experiments/movement_reading/report.md) |
-| **Ten small maps vote** | 88.1%. But clustering without any map is as good (87.1%), so the map is worth it as a picture, not for the accuracy | same report |
+| **Compare every child with itself.** One step before the map: scale each feature over the child's own recordings, not over all children | The published map puts 92.4% instead of 73.4% of the recordings of unseen children into the right group. On 27 children set aside first: +19.4 points, better for all 27 | [child_zscore](experiments/child_zscore/report.md) |
+| **A better way to read a trained map**: from the links between its nodes, and with ten small maps that vote | 86.6% and 88.1% with the old scale, 93.8% and 95.1% with the new one. Clustering without any map gets 94.0%, so the map is worth it as a picture, not for the accuracy | [movement_reading](experiments/movement_reading/report.md) |
+| **A whole night of local models**: 389 ideas in 8 hours without me, 312 of them scored | One real gain, +0.7 points on new seeds. About as many small gains as random settings find. But the ideas that could not be built led to the first row | [Step 10](#step-10-the-team-improves-a-real-method) |
 | **A forecast of forgetting** with nothing to tune: how much of its place does a class keep when it is no longer shown? | 359 settings, R² 0.993. 60 of them were forecast before they were run: R² 0.996 | [meanfield](experiments/meanfield/report.md) |
 | **The team's own "no difference" findings were wrong**, 3 out of 3 | 30 to 40 random seeds were too few, 1,000 showed small but real effects | [findings_recheck](experiments/findings_recheck/report.md) |
-| **Running code beats guessing** | Qwen guessed 9 of 13 known results, and got 13 of 13 by experiment | [results/evals](results/evals) |
+| **Running code beats guessing** | Qwen guessed 9 of 13 known results, and got 13 of 13 by experiment. On 36 harder claims it got 33 right | [results/evals](results/evals) |
+| **The reviewer is not worth its tokens** | On the 36 harder claims it corrected none of the 3 wrong verdicts and used as many tokens as the coder | same folder |
 | **No model could foresee results** | 11 and 9 of 36 ideas right, "always rejected" gets 23 | results page |
 
-**Who did what.** The local models wrote the ideas and the tests of the iris findings. Claude, a
-cloud model that is not part of the running system, wrote much of the code with me, and
-proposed and ran the first three experiments in the table. The next step is that the local team
-improves the movement result by itself (step 10 below).
+**Who did what.** The local models wrote the ideas and the tests of the iris findings, and the 389
+ideas of the night. Claude, a cloud model that is not part of the running system, wrote much of the
+code with me, and proposed and ran the experiments on reading the map and on forgetting. The first
+row of the table is shared: Qwen proposed nearly this step three times (ideas 523, 667 and 675, ranks
+within the child), but the scorer shuffles the rows and had not told the models which belong
+together. Claude read the failed ideas the next morning and tested it.
 
 ## Who is who
 
@@ -54,10 +58,31 @@ The two machines talk over Tailscale. Start scripts: [servers/](servers). Measur
 ```
 
 The dice answer the question that decides whether all this is worth it: **do the models find more
-than chance?** Every summary shows both side by side. The first 16 throws (Dec 21, no model yet)
-already found something: more and bigger maps, trained shorter, with outliers limited to 3 standard
-deviations, are 0.8 points better on fresh seeds (37 children better, 13 worse). That is the bar the
-models have to beat. It is not checked on the 27 locked children yet.
+than chance?**
+
+**The first night (Dec 21, 8 hours, still with the old scale):**
+
+| | Ideas | Better on the search seeds | And again on fresh seeds, by more than 1 standard error | Kept |
+|---|---|---|---|---|
+| Models | 389 | 70 (18%) | 27 (6.9%) | 1 |
+| Dice (with the afternoon before) | 320 | 26 (8%) | 16 (5.0%) | 1 |
+
+- **77 ideas of the models never got a score:** the agents dropped 73 after their own tests, 4 crashed.
+- **The models did not clearly beat the dice** (p = 0.3 for the small gains). Each side found one
+  gain that was large enough to keep.
+- **The kept idea** replaces every feature by normal scores. NemoChonk had it first, at 00:20, and was
+  turned down with bad luck: five seeds are a coarse ruler. Qwen's version passed at 01:55. On 7 and
+  12 new seeds both are 0.7 points better than before. On the 27 locked children the two kept
+  gains (dice and models) together add 1.0 point (standard error 0.6).
+- **The ideas went in circles.** Small changes to the matrix of votes came back about 90 times,
+  "drop its diagonal" alone five times.
+- **The best hint came from what could not be built.** About 35 ideas needed to know which recordings
+  belong to the same child.
+
+So three things changed for the next night: every child is compared with itself first; an idea that
+was tried before in other words is not built again; and a promising idea gets up to 20 fresh seeds
+instead of 5, which doubles the chance that a real gain of half a point is kept (26% to 52% in a
+simulation). The writers now also see the code of the best method, not only its name.
 
 A search that runs all night finds every hole in its scorer, so the holes are closed:
 
@@ -67,8 +92,8 @@ A search that runs all night finds every hole in its scorer, so the holes are cl
 - A recording must get the same group when it comes with fewer others, and the same input must
   give the same result.
 - A file with a table of fitted numbers is refused.
-- 27 children are never used in the search. `--final` tests the best method on them and writes
-  every such look into `results/improve/locked_log.md`.
+- 27 children are never used in the search. `--final` tests the best method on them, and
+  [every such look](results/locked_log.md) is written down, with the method it tested.
 
 ```bash
 python step10_improve.py --agents 0 --hours 1  # only the dice, needs no model
@@ -119,6 +144,7 @@ Every script explains itself: `python <script> --help`.
 
 | Task | Data | Lab module | Known answers |
 |---|---|---|---|
+| `movement_own` | The same data, every child compared with itself. Room is left in one feature set only (rqa: 80%, with labels 94%) | `movement_lab.py` | none yet |
 | `movement` | 54 of the 81 children of the article, 5 feature sets | `movement_lab.py`. Same maps as my R code, seed by seed | `evals/movement_v1.json`, 12 claims |
 | `som_iris` | 150 iris flowers | `som_lab.py`. Reproduces the benchmark run bit for bit; the training loop is compiled, 20 times faster with identical results | `evals/hypotheses_v2.json`, 24 claims (v1: 13) |
 | `fractals` | Mandelbrot and Julia sets | `fractal_lab.py` | `evals/fractals_v1.json`, 13 claims |
@@ -135,13 +161,16 @@ python evals/run_reviewer_eval.py                                        # 8 pla
 ```
 
 - **v1 (13 iris claims) and fractals (13) are used up.** Since Dec 18 every version gets 13 of 13.
-- **v2 (24 iris claims) is built so that a quick look fails.** An agent that uses 5 seeds gets
-  about 4 of 20 claims wrong by bad luck alone, with 200 seeds fewer than 1. "Always rejected"
-  scores 10 of 24. Not run on a model yet.
-- **movement_v1 (12 claims)**, answers computed on the 54 children. Not run on a model yet.
-- **The reviewer has not earned its cost yet.** In the 120 eval runs of Dec 18 it changed no
-  verdict, right or wrong, and used as many tokens as the coder. It did improve the wording of
-  the evidence. v2 will show whether it helps on harder claims.
+- **v2 (24 iris claims): Qwen gets 22 right.** The set is built so that a quick look fails: with 5
+  seeds about 4 of 20 claims come out wrong by bad luck alone, with 200 seeds fewer than 1. "Always
+  rejected" scores 10 of 24.
+- **movement_v1 (12 claims), answers computed on the 54 children: 11 right.** "Always supported"
+  scores 5.
+- **Two of the three wrong verdicts are "partly supported" for a claim that has only one part.** The
+  third is a claim that the data cannot answer.
+- **The reviewer has not earned its cost.** In these 36 runs and in the 120 runs of Dec 18 it changed
+  no verdict, right or wrong, and used as many tokens as the coder. It did improve the wording of the
+  evidence. `--no-review` leaves it out.
 
 `python -m pytest` runs all tests without a GPU, against a fake model. GitHub Actions does the
 same on every push.

@@ -168,6 +168,8 @@ def test_step10_with_roles_notes_who_had_the_idea_and_does_not_tell_the_builder(
     def reply(body, srv):
         if "tools" in body:
             return tool_call("finish", {"summary": "Not better. Most likely reason: none."})
+        if "New proposal:" in body["messages"][1]["content"]:              # is it an earlier idea in other words?
+            return {"role": "assistant", "content": '{"same_as": ""}'}
         srv.state["n"] = n = srv.state.get("n", 0) + 1
         return {"role": "assistant", "content": fake_ideas([f"first{n}", f"second{n}"] if n != 2 else ["first1"])}    # the second writer repeats
     with fake_server(reply) as srv:
@@ -175,7 +177,7 @@ def test_step10_with_roles_notes_who_had_the_idea_and_does_not_tell_the_builder(
         monkeypatch.setattr(sys, "argv", ["x", "--ideas", "4", "--agents", "1", "--ideas-from", "coder", "--no-dice", "--roles", "all", "--sandbox", "none",
                                           "--judge-threads", "2", "--out", str(tmp_path / "runs")])
         s10.main()
-        asked = [r["messages"][1]["content"] for r in srv.requests if "tools" not in r]
+        asked = [r["messages"][1]["content"] for r in srv.requests if "tools" not in r and "New proposal:" not in r["messages"][1]["content"]]
         told = " ".join(str(m["content"]) for r in srv.requests if "tools" in r for m in r["messages"])
     h = [json.loads(x) for x in (tmp_path / "keep" / "history.jsonl").read_text().splitlines()]
     known = roles.load()
@@ -186,4 +188,4 @@ def test_step10_with_roles_notes_who_had_the_idea_and_does_not_tell_the_builder(
     text = (run / "summary.md").read_text()
     assert "## Who had the good ideas?" in text and "| Role | Proposed |" in text and "Do not rank yet" in text
     status = [json.loads(x)["status"] for x in (run / "proposals.jsonl").read_text().splitlines()]
-    assert status[:3] == ["new", "new", "repeat"] and "0 new, 1 repeats" in capsys.readouterr().out
+    assert status[:3] == ["new", "new", "repeat"] and "0 new, 1 tried before" in capsys.readouterr().out

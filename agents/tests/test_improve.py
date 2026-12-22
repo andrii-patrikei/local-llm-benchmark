@@ -20,14 +20,51 @@ CUTS = "import numpy as np\n\n\ndef cluster(Ztr, Zte, seed):\n    cut = np.quant
        "    return np.digitize(Ztr[:, 3], cut), np.digitize(Zte[:, 3], cut)\n"
 
 
-def test_judge_counts_like_the_lab(tmp_path):
-    j, space = s10.Judge(str(tmp_path), threads=2, sets=("spectr", "rqa")), {}
+def test_judge_counts_like_the_lab(tmp_path, monkeypatch):
+    """The same numbers inside the judge and for an agent that calls score() on its data file."""
+    j, space = s10.Judge(str(tmp_path / "j"), threads=2, sets=("spectr", "rqa")), {}
     exec(CUTS, space)
-    r = j.run(CUTS, (1,))
+    r, old = j.run(CUTS, (1,)), j.run(CUTS, (1,), scale="all")
     want = lab.score(space["cluster"], sets=("spectr", "rqa"), seeds=(1,))   # does not care about the row order
-    assert r["ok"] and r["sets"] == pytest.approx({k: want[k] for k in ("spectr", "rqa")})
+    assert old["ok"] and old["sets"] == pytest.approx({k: want[k] for k in ("spectr", "rqa")})
+    s10.write_data(str(tmp_path))
+    monkeypatch.chdir(tmp_path)                                            # the agent's folder: every child compared with itself
+    want = lab.score(space["cluster"], sets=("spectr", "rqa"), seeds=(1,))
+    assert r["ok"] and r["sets"] == pytest.approx({k: want[k] for k in ("spectr", "rqa")}) and r["sets"] != old["sets"]
     assert len(r["child"]) == 54 and np.mean(list(r["child"].values())) == pytest.approx(r["mean"])
-    assert j.run(CUTS, (1,)) is r and j.count == 1                         # the second look is free
+    assert j.run(CUTS, (1,)) is r and j.count == 2                         # the second look is free
+
+
+def test_every_child_is_compared_with_itself(tmp_path):
+    X, y, child = s10.features("rqa")
+    raw = lab.load("rqa", s10.FILES["dev"])[0]
+    k = child == child[0]
+    assert np.allclose(X[k].mean(0), 0) and np.allclose(X[k].std(0, ddof=1), 1) and abs(X).max() < 2.5
+    assert np.allclose(X[k], (raw[k] - raw[k].mean(0)) / raw[k].std(0, ddof=1))
+    small = lab.own_scale(np.array([[1.0, 5.0], [3.0, 5.0], [9.0, 9.0]]), np.array(["a", "a", "b"]))
+    assert np.allclose(small, [[-0.5 ** 0.5, 0], [0.5 ** 0.5, 0], [0, 0]])  # a feature that never changes, a child with one recording
+    with np.load(s10.write_data(str(tmp_path))) as f:
+        assert np.allclose(f["X_rqa"], X) and np.array_equal(f["y"], y)
+
+
+def test_a_promising_idea_gets_more_seeds():
+    """Five seeds turned down the first version of the best idea of Dec 21 (idea 429)."""
+    class Fake:
+        def __init__(self, gains):
+            self.gains, self.calls = gains, []
+
+        def run(self, code, seeds, sets=None):
+            self.calls.append((code, list(seeds), sets))
+            g = self.gains[(len(self.calls) - 1) // 2] if code == "new" else 0
+            return {"ok": True, "mean": 0.9 + g, "child": {str(c): 0.9 + g + 0.01 * ((-1) ** c if code == "new" else 0) for c in range(54)}}
+    # the children differ by 0.01 up and down: standard error 0.0014
+    for gains, n, last in (((0.01,), 1, 5), ((0.0,), 1, 5), ((0.002, 0.002, 0.002, 0.002), 4, 20), ((0.003, 0.009), 2, 10)):
+        j = Fake(gains)
+        r = s10.fresh_test(j, "new", "old", 7)
+        assert len(j.calls) == 2 * n and r["seeds"] == [1700, 1699 + last] and j.calls[0][2] == lab.SETS
+        assert r["diff"] == pytest.approx(np.mean(gains), abs=1e-5)
+    seeds = [s for c, ss, _ in j.calls if c == "new" for s in ss]
+    assert len(set(seeds)) == 10
 
 
 def test_judge_closes_the_easy_ways_to_win(tmp_path):
@@ -96,7 +133,7 @@ def test_full_run_keeps_the_good_idea_and_survives_the_broken_one(fake_server, c
         tools = [r for r in srv.requests if "tools" in r]
     h = [json.loads(x) for x in (keep / "history.jsonl").read_text().splitlines()]
     assert [x["title"] for x in h] == ["spectral grouping", "broken"]
-    assert h[0]["accepted"] and h[0]["fresh"]["diff"] > 0.02 and h[0]["fresh"]["seeds"] == [1010, 1011]
+    assert h[0]["accepted"] and h[0]["fresh"]["diff"] > 0.005 and h[0]["fresh"]["seeds"][0] == 1100
     assert h[1]["search"] is None and not h[1]["accepted"]
     assert (keep / "best.py").read_text() == SPECTRAL and (keep / "accepted" / "idea_001.py").exists()
     out = [m["content"] for m in tools[1]["messages"] if m["role"] == "tool"][0]
@@ -109,8 +146,9 @@ def test_full_run_keeps_the_good_idea_and_survives_the_broken_one(fake_server, c
     # the honest number: one look, written down
     monkeypatch.setattr(sys, "argv", ["x", "--final", "--sandbox", "none", "--judge-threads", "2", "--out", str(tmp_path / "runs")])
     s10.main()
-    log = (keep / "locked_log.md").read_text()
-    assert "## Look 1" in log and "best.py against robust_map" in log
+    log = (tmp_path / "locked_log.md").read_text()
+    assert "## Look 1" in log and "best.py against robust_map" in log and "(locked_looks/look_1.py)" in log
+    assert (tmp_path / "locked_looks" / "look_1.py").read_text() == SPECTRAL
 
 
 def test_the_dice_play_by_the_same_rules_and_need_no_server(tmp_path, monkeypatch):
@@ -129,6 +167,48 @@ def test_the_dice_play_by_the_same_rules_and_need_no_server(tmp_path, monkeypatc
     assert [(x["by"], x["accepted"]) for x in h] == [("dice", True), ("dice", True)]
     text = (next((tmp_path / "runs").iterdir()) / "summary.md").read_text()
     assert "| dice (random settings) | 2 | 2 | 2 | 2 |" in text and "| the models | 0 |" in text
+
+
+def test_an_idea_in_other_words_is_not_built_again(fake_server, config_file, tmp_path, monkeypatch, capsys):
+    """The first night built "drop the diagonal" five times."""
+    keep = tmp_path / "keep"
+    keep.mkdir()
+    (keep / "best.py").write_text(KMEANS)
+    old = {"id": 7, "by": "coder", "title": "Drop the diagonal", "change": "Set the diagonal of C to zero.", "why": "", "search": 0.88, "search_best": 0.89,
+           "accepted": False, "looks": 1, "summary": "No."}
+    (keep / "history.jsonl").write_text(json.dumps(old) + "\n")
+    monkeypatch.setattr(s10, "KEEP", str(keep))
+    monkeypatch.setattr(s10, "SEARCH_SEEDS", (1,))
+
+    def answer(body, srv):
+        if "tools" in body:
+            return tool_call("finish", {"summary": "Worse in my own tests."})
+        user = body["messages"][1]["content"]
+        if "New proposal:" in user:
+            assert "A: Drop the diagonal. Set the diagonal" in user
+            return {"role": "assistant", "content": json.dumps({"same_as": "A" if "self-similarity" in user.split("New proposal:")[1] else ""})}
+        srv.state.setdefault("asked", []).append(user)
+        n = len(srv.state["asked"])
+        ideas = [{"title": f"Remove self-similarity {n}", "change": "Ignore how often a segment meets itself.", "why": "w"}] if n < 3 else \
+                [{"title": "Eight groups", "change": "Cut eight groups and join the two that are linked most.", "why": "w"}]
+        return {"role": "assistant", "content": json.dumps({"ideas": ideas})}
+    with fake_server(answer) as srv:
+        config_file(srv.url)
+        monkeypatch.setattr(sys, "argv", ["x", "--ideas", "1", "--agents", "1", "--ideas-from", "coder", "--no-dice", "--sandbox", "none", "--judge-threads", "2",
+                                          "--out", str(tmp_path / "runs")])
+        s10.main()
+        asked = srv.state["asked"]
+    h = [json.loads(x) for x in (keep / "history.jsonl").read_text().splitlines()]
+    assert [x["title"] for x in h] == ["Drop the diagonal", "Eight groups"]
+    assert "proposed again" not in asked[0] and 'Remove self-similarity 1: the same as "Drop the diagonal" [-0.0100]' in asked[1]
+    rows = [json.loads(x) for x in (next((tmp_path / "runs").iterdir()) / "proposals.jsonl").read_text().splitlines()]
+    assert [r["status"] for r in rows[:3]] == ["twin", "twin", "new"] and rows[0]["twin_of"] == "Drop the diagonal"
+
+
+def test_old_ideas_stay_visible_as_titles():
+    old = [{"title": f"idea {i}", "change": "c", "why": "", "by": "coder", "search": 0.88, "search_best": 0.89, "accepted": i == 3, "looks": 1, "summary": "s"} for i in range(60)]
+    text = s10.tried_text(old)
+    assert "- idea 3 [-0.0100, KEPT]" in text and text.count("The builder says") == 25 and all(f"idea {i}" in text for i in range(60))
 
 
 def test_idea_writers_see_the_code_of_the_method():

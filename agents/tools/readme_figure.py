@@ -2,12 +2,14 @@
 
   python tools/readme_figure.py
 """
+import logging
 import os
 import sys
 
 import matplotlib
 
 matplotlib.use("Agg")
+logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)     # a missing font is no problem, the next one is taken
 import matplotlib.pyplot as plt  # noqa: E402
 
 AGENTS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,17 +23,20 @@ def main(out=os.path.join(AGENTS, "..", "images", "agents_results.png")):
     plt.rcParams.update({"font.family": ["Inter", "Segoe UI", "DejaVu Sans"], "font.size": 11, "text.color": INK,
                          "axes.edgecolor": GREY, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": INK})
     fig, (a, b) = plt.subplots(1, 2, figsize=(12.4, 4.9), gridspec_kw={"width_ratios": [1.12, 1], "wspace": .3})
-    rows = movement(os.path.join(AGENTS, "experiments", "movement_reading", "accuracy.csv"))["rows"]
-    for i, (name, r, is_map, _) in enumerate(rows):
-        v = 100 * float(r["mean"])
-        a.barh(i, v, height=.56, color=BLUE if is_map else GREY)
-        a.text(v + 1.2, i, f"{v:.1f}%", va="center", fontweight="bold")
-    a.set(yticks=range(len(rows)), yticklabels=[r[0] for r in rows], xlim=(0, 100), xticks=[])
-    a.invert_yaxis()
+    rows = movement(os.path.join(AGENTS, "experiments", "child_zscore", "accuracy.csv"))["rows"]
+    for i, r in enumerate(rows):
+        u, v = 100 * float(r["all"]["mean"]), 100 * float(r["own"]["mean"])
+        a.plot([u, v], [i, i], color=GRID, lw=5, solid_capstyle="round", zorder=1)
+        a.scatter(u, i, s=78, color=GREY, zorder=2, label="Child compared with all children" if i == 0 else None)
+        a.scatter(v, i, s=78, color=BLUE, zorder=3, label="Child compared with itself" if i == 0 else None)
+        a.text(u - .9, i, f"{u:.0f}%", va="center", ha="right", color=SOFT)
+        a.text(v + .9, i, f"{v:.0f}%", va="center", fontweight="bold")
+    a.set(yticks=range(len(rows)), yticklabels=[r["name"] for r in rows], xlim=(69, 99), ylim=(len(rows) - .1, -.6), xticks=[])
     a.tick_params(length=0)
-    for s in ("top", "right", "bottom"):
+    for s in ("top", "right", "bottom", "left"):
         a.spines[s].set_visible(False)
-    a.set_title("Same map, better reading: 82% becomes 87%", loc="left", fontweight="bold", fontsize=13, pad=26)
+    a.legend(frameon=False, loc="lower left", ncols=2, handletextpad=.1, columnspacing=1.2, fontsize=10.5, bbox_to_anchor=(-.02, -.05))
+    a.set_title("One step before the map: 73% becomes 92%", loc="left", fontweight="bold", fontsize=13, pad=26)
     a.text(0, 1.03, "Movement recordings of unseen children in the right group", transform=a.transAxes, color=SOFT, fontsize=10.5)
 
     f = forecast(os.path.join(AGENTS, "experiments", "meanfield", "conditions.csv"))

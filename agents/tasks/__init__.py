@@ -3,7 +3,9 @@
 tasks/<name>/
   task.json         name, title, files to copy into each run folder (som_core.py brings
                     its compiled library along), lab module, eval set, research angles
-                    for the library search
+                    for the library search. "base": everything that is missing here comes
+                    from that task (not its eval set). "improve": the rules of step 10
+                    (scale of the features, folder in results/, sets and seeds of one look)
   context.md        what every agent knows about the experiment (baseline, results)
   findings.md       (optional) what the team has already found out. Shown to
                     researchers, checker and coder, but NOT in evals: it holds
@@ -40,6 +42,7 @@ class Task:
     evals: str = ""                                  # absolute path or ""
     research_angles: list = field(default_factory=list)
     findings: str = ""
+    improve: dict = field(default_factory=dict)
 
     @property
     def full_context(self):
@@ -64,8 +67,10 @@ def load_task(name="som_iris"):
     d = os.path.join(HERE, name)
     if not os.path.isfile(os.path.join(d, "task.json")):
         raise SystemExit(f"Unknown task '{name}'. Available: {', '.join(list_tasks())}")
-    with open(os.path.join(d, "task.json"), encoding="utf-8") as f:
-        meta = json.load(f)
+    meta = json.loads(_read(d, "task.json"))
+    base = os.path.join(HERE, meta["base"]) if meta.get("base") else d
+    if base != d:
+        meta = {**json.loads(_read(base, "task.json")), "evals": "", **meta}
     files = [os.path.normpath(os.path.join(d, p)) for p in meta.get("files", [])]
     missing = [p for p in files if not os.path.exists(p)]
     if missing:
@@ -75,11 +80,14 @@ def load_task(name="som_iris"):
         so = som_core.library_path()
         files += [so] if so else []
     ev = meta.get("evals", "")
+
+    def text(name):
+        return _read(d, name) or _read(base, name)
     return Task(name=meta["name"], title=meta.get("title", name), dir=d,
-                context=_read(d, "context.md"), api=_read(d, "api.md"),
-                coder_notes=_read(d, "coder_notes.md"), vision_notes=_read(d, "vision_notes.md"),
-                review_notes=_read(d, "review_notes.md"), files=files,
+                context=text("context.md"), api=text("api.md"),
+                coder_notes=text("coder_notes.md"), vision_notes=text("vision_notes.md"),
+                review_notes=text("review_notes.md"), files=files,
                 lab_module=meta.get("lab_module", ""),
                 evals=os.path.normpath(os.path.join(d, ev)) if ev else "",
                 research_angles=meta.get("research_angles", []),
-                findings=_read(d, "findings.md"))
+                findings=text("findings.md"), improve=meta.get("improve", {}))

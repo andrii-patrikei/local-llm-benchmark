@@ -11,8 +11,11 @@ script copies the parts a reader needs to check a claim, and leaves out the bulk
   runs/scout/<name>/        -> results/scout/<name>/     report.md
   runs/checker_test/<name>/ -> results/checker_test/     summary.md, predictions.jsonl
   runs/improve/<time>/      -> results/improve_runs/     summary.md, proposals.jsonl, and per
-                               idea the transcript and the versions that were scored
+                               idea the versions that were scored; the transcript only if the
+                               idea beat the best method on the search seeds
   runs/roles/<time>_<test>/ -> results/roles/            summary.md and every idea or guess
+  results/evals/<name>/runs -> results/evals/<name>/wrong/  verdict and scripts of the wrong answers
+                               (the folder runs/ of an eval is not in git either)
 
 Private addresses (100.64.0.0/10, Tailscale) and home folders are replaced. Passages of
 papers and books are never copied: ideas.jsonl and scout.json stay where they are.
@@ -22,6 +25,7 @@ papers and books are never copied: ideas.jsonl and scout.json stay where they ar
 Then: git add agents/results && git commit -m "Evidence of the agent runs"
 """
 import argparse
+import csv
 import glob
 import json
 import os
@@ -56,23 +60,32 @@ def verdict(path):
     return json.dumps(keep, indent=1, ensure_ascii=False) + "\n"
 
 
-def plan(runs):
+def plan(runs, evals=None):
     """{target path: text} for everything worth keeping."""
     out = {}
 
     def take(src, dst, how=read):
         if os.path.exists(src):
             out[dst] = clean(how(src), whole=dst.endswith(".jsonl"))      # half a data file is of no use
+
+    def one_run(run, t):
+        take(os.path.join(run, "record.json"), f"{t}/verdict.json", verdict)
+        for f in sorted(glob.glob(os.path.join(run, "scripts", "step*"))):
+            take(f, f"{t}/scripts/{os.path.basename(f)}")
     for d in sorted(glob.glob(os.path.join(runs, "batch", "*", ""))):
         name = "batches/" + os.path.basename(d.rstrip(os.sep))
         for f in ("summary.md", "results.csv"):
             take(d + f, f"{name}/{f}")
         for rec in sorted(glob.glob(d + "**/record.json", recursive=True)):
             run = os.path.dirname(rec)
-            t = f"{name}/{os.path.relpath(run, d).replace(os.sep, '/')[:90]}"
-            take(rec, f"{t}/verdict.json", verdict)
-            for f in sorted(glob.glob(os.path.join(run, "scripts", "step*"))):
-                take(f, f"{t}/scripts/{os.path.basename(f)}")
+            one_run(run, f"{name}/{os.path.relpath(run, d).replace(os.sep, '/')[:90]}")
+    for table in sorted(glob.glob(os.path.join(evals or "", "*", "results.csv"))) if evals else []:
+        d = os.path.dirname(table)
+        with open(table, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("correct_final") == "0" and r.get("run_dir"):
+                    run = os.path.join(d, *r["run_dir"].replace("\\", "/").split("/")[-3:])
+                    one_run(run, f"evals/{os.path.basename(d)}/wrong/{r['item']}_r{r['repeat']}")
     for kind, files in (("ideas", ("summary.md", "ideas.csv", "queue.json")), ("scout", ("report.md",)),
                         ("checker_test", ("summary.md", "predictions.jsonl")), ("roles", ("summary.md", "ideas.md", "ideas.jsonl", "ratings.jsonl"))):
         for d in sorted(glob.glob(os.path.join(runs, kind, "*", ""))):
@@ -85,7 +98,9 @@ def plan(runs):
         for f in ("summary.md", "proposals.jsonl"):
             take(d + f, f"{name}/{f}")
         for f in sorted(glob.glob(d + "idea_*/transcript.md") + glob.glob(d + "idea_*/cluster_*.py")):
-            take(f, f"{name}/{os.path.relpath(f, d).replace(os.sep, '/')}")
+            result = os.path.join(os.path.dirname(f), "result.json")
+            if f.endswith(".py") or not os.path.exists(result) or json.loads(read(result)).get("fresh"):
+                take(f, f"{name}/{os.path.relpath(f, d).replace(os.sep, '/')}")
     return out
 
 
@@ -95,7 +110,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(AGENTS, "results"))
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
-    files = plan(a.runs)
+    files = plan(a.runs, os.path.join(a.out, "evals"))
     new = {p: t for p, t in files.items() if not os.path.exists(os.path.join(a.out, p)) or read(os.path.join(a.out, p)) != t}
     by = {}
     for p, t in new.items():

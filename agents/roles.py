@@ -119,7 +119,7 @@ def table(rows, proposals=(), key="team"):
         gain = [100 * (h["search"] - h["search_best"]) for h in sel if h.get("search") is not None]
         hits = sum(map(is_hit, sel))
         p = f"{fisher(hits, len(sel), sum(map(is_hit, ref)), len(ref)):.3f}" if min(len(ref), len(sel)) >= 20 and n != CONTROL else ""
-        stats.append((hits / len(sel) if sel else -1, n, f"| {n} | {len(own) or len(sel)} | {sum(q['status'] == 'repeat' for q in own)} | {len(sel)} | "
+        stats.append((hits / len(sel) if sel else -1, n, f"| {n} | {len(own) or len(sel)} | {sum(q['status'] != 'new' for q in own)} | {len(sel)} | "
                       + (f"**{hits}** ({hits / len(sel):.0%})" if sel else "") + f" | {sum(h.get('accepted', False) for h in sel)} | "
                       + (f"{sum(gain) / len(gain):+.2f} | {max(gain):+.2f}" if gain else " | ") + f" | {p} |"))
     few = min(sum(h[key] == n for h in rows) for n in names - {"all experts"})

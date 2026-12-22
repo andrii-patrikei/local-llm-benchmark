@@ -18,9 +18,15 @@ def test_tasks_load_and_are_complete():
         assert t.context.strip() and t.api.strip() and t.coder_notes.strip()
         assert t.files and all(os.path.exists(f) for f in t.files)
         assert t.lab_module and any(f.endswith(t.lab_module + ".py") for f in t.files)
-        assert t.evals and os.path.exists(t.evals)
-        assert json.load(open(t.evals))["task"] == name
+        if name != "movement_own":                                         # that one stands on movement and has no claims of its own
+            assert json.load(open(t.evals))["task"] == name
         assert t.research_angles
+
+
+def test_a_task_can_stand_on_another_one():
+    own, base = load_task("movement_own"), load_task("movement")
+    assert own.api == base.api and own.context != base.context and "compared with itself" in own.context.lower()
+    assert own.improve["scale"] == "own" and base.improve["scale"] == "all" and own.improve["keep"] != base.improve["keep"]
 
 
 def test_unknown_task_is_a_clear_error():

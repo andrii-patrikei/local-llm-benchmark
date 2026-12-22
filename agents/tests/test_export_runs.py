@@ -55,5 +55,22 @@ def test_export_of_the_role_tests_keeps_data_files_whole(tmp_path):
         assert len(rows) == 3000 and rows[0]["note"] == "~/x"
 
 
+def test_wrong_verdicts_and_only_the_interesting_transcripts(tmp_path):
+    evals = tmp_path / "results" / "evals"
+    run = "results/evals/e1/runs/crawling_r1/20261221_agent_x"
+    make(tmp_path, run + "/record.json", json.dumps({"hypothesis": "h", "result": {"verdict": "PARTLY_SUPPORTED"}}))
+    make(tmp_path, run + "/scripts/step01.py", "print(1)")
+    make(tmp_path, "results/evals/e1/results.csv", "item,repeat,correct_final,run_dir\ncrawling,1,0," + run + "\nother,1,1,results/evals/e1/runs/other_r1/x\n")
+    for i, fresh in ((1, None), (2, {"diff": 0.001}), (3, "no file")):
+        make(tmp_path, f"runs/improve/20261222-1/idea_{i:03d}/transcript.md", "t")
+        make(tmp_path, f"runs/improve/20261222-1/idea_{i:03d}/cluster_1.py", "c")
+        if fresh != "no file":
+            make(tmp_path, f"runs/improve/20261222-1/idea_{i:03d}/result.json", json.dumps({"fresh": fresh}))
+    got = set(ex.plan(str(tmp_path / "runs"), str(evals)))
+    assert {"evals/e1/wrong/crawling_r1/verdict.json", "evals/e1/wrong/crawling_r1/scripts/step01.py"} <= got and not [g for g in got if "other" in g]
+    assert {g for g in got if g.endswith("transcript.md")} == {"improve_runs/20261222-1/idea_002/transcript.md", "improve_runs/20261222-1/idea_003/transcript.md"}
+    assert len([g for g in got if g.endswith("cluster_1.py")]) == 3
+
+
 def test_clean_leaves_ordinary_text_alone():
     assert ex.clean("QE 100.70 -> 0.37; D:\\LLMs\\x") == "QE 100.70 -> 0.37; D:\\LLMs\\x"

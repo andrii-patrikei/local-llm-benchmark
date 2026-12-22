@@ -53,7 +53,7 @@ def start(args):
         raise SystemExit("Cannot reach the coder server (Qwen on the PC, port 8081). Is it running?")
     folder = os.path.join(args.out, f"{dt.datetime.now():%Y%m%d-%H%M%S}_{args.test}")
     os.makedirs(folder)
-    return model, load_task("movement"), folder
+    return model, load_task(s10.TASK), folder
 
 
 def save(folder, name, text):
@@ -86,29 +86,19 @@ def one_side(model, task, side, k, args, best, history):
     return out
 
 
-def mark_twins(model, rows, history, jobs, near=3):
+def mark_twins(model, rows, history, jobs):
     """status 'twin' for an idea that is an earlier one in other words. The model does not see the side."""
-    from rag.notebook import similarity
-    from step7_lead_rag import extract_json
-    system = prompt("twins_v1.md")
-
     def look(i):
         r = rows[i]
-        earlier = history + [q for q in rows[:i] if (q["side"], q["round"]) == (r["side"], r["round"]) and q["status"] != "repeat"]
-        close = sorted(earlier, key=lambda h: -similarity(r["change"], h["change"]))[:near]
-        if r["status"] != "new" or not close:
-            return None
-        text = "Earlier proposals:\n" + "\n".join(f"{c}: {h['title']}. {h['change']}" for c, h in zip("ABC", close))
-        try:
-            a = extract_json(model.chat(system, f"{text}\n\nNew proposal: {r['title']}. {r['change']}", max_tokens=200)["answer"])
-            k = "ABC".find(str((a or {}).get("same_as", "")).strip().upper()[:1] or "-")
-            return close[k]["title"] if 0 <= k < len(close) else None
-        except Exception as e:
-            print(f"[twins] {str(e)[:150]}")
+        if r["status"] == "new":
+            try:
+                return s10.twin(model, r, history + [q for q in rows[:i] if (q["side"], q["round"]) == (r["side"], r["round"]) and q["status"] != "repeat"])
+            except Exception as e:
+                print(f"[twins] {str(e)[:150]}")
     with ThreadPoolExecutor(jobs) as pool:
-        for r, twin in zip(rows, pool.map(look, range(len(rows)))):
-            if twin:
-                r.update(status="twin", twin_of=twin)
+        for r, old in zip(rows, pool.map(look, range(len(rows)))):
+            if old:
+                r.update(status="twin", twin_of=old["title"])
     return rows
 
 
@@ -139,7 +129,8 @@ def write_summary(rows, rounds):
 def write(args):
     model, task, folder = start(args)
     history = model_ideas()
-    best = {**s10.read_best(), "mean": next((h["search"] for h in reversed(history) if h.get("accepted")), 0.8831)}     # 0.8831: vote_links
+    best = s10.read_best()
+    best["mean"] = next((h["search"] for h in reversed(history) if h.get("accepted")), None) or s10.Judge(os.path.join(folder, "judge")).run(best["code"], s10.SEARCH_SEEDS)["mean"]
     jobs = [(side, k) for k in range(args.rounds) for side in SIDES]
     with ThreadPoolExecutor(args.jobs) as pool:
         rows = sum(pool.map(lambda j: one_side(model, task, *j, args, best, history), jobs), [])
@@ -300,12 +291,15 @@ def report(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("test", choices=["write", "rate", "report"])
+    ap.add_argument("--task", default="movement_own", help="which nights and which method: movement_own, or movement for the night of Dec 21")
     ap.add_argument("--rounds", type=int, default=2, help="write: independent lists per side")
     ap.add_argument("--batch", type=int, default=2, help="write: ideas per turn")
     ap.add_argument("--ideas", type=int, default=120, help="rate: at most so many ideas, drawn at random")
     ap.add_argument("--jobs", type=int, default=4, help="requests at the same time (Qwen has 4 slots)")
     ap.add_argument("--out", default=os.path.join(HERE, "runs", "roles"))
     args = ap.parse_args()
+    if args.task != s10.TASK:
+        s10.setup(args.task)
     {"write": write, "rate": rate, "report": report}[args.test](args)
 
 

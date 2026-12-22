@@ -14,8 +14,8 @@ python -m pytest            # about 2 minutes, no GPU, no models
 | `test_agent.py` | full runs against a fake Qwen: review OK, a major issue triggers one correction round, minor issues do not, nudges, the step limit |
 | `test_evals.py` | the hypothesis set and reviewer cases are well formed; scoring counts correctly; dry runs |
 | `test_som_core.py` | the compiled loops give the same maps as NumPy, bit for bit |
-| `test_movement_lab.py` | same 648 predictions as the R code of movement_classification_v2026 on every feature set; no child on both sides; the scorer's rules |
-| `test_improve.py` | step 10: the judge gives no labels and closes the shortcuts (row order, other test rows, dice, fitted numbers); a full run with a fake model; the control without a model |
+| `test_movement_lab.py` | same 648 predictions as the R code of movement_classification_v2026 on every feature set; no child on both sides; the scorer's rules; every child compared with itself |
+| `test_improve.py` | step 10: the judge gives no labels and closes the shortcuts (row order, other test rows, dice, fitted numbers); a promising idea gets more seeds; an idea in other words is not built again; a full run with a fake model; the control without a model |
 | `test_roles.py` | expert roles: at least three per field and of the same length, fair turns, the comparison with the general writer, both quick tests of step 11, a run of step 10 in which the builder is not told who had the idea |
 | `test_evals_v2.py`, `test_evals_movement.py` | the harder claim sets; their answers are recomputed on other seeds |
 | `test_batch.py`, `test_ideas.py`, `test_compare*.py`, `test_checker_test.py`, `test_scout.py` | steps 5b, 6, 9 and 8, comparing idea runs and eval runs |

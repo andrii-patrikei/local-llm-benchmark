@@ -8,6 +8,12 @@
   ],
   "lab_module": "movement_lab",
   "evals": "../../evals/movement_v1.json",
+  "improve": {
+    "scale": "all",
+    "keep": "improve",
+    "search_sets": ["rqa", "autocorr", "spectr", "mix", "tsfresh"],
+    "search_seeds": [1, 2]
+  },
   "research_angles": [
     "clustering a trained self-organizing map: how to group its units",
     "connectivity between SOM prototypes from first and second best matching units",

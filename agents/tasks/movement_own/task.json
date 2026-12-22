@@ -1,0 +1,16 @@
+{
+  "name": "movement_own",
+  "base": "movement",
+  "title": "Grouping children's movement tasks, every child compared with itself",
+  "files": [
+    "../../movement_lab.py",
+    "../../som_core.py"
+  ],
+  "lab_module": "movement_lab",
+  "improve": {
+    "scale": "own",
+    "keep": "improve_own",
+    "search_sets": ["rqa", "autocorr"],
+    "search_seeds": [1, 2, 3, 4]
+  }
+}

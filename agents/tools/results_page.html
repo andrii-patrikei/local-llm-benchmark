@@ -50,6 +50,14 @@ summary{cursor:pointer;color:var(--link)}
 .bars i{display:block;height:18px;border-radius:0 4px 4px 0}
 .bars b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sq i{width:13px;height:13px;border:0}
+.dots i{width:13px;height:13px;border:0;border-radius:50%;vertical-align:-1px}
+.gap{display:grid;grid-template-columns:minmax(150px,15em) 1fr;gap:6px 14px;align-items:center;font-size:15px;line-height:1.3;margin-top:10px}
+.gap .k{position:relative;height:30px;margin:0 46px 0 52px;font-variant-numeric:tabular-nums}
+.gap u,.gap i,.gap b,.gap span{position:absolute;top:50%;transform:translateY(-50%)}
+.gap u{height:5px;background:var(--grid)}
+.gap i{width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.gap b{padding-left:13px}
+.gap span{padding-right:13px;color:var(--ink2)}
 .mix{background:repeating-linear-gradient(45deg,var(--mute) 0 2px,transparent 2px 5px)}
 .none{box-shadow:inset 0 0 0 1px var(--line)}
 .maps{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin:16px 0 14px}
@@ -67,7 +75,7 @@ summary{cursor:pointer;color:var(--link)}
 .pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:2px solid var(--s1);outline-offset:2px}
 footer{padding-top:48px;padding-bottom:64px}
-@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}#panel tr>:nth-child(2){display:none}ol.flow,.two,.finds,.maps{grid-template-columns:minmax(0,1fr)}.two>*{min-width:0}h2{margin-top:54px}.bars{grid-template-columns:1fr;gap:3px}.bars div.t{margin-bottom:9px}}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr}#panel tr>:nth-child(2){display:none}ol.flow,.two,.finds,.maps{grid-template-columns:minmax(0,1fr)}.two>*{min-width:0}h2{margin-top:54px}.bars{grid-template-columns:1fr;gap:3px}.bars div.t{margin-bottom:9px}.gap{grid-template-columns:1fr;gap:0}.gap .k{margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -79,7 +87,7 @@ footer{padding-top:48px;padding-bottom:64px}
 </header>
 <main>
 <h2>How it works</h2>
-<p>The problem is a self-organizing map (SOM): a small neural network that arranges data on a grid so that similar items sit close together. The team practises on 150 iris flowers. Next it gets real data from my research, shown below.</p>
+<p>The problem is a self-organizing map (SOM): a small neural network that arranges data on a grid so that similar items sit close together. The team practised on 150 iris flowers. Now it also works on real data from my research, shown below.</p>
 <ol class="flow">
 <li><b>Propose</b><span>Models play roles, such as biologist or mathematician, and suggest testable ideas.</span></li>
 <li><b>Filter</b><span>Code removes repeats. A checker drops ideas that are vague or cannot be tested.</span></li>
@@ -88,18 +96,21 @@ footer{padding-top:48px;padding-bottom:64px}
 <li><b>Look it up</b><span>A scout searches a local paper library. Its quotes are verified by code.</span></li>
 </ol>
 
-<h2>On real data: a better way to read the map</h2>
+<h2>On real data: compare every child with itself</h2>
 <p>In <a href="https://doi.org/10.5507/ag.2026.004">a study I published with colleagues in 2026</a>, 81 children did seven movement tasks with a motion sensor on the back. A map sorts the recordings into seven groups without being told the tasks. How many recordings of children it has never seen end up in the right group?</p>
 <figure>
-<h3>Same map, better reading: 82% becomes 87%</h3>
+<h3>One step before the map: 73% becomes 92%</h3>
 <p>Recordings of unseen children in the right group, mean of five feature sets</p>
-<div class="bars" id="move" style="margin-top:14px"></div>
-<figcaption style="margin-top:12px">All 81 children, nine groups held out in turn, ten random seeds. The first two bars match my <a href="https://github.com/andrii-patrikei/movement_classification_v2026">earlier report</a> to three decimals, although the program was rewritten.</figcaption>
+<div class="legend dots"><span><i style="background:var(--mute)"></i>Child compared with all children, as published</span><span><i style="background:var(--s1)"></i>Child compared with itself</span></div>
+<div class="gap" id="move"></div>
+<figcaption style="margin-top:12px">All 81 children, nine groups held out in turn, ten random seeds. The grey numbers of the first two rows match my <a href="https://github.com/andrii-patrikei/movement_classification_v2026">earlier report</a> to three decimals, although the program was rewritten.</figcaption>
 <details><summary>Show the numbers</summary><div class="scroll" id="tbM"></div></details>
 </figure>
-<p>The published way to read groups from a map looks at its 25 nodes only. It treats a node with one recording like a node with forty. The better way asks the data: two nodes belong together if many recordings have them as first and second choice (<a href="https://doi.org/10.1109/TNN.2008.2005409">Taşdemir and Merényi, 2009</a>).</p>
-<p>Before the new readings were tried, 27 children were set aside. On them the better reading gains 4.2 points over my robust map, and the vote of ten small maps gains 6.5. Each of the two is better for 26 of the 27 children.</p>
-<p class="note">Honest limits: clustering without any map does as well as the vote, so the map earns its place as a picture, not by accuracy. The features were chosen on all 81 children, which makes every number here a little too good. Claude proposed and ran these tests. Next, the local agents try to beat them, and a fixed scorer decides.</p>
+<p>A small or careful child looks weak in every task when it is compared with the average child. So the groups partly sorted children instead of tasks. Now the mean and the spread of every feature come from the child's own recordings. No label is used, only the knowledge whose recording it is.</p>
+<p>Before anything was tried, 27 children had been set aside. On them the published map gains 19.4 points, and every one of the 27 children is recognised better. My original R code gives the same result.</p>
+<p><b>Where the idea came from.</b> The local models searched for a whole night, worked through 389 ideas and got a score for 312. The best one gained 0.7 points. But about 35 ideas needed to know which recordings belong to the same child, and three proposed nearly this step. They could not work: my scorer shuffles the recordings and had never told the models whose they are. The next morning Claude read the failed ideas and tested the step.</p>
+<p>Two more things help a little: reading the groups from the links between the nodes (<a href="https://doi.org/10.1109/TNN.2008.2005409">Taşdemir and Merényi, 2009</a>), and letting ten small maps vote. Together with the new step they reach 95%.</p>
+<p class="note">Honest limits: it takes at least five of a child's eight recordings; with fewer, the old way can be better. Clustering without a map does almost as well, so the map earns its place as a picture. My robust map is no longer better than the published one, because the outliers it was made for came from the differences between children. Scaling every person separately is a known step in activity recognition; new is only how much it changes here. The features were chosen on all 81 children, which makes every number a little too good.</p>
 
 <h2>Case study: when does the map stop changing?</h2>
 <p>Think of the map as 40 seats shared by three kinds of flower. What happens to the seats of one kind if it never shows up again? That depends on when it leaves.</p>
@@ -190,7 +201,7 @@ footer{padding-top:48px;padding-bottom:64px}
 <p>Every change to the prompts is checked against claims with known answers. The reviewer has its own test: it caught 8 of 8 planted mistakes with no false alarms.</p>
 <div class="pick" id="pick"></div>
 <div class="scroll"><table id="evals"></table></div>
-<p class="note" style="margin-top:8px">"Most precise" means the best possible verdict, for example "partly supported" where that is the exact answer. These two sets are now too easy to show progress. Two harder ones are ready: 24 claims about the iris map, where a check with only five seeds gets about 4 of 20 wrong by bad luck alone, and 12 about the movement data. Their results will appear here.</p>
+<p class="note" style="margin-top:8px">"Most precise" means the best possible verdict, for example "partly supported" where that is the exact answer. The first sets became too easy, so there are two harder ones since December 21: 24 claims about the iris map, where a check with only five seeds gets about 4 of 20 wrong by bad luck alone, and 12 about the movement data. Qwen got 33 of these 36 right. The reviewer did not correct any of the three wrong verdicts, although it used as many tokens as the coder.</p>
 
 <h2>Hardware and limits</h2>
 <p><b>PC:</b> Ryzen 9 9950X, RTX 4070 Ti SUPER (16 GB), running Qwen4-35B-A3B in a 3-bit version at about 170 to 190 tokens per second. <b>Laptop:</b> RTX 3070 (8 GB), 64 GB RAM, running the second researcher and the search models.</p>
@@ -238,8 +249,8 @@ const bars=(id,rows,max)=>$(id).innerHTML=rows.map(r=>`<div>${esc(r[0])}</div><d
 bars("guess",D.guess_vs_run.rows.map(r=>[r[0],r[1],r[2]=="run"?C("s1"):C("mute"),r[1]]),13);$("capG").textContent="One run per row.";
 bars("checker",D.checker.rows.map(r=>[r[0],r[1],r[2]=="baseline"?C("mute"):C("s1"),r[1]]),D.checker.n);
 bars("rule",D.rule.map(r=>["Sigma "+r[0].toFixed(1),r[1],C("s1"),pc(r[1])]),1);
-const mv=D.move;bars("move",mv.rows.map(r=>[r[0],+r[1].mean,r[2]?C("s1"):C("mute"),(100*r[1].mean).toFixed(1)+"%"]),1);
-$("tbM").innerHTML=`<table><tr><th>Method<th class="n">${mv.sets.map(esc).join('<th class="n">')}<th class="n">Mean<th class="n">27 children set aside</tr>${mv.rows.map(r=>`<tr><td>${esc(r[0])}${mv.sets.map(k=>`<td class="n">${r[1][k]}`).join("")}<td class="n">${r[1].mean}<td class="n">${r[3]}</tr>`).join("")}</table>`;
+const mv=D.move,at=v=>(100*v-68)/32*100;$("move").innerHTML=mv.rows.map(r=>{const u=+r.all.mean,v=+r.own.mean;return `<div>${r.name}</div><div class="k" role="img" aria-label="${pc(u)} compared with all children, ${pc(v)} compared with itself"><u style="left:${at(u)}%;width:${at(v)-at(u)}%"></u><i style="left:${at(u)}%;background:var(--mute)"></i><i style="left:${at(v)}%;background:var(--s1)"></i><span style="right:${100-at(u)}%">${Math.round(100*u)}%</span><b style="left:${at(v)}%">${Math.round(100*v)}%</b></div>`}).join("");
+$("tbM").innerHTML=`<table><tr><th>Method<th>Compared with<th class="n">${mv.sets.map(esc).join('<th class="n">')}<th class="n">Mean<th class="n">27 children set aside</tr>${mv.rows.map(r=>["all","own"].map((w,i)=>`<tr><td>${i?"":esc(r.name)}<td>${i?"itself":"all children"}${mv.sets.map(k=>`<td class="n">${r[w][k]}`).join("")}<td class="n">${r[w].mean}<td class="n">${r.locked[i]}</tr>`).join("")).join("")}</table>`;
 $("nulls").innerHTML="<tr><th>Noted as no difference<th>With 1,000 seeds</tr>"+D.nulls.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}`).join("")}</tr>`).join("");
 function scatter(id,pts,cols,w,h){
  const L=66,R=12,T=10,B=46,x=v=>L+v*(w-L-R),y=v=>T+(1-v)*(h-T-B);let g="";
@@ -263,7 +274,7 @@ const rd=D.reading;$("reading").textContent=`I gave the expert roles passages fr
 $("res").innerHTML=`<tr><th>Model<th>Machine<th class="n">Ideas worth testing<th class="n">Time</tr>`+D.researchers.rows.map(r=>`<tr><td>${esc(r[0])}<td>${r[1]}<td class="n">${r[2]} of ${r[3]}<td class="n">${r[4]}</tr>`).join("");
 $("resnote").textContent="Same five roles and the same checker for all. The checker is Qwen, so it may favour its own ideas.";
 $("finds").innerHTML=D.findings.map(f=>`<div><h3>${esc(f[0])}</h3><p>${esc(f[1])} <span class="note">${f[2]}</span></p></div>`).join("");
-function evals(task){$("pick").innerHTML=["All","SOM","Fractals"].map(t=>`<button aria-pressed="${t==task}">${t}</button>`).join("");
+function evals(task){$("pick").innerHTML=["All","SOM","Movement","Fractals"].map(t=>`<button aria-pressed="${t==task}">${t}</button>`).join("");
  [...$("pick").children].forEach(b=>b.onclick=()=>evals(b.textContent));
  $("evals").innerHTML=`<tr><th>Date<th>Task<th>Prompt<th class="n">Correct<th class="n">Most precise<th class="n">Tokens per test</tr>`+D.evals.filter(e=>task=="All"||e.task==task).map(e=>`<tr><td>${e.date}<td>${e.task}<td>${e.prompt}<td class="n">${e.correct}<td class="n">${e.best}<td class="n">${e.tokens.toLocaleString("en")}</tr>`).join("")}
 evals("All");
