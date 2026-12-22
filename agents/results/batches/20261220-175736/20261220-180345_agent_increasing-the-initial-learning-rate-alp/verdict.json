@@ -1,0 +1,92 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Increasing the initial learning rate (alpha start) from 0.5 to 0.7 will increase the mean Topographic Error (TE) across all seeds compared to the baseline.",
+  "prediction": "The mean TE over 6 seeds with alpha=(0.7, 0.01) will be greater than 0.0267, compared to the baseline mean over 6 seeds."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 43 seeds (0-42), alpha=(0.7,0.01) gives mean TE 0.0206 vs baseline 0.0167, but the paired difference 0.0039 is far below the seed-to-seed sd 0.0141 (t=1.80; 15 wins, 21 ties, 7 losses), so no real effect. The prediction's threshold also fails: the 6-seed mean TE with alpha=0.7 is 0.0156 (seeds 0-5), 0.0233 (37-42), 0.0233 (42+0-4), 0.0211 (10-15), 0.0267 (20-25) — never greater than 0.0267 in any set.",
+  "reading": "The hypothesis claims raising alpha start 0.5->0.7 increases mean TE across all seeds; the prediction quantifies it as mean TE over 6 seeds exceeding 0.0267 and the baseline 6-seed mean. I read \"all seeds\" as the general claim across seeds and tested the prediction on the same seeds (per task notes, not against seed 42's 0.0267 alone). The mean does tick upward slightly, but the change is within seed noise and the explicit 0.0267 threshold is never met.",
+  "not_tested": "Other grid sizes, step counts, sigma settings, or init modes with alpha=0.7; whether a larger alpha end (0.01) interacts with the alpha start; seeds beyond 0-42.",
+  "figure_notes": "No plots; all results are printed summaries from train_som + evaluate over seeds 0-42.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267
+   },
+   "mean_te_43seeds": {
+    "base": 0.0167,
+    "alpha0.7": 0.0206,
+    "diff": 0.0039,
+    "sd": 0.0141,
+    "t": 1.8,
+    "wins": 15,
+    "ties": 21,
+    "losses": 7
+   },
+   "six_seed_means_alpha0.7": {
+    "0-5": 0.0156,
+    "37-42": 0.0233,
+    "42+0-4": 0.0233,
+    "10-15": 0.0211,
+    "20-25": 0.0267
+   },
+   "six_seed_means_base": {
+    "0-5": 0.0144,
+    "37-42": 0.0178,
+    "42+0-4": 0.0189,
+    "10-15": 0.0122,
+    "20-25": 0.0211
+   },
+   "qe_40seeds": {
+    "base": 0.3723,
+    "alpha0.7": 0.371
+   }
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 2,
+  "scripts_timed_out": 0,
+  "script_seconds": 20.6,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 7348,
+  "reviewer_tokens": 3908,
+  "last_prompt_tokens": 10289,
+  "max_context_used": 12627,
+  "hit_context_budget": false,
+  "seconds_total": 93.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:03:45",
+ "finished": "2026-12-20T18:05:19",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

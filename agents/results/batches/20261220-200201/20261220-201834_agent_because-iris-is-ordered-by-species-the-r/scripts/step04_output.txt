@@ -1,0 +1,28 @@
+exit code: 0
+--- stdout ---
+seed  purS   teS    S      A    B    cornerSetosaMaj  setosaBMUcorners
+ 0 10.000 0.000 +10.000  True  True  [35, 39] [35, 39]
+ 1 11.000 0.000 +11.000  True  True  [35, 39] [35, 39]
+ 2 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+ 3 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+ 4 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+ 5 10.000 0.000 +10.000  True  True  [35, 39] [35, 39]
+ 6 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+ 7 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+ 8 10.000 0.000 +10.000  True  True  [35, 39] [35, 39]
+ 9 10.000 0.000 +10.000  True  True  [35, 39] [35, 39]
+10 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+11 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+12 10.000 0.000 +10.000  True  True  [35, 39] [35, 39]
+13 10.000 0.000 +10.000  True  True  [35, 39] [35, 39]
+14 10.000 0.000 +10.000  True  True  [35, 39] [35, 39]
+15 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+16 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+17 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+18 10.000 0.000 +10.000  True  True  [35, 39] [35, 39]
+19 10.000 0.000 +10.000  True  True  [0, 4] [0, 4]
+reading A: n_corner=20 n_non=0 meanS_corner=10.0500 meanS_non=nan diff=+nan
+reading B: n_corner=20 n_non=0 meanS_corner=10.0500 meanS_non=nan diff=+nan
+seed42: purS=10.000 teS=0.000 S=+10.000 setosa BMU at corners=[35, 39]
+
+--- stderr ---

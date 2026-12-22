@@ -1,0 +1,106 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Changing the initial weight initialization to 'normal' (N(0, 0.05)) will produce a more stable, lower Topographic Error across seeds than the baseline 'data' initialization.",
+  "prediction": "Mean TE for init='normal' across seeds 0-9 will be less than 0.0267, comparing to baseline seed 42."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Baseline reproduced (seed 42: QE 0.3706, TE 0.0267, 35/40, purity 0.9667). Across seeds 0-9, init='normal' and init='data' give bit-identical per-seed TE (mean 0.0160, sd 0.0170 for both; paired differences all 0), and seeds 10-19 are also identical (mean 0.0153, sd 0.0137 for both). The literal prediction (mean TE normal over seeds 0-9 = 0.0160 < 0.0267) holds only because seed 42 is a high-TE seed; the data init averages the same 0.0160, so initialization gives no improvement.",
+  "reading": "The hypothesis compares 'normal' to the 'data' initialization across seeds: it must be more stable and lower in TE. I tested seeds 0-9 (and 10-19 as a check) for both inits with all other settings at baseline. The prediction was read literally as mean TE(normal, seeds 0-9) < 0.0267 (the single baseline seed-42 value).",
+  "parts": [
+   {
+    "part": "Normal init gives lower TE across seeds than data init",
+    "holds": "no",
+    "evidence": "Per-seed TE identical for both inits on seeds 0-9 (e.g. [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0, 0.0067, 0.02, 0.0467, 0.0]); paired diff mean 0.0, sd 0.0; seeds 10-19 also identical (mean 0.0153 both)."
+   },
+   {
+    "part": "Normal init gives more stable TE across seeds than data init",
+    "holds": "no",
+    "evidence": "TE sd across seeds 0-9 is 0.0170 for both inits; identical distributions, so no stability gain."
+   },
+   {
+    "part": "Prediction: mean TE for normal over seeds 0-9 < 0.0267",
+    "holds": "yes",
+    "evidence": "Mean TE 0.0160 < 0.0267, but data init over the same seeds also averages 0.0160, so the margin comes from seed 42 being atypically high, not from the init change."
+   }
+  ],
+  "not_tested": "init='pca'/'uniform' as a full seed study (uniform TE on seeds 0-9 happened to match too); other grid sizes, step counts, decay settings; whether the mirror-image relation holds for all seeds (verified only at seed 0).",
+  "figure_notes": "No plots. Key diagnostics: at seed 0 the final weights of the two inits differ (max 2.757) but W_normal equals W_data with grid rows flipped (max diff 0.000000), an 8-adjacency-preserving symmetry that leaves QE and TE exactly unchanged; at seed 42 the weights were bit-identical. This explains why all metrics coincide despite different initial weights.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "seeds0_9_TE_mean_data": 0.016,
+   "seeds0_9_TE_mean_normal": 0.016,
+   "seeds0_9_TE_sd_both": 0.017,
+   "paired_TE_diff_mean": 0.0,
+   "paired_TE_diff_sd": 0.0,
+   "seeds10_19_TE_mean_both": 0.0153,
+   "seeds10_19_TE_sd_both": 0.0137,
+   "seeds0_9_QE_mean_both": 0.3711,
+   "seed0_flip_max_diff": 0.0,
+   "seed0_weight_max_diff": 2.757
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "not_tested: \"init='pca'/'uniform' as a full seed study (uniform TE on seeds 0-9 happened to match too)\"",
+    "problem": "uniform was in fact run over seeds 0-9 (TE per seed and mean/sd printed), so listing it as not tested contradicts the script output; only init='pca' was never run at all. The parenthetical acknowledges this, so the wording is loose rather than misleading.",
+    "evidence": "step11: \"uniform TE per seed: [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0, 0.0067, 0.02, 0.0467, 0.0] mean 0.0160 sd 0.0170\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "figure_notes: \"at seed 0 ... W_normal equals W_data with grid rows flipped ... This explains why all metrics coincide despite different initial weights\"",
+    "problem": "The weight-level mechanism was checked only at seed 0 (flip) and seed 42 (bit-identical). For the other eight seeds of 0-9 and for seeds 10-19 no weight comparison was run, so the causal explanation for why metrics coincide everywhere is a generalisation beyond the outputs (the agent itself notes the mirror was 'verified only at seed 0').",
+    "evidence": "step11 prints only \"seed0 Wn vs Wd[fliprows]: max diff 0.000000\"; step05/step06 cover seed 42; steps 03/07/11 give metric equality for all seeds but no weight-level check for seeds 1-9 or 10-19",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 12,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 2,
+  "scripts_timed_out": 0,
+  "script_seconds": 7.8,
+  "searches": 1,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 15402,
+  "reviewer_tokens": 9681,
+  "last_prompt_tokens": 22461,
+  "max_context_used": 24802,
+  "hit_context_budget": false,
+  "seconds_total": 177.0
+ },
+ "coder_prompt": "coder_agent_v6.2.md",
+ "coder_prompt_sha": "23855089077f",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "313214d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:28:38",
+ "finished": "2026-12-20T17:31:35",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

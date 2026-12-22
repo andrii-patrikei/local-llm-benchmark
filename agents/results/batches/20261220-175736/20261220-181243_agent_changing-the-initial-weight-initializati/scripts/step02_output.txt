@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+seed 0  data: QE=0.3732 TE=0.0267 | normal: QE=0.3732 TE=0.0267
+seed 1  data: QE=0.3645 TE=0.0000 | normal: QE=0.3645 TE=0.0000
+seed 2  data: QE=0.3782 TE=0.0133 | normal: QE=0.3782 TE=0.0133
+seed 3  data: QE=0.3784 TE=0.0400 | normal: QE=0.3784 TE=0.0400
+seed 4  data: QE=0.3665 TE=0.0067 | normal: QE=0.3665 TE=0.0067
+seed 5  data: QE=0.3705 TE=0.0000 | normal: QE=0.3705 TE=0.0000
+seed 6  data: QE=0.3722 TE=0.0067 | normal: QE=0.3722 TE=0.0067
+seed 7  data: QE=0.3686 TE=0.0200 | normal: QE=0.3686 TE=0.0200
+seed 8  data: QE=0.3657 TE=0.0467 | normal: QE=0.3657 TE=0.0467
+seed 9  data: QE=0.3732 TE=0.0000 | normal: QE=0.3732 TE=0.0000
+weights bit-identical per seed (all 10): False
+mean TE data=0.0160 normal=0.0160 ; std data=0.0170 normal=0.0170
+mean TE normal < 0.0267 ? True
+mean QE data=0.3711 normal=0.3711
+
+--- stderr ---

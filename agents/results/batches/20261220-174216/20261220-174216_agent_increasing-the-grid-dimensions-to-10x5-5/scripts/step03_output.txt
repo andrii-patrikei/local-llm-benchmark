@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+8x5 : TE mean=0.0162 sd=0.0137 range=[0.0000,0.0467]
+10x5: TE mean=0.0120 sd=0.0070 range=[0.0000,0.0267]
+TE diff (10x5-8x5): mean=-0.0042 sd=0.0163; wins10=15 ties=2 losses=13
+QE mean 8x5=0.3717, 10x5=0.3431
+purity mean 8x5=0.9618, 10x5=0.9609
+vv-sep mean 8x5=0.9430, 10x5=0.9413
+literal pred on seeds 0-29: 10x5 mean TE=0.0120 < 0.0267? True
+
+--- stderr ---

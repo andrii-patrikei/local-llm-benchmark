@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+8x5 setosa: min 0.980 max 1.000 mean 0.998 (seeds 0-9)
+8x5 versicolor: min 0.920 max 1.000 mean 0.964 (seeds 0-9)
+8x5 virginica: min 0.840 max 0.960 mean 0.922 (seeds 0-9)
+10x5 setosa: min 1.000 max 1.000 mean 1.000 (seeds 0-9)
+10x5 versicolor: min 0.920 max 0.980 mean 0.954 (seeds 0-9)
+10x5 virginica: min 0.920 max 0.960 mean 0.936 (seeds 0-9)
+QE mean seeds 0-19: 8x5 0.3721  10x5 0.3427
+QE mean seeds 10-19: 8x5 0.3731  10x5 0.3417
+per-seed QE (10-19) 8x5: [0.3693 0.3722 0.3763 0.3742 0.3769 0.3689 0.3748 0.3674 0.3777 0.3735]
+per-seed QE (10-19) 10x5: [0.3422 0.3368 0.343  0.3416 0.3428 0.3388 0.3451 0.346  0.3377 0.3434]
+
+--- stderr ---

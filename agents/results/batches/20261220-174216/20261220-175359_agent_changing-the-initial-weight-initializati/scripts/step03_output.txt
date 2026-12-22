@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+0 max |dW| = 2.757e+00, mean = 1.253e+00
+3 max |dW| = 2.791e+00, mean = 1.249e+00
+9 max |dW| = 2.405e+00, mean = 4.545e-01
+42 max |dW| = 0.000e+00, mean = 0.000e+00
+
+--- stderr ---

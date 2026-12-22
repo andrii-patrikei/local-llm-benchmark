@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+same BMU per sample: False
+BMU_normal == mirror(BMU_data): False
+BMU_normal == rot180(BMU_data): False
+fraction same BMU: 0.0
+
+--- stderr ---

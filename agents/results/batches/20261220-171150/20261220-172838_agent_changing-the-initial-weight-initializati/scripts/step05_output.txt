@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+W0 differ: True max |W0 diff| 2.4097574609960035
+W differ: False max |W diff| 0.0
+same sample order: True
+QE data 0.37062577071350045 QE normal 0.37062577071350045
+max |W diff| per node: [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.
+ 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+
+--- stderr ---

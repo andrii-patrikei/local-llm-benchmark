@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+6 seeds
+ mean TE baseline: 0.0144  alpha0.7: 0.0156
+ per-seed diff (0.7 - 0.5): [ 0.      0.     -0.0133  0.02    0.      0.    ]
+ mean diff: 0.0011  sd: 0.0107  #higher: 1  #lower: 1  #equal: 4
+ mean QE baseline: 0.3719  alpha0.7: 0.3711
+ 6-seed mean alpha0.7 TE: 0.0156 > 0.0267? False
+ per-seed TE alpha0.7: [0.0267 0.     0.     0.06   0.0067 0.    ]
+30 seeds
+ mean TE baseline: 0.0162  alpha0.7: 0.0204
+ per-seed diff (0.7 - 0.5): [ 0.      0.     -0.0133  0.02    0.      0.      0.      0.     -0.0333
+  0.      0.0267  0.      0.      0.02    0.0067  0.      0.      0.
+  0.0067  0.0533 -0.0067  0.      0.      0.      0.02    0.02   -0.0133
+  0.      0.      0.02  ]
+ mean diff: 0.0042  sd: 0.0151  #higher: 9  #lower: 4  #equal: 17
+ mean QE baseline: 0.3717  alpha0.7: 0.3705
+
+--- stderr ---

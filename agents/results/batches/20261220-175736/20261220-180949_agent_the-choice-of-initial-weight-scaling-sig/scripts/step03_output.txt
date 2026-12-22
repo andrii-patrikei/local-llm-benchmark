@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+seed 0: nodes data=35 normal=35 | QE 0.3732/0.3732 | TE 0.0267/0.0267 | identical=False maxdiff=2.76e+00
+seed 1: nodes data=35 normal=35 | QE 0.3645/0.3645 | TE 0.0000/0.0000 | identical=False maxdiff=3.29e+00
+seed 2: nodes data=36 normal=36 | QE 0.3782/0.3782 | TE 0.0133/0.0133 | identical=False maxdiff=2.71e+00
+seed 3: nodes data=35 normal=35 | QE 0.3784/0.3784 | TE 0.0400/0.0400 | identical=False maxdiff=2.79e+00
+seed 4: nodes data=35 normal=35 | QE 0.3665/0.3665 | TE 0.0067/0.0067 | identical=True maxdiff=0.00e+00
+seed 5: nodes data=34 normal=34 | QE 0.3705/0.3705 | TE 0.0000/0.0000 | identical=True maxdiff=0.00e+00
+seed 6: nodes data=35 normal=35 | QE 0.3722/0.3722 | TE 0.0067/0.0067 | identical=False maxdiff=3.08e+00
+seed 7: nodes data=35 normal=35 | QE 0.3686/0.3686 | TE 0.0200/0.0200 | identical=False maxdiff=3.44e+00
+seed 8: nodes data=34 normal=34 | QE 0.3657/0.3657 | TE 0.0467/0.0467 | identical=True maxdiff=0.00e+00
+seed 9: nodes data=34 normal=34 | QE 0.3732/0.3732 | TE 0.0000/0.0000 | identical=False maxdiff=2.41e+00
+mean nodes_used: data 34.8 normal 34.8 diff 0.0 spread of diffs 0.0
+per-seed equal: 10 of 10
+mean QE: data 0.371114 normal 0.371114, max abs diff 0.00e+00
+
+--- stderr ---

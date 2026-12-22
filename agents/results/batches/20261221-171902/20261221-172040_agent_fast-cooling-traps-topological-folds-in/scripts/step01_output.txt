@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+{'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+(Xz, rows=8, cols=5, steps=10000, alpha=(0.5, 0.01), sigma=(3.0, 0.5), seed=42, record_every=0, init='data', init_scale=0.05)
+PC1 var frac 0.73 PC2 0.229
+CCW square area 1.0
+
+--- stderr ---

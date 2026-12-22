@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+40 seeds, node-level log(node density) vs log(mean d3 of node samples):
+grid     med_slope +0.264  mean +0.265  range +0.200..+0.337 | mean_r +0.499  #r>0.5 21/40  #slope in[0.5,0.8] 0/40
+min      med_slope +0.532  mean +0.536  range +0.437..+0.630 | mean_r +0.779  #r>0.5 40/40  #slope in[0.5,0.8] 29/40
+k3       med_slope +0.445  mean +0.450  range +0.373..+0.537 | mean_r +0.831  #r>0.5 40/40  #slope in[0.5,0.8] 7/40
+k5       med_slope +0.414  mean +0.424  range +0.368..+0.508 | mean_r +0.746  #r>0.5 40/40  #slope in[0.5,0.8] 1/40
+cnt0.4   med_slope -0.581  mean -0.592  range -0.855..-0.362 | mean_r -0.512  #r>0.5 0/40  #slope in[0.5,0.8] 0/40
+cnt0.8   med_slope -0.762  mean -0.778  range -1.149..-0.531 | mean_r -0.594  #r>0.5 0/40  #slope in[0.5,0.8] 0/40
+null grid  obs slope +0.228 r +0.418 | null slope p5..p95 -0.164..+0.157 | null r p95 +0.287
+null min   obs slope +0.550 r +0.762 | null slope p5..p95 -0.201..+0.185 | null r p95 +0.256
+null k3    obs slope +0.443 r +0.815 | null slope p5..p95 -0.137..+0.177 | null r p95 +0.325
+time 2.8s
+
+--- stderr ---

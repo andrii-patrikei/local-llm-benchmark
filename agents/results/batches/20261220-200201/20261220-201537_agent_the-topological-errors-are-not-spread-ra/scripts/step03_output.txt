@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+petal length ranges: setosa 1.00-1.90, versicolor 3.00-5.10, virginica 4.50-6.90
+4-neighbour vv-majority-differing pairs: seeds with >=2: 20/20, mean 6.20, min 5, max 9
+per-seed 4-adj counts: [5, 9, 5, 5, 6, 7, 6, 5, 8, 8, 8, 7, 8, 5, 5, 5, 5, 5, 5, 7]
+fraction of vv error samples with petal length in versicolor/virginica overlap band: mean 1.000 over 14 seeds with errors
+setosa samples in overlap band: 0 of 50
+
+--- stderr ---

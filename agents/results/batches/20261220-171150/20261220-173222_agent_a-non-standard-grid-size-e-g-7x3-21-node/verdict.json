@@ -1,0 +1,94 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A non-standard grid size (e.g., 7x3=21 nodes) will exhibit a higher node utilization (fewer unused nodes) than the baseline 8x5 grid, despite having fewer nodes overall.",
+  "prediction": "Mean nodes used for 7x3 grid across seeds 0-9 will be greater than 0.70 * 21, comparing to baseline seed 42's 35/40=0.875."
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "Baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267, 35/40 nodes). Over seeds 0-9 the 7x3 grid used on average 20.5 of 21 nodes (per-seed [21,20,21,21,21,21,19,21,20,20]; all 10 seeds above 0.70*21=14.7), fraction 0.976 > baseline 0.875.",
+  "reading": "\"Node utilization\" read as the fraction of nodes used (fewer unused nodes), since the hypothesis explicitly notes the grid has fewer nodes overall. Both readings tested: fraction 0.976 > 0.875 holds; the prediction mean > 0.70*21 = 14.7 also holds, per seed and in the mean.",
+  "parts": [
+   {
+    "part": "7x3 grid shows higher node utilization (fraction used) than baseline 8x5 (0.875)",
+    "holds": "yes",
+    "evidence": "mean 20.5/21 = 0.976 over seeds 0-9, vs 35/40 = 0.875 baseline; even the worst seed (19/21 = 0.905) exceeds 0.875"
+   },
+   {
+    "part": "Prediction: mean nodes used for 7x3 across seeds 0-9 > 0.70*21 = 14.7",
+    "holds": "yes",
+    "evidence": "mean 20.5; all 10 seeds individually exceed 14.7 (min 19)"
+   }
+  ],
+  "not_tested": "Other grid sizes or decay settings; seeds beyond 0-9 (effect is large, min per-seed 19 vs threshold 14.7). Side effects noted: QE rose to mean 0.473 vs baseline 0.371 and purity fell to mean 0.933 vs baseline 0.967, while TE stayed very low (mean 0.0013 vs 0.0267).",
+  "numbers": {
+   "baseline_nodes": "35/40 = 0.875",
+   "7x3_nodes_per_seed": [
+    21,
+    20,
+    21,
+    21,
+    21,
+    21,
+    19,
+    21,
+    20,
+    20
+   ],
+   "7x3_mean_used": 20.5,
+   "7x3_mean_fraction": 0.9762,
+   "threshold": 14.7,
+   "seeds_above_threshold": "10/10",
+   "baseline_qe": 0.3706,
+   "baseline_te": 0.0267,
+   "7x3_qe_mean": 0.4734,
+   "7x3_te_mean": 0.00133,
+   "7x3_purity_mean": 0.9327
+  },
+  "figure_notes": "No figures made (numeric experiment only)."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 2,
+  "tool_calls": 1,
+  "scripts_run": 1,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.9,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 2001,
+  "reviewer_tokens": 613,
+  "last_prompt_tokens": 4069,
+  "max_context_used": 5311,
+  "hit_context_budget": false,
+  "seconds_total": 20.4
+ },
+ "coder_prompt": "coder_agent_v6.2.md",
+ "coder_prompt_sha": "23855089077f",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "313214d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:32:22",
+ "finished": "2026-12-20T17:32:42",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

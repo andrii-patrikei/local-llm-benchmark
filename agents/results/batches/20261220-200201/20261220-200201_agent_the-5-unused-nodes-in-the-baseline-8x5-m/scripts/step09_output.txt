@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+seed42 unused nodes: [18 25 26 27 28]
+seed42 unused inside vv-sample-hull: [True, False, False, False, False]
+seed42 unused inside setosa-sample-hull: [False, False, False, False, False]
+seed42 used inside vv hull frac: 0.7142857142857143  unused: 0.2
+tol=1e-05: mean diff -0.503 (std 0.089), >=0.15: 0/25, mean unused-in 0.196 used-in 0.699
+tol=0.001: mean diff -0.504 (std 0.089), >=0.15: 0/25, mean unused-in 0.196 used-in 0.700
+tol=0.01: mean diff -0.510 (std 0.091), >=0.15: 0/25, mean unused-in 0.196 used-in 0.706
+tol=0.05: mean diff -0.514 (std 0.089), >=0.15: 0/25, mean unused-in 0.196 used-in 0.710
+setosa hull: mean unused-in 0.000 used-in 0.258
+
+--- stderr ---

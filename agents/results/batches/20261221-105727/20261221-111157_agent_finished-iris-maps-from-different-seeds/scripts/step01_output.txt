@@ -1,0 +1,20 @@
+exit code: 0
+--- stdout ---
+{'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+def train_som(Xz, rows=8, cols=5, steps=10_000, alpha=(0.5, 0.01),
+              sigma=(3.0, 0.5), seed=42, record_every=0, init="data",
+              init_scale=0.05):
+    """Train a SOM. Same random draws and update rule as the benchmark script.
+
+    Random draws (in this order, from numpy.random.default_rng(seed)):
+      1. rows*cols initial weight rows (random data rows)
+      2. one sample index per step
+    Draw 1 happens for every init, so the sample order depends only on the
+    seed. init="data" (default) is the benchmark start; "uniform", "normal",
+    "pca" or an array use initial_weights() instead.
+
+    Returns (W, info). W has shape (rows*cols, n_features), node k sits at
+    grid row k // cols, column k % cols. info holds W0, the sample order, the
+    BMU per step and, if rec
+
+--- stderr ---

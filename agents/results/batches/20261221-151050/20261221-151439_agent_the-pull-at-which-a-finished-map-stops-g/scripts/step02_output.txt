@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+. ['scripts', 'tmp'] ['iris.csv', 'transcript.md', 'som_lab.py']
+./scripts [] ['step01_output.txt', 'step02.py', 'step01.py']
+
+--- stderr ---

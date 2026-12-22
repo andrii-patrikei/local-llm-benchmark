@@ -1,0 +1,104 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "There is a sharp transition in the seed-to-seed variance (spread) of QE as a function of total training steps, analogous to a critical point in a phase transition. Below the transition (few steps), QE varies widely across seeds because the map has not converged. Above it, QE converges and the variance drops. The transition should be identifiable as a drop in the ratio of (max-min QE) / mean QE across seeds.",
+  "prediction": "Scanning steps at 500, 1000, 2000, 4000, 6000, 8000, 10000, 15000, 20000 with 12 seeds each, the ratio (max QE - min QE) / mean QE will drop by more than half between 2000 and 6000 steps and then plateau below 0.05 at 10000+ steps. The steepest drop in variance-ratio will occur around 3000-5000 steps. Wrong if: The variance-ratio (max-min)/mean of QE stays above 0.10 at 10,000 steps, or the steepest drop occurs before 1,000 steps rather than in the 2,000-6,000 range."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "With 12 seeds each (seeds 0-11), the QE ratio (max-min)/mean goes 0.0470 at 2000 steps to 0.0450 at 6000 (a 4% drop, not >50%), and does not plateau below 0.05: it rises to 0.0531 (15000) and 0.0608 (20000). The steepest drop is between 500 and 1000 steps (0.0877 -> 0.0499, drop 0.0378), triggering the hypothesis's own falsifier \"steepest drop before 1,000 steps\". Pooled over 24 seeds the pattern repeats: 2000->6000 drop only 37.6%, ratios at 10000/15000/20000 = 0.0432/0.0533/0.0655, steepest drop 500->1000 (0.0695).",
+  "reading": "The hypothesis claims a sharp critical-point-like drop in QE seed-spread at 2000-6000 steps, with a plateau below 0.05 ratio at 10,000+ steps and the steepest drop near 3000-5000. I tested exactly the stated protocol: 12 seeds per step count from {500,...,20000}, ratio = (max QE - min QE)/mean QE. I also repeated with a second 12-seed range (12-23) and pooled 24 seeds to check seed-set dependence.",
+  "parts": [
+   {
+    "part": "Ratio drops by more than half between 2000 and 6000 steps",
+    "holds": "no",
+    "evidence": "seeds 0-11: 0.0470 -> 0.0450 (4% drop); seeds 12-23: 0.0724 -> 0.0271 (62.6% drop); pooled 24 seeds: 0.0722 -> 0.0451 (37.6%). Fails in the specified protocol and pooled; only passes in one seed range, so it is seed-unstable, not a real transition."
+   },
+   {
+    "part": "Plateau below 0.05 at 10,000+ steps",
+    "holds": "no",
+    "evidence": "seeds 0-11: 0.0374 / 0.0531 / 0.0608 at 10k/15k/20k; pooled 24 seeds: 0.0432 / 0.0533 / 0.0655. Ratio rises again after 10,000, no plateau below 0.05."
+   },
+   {
+    "part": "Steepest drop around 3000-5000 steps",
+    "holds": "no",
+    "evidence": "Steepest consecutive drop is 500->1000 in both 12-seed ranges and in the pooled 24 seeds (0.0378, 0.0481, 0.0695), i.e., before 1,000 steps - the explicit falsifier."
+   },
+   {
+    "part": "Falsifier: ratio stays above 0.10 at 10,000 steps",
+    "holds": "no",
+    "evidence": "Ratio at 10,000 is 0.0374 (seeds 0-11) and 0.0431/0.0432 (other ranges) - below 0.10, so this falsifier does not fire; the ratio is simply small everywhere (max 0.1227 at 500 steps, pooled), with no wide-variance regime."
+   }
+  ],
+  "numbers": {
+   "ratio_2000_seeds0_11": 0.047,
+   "ratio_6000_seeds0_11": 0.045,
+   "ratio_2000_seeds12_23": 0.0724,
+   "ratio_6000_seeds12_23": 0.0271,
+   "relative_drop_2000_6000_pooled24": "37.6%",
+   "ratios_10k_15k_20k_pooled24": [
+    0.0432,
+    0.0533,
+    0.0655
+   ],
+   "steepest_drop_pooled": "500->1000, 0.0695",
+   "QE_means_pooled24": [
+    0.5068,
+    0.4666,
+    0.4314,
+    0.4043,
+    0.388,
+    0.3803,
+    0.3719,
+    0.3599,
+    0.3533
+   ]
+  },
+  "not_tested": "Other grid sizes, init settings, or step counts beyond the listed scan; I did not fit a formal phase-transition model (e.g., finite-size scaling) - the stated protocol numbers alone decide the verdict. Mean QE declines smoothly (0.51 -> 0.35) with no visible kink, consistent with gradual convergence rather than a critical point.",
+  "figure_notes": "No plots (not allowed); all results printed as tables of per-step-count mean/min/max/ratio."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 22.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 5881,
+  "reviewer_tokens": 5946,
+  "last_prompt_tokens": 10582,
+  "max_context_used": 12317,
+  "hit_context_budget": false,
+  "seconds_total": 98.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7e7b51c",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T17:19:02",
+ "finished": "2026-12-21T17:20:40",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

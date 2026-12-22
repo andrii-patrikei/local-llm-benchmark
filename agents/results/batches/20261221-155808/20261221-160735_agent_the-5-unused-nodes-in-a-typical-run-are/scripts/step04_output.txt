@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-160735_agent_the-5-unused-nodes-in-a-typical-run-are/scripts/step04.py", line 3, in <module>
+    from scipy_stub import *  # placeholder (will fail) if no scipy
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'scipy_stub'

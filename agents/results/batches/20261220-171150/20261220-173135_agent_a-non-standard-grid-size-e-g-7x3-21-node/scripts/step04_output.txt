@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+7x3 seeds 10-19 nodes_used: [np.int64(20), np.int64(21), np.int64(19), np.int64(20), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21)] mean=20.60, min=19
+all > 14.7: True all frac > 0.875: True
+
+--- stderr ---

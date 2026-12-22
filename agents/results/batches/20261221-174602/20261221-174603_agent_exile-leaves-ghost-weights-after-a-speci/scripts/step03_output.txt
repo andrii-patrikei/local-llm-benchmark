@@ -1,0 +1,30 @@
+exit code: 0
+--- stdout ---
+bmus = np.empty(steps, dtype=int)
+    qe_trace = []
+    for t in range(steps):
+        a, s = schedule(t, steps, alpha, sigma)
+        x = Xz[sample_idx[t]]
+        d2 = ((W - x) ** 2).sum(axis=1)
+        bmu = int(np.argmin(d2))
+        bmus[t] = bmu
+        dr = r - bmu // cols
+        dc = c - bmu % cols
+        h = np.exp(-(dr ** 2 + dc ** 2) / (2.0 * s ** 2))
+        W += a * h[:, None] * (x - W)
+        if record_every and (t + 1) % record_every == 0:
+            qe_trace.append((t + 1, quantisation_error(distances(Xz, W))))
+    info = {"W0": W0, "sample_idx": sample_idx, "bmus": bmus,
+            "qe_trace": qe_trace, "rows": rows, "cols": cols, "init": init if isinstance(init, str) else "array"}
+    return W, info
+
+---schedule---
+def schedule(t, steps, alpha=(0.5, 0.01), sigma=(3.0, 0.5)):
+    """Geometric (exponential) decay of BOTH alpha and sigma, t in 0..steps-1."""
+    frac = t / (steps - 1) if steps > 1 else 0.0
+    a = alpha[0] * (alpha[1] / alpha[0]) ** frac
+    s = sigma[0] * (sigma[1] / sigma[0]) ** frac
+    return a, s
+
+
+--- stderr ---

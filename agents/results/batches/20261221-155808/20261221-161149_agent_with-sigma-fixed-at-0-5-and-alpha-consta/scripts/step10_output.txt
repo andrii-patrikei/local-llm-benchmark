@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-161149_agent_with-sigma-fixed-at-0-5-and-alpha-consta/scripts/step10.py", line 5, in <module>
+    np.load("tmp/sigma0.5_seeds1019.npz").ravel()])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tmp/sigma0.5_seeds1019.npz'

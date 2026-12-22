@@ -1,0 +1,74 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "On a finished iris map, how fast it can still change after setosa disappears depends only on how hard a node's direct neighbour is pulled per step, pull = alpha * exp(-1 / (2 * sigma^2)), and not on the mix of alpha and sigma that gives it.",
+  "prediction": "Train baseline maps (8x5, default settings) for seeds 100-109. From each finished map, continue training for 2,000 steps on the 100 non-setosa flowers only, with alpha and sigma held constant. Measure the share of setosa's own nodes (nodes that win setosa flowers and no other flower, judged on all 150 flowers) that still belong only to setosa afterwards. At pull = 0.008, made with sigma = 0.7, 1.0 and 1.5 (alpha = pull / exp(-1 / (2 * sigma^2))), the three mean shares differ by less than 0.15. Wrong if two of them differ by more than 0.15."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Baseline reproduced (seed 42: QE 0.3706, TE 0.0267, 35/40 nodes). For seeds 100-109, continuing 2000 steps on the 100 non-setosa flowers at pull=0.008 gave mean setosa-node retention shares 0.8809 (sigma=0.7, alpha=0.022195), 0.5045 (sigma=1.0, alpha=0.013190), 0.1791 (sigma=1.5, alpha=0.009991); pairwise differences 0.376, 0.702, 0.326 — all far above the 0.15 threshold, so the prediction fails and the hypothesis is rejected.",
+  "reading": "The hypothesis says the post-hoc change rate of a finished iris map at fixed pull = alpha*exp(-1/(2*sigma^2)) (the kernel value on a direct grid neighbour) depends only on pull, not on the alpha/sigma mix. I tested the prediction exactly as stated: baseline 8x5 maps (seeds 100-109), then 2000 constant-alpha/constant-sigma steps on the 100 non-setosa flowers; 'own nodes' = nodes winning >=1 setosa and no versicolor/virginica on all 150 flowers of the finished map; 'still only setosa' judged the same way on the continued weights; share = retained/own per map, mean over 10 seeds.",
+  "not_tested": "Other pull values (only 0.008 as specified), other step counts for the continuation, other grid sizes; I did not test whether retention is a function of some other combination (e.g. sigma alone or alpha alone) — that was not asked.",
+  "figure_notes": "No plots. Key numeric checks printed: per-seed shares were consistent (sigma 0.7: 0.8-0.909; sigma 1.0: 0.5-0.545; sigma 1.5: 0.091-0.2), with 10-11 own nodes per seed in every setting. Robustness: with continuation seeds 200-209 the means were 0.8409/0.5045/0.1791 (max diff 0.662); alternative readings ('still wins >=1 setosa': 0.8909/0.5045/0.2782; majority-setosa: 0.8809/0.5045/0.1882) all give pair differences > 0.15.",
+  "numbers": {
+   "baseline_qe_seed42": 0.3706,
+   "baseline_te_seed42": 0.0267,
+   "pull": 0.008,
+   "alpha_sigma0.7": 0.022195,
+   "alpha_sigma1.0": 0.01319,
+   "alpha_sigma1.5": 0.009991,
+   "mean_share_sigma0.7": 0.8809,
+   "mean_share_sigma1.0": 0.5045,
+   "mean_share_sigma1.5": 0.1791,
+   "diff_0.7_1.0": 0.3764,
+   "diff_0.7_1.5": 0.7018,
+   "diff_1.0_1.5": 0.3255,
+   "threshold": 0.15,
+   "n_seeds": 10
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 10.2,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 6229,
+  "reviewer_tokens": 2293,
+  "last_prompt_tokens": 12040,
+  "max_context_used": 13073,
+  "hit_context_budget": false,
+  "seconds_total": 71.8
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "3fd1555",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T15:10:50",
+ "finished": "2026-12-21T15:12:02",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

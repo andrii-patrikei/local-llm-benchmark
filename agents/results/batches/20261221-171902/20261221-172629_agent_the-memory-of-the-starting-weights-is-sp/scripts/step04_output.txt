@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+seed 0 used: 35
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-171902/20261221-172629_agent_the-memory-of-the-starting-weights-is-sp/scripts/step04.py", line 39, in <module>
+    show(used, f"seed {seed}")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-171902/20261221-172629_agent_the-memory-of-the-starting-weights-is-sp/scripts/step04.py", line 16, in show
+    print(''.join(used[r*cols:(r+1)*cols]))
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: sequence item 0: expected str instance, numpy.bool found

@@ -1,0 +1,214 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A slightly slower initial learning rate (alpha=0.3) compared to the baseline (alpha=0.5) will maintain high purity while slightly decreasing the quantization error.",
+  "prediction": "Mean purity across seeds 0-9 will be $\\ge 0.96$, and mean QE across seeds 0-9 will be $< 0.3706$, when comparing to the baseline seed 42."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Over seeds 0-9 with alpha start 0.3 (everything else at baseline, verified by printing train_som's signature defaults rows=8, cols=5, steps=10000, sigma=(3.0,0.5), init='data' and schedule endpoints step0 alpha=0.500 sigma=3.000, step9999 alpha=0.0100 sigma=0.5000; an explicit-options run reproduces the benchmark QE 0.3706, TE 0.0267), mean purity is 0.9660 (>=0.96, holds) and mean QE is 0.3727 vs 0.3711 for alpha=0.5 on the same seeds (paired diff +0.0015, only 2/10 seeds favor alpha=0.3; same direction on seeds 10-19: 0.3760 vs 0.3731, and 20 seeds combined: 0.3743 vs 0.3721). On the literal seed-42 basis alpha=0.3 gives QE 0.3689 < 0.3706 with purity 0.9667, so that single-seed reading would look satisfied, but TE jumps to 0.0467 and the stated prediction is the mean over seeds 0-9 (0.3727 >= 0.3706), so the QE part fails.",
+  "reading": "Two parts: (1) alpha=0.3 maintains high purity (mean purity >= 0.96 over seeds 0-9) — holds, 0.9660; (2) alpha=0.3 slightly decreases QE (mean QE < 0.3706) — fails. I compared settings on the same seeds (alpha=0.3 vs alpha=0.5 over seeds 0-9 and 10-19) per the task rules, because the prediction's threshold is the seed-42 baseline number; the task rules say a threshold that holds only against seed 42 is not valid support. I also report the literal seed-42 comparison: QE 0.3689 < 0.3706 there, but it is one seed and TE worsens to 0.0467, and the prediction explicitly averages over seeds 0-9 where QE is 0.3727. All runs used som_lab.train_som with only Xz, alpha and seed passed, so rows/cols/steps/sigma/init came from the printed baseline defaults.",
+  "not_tested": "Other alpha values or intermediate decays, other step counts or grid sizes, and other inits; TE was reported but is not part of the hypothesis. Paired QE differences (+0.0015 to +0.0029) are smaller than the seed-to-seed spread (sd 0.0034), so with more seeds the honest conclusion would be \"no effect on QE\", not a decrease.",
+  "figure_notes": "No plots made. Side metrics: TE essentially unchanged (seeds 0-9: 0.0153 vs 0.0160; seeds 10-19: 0.0160 vs 0.0153); nodes_used mean 34.8 both settings over seeds 0-9. init='data' verified in source: train_som sets W0 = Xz[random data rows] for init='data'; initial_weights() only handles the non-'data' options.",
+  "numbers": {
+   "train_som_defaults": {
+    "rows": 8,
+    "cols": 5,
+    "steps": 10000,
+    "alpha": [
+     0.5,
+     0.01
+    ],
+    "sigma": [
+     3.0,
+     0.5
+    ],
+    "init": "data"
+   },
+   "schedule_endpoints": {
+    "step0": {
+     "alpha": 0.5,
+     "sigma": 3.0
+    },
+    "step9999": {
+     "alpha": 0.01,
+     "sigma": 0.5
+    }
+   },
+   "baseline_seed42_explicit_options": {
+    "QE": 0.3706,
+    "TE": 0.0267,
+    "purity": 0.9667,
+    "nodes_used": 35
+   },
+   "alpha0.3_seed42": {
+    "QE": 0.3689,
+    "TE": 0.0467,
+    "purity": 0.9667,
+    "nodes_used": 35
+   },
+   "alpha0.3_seeds0_9": {
+    "QE_mean": 0.3727,
+    "TE_mean": 0.0153,
+    "purity_mean": 0.966,
+    "nodes_used_mean": 34.8
+   },
+   "alpha0.5_seeds0_9": {
+    "QE_mean": 0.3711,
+    "TE_mean": 0.016,
+    "purity_mean": 0.9613,
+    "nodes_used_mean": 34.8
+   },
+   "paired_QE_diff_seeds0_9": {
+    "mean": 0.0015,
+    "sd": 0.0034,
+    "wins_0.3": 2,
+    "of": 10
+   },
+   "paired_purity_diff_seeds0_9": {
+    "mean": 0.0047,
+    "sd": 0.0137,
+    "wins_0.3": 4,
+    "ties": 3
+   },
+   "alpha0.3_seeds10_19": {
+    "QE_mean": 0.376,
+    "purity_mean": 0.966,
+    "TE_mean": 0.016
+   },
+   "alpha0.5_seeds10_19": {
+    "QE_mean": 0.3731,
+    "purity_mean": 0.9593,
+    "TE_mean": 0.0153
+   },
+   "QE_means_20seeds": {
+    "alpha0.3": 0.3743,
+    "alpha0.5": 0.3721
+   }
+  }
+ },
+ "first_verdict": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Over seeds 0-9 with alpha=(0.3,0.01), mean purity is 0.9660 (>=0.96, holds) and mean QE is 0.3727 vs 0.3711 for the alpha=0.5 baseline on the same seeds — paired diff +0.0015 with only 2/10 seeds favoring alpha=0.3, and the same direction on seeds 10-19 (0.3760 vs 0.3731) and over all 20 seeds (0.3743 vs 0.3721). So purity is maintained (slightly improved, within seed noise) but QE is not decreased; it is slightly higher, and mean QE never falls below 0.3706.",
+  "reading": "The hypothesis has two parts: (1) alpha=0.3 maintains high purity (prediction: mean purity >= 0.96 across seeds 0-9), and (2) alpha=0.3 slightly decreases QE (prediction: mean QE < 0.3706, judged against the same-seed alpha=0.5 baseline per the task rules rather than seed 42 alone). Everything else held at baseline (8x5, 10000 steps, sigma (3.0,0.5), init=\"data\"); 10 seeds per setting, plus 10 more as robustness.",
+  "not_tested": "Other alpha values or intermediate decays, other step counts or grid sizes, and init settings; TE was reported but not part of the hypothesis. The paired QE differences are smaller than the seed-to-seed spread, so with more seeds one could only conclude \"no effect\", not a decrease.",
+  "figure_notes": "No plots were made (all numeric summaries printed). Side metrics: TE essentially unchanged (seeds 0-9: 0.0153 vs 0.0160; seeds 10-19: 0.0160 vs 0.0153); nodes_used mean 34.8 in both settings over seeds 0-9. Baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267, purity 0.9667, 35 nodes).",
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267,
+    "purity": 0.9667,
+    "nodes_used": 35
+   },
+   "alpha0.3_seeds0_9": {
+    "QE_mean": 0.3727,
+    "TE_mean": 0.0153,
+    "purity_mean": 0.966,
+    "nodes_used_mean": 34.8
+   },
+   "alpha0.5_seeds0_9": {
+    "QE_mean": 0.3711,
+    "TE_mean": 0.016,
+    "purity_mean": 0.9613,
+    "nodes_used_mean": 34.8
+   },
+   "paired_QE_diff_seeds0_9": {
+    "mean": 0.0015,
+    "sd": 0.0034,
+    "wins_0.3": 2,
+    "of": 10
+   },
+   "paired_purity_diff_seeds0_9": {
+    "mean": 0.0047,
+    "sd": 0.0137,
+    "wins_0.3": 4,
+    "ties": 3
+   },
+   "alpha0.3_seeds10_19": {
+    "QE_mean": 0.376,
+    "purity_mean": 0.966,
+    "TE_mean": 0.016
+   },
+   "alpha0.5_seeds10_19": {
+    "QE_mean": 0.3731,
+    "purity_mean": 0.9593,
+    "TE_mean": 0.0153
+   },
+   "QE_means_20seeds": {
+    "alpha0.3": 0.3743,
+    "alpha0.5": 0.3721
+   },
+   "alpha0.3_seed42": {
+    "QE": 0.3689,
+    "TE": 0.0467
+   }
+  }
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Everything else held at baseline (8x5, 10000 steps, sigma (3.0,0.5), init=\"data\")",
+    "problem": "Only the 8x5 grid is evidenced (evaluate(Xz, W, y, 8, 5) and 'nodes_total': 40). The step count (10000), the sigma schedule (3.0,0.5) and init=\"data\" never appear in any printed output; step01 imports `inspect` but never prints the source or defaults, so these baseline configuration numbers are unsupported by the scripts shown.",
+    "evidence": "step01 output: {'qe': 0.3706, ..., 'nodes_used': 35, 'nodes_total': 40, ...}; no printout of train_som defaults anywhere",
+    "severity": "major"
+   },
+   {
+    "claim": "prediction: mean QE < 0.3706, judged against the same-seed alpha=0.5 baseline per the task rules rather than seed 42 alone",
+    "problem": "The hypothesis explicitly frames the comparison as 'when comparing to the baseline seed 42', and the agent silently switches the basis. The relevant seed-42 result for alpha=0.3 (QE 0.3689 < 0.3706 baseline, purity 0.9667) is only listed in `numbers` and never discussed in evidence/reading, so a reader cannot see that on the literal seed-42 basis the QE part would look satisfied. This does not change the verdict, since the stated prediction is about the mean over seeds 0-9 (0.3727 >= 0.3706).",
+    "evidence": "step03: 'alpha=0.3 seed42: {'qe': 0.3689, 'te': 0.0467, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}'; step01 baseline seed 42 qe 0.3706",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Paired QE differences (+0.0015 to +0.0029) are smaller than the seed-to-seed spread (sd 0.0034), so with more seeds the honest conclusion would be \"no effect on QE\", not a decrease.",
+    "problem": "The quoted sd 0.0034 is the standard deviation of the paired differences (QE_alpha0.3 - QE_alpha0.5), not the 'seed-to-seed spread' of the QE values; the wording mislabels the statistic, and the 'no effect' conclusion is an untested inference (no significance test was run). The numbers themselves are printed correctly.",
+    "evidence": "step02: \"QE wins(0.3<0.5): 2/10, ties 0, mean diff +0.0015, sd 0.0034\" and step03: \"paired QE diff wins(0.3<0.5): 2/10, mean +0.0029, sd 0.0034\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 8,
+  "tool_calls": 7,
+  "scripts_run": 6,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 4.9,
+  "searches": 1,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 8948,
+  "reviewer_tokens": 10284,
+  "last_prompt_tokens": 14648,
+  "max_context_used": 16488,
+  "hit_context_budget": false,
+  "seconds_total": 131.3
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:06:12",
+ "finished": "2026-12-20T18:08:24",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

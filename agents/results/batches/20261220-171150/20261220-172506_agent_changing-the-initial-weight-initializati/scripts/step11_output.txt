@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+seed 10: all 4 metrics equal=True | QE d=0.369299 n=0.369299 TE=0.0000/0.0000 purity=0.9600/0.9600 used=35/35 W_equal=False
+seed 11: all 4 metrics equal=True | QE d=0.372218 n=0.372218 TE=0.0000/0.0000 purity=0.9400/0.9400 used=36/36 W_equal=False
+seed 12: all 4 metrics equal=True | QE d=0.376252 n=0.376252 TE=0.0000/0.0000 purity=0.9533/0.9533 used=35/35 W_equal=False
+seed 13: all 4 metrics equal=True | QE d=0.374228 n=0.374228 TE=0.0133/0.0133 purity=0.9600/0.9600 used=36/36 W_equal=False
+seed 14: all 4 metrics equal=True | QE d=0.376873 n=0.376873 TE=0.0333/0.0333 purity=0.9733/0.9733 used=35/35 W_equal=True
+seed 15: all 4 metrics equal=True | QE d=0.368891 n=0.368891 TE=0.0267/0.0267 purity=0.9667/0.9667 used=35/35 W_equal=False
+seed 16: all 4 metrics equal=True | QE d=0.374811 n=0.374811 TE=0.0333/0.0333 purity=0.9667/0.9667 used=35/35 W_equal=False
+seed 17: all 4 metrics equal=True | QE d=0.367361 n=0.367361 TE=0.0267/0.0267 purity=0.9667/0.9667 used=35/35 W_equal=True
+seed 18: all 4 metrics equal=True | QE d=0.377655 n=0.377655 TE=0.0133/0.0133 purity=0.9667/0.9667 used=35/35 W_equal=False
+seed 19: all 4 metrics equal=True | QE d=0.373506 n=0.373506 TE=0.0067/0.0067 purity=0.9400/0.9400 used=36/36 W_equal=False
+seeds 10-19: QE/TE/purity/nodes_used identical for both inits on every seed: True
+
+--- stderr ---

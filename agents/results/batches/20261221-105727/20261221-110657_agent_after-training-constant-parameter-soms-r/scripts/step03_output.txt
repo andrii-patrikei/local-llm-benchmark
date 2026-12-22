@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+baseline mean QE: 0.37189541930670844  per-seed range: 0.36453239764208156 0.37840033398598355
+alpha=0.01: D=0.068159  mean per-seed d=0.067874  spread(min,max)=(0.055665,0.081073)  meanQE=0.349856 dQE%=-5.93
+alpha=0.02: D=0.111376  mean per-seed d=0.110559  spread(min,max)=(0.085778,0.147384)  meanQE=0.338988 dQE%=-8.85
+alpha=0.04: D=0.159329  mean per-seed d=0.158054  spread(min,max)=(0.124442,0.208785)  meanQE=0.329236 dQE%=-11.47
+alpha=0.08: D=0.205093  mean per-seed d=0.203458  spread(min,max)=(0.152912,0.255895)  meanQE=0.324192 dQE%=-12.83
+log-log slope: 0.5284489970818242  intercept: -0.19130119077821256
+D(0.04)/D(0.01) = 2.337614912848685  D(0.08)/D(0.01) = 3.0090418611028134
+per-seed D ratio (0.04 vs 0.01): min 2.00 med 2.28 max 2.92
+alpha=0.01: per-seed QE change %: min -7.09 med -5.82 max -4.80
+alpha=0.02: per-seed QE change %: min -10.55 med -8.92 max -7.64
+alpha=0.04: per-seed QE change %: min -13.46 med -11.56 max -9.40
+alpha=0.08: per-seed QE change %: min -15.49 med -13.18 max -9.83
+
+--- stderr ---

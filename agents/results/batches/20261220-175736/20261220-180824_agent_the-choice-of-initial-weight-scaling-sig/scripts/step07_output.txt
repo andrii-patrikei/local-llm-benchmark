@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+rot180: True
+eval data: {'qe': 0.36453239764208156, 'te': 0.0, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9733333333333334}
+eval normal: {'qe': 0.36453239764208156, 'te': 0.0, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9733333333333334}
+nearest data node for each normal node: [39 38 37 36 35 34 33 32 31 30]
+is a permutation: True
+
+--- stderr ---

@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+skip   endpoint/Nb_any    mean 1.450 min 1.360 max 1.545  >=1.5: 7/20 <1.5:13
+skip   maxwin/Nb_any      mean 1.456 min 1.360 max 1.545  >=1.5: 7/20 <1.5:13
+skip   endpoint/majNb     mean 1.450 min 1.360 max 1.545  >=1.5: 7/20 <1.5:13
+skip   Nb_any mean 24.2 (22-25); majNb mean 24.2 (22-25); N_end mean 35.0
+redraw endpoint/Nb_any    mean 1.522 min 1.400 max 1.696  >=1.5:13/20 <1.5:7
+redraw maxwin/Nb_any      mean 1.550 min 1.440 max 1.739  >=1.5:14/20 <1.5:6
+redraw endpoint/majNb     mean 1.522 min 1.400 max 1.696  >=1.5:13/20 <1.5:7
+redraw Nb_any mean 24.2 (22-25); majNb mean 24.2 (22-25); N_end mean 36.8
+
+--- stderr ---

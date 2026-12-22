@@ -1,0 +1,39 @@
+exit code: 0
+--- stdout ---
+hand check [0, 1, 2] -> 1 expected 1 OK
+hand check [0, 2, 4] -> 3 expected 3 OK
+hand check [0, 4] -> 2 expected 2 OK
+hand check [0, 1, 4] -> 1 expected 2 BAD
+hand check [] -> 0 expected 0 OK
+grid check [0, 1, 5, 6] -> 1 expected 1
+grid check [0, 1, 7] -> 2 expected 2
+grid check [0, 1, 2, 8, 9] -> 2 expected 2
+grid check [0, 7, 32] -> 3 expected 3
+seed  0 used 35 unused 5 comps 2 nodes [16, 26, 27, 28, 29]
+seed  1 used 35 unused 5 comps 2 nodes [13, 25, 26, 27, 28]
+seed  2 used 36 unused 4 comps 2 nodes [10, 11, 12, 23]
+seed  3 used 35 unused 5 comps 2 nodes [10, 11, 12, 13, 23]
+seed  4 used 35 unused 5 comps 2 nodes [10, 11, 12, 13, 20]
+seed  5 used 34 unused 6 comps 3 nodes [3, 18, 25, 26, 27, 28]
+seed  6 used 35 unused 5 comps 2 nodes [11, 12, 13, 14, 21]
+seed  7 used 35 unused 5 comps 2 nodes [10, 11, 12, 13, 23]
+seed  8 used 34 unused 6 comps 3 nodes [3, 18, 25, 26, 27, 28]
+seed  9 used 34 unused 6 comps 3 nodes [3, 18, 25, 26, 27, 28]
+seed 10 used 35 unused 5 comps 2 nodes [10, 11, 12, 13, 32]
+seed 11 used 36 unused 4 comps 1 nodes [11, 12, 13, 14]
+seed 12 used 35 unused 5 comps 2 nodes [16, 26, 27, 28, 29]
+seed 13 used 36 unused 4 comps 2 nodes [16, 27, 28, 29]
+seed 14 used 35 unused 5 comps 2 nodes [18, 25, 26, 27, 28]
+seed 15 used 35 unused 5 comps 2 nodes [10, 11, 12, 13, 23]
+seed 16 used 35 unused 5 comps 2 nodes [11, 12, 13, 14, 21]
+seed 17 used 35 unused 5 comps 2 nodes [11, 12, 13, 14, 21]
+seed 18 used 35 unused 5 comps 2 nodes [16, 26, 27, 28, 29]
+seed 19 used 36 unused 4 comps 1 nodes [10, 11, 12, 13]
+<=2 comps: 17/20 ; >=3 comps: 3/20
+unused counts: [5, 5, 4, 5, 5, 6, 5, 5, 6, 6, 5, 4, 5, 4, 5, 5, 5, 5, 5, 4]
+k=4 random: P(<=2 comps)=0.1049 P(>=3)=0.8951 mean=3.38  P(exactly k comps)=0.4882
+k=5 random: P(<=2 comps)=0.0453 P(>=3)=0.9547 mean=3.98  P(exactly k comps)=0.2952
+k=6 random: P(<=2 comps)=0.0232 P(>=3)=0.9768 mean=4.51  P(exactly k comps)=0.1545
+exact k=5: P(<=2)=0.0321 P(>=3)=0.9679 mean=4.143
+
+--- stderr ---

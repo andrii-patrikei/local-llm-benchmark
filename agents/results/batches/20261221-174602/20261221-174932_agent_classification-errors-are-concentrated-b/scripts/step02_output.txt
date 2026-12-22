@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+n edges: 67 (expect 8*4 + 7*5 = 67)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-174602/20261221-174932_agent_classification-errors-are-concentrated-b/scripts/step02.py", line 20, in <module>
+    gaps = np.linalg.norm(Wt[Et[:,0]] - Wt[Et[:,1]], axis=1)
+                             ~~^^^^^
+TypeError: list indices must be integers or slices, not tuple

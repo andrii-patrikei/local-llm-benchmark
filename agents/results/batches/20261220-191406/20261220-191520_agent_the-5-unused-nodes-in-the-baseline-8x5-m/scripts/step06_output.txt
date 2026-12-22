@@ -1,0 +1,42 @@
+exit code: 0
+--- stdout ---
+square dists (expect 0,0.5,0,~0.283,0,0): [0.       0.5      0.       0.282843 0.       0.      ]
+tri dists (expect 0,0.5,~1.414,0): [0.       0.       2.828427 0.      ]
+10k iters: 0.37 s; 40k: 1.46 s; max |d10k-d40k|: 1.75202913635375e-09
+seed  0 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.714 diff -0.514 | tot_inA 26/40, vv_nodes 25
+seed  1 | unused  5 | A: unf_in 0.200 used_in 0.686 diff -0.486 | B: unf_in 0.200 used_in 0.686 diff -0.486 | tot_inA 25/40, vv_nodes 24
+seed  2 | unused  4 | A: unf_in 0.250 used_in 0.694 diff -0.444 | B: unf_in 0.250 used_in 0.694 diff -0.444 | tot_inA 26/40, vv_nodes 26
+seed  3 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.714 diff -0.514 | tot_inA 26/40, vv_nodes 25
+seed  4 | unused  5 | A: unf_in 0.200 used_in 0.686 diff -0.486 | B: unf_in 0.000 used_in 0.657 diff -0.657 | tot_inA 25/40, vv_nodes 25
+seed  5 | unused  6 | A: unf_in 0.333 used_in 0.676 diff -0.343 | B: unf_in 0.167 used_in 0.676 diff -0.510 | tot_inA 25/40, vv_nodes 24
+seed  6 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.714 diff -0.514 | tot_inA 26/40, vv_nodes 25
+seed  7 | unused  5 | A: unf_in 0.200 used_in 0.686 diff -0.486 | B: unf_in 0.200 used_in 0.686 diff -0.486 | tot_inA 25/40, vv_nodes 25
+seed  8 | unused  6 | A: unf_in 0.333 used_in 0.676 diff -0.343 | B: unf_in 0.167 used_in 0.676 diff -0.510 | tot_inA 25/40, vv_nodes 24
+seed  9 | unused  6 | A: unf_in 0.333 used_in 0.706 diff -0.373 | B: unf_in 0.000 used_in 0.706 diff -0.706 | tot_inA 26/40, vv_nodes 24
+seed 10 | unused  5 | A: unf_in 0.200 used_in 0.686 diff -0.486 | B: unf_in 0.000 used_in 0.657 diff -0.657 | tot_inA 25/40, vv_nodes 25
+seed 11 | unused  4 | A: unf_in 0.000 used_in 0.694 diff -0.694 | B: unf_in 0.000 used_in 0.722 diff -0.722 | tot_inA 25/40, vv_nodes 26
+seed 12 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.714 diff -0.514 | tot_inA 26/40, vv_nodes 25
+seed 13 | unused  4 | A: unf_in 0.250 used_in 0.694 diff -0.444 | B: unf_in 0.250 used_in 0.722 diff -0.472 | tot_inA 26/40, vv_nodes 26
+seed 14 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.714 diff -0.514 | tot_inA 26/40, vv_nodes 25
+seed 15 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.686 diff -0.486 | tot_inA 26/40, vv_nodes 25
+seed 16 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.714 diff -0.514 | tot_inA 26/40, vv_nodes 25
+seed 17 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.000 used_in 0.629 diff -0.629 | tot_inA 26/40, vv_nodes 25
+seed 18 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.714 diff -0.514 | tot_inA 26/40, vv_nodes 25
+seed 19 | unused  4 | A: unf_in 0.000 used_in 0.694 diff -0.694 | B: unf_in 0.000 used_in 0.639 diff -0.639 | tot_inA 25/40, vv_nodes 26
+seed 20 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.714 diff -0.514 | tot_inA 26/40, vv_nodes 25
+seed 21 | unused  4 | A: unf_in 0.000 used_in 0.722 diff -0.722 | B: unf_in 0.000 used_in 0.722 diff -0.722 | tot_inA 26/40, vv_nodes 26
+seed 22 | unused  5 | A: unf_in 0.200 used_in 0.686 diff -0.486 | B: unf_in 0.000 used_in 0.714 diff -0.714 | tot_inA 25/40, vv_nodes 25
+seed 23 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.686 diff -0.486 | tot_inA 26/40, vv_nodes 25
+seed 24 | unused  5 | A: unf_in 0.200 used_in 0.686 diff -0.486 | B: unf_in 0.200 used_in 0.686 diff -0.486 | tot_inA 25/40, vv_nodes 25
+seed 42 | unused  5 | A: unf_in 0.200 used_in 0.714 diff -0.514 | B: unf_in 0.200 used_in 0.657 diff -0.457 | tot_inA 26/40, vv_nodes 25
+
+--- seeds 0-24 ---
+mean diff A: -0.5052  mean diff B: -0.557
+seeds with diffA >= 0.15: 0 /25;  diffB >= 0.15: 0 /25
+seeds with diffA > 0: 0 ; diffB > 0: 0
+mean frac unused in hull A: 0.196  mean frac used in hull A: 0.7012
+mean frac unused in hull B: 0.1373  mean frac used in hull B: 0.6944
+mean #unused nodes: 4.92
+seed42 row (unused, fuA, faA, diffA, fuB, fbB, diffB): (5, np.float64(0.2), np.float64(0.7142857142857143), np.float64(-0.5142857142857142), np.float64(0.2), np.float64(0.6571428571428571), np.float64(-0.45714285714285713), 26, 25, 4)
+
+--- stderr ---

@@ -1,0 +1,90 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The pull at which a finished map stops giving up a removed class's nodes does not depend on the size of the map.",
+  "prediction": "Same procedure as above (remove setosa, continue 2,000 steps, sigma = 1.0, alpha = pull / exp(-0.5)), seeds 100-109, on an 8x5 and a 16x10 grid trained with default settings. At pull = 0.008 the mean share of setosa's own nodes kept differs by less than 0.15 between the two grids. Wrong if it differs by more than 0.15."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Baseline reproduced exactly (QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667). Procedure: default-trained map, setosa removed, 2,000 continuation steps with sigma=1.0, alpha=pull/exp(-0.5)=0.01319, pull=0.008; mean share of setosa's nodes kept = 0.5045 (sd 0.0136) on 8x5 vs 0.9345 (sd 0.0365) on 16x10 over seeds 100-109 — difference 0.430, far above the 0.15 limit. With 20 seeds (100-119) and phase-2 seed offset: 0.509±0.018 vs 0.938±0.040, diff 0.429; other alpha readings give diffs 0.306 (alpha=pull) and 0.449 (alpha decaying 0.01319->0.008).",
+  "reading": "\"Share of setosa's own nodes kept\" = fraction of the nodes that held setosa samples in the finished map (10.1 of 40 on 8x5, 30.7 of 160 on 16x10) that still hold setosa after the pull; the majority-species version of the same measure gives identical numbers (0.505 vs 0.934). Under this node-level reading the prediction fails. A sample-level reading (fraction of setosa samples still mapping to some node that was originally a setosa node) gives 1.000 vs 0.984, diff 0.016 < 0.15, i.e. it would hold — but that measures samples, not \"setosa's own nodes\", so I judge the node reading.",
+  "not_tested": "Other grid shapes/sizes beyond 8x5 and 16x10, other continuation lengths, sigma decaying instead of fixed at 1.0, and other pull values in the 20-seed runs (the pull sweep 0.002-0.25 used 10 seeds).",
+  "figure_notes": "No plots. Numeric sweep (10 seeds, alpha=pull/exp(-0.5), sigma=1.0), node-share 8x5 vs 16x10: pull 0.002 -> 0.950/0.993; 0.004 -> 0.782/0.977; 0.008 -> 0.505/0.934; 0.016 -> 0.396/0.836; 0.032 -> 0.248/0.709; 0.064 -> 0.425/0.520; 0.128 -> 0.396/0.266; 0.25 -> 0.405/0.148. The coarse grid loses half of setosa's nodes at pull 0.008 while the fine grid still keeps 93%, so the \"giving-up\" threshold itself moves with map size. Side metrics after continuation: QE 0.3683->0.4993 (8x5), 0.2109->0.2351 (16x10); TE 0.0027 / 0.0073; purity 0.9587 / 0.9887.",
+  "numbers": {
+   "baseline_qe": 0.3706,
+   "baseline_te": 0.0267,
+   "baseline_nodes_used": 35,
+   "baseline_purity": 0.9667,
+   "pull": 0.008,
+   "alpha_used": 0.0131897,
+   "n_seeds": 10,
+   "share_8x5": 0.5045,
+   "sd_8x5": 0.0136,
+   "share_16x10": 0.9345,
+   "sd_16x10": 0.0365,
+   "diff_10seeds": 0.43,
+   "n_seeds_20": 20,
+   "share_8x5_20": 0.509,
+   "share_16x10_20": 0.938,
+   "diff_20seeds": 0.429,
+   "diff_alpha_const": 0.306,
+   "diff_alpha_decay": 0.449,
+   "sample_level_diff": 0.016,
+   "setosa_nodes_8x5": 10.1,
+   "setosa_nodes_16x10": 30.7,
+   "moved_setosa_bmus_8x5_seed100": 37,
+   "moved_setosa_bmus_16x10_seed100": 0
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "the majority-species version of the same measure gives identical numbers (0.505 vs 0.934)",
+    "problem": "This is supported only by step06 (and step07's nodeB diffs of -0.429). step04 runs the identical configuration (pull=0.008, alpha=(pull/exp(-0.5))^2, sigma=1.0, 2000 steps, seeds 100-109, init=W1) and its nodeA values match step06 exactly (0.5045 / 0.9345), yet it reports nodeB = 1.0 (8x5) and 0.9726 (16x10), i.e. diff 0.0274, which is NOT identical to nodeA and would fall under the 0.15 limit. step05's per-seed detail (8x5 seed 100: |B1|=10, |B2|=5) rules out nodeB=1.0 for 8x5, so step04 appears buggy, but the evidence set is internally inconsistent and the 'identical numbers' claim rests on step06 alone.",
+    "evidence": "step04: \"a_over_exp 8x5 {'nodeA': np.float64(0.5045), 'nodeB': np.float64(1.0), ...}\" and \"|diff 8x5 vs 16x10|: {'nodeA': 0.4299, 'nodeB': 0.0274, ...}\" vs step06: \"0.008  0.505  0.505  1.000  10.100  10.100\" / \"0.008  0.934  0.934  0.980  30.700  30.700\"; step05: \"8x5: |A1|=10 ... |B1|=10 |B2|=5\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 9,
+  "tool_calls": 9,
+  "scripts_run": 7,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 38.6,
+  "searches": 0,
+  "files_read": 2,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 16456,
+  "reviewer_tokens": 10029,
+  "last_prompt_tokens": 23904,
+  "max_context_used": 26047,
+  "hit_context_budget": false,
+  "seconds_total": 212.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "3fd1555",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T15:14:38",
+ "finished": "2026-12-21T15:18:10",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

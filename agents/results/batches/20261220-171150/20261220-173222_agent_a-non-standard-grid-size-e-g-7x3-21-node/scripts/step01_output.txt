@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+baseline: {'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+qe round4: 0.3706 te round4: 0.0267
+7x3 nodes_used per seed: [21, 20, 21, 21, 21, 21, 19, 21, 20, 20]
+mean used: 20.5 frac: 0.9761904761904762
+threshold 0.70*21 = 14.7 mean > thr? True
+seeds with mean>thr: 1 per-seed above thr: 10 /10
+QE mean: 0.4734049418115343 TE mean: 0.0013333333333333335 purity mean: 0.9326666666666666
+baseline frac: 35/40 = 0.875
+
+--- stderr ---

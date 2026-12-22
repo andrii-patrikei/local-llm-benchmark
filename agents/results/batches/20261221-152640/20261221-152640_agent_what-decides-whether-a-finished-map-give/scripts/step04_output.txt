@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+hand test own nodes: [np.int64(0)] (expect [0])
+hand test share after change: 1.0 (expect 0.0); unchanged: 1.0 (expect 1.0)
+max |W2-W| after A-continuation: 0.9982
+samples changing BMU after continuation: 73 of 150
+schedule const: 0.013189770165601026 0.013189770165601026 1.0 1.0
+shifted continuation seed: meanA=0.5045 meanB=0.5045 meanC=0.7518
+  max|A-B|=0.0000  min C-A=0.2000  seeds |A-B|<=0.15: 10/10  seeds C-A>=0.15: 10/10
+total pull  4.0 (pull .004 x  1000 steps): mean share 0.920 over 5 seeds
+total pull  8.0 (pull .004 x  2000 steps): mean share 0.780 over 5 seeds
+total pull 16.0 (pull .004 x  4000 steps): mean share 0.500 over 5 seeds
+total pull 32.0 (pull .004 x  8000 steps): mean share 0.300 over 5 seeds
+
+--- stderr ---

@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+boundary nodes: 36 interior: 4 interior idx: [12 17 22 27]
+sigma_end 0.5 seed0 metrics {'qe': 0.3732, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+sigma_end=0.5: mean RMS-ratio(b/i)=1.4726 median=1.4145 min=0.5679 max=3.0451
+   L2-norm ratio mean=1.4726; median-of-RMS ratio mean=1.3432
+   seeds with ratio>= 1.2: 13/20   (L2: 13/20)
+sigma_end 1.0 seed0 metrics {'qe': 0.4756, 'te': 0.0, 'nodes_used': 34, 'nodes_total': 40, 'purity': 0.9733}
+sigma_end=1.0: mean RMS-ratio(b/i)=1.2718 median=1.1718 min=0.7741 max=2.3130
+   L2-norm ratio mean=1.2718; median-of-RMS ratio mean=1.2292
+   seeds with ratio>= 1.5: 4/20   (L2: 4/20)
+time 2.8 s
+
+--- stderr ---

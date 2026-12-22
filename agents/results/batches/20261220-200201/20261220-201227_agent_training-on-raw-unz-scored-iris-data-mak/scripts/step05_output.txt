@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+raw: mean across-node weight std per feature: [0.709 0.335 1.554 0.667]  largest-feature share: [0. 0. 1. 0.]
+z  : mean across-node weight std per feature: [0.876 0.825 0.903 0.895]
+raw  setosa-vs-others gap/feature-spread mean: [-1.66   1.699 -2.142 -2.07 ]  argmax share: [0. 1. 0. 0.]
+z  setosa-vs-others gap/feature-spread mean: [-1.77   1.376 -2.137 -2.077]  argmax share: [0. 1. 0. 0.]
+30 seeds TE: z 0.0162 raw 0.0193 | mean dTE 0.0031 sd 0.0178 | raw>z 16 raw<z 12 tie 2
+dPurity mean 0.0000 sd 0.0000 | raw lower 0 raw higher 0 tie 30
+QE: z 0.3719 raw 0.2939, mean dQE -0.0779
+
+--- stderr ---

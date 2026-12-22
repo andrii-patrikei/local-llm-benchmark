@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+hand arithmetic: node-density exponent p^0.500, sample-proxy p^0.250 -> ratio 2.000 (NOT 0.25)
+grid neighbour counts: min 2 max 4 mean 3.35 (corners 2, edges 3, interior 4)
+estimator  med_slope  med|r|  min_r  max_r  #corr>0.5  #in[0.5,0.8]
+grid      +0.248   0.483   0.373  0.607   8/20   0/20
+k10       +0.300   0.493   0.442  0.600   8/20   0/20
+k5        +0.407   0.742   0.662  0.847  20/20   0/20
+k3        +0.438   0.833   0.734  0.899  20/20   3/20
+min       +0.539   0.783   0.713  0.842  20/20  15/20
+cnt0.4    +0.580   0.507   0.327  0.627  12/20  16/20
+cnt0.8    +0.734   0.580   0.482  0.714  17/20  13/20
+
+--- stderr ---

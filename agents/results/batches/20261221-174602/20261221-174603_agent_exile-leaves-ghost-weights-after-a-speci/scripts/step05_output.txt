@@ -1,0 +1,32 @@
+exit code: 0
+--- stdout ---
+lesion schedule at step 8000: (0.0219, 0.7154)
+first 8000 steps identical to baseline: True
+
+per seed (strict definition):
+0 vo= 9 surv= 4 frac=0.50 | base_vo_frac=0.89 allnodes=0.28
+1 vo= 9 surv= 4 frac=0.50 | base_vo_frac=0.89 allnodes=0.25
+2 vo= 10 surv= 3 frac=0.33 | base_vo_frac=0.80 allnodes=0.25
+3 vo= 9 surv= 4 frac=0.25 | base_vo_frac=0.89 allnodes=0.23
+4 vo= 8 surv= 3 frac=0.33 | base_vo_frac=0.75 allnodes=0.23
+5 vo= 8 surv= 3 frac=0.33 | base_vo_frac=1.00 allnodes=0.25
+6 vo= 8 surv= 4 frac=0.25 | base_vo_frac=1.00 allnodes=0.23
+7 vo= 9 surv= 3 frac=0.00 | base_vo_frac=0.78 allnodes=0.25
+8 vo= 8 surv= 3 frac=0.00 | base_vo_frac=0.62 allnodes=0.20
+9 vo= 8 surv= 3 frac=0.33 | base_vo_frac=0.88 allnodes=0.25
+10 vo= 10 surv= 5 frac=0.40 | base_vo_frac=1.00 allnodes=0.25
+11 vo= 10 surv= 4 frac=0.25 | base_vo_frac=0.90 allnodes=0.25
+12 vo= 8 surv= 4 frac=0.25 | base_vo_frac=1.00 allnodes=0.23
+13 vo= 10 surv= 4 frac=0.25 | base_vo_frac=0.80 allnodes=0.23
+14 vo= 9 surv= 4 frac=0.25 | base_vo_frac=0.89 allnodes=0.25
+15 vo= 9 surv= 3 frac=0.00 | base_vo_frac=0.78 allnodes=0.25
+16 vo= 9 surv= 4 frac=0.50 | base_vo_frac=0.78 allnodes=0.28
+17 vo= 9 surv= 3 frac=0.33 | base_vo_frac=0.78 allnodes=0.28
+18 vo= 10 surv= 4 frac=0.25 | base_vo_frac=0.80 allnodes=0.25
+19 vo= 10 surv= 6 frac=0.50 | base_vo_frac=0.90 allnodes=0.25
+
+POOLED strict: total vo nodes 180 total surviving 75 pooled frac closer to versicolor 0.307
+seeds with frac>=0.5: 4 /20
+mean frac_base_vo (pre-lesion) 0.856  mean frac over all 40 nodes 0.245  mean frac over used-rest nodes 0.155
+
+--- stderr ---

@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+own nodes: [0] (expect [0])
+bm2: [0, 0, 0] (expect all 0)
+share after change: 0.0 (expect 0.0)
+share unchanged: 1.0 (expect 1.0)
+n_own per seed: [10, 10, 10, 10, 10, 10, 10, 11, 10, 10]
+kept counts A: [5, 5, 5, 5, 5, 5, 5, 6, 5, 5]
+kept counts B: [5, 5, 5, 5, 5, 5, 5, 6, 5, 5]
+kept counts C: [8, 8, 8, 7, 8, 7, 8, 9, 7, 8]
+mean shares A=0.5045 B=0.5045 C=0.7718
+per-seed |A-B| max=0.0000 ; per-seed C-A min=0.2000
+
+--- stderr ---

@@ -1,0 +1,123 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "There is a critical period for map plasticity in the SOM: if the map is trained normally for 5,000 steps, then one species is removed entirely (lesion) and training continues for 5,000 more steps, the surviving species do NOT re-expand into the lesioned territory the way adult S1 does after digit amputation; the empty region stays empty. A lesion applied in the first 1,000 steps instead should let the map reorganise fully, because the neighbourhood decay (sigma 3.0 -> 0.5) has not yet collapsed.",
+  "prediction": "Over 15 seeds, run three conditions at identical seeds: (a) full training (control), (b) virginica removed at step 1000 then continue 9,000 steps, (c) virginica removed at step 5000 then continue 5,000 steps. Predict mean nodes won by versicolor+setosa rises by at least +2 nodes in condition (b) but by less than +0.5 nodes in condition (c), and condition (c) TE stays within 0.005 of condition (b) while nodes-used in (c) is at most 1 node higher than (b). If (c) expands versicolor territory as much as (b), there is no critical period. Wrong if: Condition (c) versicolor/setosa node gain is within 1 node of condition (b) gain over 15 seeds."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 15 seeds with identical seeds per condition, lesion@1000 (b) gained +8.00 vs+ss nodes over control (predicted >=+2, holds), but lesion@5000 (c) gained +6.60 (skip-lesion) / +7.73 (resample-lesion), nowhere near the predicted < +0.5; the resample mean gain difference (b)-(c) is 0.53, inside the 1-node \"wrong if\" bound. TE(c)-TE(b) = 0.0129 (skip) / 0.0187 (resample), exceeding 0.005, and 50-60% of the control's virginica-majority nodes are taken over by versicolor/setosa in (c), so the lesioned territory does not stay empty.",
+  "reading": "Hypothesis: a late lesion (virginica removed at step 5000, 5,000 more steps) leaves the empty region empty (no re-expansion), while an early lesion (step 1000) allows full reorganisation — a critical period. Prediction tested per-seed over 15 seeds on three conditions: (a) control, (b) lesion@1000+9000 steps, (c) lesion@5000+5000 steps; metric = nodes whose majority species is versicolor or setosa (all-sample and surviving-sample readings identical). \"Wrong if\" read as: (c) gain within 1 node of (b) gain — true on the mean under the resample reading (0.53) and per-seed in 7/15 under the skip reading.",
+  "not_tested": "Other lesion steps between 1000 and 5000; other grid sizes; whether QE/purity effects of the lesion itself (QE 0.37->0.56-0.58, purity 0.96->0.88-0.90) confound the node-gain comparison; seeds beyond 0-14.",
+  "figure_notes": "No plots (not allowed); all checks numeric: per-seed gain arrays printed, spatial takeover fractions computed from control virginica-majority nodes.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "control_15seeds": {
+    "vs_ss_nodes": 22.4,
+    "qe": 0.372,
+    "te": 0.0138,
+    "nodes_used": 35.0,
+    "purity": 0.96
+   },
+   "b1000_skip": {
+    "vs_ss_nodes": 30.4,
+    "gain": 8.0,
+    "te": 0.0053,
+    "nodes_used": 35.13,
+    "qe": 0.576,
+    "purity": 0.88
+   },
+   "c5000_skip": {
+    "vs_ss_nodes": 29.0,
+    "gain": 6.6,
+    "te": 0.0182,
+    "nodes_used": 35.0,
+    "qe": 0.5639,
+    "purity": 0.8973
+   },
+   "b1000_resample": {
+    "vs_ss_nodes": 30.67,
+    "gain": 8.27,
+    "te": 0.0062
+   },
+   "c5000_resample": {
+    "vs_ss_nodes": 30.13,
+    "gain": 7.73,
+    "te": 0.0249
+   },
+   "gain_diff_b_minus_c": {
+    "skip": 1.4,
+    "resample": 0.53
+   },
+   "te_diff_c_minus_b": {
+    "skip": 0.0129,
+    "resample": 0.0187
+   },
+   "virginica_node_takeover_in_c": {
+    "skip": 0.5,
+    "resample": 0.6
+   },
+   "seeds_within_1_node": {
+    "skip": "7/15",
+    "resample": "8/15"
+   },
+   "trainer_identity_check": "np.array_equal on seeds 42,0,1,7"
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "\"Wrong if\" read as: (c) gain within 1 node of (b) gain — true on the mean under the resample reading (0.53) and per-seed in 7/15 under the skip reading.",
+    "problem": "The \"wrong if\" bound is only satisfied under the resample variant's mean. Under the primary skip reading the mean difference is 1.40 (outside 1 node) and only 7/15 individual seeds are within 1 node, so describing the criterion as \"true\" is misleading; the verdict does not depend on it (it rests on gain_c = 6.60/7.73 >> +0.5 and TE diff 0.0129 > 0.005).",
+    "evidence": "step03: \"gain (b): mean=8.00\" / \"gain (c): mean=6.60\"; step04: \"variant=all lesion=sk: gain_b=8.00 gain_c=6.60 mean diff=1.40 seeds |diff|<=1: 7/15\" and \"variant=all lesion=rs: gain_b=8.27 gain_c=7.73 mean diff=0.53 seeds |diff|<=1: 8/15\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 4,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 14.4,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 12551,
+  "reviewer_tokens": 8890,
+  "last_prompt_tokens": 18452,
+  "max_context_used": 20833,
+  "hit_context_budget": false,
+  "seconds_total": 155.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "a943123",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T10:57:27",
+ "finished": "2026-12-21T11:00:03",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A non-standard grid size (e.g., 7x3=21 nodes) will exhibit a higher node utilization (fewer unused nodes) than the baseline 8x5 grid, despite having fewer nodes overall.",
+  "prediction": "Mean nodes used for 7x3 grid across seeds 0-9 will be greater than 0.70 * 21, comparing to baseline seed 42's 35/40=0.875."
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "Across seeds 0-9, the 7x3 grid (21 nodes) used on average 20.5 nodes (utilization 0.976), far above the prediction threshold 0.70*21=14.7 (every individual seed had ≥19 nodes used), while the same-seed 8x5 baseline averaged 34.8/40 = 0.870 utilization (seed 42 gave 35/40 = 0.875). Seeds 10-19 confirm: mean 20.6 used, util 0.981. Side effects on the same runs: QE rose clearly (0.371 -> 0.473 mean) and TE fell (0.016 -> 0.0013), but the hypothesis makes no claim about these.",
+  "reading": "\"Node utilization\" = nodes_used / nodes_total as reported by som_lab.evaluate. The hypothesis claims the 7x3 grid has higher utilization than the 8x5 baseline; the prediction operationalizes it as mean nodes used > 14.7 across seeds 0-9. Per the task rules, the comparison to seed 42's 0.875 was made on the same seeds: 8x5's seed-averaged utilization is 0.870, so the result does not rely on seed 42 being high.",
+  "parts": [
+   {
+    "part": "7x3 grid exhibits higher node utilization than the baseline 8x5 grid",
+    "holds": "yes",
+    "evidence": "Seeds 0-9: 7x3 mean util 0.9762 vs 8x5 mean util 0.8700; 7x3 higher on all 10 seeds (7x3 min util 0.9048, 8x5 max util 0.9000)."
+   },
+   {
+    "part": "Mean nodes used for 7x3 across seeds 0-9 is greater than 0.70*21 = 14.7",
+    "holds": "yes",
+    "evidence": "Mean used 20.5 nodes; every seed had 19-21 nodes used. Robustness: seeds 10-19 mean 20.6 (util 0.981)."
+   },
+   {
+    "part": "Comparison to baseline seed 42's 35/40 = 0.875 utilization",
+    "holds": "yes",
+    "evidence": "7x3 util 0.9762 > 0.875; and on the same seeds 0-9 the 8x5 mean util is 0.8700, so seed 42 is not an outlier advantage."
+   }
+  ],
+  "not_tested": "Other grid sizes (e.g. 6x3, 7x4), shorter/longer training, and different alpha/sigma decay settings; also whether higher utilization here is a structural consequence of fewer nodes (smaller grids simply have less room to leave nodes unused) rather than a learned property.",
+  "figure_notes": "No plots. Printed per-seed tables: 7x3 used counts [21,20,21,21,21,21,19,21,20,20], 8x5 used counts [35,35,36,35,35,34,35,35,34,34].",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "nodes_total": 40
+   },
+   "7x3_seeds0_9": {
+    "mean_used": 20.5,
+    "mean_util": 0.9762,
+    "min_used": 19,
+    "mean_qe": 0.4734,
+    "mean_te": 0.0013
+   },
+   "8x5_seeds0_9": {
+    "mean_used": 34.8,
+    "mean_util": 0.87,
+    "mean_qe": 0.3711,
+    "mean_te": 0.016
+   },
+   "threshold_0.70x21": 14.7,
+   "7x3_seeds10_19": {
+    "mean_used": 20.6,
+    "mean_util": 0.981
+   }
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 2.3,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3048,
+  "reviewer_tokens": 893,
+  "last_prompt_tokens": 6429,
+  "max_context_used": 7830,
+  "hit_context_budget": false,
+  "seconds_total": 31.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:14:36",
+ "finished": "2026-12-20T18:15:07",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

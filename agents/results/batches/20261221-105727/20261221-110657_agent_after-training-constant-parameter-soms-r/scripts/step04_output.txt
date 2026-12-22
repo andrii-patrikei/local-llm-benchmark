@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+cont=1000: D1=[0.0405 0.0719 0.1172 0.1717] slope1=0.696 | D2 slope2=0.695
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-105727/20261221-110657_agent_after-training-constant-parameter-soms-r/scripts/step04.py", line 26, in <module>
+    slopes = [np.polyfit(np.log(alphas), np.log(np.sqrt(np.mean(disp[:, i]**2))), 1)[0]
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/lib/_polynomial_impl.py", line 649, in polyfit
+    raise TypeError("expected 1D or 2D array for y")
+TypeError: expected 1D or 2D array for y

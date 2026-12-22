@@ -1,0 +1,21 @@
+exit code: 0
+--- stdout ---
+train_som defaults: {'rows': 8, 'cols': 5, 'steps': 10000, 'alpha': (0.5, 0.01), 'sigma': (3.0, 0.5), 'init': 'data'}
+seeds0-19 init asserted 'data'; steps default = 10000
+  sigma start 3.0: A=0.9385 B=0.9385 C=0.9434 TE=0.0157 QE=0.3721
+  sigma start 5.0: A=0.9450 B=0.9450 C=0.9445 TE=0.0150 QE=0.3832
+  dA: mean +0.0065 sd 0.0258 min -0.0300 max +0.0600 n<=-0.02 2
+  dB: mean +0.0065 sd 0.0258 min -0.0300 max +0.0600 n<=-0.02 2
+  dC: mean +0.0010 sd 0.0170 min -0.0153 max +0.0488 n<=-0.02 0
+  dTE: mean -0.0007 sd 0.0126 min -0.0267 max +0.0267 n<=-0.02 -
+  dQE: mean +0.0111 sd 0.0057 min -0.0017 max +0.0235 n<=-0.02 -
+seeds20-39 init asserted 'data'; steps default = 10000
+  sigma start 3.0: A=0.9395 B=0.9395 C=0.9424 TE=0.0177 QE=0.3725
+  sigma start 5.0: A=0.9460 B=0.9460 C=0.9483 TE=0.0150 QE=0.3846
+  dA: mean +0.0065 sd 0.0184 min -0.0300 max +0.0400 n<=-0.02 2
+  dB: mean +0.0065 sd 0.0184 min -0.0300 max +0.0400 n<=-0.02 2
+  dC: mean +0.0059 sd 0.0188 min -0.0288 max +0.0533 n<=-0.02 2
+  dTE: mean -0.0027 sd 0.0167 min -0.0333 max +0.0333 n<=-0.02 -
+  dQE: mean +0.0121 sd 0.0054 min +0.0051 max +0.0246 n<=-0.02 -
+
+--- stderr ---

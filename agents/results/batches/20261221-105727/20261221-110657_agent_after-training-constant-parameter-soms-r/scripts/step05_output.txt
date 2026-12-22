@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+cont=1000: D1=[0.0405 0.0719 0.1172 0.1717] slope1=0.696 slope2=0.695
+  per-seed slopes: mean 0.693 min 0.614 max 0.851; <0.6: 0/20, [0.6,1.4]: 20/20, >1.4: 0/20
+  D1 doubling ratios: [1.776 1.63  1.466]  quadruple ratio(0.04/0.01): 2.895
+cont=2000: D1=[0.0682 0.1114 0.1593 0.2051] slope1=0.528 slope2=0.527
+  per-seed slopes: mean 0.525 min 0.427 max 0.608; <0.6: 18/20, [0.6,1.4]: 2/20, >1.4: 0/20
+  D1 doubling ratios: [1.634 1.431 1.287]  quadruple ratio(0.04/0.01): 2.338
+cont=4000: D1=[0.1045 0.1482 0.1842 0.2176] slope1=0.349 slope2=0.349
+  per-seed slopes: mean 0.349 min 0.293 max 0.432; <0.6: 20/20, [0.6,1.4]: 0/20, >1.4: 0/20
+  D1 doubling ratios: [1.418 1.244 1.181]  quadruple ratio(0.04/0.01): 1.764
+
+--- stderr ---

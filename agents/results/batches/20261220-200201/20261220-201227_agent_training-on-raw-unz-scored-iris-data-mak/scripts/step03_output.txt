@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+features: ['Sepal.Length', 'Sepal.Width', 'Petal.Length', 'Petal.Width']
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-201227_agent_training-on-raw-unz-scored-iris-data-mak/scripts/step03.py", line 17, in <module>
+    d=(nm[iset].mean(0)-nm[ioth].mean(0))  # per-feature gap between setosa-BMU and other-BMU node means
+       ~~^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 4 but size of corresponding boolean axis is 150

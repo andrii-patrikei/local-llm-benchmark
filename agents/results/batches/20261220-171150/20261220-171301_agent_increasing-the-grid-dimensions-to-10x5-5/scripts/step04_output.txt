@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+10x5 seeds0-9 TE mean = 0.0173  < 0.0267: True
+10x5 seed42: {'qe': 0.3434, 'te': 0.0067, 'nodes_used': 43, 'purity': 0.9667}
+TE: mean diff -0.0037 sd 0.0176, neg=10 pos=9 tie=1, sign-test p=1.0000
+vcvg_mix: mean diff -0.0260 sd 0.0500, neg=16 pos=2 tie=2, sign-test p=0.0013
+
+--- stderr ---

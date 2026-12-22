@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-201227_agent_training-on-raw-unz-scored-iris-data-mak/scripts/step08.py", line 21, in <module>
+    sp_purity(bz,y), som_lab.evaluate(Xz,Wz42,y,8,5)['purity'],
+    ~~~~~~~~~^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-201227_agent_training-on-raw-unz-scored-iris-data-mak/scripts/step08.py", line 13, in sp_purity
+    cnt={k:np.bincount(yy[bmu==k],minlength=3).argmax() for k in np.unique(bmu)}
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Cannot cast array data from dtype('<U10') to dtype('int64') according to the rule 'safe'

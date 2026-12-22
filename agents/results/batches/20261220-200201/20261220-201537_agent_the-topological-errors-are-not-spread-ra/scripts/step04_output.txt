@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+library adjacency line: ['adjacent = (np.abs(r1 - r2) <= 1) & (np.abs(c1 - c2) <= 1)']
+TE mismatch (mine vs library) on 8 seeds incl 42: 0
+vv samples in true overlap band [4.5,5.1]: 37 of 100 (0.37)
+vv TE errors in overlap band: 26 of 47 (0.553)
+vv non-error samples in overlap band: 714 of 1953 (0.366)
+per-seed (seed, errors_in_overlap, errors): [(0, 2, 4), (2, 0, 2), (3, 3, 6), (4, 1, 1), (6, 1, 1), (7, 1, 3), (8, 4, 7), (13, 2, 2), (14, 3, 5), (15, 2, 4), (16, 3, 5), (17, 2, 4), (18, 2, 2), (19, 0, 1)]
+
+--- stderr ---

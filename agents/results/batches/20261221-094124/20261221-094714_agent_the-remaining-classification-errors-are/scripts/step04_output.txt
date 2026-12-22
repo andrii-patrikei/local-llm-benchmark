@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+seeds 20-39: no-setosa-mismatch seeds: 20 /20; >=half virginica: 16 /20
+total mismatches by species: {np.str_('virginica'): 77, np.str_('versicolor'): 37} sum: 114
+setosa share: 0.0 virginica share: 0.6754385964912281
+pairs: {(np.str_('virginica'), np.str_('versicolor')): 77, (np.str_('versicolor'), np.str_('virginica')): 37}
+seed0 purity from evaluate: 0.9666666666666667 1-5/150 = 0.9666666666666667
+seed4 setosa sample 41 node 14 maj versicolor d1,d2 = 2.1136744785151076 2.722395283348846 nodes 14 9
+
+--- stderr ---

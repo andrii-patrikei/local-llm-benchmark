@@ -1,0 +1,35 @@
+{
+  "name": "movement_v1_20261221-211434_night",
+  "started": "20261221-211434",
+  "repeats": 1,
+  "extra": [
+    "--script-threads",
+    "4",
+    "--timeout",
+    "120"
+  ],
+  "task": "movement",
+  "findings_shown": false,
+  "set": "movement_v1.json",
+  "items": [
+    "map_beats_kmeans",
+    "links_gain",
+    "robust_every_set",
+    "bigger_map",
+    "short_training",
+    "limit_outliers",
+    "rqa_knows_nothing",
+    "vote_is_steadier",
+    "crawling_easy",
+    "runs_mixed_up",
+    "untestable_adults",
+    "untestable_sensor"
+  ],
+  "jobs": 4,
+  "coder_prompt": "coder_agent_v6.3.md",
+  "code_version": {
+    "commit": "fa89c38",
+    "uncommitted_changes": true
+  },
+  "minutes": 15.0
+}

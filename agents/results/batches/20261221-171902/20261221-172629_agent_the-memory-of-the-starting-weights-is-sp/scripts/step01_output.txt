@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+{'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+W0 shape (40, 4)
+
+--- stderr ---

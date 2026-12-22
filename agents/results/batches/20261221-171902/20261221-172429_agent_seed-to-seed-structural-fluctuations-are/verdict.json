@@ -1,0 +1,146 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Seed-to-seed structural fluctuations are maximal near the map-locking transition, producing a susceptibility-like peak rather than a smooth monotonic change.",
+  "prediction": "Fix alpha end=0.01 and scan six final sigma values 0.8, 0.9, 1.0, 1.1, 1.2, 1.3 over seeds 0-19. For each setting, measure median pairwise RMS weight distance after the best of four reflections; dispersion will peak at sigma 1.0-1.1, corresponding to alpha*sigma^3 approximately 0.010-0.013, and be at least twice as large there as at sigma 0.8 or 1.3. Wrong if: Best-reflection RMS dispersion is monotonic across the scan or shows no peak at least twofold larger than either endpoint."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Best-of-4-reflection median pairwise RMS weight distance over 40 seeds decreases strictly monotonically across the sigma scan: 0.1421 (0.8), 0.1187 (0.9), 0.0940 (1.0), 0.0708 (1.1), 0.0557 (1.2), 0.0494 (1.3); the same monotonicity holds within seeds 0-19 (0.136->0.054) and within seeds 20-39 (0.148->0.047) separately. No peak at sigma 1.0-1.1; the maximum is at the sigma 0.8 endpoint, 2.87x the sigma 1.3 value.",
+  "reading": "The hypothesis predicts a susceptibility-like peak in seed-to-seed structural dispersion at final sigma 1.0-1.1 (alpha*sigma^3 ~ 0.010-0.013, the lock transition), at least twice as large as at sigma 0.8 or 1.3. I measured, per setting, the median over all seed pairs of the RMS weight distance after the best of the four grid reflections (identity, horizontal, vertical, both flips), with alpha end fixed at 0.01, sigma decay 3.0 -> sigma_end, 8x5 grid, 10,000 steps, seeds 0-19 as specified (then extended to 20-39 as a check).",
+  "parts": [
+   {
+    "part": "Dispersion peaks at sigma 1.0-1.1",
+    "holds": "no",
+    "evidence": "Median best-reflection RMS: 0.0940 (1.0) and 0.0708 (1.1) sit between 0.1187 (0.9) and 0.0557 (1.2) on a strictly decreasing curve; the maximum is at sigma 0.8 (0.1421)."
+   },
+   {
+    "part": "Peak at least twice as large as at sigma 0.8 or 1.3",
+    "holds": "no",
+    "evidence": "sigma 1.0 (0.0940) is smaller than both endpoints' region: only 0.66x sigma 0.8 (0.1421) and 1.90x sigma 1.3 (0.0494); no setting reaches 2x the sigma 0.8 value anywhere."
+   },
+   {
+    "part": "Non-monotonic (susceptibility-like peak rather than smooth monotonic change)",
+    "holds": "no",
+    "evidence": "Strictly monotone decreasing across all 6 values for all 40 seeds, and within each 20-seed block separately (True for the monotonicity check)."
+   },
+   {
+    "part": "Baseline setup reproduces (validity check)",
+    "holds": "yes",
+    "evidence": "seed 42 defaults give QE 0.3706, TE 0.0267, 35/40 nodes used, purity 0.9667, exactly as stated."
+   }
+  ],
+  "numbers": {
+   "baseline_seed42_QE": 0.3706,
+   "baseline_seed42_TE": 0.0267,
+   "medRMS_40seeds": {
+    "0.8": 0.1421,
+    "0.9": 0.1187,
+    "1.0": 0.094,
+    "1.1": 0.0708,
+    "1.2": 0.0557,
+    "1.3": 0.0494
+   },
+   "medRMS_seeds0-19": {
+    "0.8": 0.1361,
+    "0.9": 0.1152,
+    "1.0": 0.0951,
+    "1.1": 0.0685,
+    "1.2": 0.0574,
+    "1.3": 0.0539
+   },
+   "medRMS_seeds20-39": {
+    "0.8": 0.1477,
+    "0.9": 0.1267,
+    "1.0": 0.094,
+    "1.1": 0.078,
+    "1.2": 0.0557,
+    "1.3": 0.0467
+   },
+   "ratio_0.8_over_1.3": 2.87,
+   "SD_QE_40seeds": {
+    "0.8": 0.0036,
+    "0.9": 0.0042,
+    "1.0": 0.005,
+    "1.1": 0.005,
+    "1.2": 0.0044,
+    "1.3": 0.0039
+   },
+   "SD_TE_40seeds": {
+    "0.8": 0.0045,
+    "0.9": 0.0036,
+    "1.0": 0.0039,
+    "1.1": 0.0027,
+    "1.2": 0.0034,
+    "1.3": 0.002
+   },
+   "n_pairs_per_setting": 780,
+   "n_seeds": 40
+  },
+  "not_tested": "Finer sigma grid (e.g. 1.05) — irrelevant since the curve is monotone with no interior maximum; other alpha end values; the lock-share metric itself (taken from established findings); reflection variants beyond the four grid flips; larger seed counts beyond 40.",
+  "figure_notes": "No plots made (no view_image available); all results are numeric summaries printed by the runs."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "I measured, per setting, ... with alpha end fixed at 0.01, sigma decay 3.0 -> sigma_end, 8x5 grid, 10,000 steps, seeds 0-19 as specified",
+    "problem": "No script or output reports the training iteration count; train_som is called without an explicit step count and nothing printed states 10,000. The other setup details (alpha=(0.5,0.01), sigma=(3.0,s), rows=8, cols=5) do appear in the code.",
+    "evidence": "step04/step05: `W, info = som.train_som(Xz, alpha=(0.5, 0.01), sigma=(3.0, s), seed=sd)`; no printed iteration count anywhere in stdout",
+    "severity": "minor"
+   },
+   {
+    "claim": "sigma 1.0 (0.0940) is smaller than both endpoints' region: only 0.66x sigma 0.8 (0.1421) and 1.90x sigma 1.3 (0.0494)",
+    "problem": "Wording is misleading: 0.0940 is smaller than the sigma 0.8 value but is ~1.9x the sigma 1.3 value, i.e. not smaller than both endpoints. The arithmetic (0.66x, 1.90x) is correct and the part verdict ('no') still follows, since neither ratio reaches 2x.",
+    "evidence": "step05: `0.8  0.1421` ... `1.0  0.0940` ... `1.3  0.0494`; 0.0940/0.1421=0.66, 0.0940/0.0494=1.90",
+    "severity": "minor"
+   },
+   {
+    "claim": "seed 42 defaults give QE 0.3706, TE 0.0267, 35/40 nodes used, purity 0.9667, exactly as stated",
+    "problem": "The four numbers match step01's output, but nothing in any script or output states expected baseline values, so 'exactly as stated' refers to a claim that was never tested/reproduced against an independent expectation; this baseline part is also outside the hypothesis.",
+    "evidence": "step01: `baseline seed42: {'qe': 0.3706..., 'te': 0.02666..., 'nodes_used': 35, 'purity': 0.9666...}`",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 2,
+  "scripts_timed_out": 0,
+  "script_seconds": 17.1,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 9599,
+  "reviewer_tokens": 5883,
+  "last_prompt_tokens": 14321,
+  "max_context_used": 16441,
+  "hit_context_budget": false,
+  "seconds_total": 120.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7e7b51c",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T17:24:28",
+ "finished": "2026-12-21T17:26:28",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

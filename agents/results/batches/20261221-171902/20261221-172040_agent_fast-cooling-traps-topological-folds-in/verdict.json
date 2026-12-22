@@ -1,0 +1,100 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Fast cooling traps topological folds in the elastic sheet: plaquettes whose four weight vectors reverse their expected orientation in the first-two-PC plane become much more common when the final neighbourhood radius is smaller.",
+  "prediction": "Over seeds 0-19, compare sigma=(3.0,0.5) with sigma=(3.0,0.25). Count negative-orientation 2x2 plaquettes in the PC1/PC2 weight projection; the faster-cooled maps will have at least twice the median defect count and at least 20% of maps will contain one or more flipped plaquettes, versus fewer than 5% at baseline. Wrong if: The median flipped-plaquette count does not at least double, or the fast-cooling maps have no higher fraction of maps containing defects."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-19, sigma=(3.0,0.25) vs (3.0,0.5): median flipped-plaquette count 2.0 vs 1.5 (ratio 1.33, not >=2); maps containing >=1 flipped plaquette: 20/20 (100%) fast vs 12/20 (60%) baseline — the \"<5% at baseline\" condition fails badly. Mean flips 2.4 vs 1.45 (paired: fast wins 12, ties 4, slow wins 4), so there is a small positive trend, but the stated criteria are not met.",
+  "reading": "\"Negative-orientation plaquette\" read two ways. Raw signed area <0 in grid order: maps split into mirror classes (0 vs ~25 negatives per map), medians 24.5 vs 24.5, no doubling. Charitable reading — a plaquette flips relative to the map's dominant orientation (sign of the sum of all 28 areas; identical results with min(neg,pos)): flips = minority-sign plaquettes. Prediction checked against both.",
+  "parts": [
+   {
+    "part": "Fast cooling (sigma final 0.25) produces at least twice the median flipped-plaquette count",
+    "holds": "no",
+    "evidence": "Median flips 2.0 (fast) vs 1.5 (slow), ratio 1.33; raw negative-sign reading gives 24.5 vs 24.5. Strict non-degenerate flips (|area|>0.05): median 1.0 vs 1.5, i.e. no increase."
+   },
+   {
+    "part": "At least 20% of fast-cooled maps contain >=1 flipped plaquette",
+    "holds": "yes",
+    "evidence": "20/20 (100%) fast-cooled maps have >=1 flip (18/20 with strict threshold |area|>0.05)."
+   },
+   {
+    "part": "Fewer than 5% of baseline maps contain flipped plaquettes",
+    "holds": "no",
+    "evidence": "Baseline (sigma 0.5): 12/20 = 60% of maps have >=1 flip (11/20 strict); raw negative-sign reading 14/20 = 70%. Defects are common at baseline, not rare."
+   },
+   {
+    "part": "Fast cooling traps topological folds (defects generally more common)",
+    "holds": "partly",
+    "evidence": "Mean flips per map 2.4 vs 1.45; paired over seeds fast wins 12, ties 4, slow wins 4 — a weak positive tendency, well below the claimed doubling."
+   }
+  ],
+  "numbers": {
+   "seeds": "0-19 (20 per setting)",
+   "median_flips_slow": 1.5,
+   "median_flips_fast": 2.0,
+   "median_ratio": 1.33,
+   "maps_with_defect_slow": "12/20 (60%)",
+   "maps_with_defect_fast": "20/20 (100%)",
+   "mean_flips_slow": 1.45,
+   "mean_flips_fast": 2.4,
+   "paired_wins_fast": 12,
+   "paired_ties": 4,
+   "paired_wins_slow": 4,
+   "strict_flips_median_slow": 1.5,
+   "strict_flips_median_fast": 1.0,
+   "QE_mean_slow": 0.3721,
+   "QE_mean_fast": 0.3099,
+   "TE_mean_slow": 0.0157,
+   "TE_mean_fast": 0.039,
+   "baseline_seed42": "QE 0.3706, TE 0.0267 reproduced"
+  },
+  "not_tested": "Other final sigmas besides 0.25/0.5, other grids, different step counts; also did not test whether the small positive trend in mean flips would reach significance with more seeds — the stated thresholds fail regardless.",
+  "figure_notes": "No plots. Key observation from seed 42: both sigma settings already had 4 negative-area plaquettes out of 28, showing raw negative orientation is not a rare defect (maps are mirror images)."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 6.1,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 7117,
+  "reviewer_tokens": 3696,
+  "last_prompt_tokens": 13367,
+  "max_context_used": 14926,
+  "hit_context_budget": false,
+  "seconds_total": 81.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7e7b51c",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T17:20:40",
+ "finished": "2026-12-21T17:22:01",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

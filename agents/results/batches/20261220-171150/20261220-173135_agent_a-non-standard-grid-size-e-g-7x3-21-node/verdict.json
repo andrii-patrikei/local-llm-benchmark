@@ -1,0 +1,107 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A non-standard grid size (e.g., 7x3=21 nodes) will exhibit a higher node utilization (fewer unused nodes) than the baseline 8x5 grid, despite having fewer nodes overall.",
+  "prediction": "Mean nodes used for 7x3 grid across seeds 0-9 will be greater than 0.70 * 21, comparing to baseline seed 42's 35/40=0.875."
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "Over seeds 0-9 the 7x3 grid used mean 20.50 of 21 nodes (fraction 0.976, mean unused 0.5), beating the predicted threshold 0.70*21=14.7 on all 10 seeds and the baseline fraction 35/40=0.875 on all 10 seeds; 8x5 over the same seeds averaged 34.80/40 (0.870, 5.2 unused) and exceeded 0.875 on only 1 seed. Seeds 10-19 confirm (mean 20.60, min 19, all > 0.875).",
+  "reading": "\"Higher node utilization\" read as both fraction of nodes used (0.976 vs 0.875 baseline / 0.870 mean for 8x5) and absolute unused count (0.5 vs 5.2); the explicit prediction (mean > 0.70*21 = 14.7) also holds for every seed. Baseline reproduced exactly (QE 0.3706, TE 0.0267, 35/40).",
+  "parts": [
+   {
+    "part": "7x3 grid has higher node utilization than baseline 8x5",
+    "holds": "yes",
+    "evidence": "fraction used 0.976 (20.50/21, seeds 0-9) vs baseline 0.875 (seed 42) and 0.870 (8x5 mean over seeds 0-9); mean unused 0.5 vs 5.2; all 10 seeds of 7x3 exceed 0.875"
+   },
+   {
+    "part": "fewer unused nodes despite fewer total nodes",
+    "holds": "yes",
+    "evidence": "mean unused 0.50 for 7x3 vs 5.20 for 8x5 (seeds 0-9)"
+   },
+   {
+    "part": "prediction: mean nodes used > 0.70*21 = 14.7 across seeds 0-9",
+    "holds": "yes",
+    "evidence": "mean 20.50; every seed (min 19) is above 14.7; seeds 10-19 mean 20.60, min 19"
+   }
+  ],
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706257707135004,
+    "te": 0.0266666666666667,
+    "nodes_used": 35,
+    "nodes_total": 40,
+    "purity": 0.966666666666667
+   },
+   "grid7x3_seeds0_9": {
+    "nodes_used_mean": 20.5,
+    "fraction": 0.9762,
+    "mean_unused": 0.5,
+    "qe_mean": 0.4734,
+    "te_mean": 0.0013,
+    "purity_mean": 0.9327,
+    "seeds_above_14.7": 10,
+    "seeds_above_0.875": 10
+   },
+   "grid8x5_seeds0_9": {
+    "nodes_used_mean": 34.8,
+    "fraction": 0.87,
+    "mean_unused": 5.2,
+    "qe_mean": 0.3711,
+    "te_mean": 0.016,
+    "purity_mean": 0.9613,
+    "seeds_above_0.875": 1
+   },
+   "grid7x3_seeds10_19": {
+    "nodes_used_mean": 20.6,
+    "min": 19
+   }
+  },
+  "not_tested": "Other grid shapes or non-default steps/alpha/sigma; only init=\"data\" and 10,000 steps were used; purity/QE side effects were reported but not analyzed further.",
+  "figure_notes": "No figures made (no plots allowed); all numbers computed directly from evaluate() over the seed ranges."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 2.4,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3186,
+  "reviewer_tokens": 3215,
+  "last_prompt_tokens": 7262,
+  "max_context_used": 8304,
+  "hit_context_budget": false,
+  "seconds_total": 46.5
+ },
+ "coder_prompt": "coder_agent_v6.2.md",
+ "coder_prompt_sha": "23855089077f",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "313214d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:31:35",
+ "finished": "2026-12-20T17:32:21",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

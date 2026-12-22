@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+def evaluate(Xz, W, y, rows, cols):
+    """All four benchmark metrics in one dict."""
+    d2 = distances(Xz, W)
+    assign = np.argmin(d2, axis=1)
+    return {
+        "qe": quantisation_error(d2),
+        "te": topographic_error(d2, cols),
+        "nodes_used": int(len(np.unique(assign))),
+        "nodes_total": int(rows * cols),
+        "purity": purity(d2, y),
+    }
+
+
+--- stderr ---

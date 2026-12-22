@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+0 fliplr: False flipud: True identical: False
+1 fliplr: False flipud: False identical: False
+2 fliplr: False flipud: True identical: False
+3 fliplr: False flipud: True identical: False
+4 fliplr: False flipud: False identical: True
+
+--- stderr ---

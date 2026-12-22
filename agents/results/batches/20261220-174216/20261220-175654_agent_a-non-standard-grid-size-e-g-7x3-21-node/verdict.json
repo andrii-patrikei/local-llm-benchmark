@@ -1,0 +1,72 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A non-standard grid size (e.g., 7x3=21 nodes) will exhibit a higher node utilization (fewer unused nodes) than the baseline 8x5 grid, despite having fewer nodes overall.",
+  "prediction": "Mean nodes used for 7x3 grid across seeds 0-9 will be greater than 0.70 * 21, comparing to baseline seed 42's 35/40=0.875."
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "Across seeds 0-9 (and confirmed on seeds 10-19), the 7x3 grid uses a mean of 20.5 of 21 nodes (utilization 0.9762) vs the 8x5 baseline's 35/40 = 0.875 at seed 42 and 34.8/40 = 0.870 over the same 10 seeds; every seed (0-19, min 19 used) exceeds the 0.70*21 = 14.7 threshold. Side effect: QE worsens (~0.47 vs baseline 0.3706) and purity drops slightly (mean 0.933 vs 0.9667), while TE improves.",
+  "reading": "\"Node utilization\" = fraction of nodes used (nodes_used/nodes_total). The hypothesis claims 7x3 (21 nodes) has higher utilization than the 8x5 baseline despite fewer nodes; the prediction is that mean nodes used over seeds 0-9 exceeds 0.70*21 = 14.7, compared to baseline seed 42's 35/40 = 0.875. I compared utilization fractions directly and also per-seed against the threshold, and checked the same-seed 8x5 utilization rather than relying on seed 42 alone.",
+  "not_tested": "Other non-standard grid sizes (e.g., 6x4, 9x3); whether the utilization advantage holds at different step counts or sigma/alpha decays; larger seed counts (20 seeds tested, effect is large so this seems sufficient).",
+  "figure_notes": "No figures made. Baseline reproduced exactly (QE 0.3706, TE 0.0267, 35/40 used) before the experiments.",
+  "numbers": {
+   "baseline_qe": 0.3706257707135004,
+   "baseline_te": 0.0266666666666666,
+   "baseline_used_8x5": 35,
+   "baseline_util_8x5": 0.875,
+   "used_7x3_mean_seeds0_9": 20.5,
+   "util_7x3_mean_seeds0_9": 0.9762,
+   "used_8x5_mean_seeds0_9": 34.8,
+   "util_8x5_mean_seeds0_9": 0.87,
+   "threshold_0.70x21": 14.7,
+   "min_used_7x3_seeds0_19": 19,
+   "qe_7x3_approx": 0.47,
+   "purity_7x3_mean_seeds0_9": 0.9327
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 3,
+  "tool_calls": 2,
+  "scripts_run": 2,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 3.0,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 2554,
+  "reviewer_tokens": 2514,
+  "last_prompt_tokens": 5691,
+  "max_context_used": 6582,
+  "hit_context_budget": false,
+  "seconds_total": 37.6
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:56:54",
+ "finished": "2026-12-20T17:57:32",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

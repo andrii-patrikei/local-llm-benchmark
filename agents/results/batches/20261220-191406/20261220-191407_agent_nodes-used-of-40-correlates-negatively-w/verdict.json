@@ -1,0 +1,117 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Nodes used (of 40) correlates negatively with topographic error across seeds: seeds that use fewer nodes also achieve lower TE, because a map with fewer active nodes has a coarser but more topologically coherent structure.",
+  "prediction": "Across seeds 0–19, the Pearson correlation between nodes_used and TE will be negative and statistically significant (r <= -0.40, p < 0.05), contrary to the intuitive expectation that more active nodes means better coverage and thus lower TE."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Across seeds 0–19 (defaults, 8x5, 10k steps): Pearson r between nodes_used and TE = -0.168, two-sided p = 0.479 — far from the predicted r ≤ -0.40 and p < 0.05 (and for n=20, p<0.05 would require |r| ≥ 0.444 anyway). Robustness: seeds 20–59 give r = +0.084 (sign flips, p = 0.72) and pooled seeds 0–59 give r = -0.009 (p = 0.95), so there is no consistent relationship; nodes_used varies only 34–37 (35 in 38/60 seeds) while TE varies 0–0.047 independently. Baseline seed 42 verified first: QE 0.3706, TE 0.0267, 35/40 nodes.",
+  "reading": "The hypothesis predicts that over seeds 0–19 the Pearson correlation between nodes_used (of 40) and TE is negative and significant (r ≤ -0.40, p < 0.05), i.e. seeds using fewer nodes get lower TE. I tested exactly that: 20 training runs with the lab module defaults (init=\"data\"), then Pearson r with a two-sided t-test p-value computed from the incomplete beta function (verified against known critical values).",
+  "parts": [
+   {
+    "part": "Nodes used correlates negatively with TE across seeds (fewer nodes -> lower TE)",
+    "holds": "no",
+    "evidence": "seeds 0–19: r = -0.168, p = 0.479 (not significant); seeds 20–59: r = +0.084 (opposite sign); pooled 0–59: r = -0.009. No consistent negative relation."
+   },
+   {
+    "part": "Prediction: r <= -0.40 and p < 0.05 for seeds 0–19",
+    "holds": "no",
+    "evidence": "r = -0.168 (not ≤ -0.40) and p = 0.479 (not < 0.05); also for n=20 the two-sided 5% critical value is |r| = 0.444, so r = -0.40 could not be significant."
+   },
+   {
+    "part": "Mechanism: coarser map with fewer active nodes is more topologically coherent",
+    "holds": "no",
+    "evidence": "nodes_used barely varies (34–37, mode 35 across 60 seeds), so there is little 'coarseness' variation to drive TE; TE varies 0–0.047 independently of node count."
+   }
+  ],
+  "not_tested": "Other settings (grid shape, final sigma, step count, init variants) were not tested for this correlation; the claim was specifically about the baseline 8x5/10k setup over seeds 0–19.",
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267,
+    "nodes_used": 35
+   },
+   "seeds_0_19": {
+    "pearson_r": -0.1679,
+    "p_two_sided": 0.4791,
+    "TE_mean": 0.0157,
+    "TE_range": [
+     0.0,
+     0.0467
+    ],
+    "nodes_range": [
+     34,
+     36
+    ]
+   },
+   "seeds_20_59": {
+    "pearson_r": 0.0841,
+    "p_two_sided": 0.7245
+   },
+   "seeds_0_59_pooled": {
+    "pearson_r": -0.0085,
+    "p_two_sided": 0.9483
+   },
+   "critical_abs_r_n20_p05": 0.4438,
+   "nodes_counts_60seeds": {
+    "34": 7,
+    "35": 38,
+    "36": 14,
+    "37": 1
+   }
+  },
+  "figure_notes": "No plots; all results printed as tables/summaries. The per-seed table for seeds 0–19 shows e.g. seed 8 with 34 nodes and TE 0.0467 (highest TE with fewest nodes) and seed 5 with 34 nodes and TE 0.0 — no monotone pattern."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "\"Across seeds 0–19 (defaults, 8x5, 10k steps)\" and \"20 training runs with the lab module defaults (init=\\\"data\\\")\"",
+    "problem": "No printed output shows the training configuration. step01 prints only the source of evaluate(); train_som's defaults (step count, init) are never printed, so '10k steps' and init=\"data\" are unverified details. Only the 8x5 grid / 40 nodes is confirmed ('nodes_total': 40 in the baseline line). These details do not affect any number or the verdict.",
+    "evidence": "step01 output shows only: def evaluate(Xz, W, y, rows, cols): ... ; step02 output shows 'baseline seed42: {\"qe\": 0.3706, \"te\": 0.0267, \"nodes_used\": 35, \"nodes_total\": 40, \"purity\": 0.9667}' — no step count or init printed anywhere.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 5,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 10.1,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 6627,
+  "reviewer_tokens": 2504,
+  "last_prompt_tokens": 12298,
+  "max_context_used": 13840,
+  "hit_context_budget": false,
+  "seconds_total": 73.3
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "8f2f995",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T19:14:06",
+ "finished": "2026-12-20T19:15:20",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+== seeds 0-19 (per-seed, only seeds with >=1 mismatch) ==
+ versicolor EU_z: n_mis=72 diff=-0.0992 (-0.22 corSD)
+ virginica EU_z: n_mis=172 diff=+0.5596 (+1.11 corSD)
+ versicolor per-seed EU_z: n_seeds=34 mean -0.1118 sd 0.1517 positive 9/34
+ versicolor per-seed Maha: n_seeds=34 mean +0.7142 sd 0.2749 positive 34/34
+ versicolor per-seed f3: n_seeds=34 mean +0.4217 sd 0.0461 positive 34/34
+== seeds 0-39 pooled ==
+ versicolor EU_z: n_mis=72 mis=0.8195 cor=0.9186 diff=-0.0992 (-0.22 corSD)
+ versicolor Maha: n_mis=72 mis=2.4134 cor=1.7436 diff=+0.6698 (+1.10 corSD)
+ versicolor f3: n_mis=72 mis=0.6799 cor=0.2706 diff=+0.4093 (+1.59 corSD)
+ virginica EU_z: n_mis=172 mis=1.5352 cor=0.9756 diff=+0.5596 (+1.11 corSD)
+ virginica Maha: n_mis=172 mis=2.6843 cor=2.1715 diff=+0.5128 (+0.64 corSD)
+ virginica f3: n_mis=172 mis=0.6897 cor=1.0507 diff=-0.3610 (-1.20 corSD)
+
+--- stderr ---

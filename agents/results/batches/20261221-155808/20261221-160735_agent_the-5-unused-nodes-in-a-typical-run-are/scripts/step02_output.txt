@@ -1,0 +1,29 @@
+exit code: 0
+--- stdout ---
+hand check [0,2,4] on 2x3: 3
+hand check [0,1,2]: 3
+seed  0 used 35 unused 0 comps 0 qe 0.3732 te 0.0267 nodes []
+seed  1 used 35 unused 0 comps 0 qe 0.3645 te 0.0000 nodes []
+seed  2 used 36 unused 0 comps 0 qe 0.3782 te 0.0133 nodes []
+seed  3 used 35 unused 0 comps 0 qe 0.3784 te 0.0400 nodes []
+seed  4 used 35 unused 0 comps 0 qe 0.3665 te 0.0067 nodes []
+seed  5 used 34 unused 0 comps 0 qe 0.3705 te 0.0000 nodes []
+seed  6 used 35 unused 0 comps 0 qe 0.3722 te 0.0067 nodes []
+seed  7 used 35 unused 0 comps 0 qe 0.3686 te 0.0200 nodes []
+seed  8 used 34 unused 0 comps 0 qe 0.3657 te 0.0467 nodes []
+seed  9 used 34 unused 0 comps 0 qe 0.3732 te 0.0000 nodes []
+seed 10 used 35 unused 0 comps 0 qe 0.3693 te 0.0000 nodes []
+seed 11 used 36 unused 0 comps 0 qe 0.3722 te 0.0000 nodes []
+seed 12 used 35 unused 0 comps 0 qe 0.3763 te 0.0000 nodes []
+seed 13 used 36 unused 0 comps 0 qe 0.3742 te 0.0133 nodes []
+seed 14 used 35 unused 0 comps 0 qe 0.3769 te 0.0333 nodes []
+seed 15 used 35 unused 0 comps 0 qe 0.3689 te 0.0267 nodes []
+seed 16 used 35 unused 0 comps 0 qe 0.3748 te 0.0333 nodes []
+seed 17 used 35 unused 0 comps 0 qe 0.3674 te 0.0267 nodes []
+seed 18 used 35 unused 0 comps 0 qe 0.3777 te 0.0133 nodes []
+seed 19 used 36 unused 0 comps 0 qe 0.3735 te 0.0067 nodes []
+seeds with <=2 components: 20/20 ; with >=3: 0/20
+unused counts: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] component counts: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+k=0  P(<=2 comps) = 1.0000  P(>=3) = 0.0000  mean comps 0.00
+
+--- stderr ---

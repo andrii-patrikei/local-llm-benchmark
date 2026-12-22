@@ -1,0 +1,39 @@
+exit code: 0
+--- stdout ---
+seed 0 mismatches s/v/vi: [0, 3, 2] total 5
+seed 1 mismatches s/v/vi: [0, 0, 4] total 4
+seed 2 mismatches s/v/vi: [0, 3, 3] total 6
+seed 3 mismatches s/v/vi: [0, 2, 2] total 4
+seed 4 mismatches s/v/vi: [1, 1, 3] total 5
+seed 5 mismatches s/v/vi: [0, 0, 8] total 8
+seed 6 mismatches s/v/vi: [0, 0, 9] total 9
+seed 7 mismatches s/v/vi: [0, 2, 3] total 5
+seed 8 mismatches s/v/vi: [0, 3, 2] total 5
+seed 9 mismatches s/v/vi: [0, 3, 6] total 9
+seed 10 mismatches s/v/vi: [0, 1, 6] total 7
+seed 11 mismatches s/v/vi: [0, 2, 7] total 9
+seed 12 mismatches s/v/vi: [0, 0, 8] total 8
+seed 13 mismatches s/v/vi: [0, 3, 3] total 6
+seed 14 mismatches s/v/vi: [0, 2, 2] total 4
+seed 15 mismatches s/v/vi: [0, 2, 3] total 5
+seed 16 mismatches s/v/vi: [0, 2, 3] total 5
+seed 17 mismatches s/v/vi: [0, 2, 3] total 5
+seed 18 mismatches s/v/vi: [0, 3, 2] total 5
+seed 19 mismatches s/v/vi: [0, 3, 7] total 10
+TOTAL mismatches over 20 seeds: [1, 37, 86] 124
+
+versicolor: n_mis=37 n_cor=963
+  EU z-dist to own centroid: mis mean 0.7765 sd 0.1792 | cor mean 0.9204 sd 0.4465 | diff -0.1439 = -0.32 cor-SD
+  Mahalanobis(pooled):       mis mean 2.3899 | cor mean 1.7438 | diff +0.6461 = +1.06 cor-SD
+  feature3 z (petal width):  mis mean +0.6752 sd 0.1008 | cor mean +0.2703 sd 0.2573 | diff +0.4049
+  per-seed (n=16): EU diff mean -0.1631 sd 0.0857, positive 2/16
+                       f3 diff mean +0.4188 sd 0.0446, positive 16/16
+
+virginica: n_mis=86 n_cor=914
+  EU z-dist to own centroid: mis mean 1.5271 sd 0.7252 | cor mean 0.9763 sd 0.5017 | diff +0.5508 = +1.10 cor-SD
+  Mahalanobis(pooled):       mis mean 2.6660 | cor mean 2.1732 | diff +0.4928 = +0.61 cor-SD
+  feature3 z (petal width):  mis mean +0.7046 sd 0.2183 | cor mean +1.0493 sd 0.3016 | diff -0.3447
+  per-seed (n=20): EU diff mean +0.7387 sd 0.3983, positive 20/20
+                       f3 diff mean -0.3651 sd 0.0763, positive 0/20
+
+--- stderr ---

@@ -1,0 +1,39 @@
+exit code: 0
+--- stdout ---
+pre setosa-owned nodes: [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(11), np.int64(13), np.int64(14), np.int64(15), np.int64(16), np.int64(17), np.int64(18), np.int64(19), np.int64(20), np.int64(21), np.int64(22), np.int64(24), np.int64(25), np.int64(30), np.int64(32), np.int64(33), np.int64(34), np.int64(35), np.int64(36), np.int64(37), np.int64(38), np.int64(39)]
+node 0: post maj=None, counts={}
+node 1: post maj=setosa, counts={np.str_('virginica'): np.int64(4)}
+node 2: post maj=setosa, counts={np.str_('virginica'): np.int64(6)}
+node 3: post maj=setosa, counts={np.str_('virginica'): np.int64(1)}
+node 4: post maj=setosa, counts={np.str_('virginica'): np.int64(2)}
+node 5: post maj=setosa, counts={np.str_('virginica'): np.int64(2)}
+node 6: post maj=setosa, counts={np.str_('virginica'): np.int64(1)}
+node 7: post maj=setosa, counts={np.str_('virginica'): np.int64(3)}
+node 8: post maj=setosa, counts={np.str_('virginica'): np.int64(3)}
+node 9: post maj=setosa, counts={np.str_('virginica'): np.int64(6)}
+node 10: post maj=setosa, counts={np.str_('virginica'): np.int64(3)}
+node 11: post maj=setosa, counts={np.str_('virginica'): np.int64(4)}
+node 13: post maj=None, counts={}
+node 14: post maj=setosa, counts={np.str_('virginica'): np.int64(1)}
+node 15: post maj=setosa, counts={np.str_('virginica'): np.int64(3)}
+node 16: post maj=setosa, counts={np.str_('virginica'): np.int64(3)}
+node 17: post maj=None, counts={}
+node 18: post maj=setosa, counts={np.str_('versicolor'): np.int64(1)}
+node 19: post maj=setosa, counts={np.str_('versicolor'): np.int64(4)}
+node 20: post maj=setosa, counts={np.str_('versicolor'): np.int64(1)}
+node 21: post maj=setosa, counts={np.str_('versicolor'): np.int64(1), np.str_('virginica'): np.int64(1)}
+node 22: post maj=setosa, counts={np.str_('versicolor'): np.int64(1), np.str_('virginica'): np.int64(1)}
+node 24: post maj=setosa, counts={np.str_('versicolor'): np.int64(4)}
+node 25: post maj=setosa, counts={np.str_('versicolor'): np.int64(3), np.str_('virginica'): np.int64(1)}
+node 30: post maj=setosa, counts={np.str_('versicolor'): np.int64(2)}
+node 32: post maj=setosa, counts={np.str_('versicolor'): np.int64(4)}
+node 33: post maj=None, counts={}
+node 34: post maj=setosa, counts={np.str_('versicolor'): np.int64(3)}
+node 35: post maj=versicolor, counts={np.str_('setosa'): np.int64(3), np.str_('versicolor'): np.int64(6)}
+node 36: post maj=setosa, counts={np.str_('versicolor'): np.int64(1), np.str_('virginica'): np.int64(1)}
+node 37: post maj=setosa, counts={np.str_('versicolor'): np.int64(2)}
+node 38: post maj=setosa, counts={np.str_('versicolor'): np.int64(2)}
+node 39: post maj=setosa, counts={np.str_('setosa'): np.int64(47), np.str_('versicolor'): np.int64(2)}
+V1 kept: 28 / 33  V3 kept: 2
+
+--- stderr ---

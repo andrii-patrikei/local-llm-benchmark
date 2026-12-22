@@ -1,0 +1,91 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The mirror-image symmetry breaking of the SOM happens early in training, before the map has fully separated the three species. If we measure the correlation between grid column index and PC1 (the dominant axis of iris data) at intermediate checkpoints, the sign (positive vs negative) should be fixed well before purity reaches 90%, and the sign chosen by each seed is a 'frozen' choice that later training never reverses.",
+  "prediction": "Using record_every=500 on 12 seeds over 10,000 steps, the sign of corr(grid_column, PC1) will be stable (no sign flip) from step 3,000 onward in at least 10 of 12 seeds, while purity at step 3,000 will be below 0.90 in at least 8 of 12 seeds. This means the symmetry choice precedes species separation. Wrong if: More than 4 of 12 seeds show a sign flip of corr(column, PC1) after step 3,000, or purity is already above 0.90 at step 3,000 in most seeds (meaning symmetry breaking and species separation happen together)."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 12 seeds x 10,000 steps (checkpoints every 500, loop verified bit-identical to train_som), purity at step 3,000 was 0.927-0.967 in all 12 seeds (0/12 below 0.90; purity first reaches 0.90 at step 500 in 10 seeds, 1000 in 2), and the sign of corr(BMU column, PC1) was not robustly fixed: 2/12 seeds flip after step 3,000 (strict reading), 5/12 flip if the 2500->3000 transition counts, with weak correlations (|corr| 0.042-0.295 at step 3,000). Baseline reproduced first (seed 42: QE 0.3706, TE 0.0267).",
+  "reading": "\"corr(grid column, PC1)\" read per sample: Pearson correlation between the grid column of each sample's BMU node and that sample's PC1 score on z-scored iris (PC1 = 73% of variance, fixed sign convention). \"Stable from step 3,000 onward\" tested two ways: sign constant across checkpoints 3000-10000 (strict) vs any change involving checkpoint 3000 or later. Purity computed with som_lab's evaluate on each checkpoint's weights.",
+  "not_tested": "Other grids, step counts or correlation definitions beyond the node-level variant; finer checkpoint spacing (e.g. every 100 steps) around step 3,000; whether the early sign at steps <3,000 is itself stable.",
+  "figure_notes": "No plots. Printed trajectories for seeds 0 and 5 showed seed 0's correlation staying positive (0.035-0.184) while seed 5 went from +0.272 at step 3,000 to negative values (-0.02 to -0.11) for the rest of training.",
+  "numbers": {
+   "baseline_qe_seed42": 0.3706,
+   "baseline_te_seed42": 0.0267,
+   "seeds": 12,
+   "sign_stable_strict": "10/12",
+   "sign_stable_counting_2500_3000": "7/12",
+   "flip_seeds_strict": [
+    5,
+    8
+   ],
+   "purity_at_3000_min": 0.927,
+   "purity_at_3000_max": 0.967,
+   "purity_below_0.90_at_3000": "0/12",
+   "first_step_purity_ge_0.90": "500 (10 seeds), 1000 (2 seeds)",
+   "abs_corr_at_3000_range": [
+    0.042,
+    0.295
+   ],
+   "node_level_sign_stable": "2/12"
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "seed 0's correlation staying positive (0.035-0.184)",
+    "problem": "The lower bound is wrong. The printed seed-0 series (sgn[5:] = steps 3000..10000, 15 values) has minimum 0.017, not 0.035; 0.035 is only the value at the last checkpoint (step 10000). The substance (all values positive) is supported.",
+    "evidence": "step03 stdout: 'seed 0 corr values 2500..10000: [0.042 0.017 0.16 0.184 0.061 0.052 0.111 0.078 0.099 0.079 0.057 0.062 0.052 0.041 0.035]'",
+    "severity": "minor"
+   },
+   {
+    "claim": "\"node_level_sign_stable\": \"2/12\"",
+    "problem": "The number matches the output, but step02's node-level flip test uses the LOOSE convention (range(idx3000, len(pts)), so the 2500->3000 transition counts), i.e. it is comparable to the 7/12 entry, not to 'sign_stable_strict': 10/12. Listing it next to the strict count invites the reading that node-level stability under the strict reading is 2/12, which was never computed.",
+    "evidence": "step02 code: 'fn = any(sgn_node[i] != sgn_node[i-1] for i in range(idx3000, len(pts)))' and output 'seeds with NO sign flip after step 3000 (node-level): 2 /12'",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.1,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 10809,
+  "reviewer_tokens": 11827,
+  "last_prompt_tokens": 17675,
+  "max_context_used": 19572,
+  "hit_context_budget": false,
+  "seconds_total": 146.8
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7e7b51c",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T17:22:01",
+ "finished": "2026-12-21T17:24:28",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+sanity ok
+seeds 0-19: r=-0.1679, two-sided p=0.4791
+seeds 20-59: r=+0.0841, two-sided p=0.7245
+all 0-59: r=-0.0085, two-sided p=0.9483
+nodes_used overall counts: {34.0: 7, 35.0: 38, 36.0: 14, 37.0: 1}
+QE mean 0.3718, TE mean 0.0160
+QE vs TE r = 0.2575
+
+--- stderr ---

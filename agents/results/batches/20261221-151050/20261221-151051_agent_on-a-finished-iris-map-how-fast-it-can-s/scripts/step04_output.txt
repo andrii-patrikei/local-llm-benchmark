@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+non-setosa count: 100
+alphas: {0.7: np.float64(0.022195), 1.0: np.float64(0.01319), 1.5: np.float64(0.009991)}
+sigma 0.7: alpha*exp(-1/(2s^2)) = 0.008000
+sigma 1.0: alpha*exp(-1/(2s^2)) = 0.008000
+sigma 1.5: alpha*exp(-1/(2s^2)) = 0.008000
+sigma 0.7: per-seed shares [0.9, 0.9, 0.9, 0.8, 0.8, 0.9, 0.9, 0.909, 0.9, 0.9], mean 0.8809, n_own [10, 10, 10, 10, 10, 10, 10, 11, 10, 10]
+sigma 1.0: per-seed shares [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.545, 0.5, 0.5], mean 0.5045, n_own [10, 10, 10, 10, 10, 10, 10, 11, 10, 10]
+sigma 1.5: per-seed shares [0.2, 0.2, 0.2, 0.1, 0.2, 0.2, 0.2, 0.091, 0.2, 0.2], mean 0.1791, n_own [10, 10, 10, 10, 10, 10, 10, 11, 10, 10]
+means: {0.7: np.float64(0.8809), 1.0: np.float64(0.5045), 1.5: np.float64(0.1791)}
+|mean(0.7) - mean(1.0)| = 0.3764  (threshold 0.15)
+|mean(0.7) - mean(1.5)| = 0.7018  (threshold 0.15)
+|mean(1.0) - mean(1.5)| = 0.3255  (threshold 0.15)
+
+--- stderr ---

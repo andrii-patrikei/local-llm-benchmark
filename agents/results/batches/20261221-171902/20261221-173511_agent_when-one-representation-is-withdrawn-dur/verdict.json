@@ -1,0 +1,99 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "When one representation is withdrawn during development, neighbouring representations should not only expand but also magnify, giving more nodes per remaining sample and smaller receptive fields.",
+  "prediction": "Over seeds 0-19, remove setosa for steps 6000-8000 while holding alpha and sigma at their values at step 6000; during those 2000 steps, the combined versicolor/virginica territory should gain at least 1.5 times as many nodes per remaining sample as it had before the lesion. Wrong if: The remaining species' nodes-per-sample magnification remains below 1.5 in more than two seeds."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Over seeds 0-19 with setosa withdrawn at steps 6000-8000 (alpha, sigma frozen at step 6000), the versicolor/virginica territory expands (mean 24.2 -> 35.0 nodes, \"skip\" removal; -> 36.8, \"redraw\") and receptive fields shrink (mean v/v sample->BMU distance 0.5087 -> 0.4518 / 0.4408... 0.4398, all 20 seeds lower), but the nodes-per-sample magnification ratio is 1.450 (skip; 13/20 seeds < 1.5) and 1.522 (redraw; 7/20 < 1.5) — the prediction's wrong-if condition (>2 seeds below 1.5) is met under both lesion readings and under max-in-window and majority-species territory definitions (6-13 seeds < 1.5).",
+  "reading": "\"Nodes per remaining sample\" = (# nodes claimed by >=1 versicolor/virginica sample)/100, measured before lesion at step 6000 and at the end of the lesion (step 8000); magnification = ratio, predicted >= 1.5. \"Removed\" tested two ways: setosa draws cause no update (skip) vs redraw from the 100 v/v samples. \"Smaller receptive fields\" proxied by mean v/v sample->BMU distance (neighborhood sigma is held constant by design). The hypothesis's qualitative claims (expand, magnify, smaller fields) all hold directionally; the specific 1.5x threshold in the prediction fails.",
+  "not_tested": "Training resumed after the lesion (steps 8000-10000), other lesion windows/species, other grid sizes; receptive field measured only as sample->BMU distance, not as a spatial spread of a node's samples; QE/TE of the lesioned maps not compared to baseline beyond the distance proxy.",
+  "figure_notes": "No plots; per-seed ratio tables printed in the runs (step04, step07) show every seed's N_before, N_after, ratio and both receptive-field distances.",
+  "numbers": {
+   "baseline_qe": 0.3706,
+   "baseline_te": 0.0267,
+   "baseline_nodes_used": 35,
+   "baseline_purity": 0.9667,
+   "own_loop_array_equal_seeds": [
+    42,
+    0,
+    7
+   ],
+   "Nb_mean": 24.2,
+   "Nb_range": "22-25",
+   "N_after_skip_mean": 35.0,
+   "N_after_redraw_mean": 36.8,
+   "ratio_skip_mean": 1.45,
+   "ratio_skip_min": 1.36,
+   "ratio_skip_max": 1.545,
+   "ratio_skip_below1.5": 13,
+   "ratio_redraw_mean": 1.522,
+   "ratio_redraw_min": 1.4,
+   "ratio_redraw_max": 1.696,
+   "ratio_redraw_below1.5": 7,
+   "ratio_redraw_maxwin_mean": 1.55,
+   "ratio_redraw_maxwin_below1.5": 6,
+   "mdist_before": 0.5087,
+   "mdist_after_skip": 0.4518,
+   "mdist_after_redraw": 0.4398
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "receptive fields shrink (mean v/v sample->BMU distance 0.5087 -> 0.4518 / 0.4408... 0.4398, all 20 seeds lower)",
+    "problem": "The value 0.4408 appears in no script output; step04 prints only 'mdist before 0.5087 after 0.4518' (skip) and 'mdist before 0.5087 after 0.4398' (redraw). It looks like a garbled stray duplicate of 0.4398; the substantive shrink claim is supported (per-seed table in step04 shows all 20 seeds lower in both modes).",
+    "evidence": "step04: 'mdist before 0.5087 after 0.4518' (skip) and 'mdist before 0.5087 after 0.4398' (redraw)",
+    "severity": "minor"
+   },
+   {
+    "claim": "per-seed ratio tables printed in the runs (step04, step07) show every seed's N_before, N_after, ratio and both receptive-field distances",
+    "problem": "Only step04 prints a per-seed table (N_b, N_a, ratio, mdist_b, mdist_a). step07 prints only aggregate summary lines (means/min/max and counts of seeds >=/< 1.5), not per-seed values.",
+    "evidence": "step07 output contains only lines such as 'skip   endpoint/Nb_any    mean 1.450 min 1.360 max 1.545  >=1.5: 7/20 <1.5:13'; no per-seed rows",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 8,
+  "tool_calls": 8,
+  "scripts_run": 7,
+  "scripts_failed": 3,
+  "scripts_timed_out": 0,
+  "script_seconds": 7.3,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 19693,
+  "reviewer_tokens": 7848,
+  "last_prompt_tokens": 26932,
+  "max_context_used": 29705,
+  "hit_context_budget": false,
+  "seconds_total": 190.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7e7b51c",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T17:35:11",
+ "finished": "2026-12-21T17:38:22",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

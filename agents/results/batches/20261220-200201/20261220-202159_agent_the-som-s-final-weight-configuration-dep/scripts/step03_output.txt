@@ -1,0 +1,24 @@
+exit code: 0
+--- stdout ---
+toy base order: (np.str_('S'), np.str_('G'))
+toy after swap rows0,1: (np.str_('G'), np.str_('S'))
+
+Literal reading (permute labels y only; train_som never sees y):
+seed0 first_order: GSV | 50 (seed,perm) pairs: order-changed=5, QE shift all exactly 0=True
+
+Data-level reading (seeds 0-9, 3 permutations each):
+seed | baseQE | keep-order(dQE, dTE) | swap->2nd-first(dQE, dTE) | swap->3rd-first(dQE, dTE)
+s0  | 0.3732 | keep dQE=+0.0041 dTE=-0.0067 fo=VSG | swap12 dQE=-0.0007 dTE=+0.0000 fo=SVG | swap13 dQE=+0.0002 dTE=+0.0067 fo=GSV |
+s1  | 0.3645 | keep dQE=+0.0131 dTE=+0.0200 fo=SGV | swap12 dQE=-0.0005 dTE=+0.0000 fo=GSV | swap13 dQE=-0.0000 dTE=+0.0067 fo=VGS |
+s2  | 0.3782 | keep dQE=-0.0060 dTE=+0.0133 fo=SVG | swap12 dQE=-0.0008 dTE=+0.0000 fo=VSG | swap13 dQE=-0.0176 dTE=-0.0067 fo=GVS |
+s3  | 0.3784 | keep dQE=-0.0118 dTE=-0.0400 fo=GSV | swap12 dQE=-0.0014 dTE=+0.0200 fo=SGV | swap13 dQE=-0.0111 dTE=-0.0133 fo=VSG |
+s4  | 0.3665 | keep dQE=+0.0041 dTE=+0.0067 fo=SGV | swap12 dQE=+0.0001 dTE=+0.0000 fo=GSV | swap13 dQE=+0.0005 dTE=+0.0000 fo=VGS |
+s5  | 0.3705 | keep dQE=-0.0021 dTE=+0.0267 fo=GVS | swap12 dQE=+0.0003 dTE=+0.0000 fo=VGS | swap13 dQE=+0.0006 dTE=+0.0000 fo=SVG |
+s6  | 0.3722 | keep dQE=+0.0005 dTE=+0.0133 fo=VGS | swap12 dQE=+0.0058 dTE=-0.0067 fo=GVS | swap13 dQE=+0.0065 dTE=-0.0067 fo=SVG |
+s7  | 0.3686 | keep dQE=+0.0121 dTE=+0.0000 fo=VSG | swap12 dQE=-0.0025 dTE=+0.0000 fo=SVG | swap13 dQE=-0.0009 dTE=+0.0067 fo=GSV |
+s8  | 0.3657 | keep dQE=+0.0085 dTE=-0.0467 fo=SGV | swap12 dQE=+0.0021 dTE=-0.0333 fo=GSV | swap13 dQE=+0.0028 dTE=-0.0467 fo=VGS |
+s9  | 0.3732 | keep dQE=+0.0020 dTE=+0.0000 fo=GSV | swap12 dQE=+0.0089 dTE=+0.0067 fo=SGV | swap13 dQE=+0.0080 dTE=+0.0067 fo=VSG |
+
+summary |dQE|: keep-order max=0.0131 mean=0.0064 | swap12 min=0.0001 mean=0.0023 | swap13 min=0.0000 mean=0.0048
+
+--- stderr ---

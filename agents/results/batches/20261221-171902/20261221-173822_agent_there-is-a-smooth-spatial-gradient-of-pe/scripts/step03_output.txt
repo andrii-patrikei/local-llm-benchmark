@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+spearman |r| col mean: 0.1682 | row mean: 0.945
+seeds setosa-mean-row < virginica-mean-row: 11 /20
+seeds overlapping ROW ranges: 0 /20
+seeds versicolor between setosa & virginica in mean row: 20 /20
+
+--- stderr ---

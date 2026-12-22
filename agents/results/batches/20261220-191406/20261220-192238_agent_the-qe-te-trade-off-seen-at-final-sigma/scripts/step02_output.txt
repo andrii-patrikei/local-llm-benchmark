@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+QE 0.3706 TE 0.0267 nodes 35 purity 0.9667
+
+--- stderr ---

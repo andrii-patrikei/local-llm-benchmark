@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+7x3 nodes_used per seed: [np.int64(21), np.int64(20), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(19), np.int64(21), np.int64(20), np.int64(20)] mean=20.50 frac=0.9762
+  unused per seed: [np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(2), np.int64(0), np.int64(1), np.int64(1)] mean unused=0.50
+  QE: [0.4694, 0.4806, 0.4698, 0.4706, 0.4685, 0.4696, 0.4856, 0.4789, 0.465, 0.476] mean=0.4734
+  TE: [0.0, 0.0, 0.0, 0.0, 0.0067, 0.0, 0.0, 0.0, 0.0067, 0.0] mean=0.0013
+  purity mean: 0.9327
+8x5 nodes_used per seed: [np.int64(35), np.int64(35), np.int64(36), np.int64(35), np.int64(35), np.int64(34), np.int64(35), np.int64(35), np.int64(34), np.int64(34)] mean=34.80 frac=0.8700
+  unused per seed: [np.int64(5), np.int64(5), np.int64(4), np.int64(5), np.int64(5), np.int64(6), np.int64(5), np.int64(5), np.int64(6), np.int64(6)] mean unused=5.20
+  QE: [0.3732, 0.3645, 0.3782, 0.3784, 0.3665, 0.3705, 0.3722, 0.3686, 0.3657, 0.3732] mean=0.3711
+  TE: [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0, 0.0067, 0.02, 0.0467, 0.0] mean=0.0160
+  purity mean: 0.9613
+threshold 0.70*21 = 14.7
+baseline frac 35/40 = 0.875
+7x3 seeds with frac>0.875: 10
+7x3 seeds with frac>0.70: 10
+8x5 seeds with frac>0.875: 1
+
+--- stderr ---

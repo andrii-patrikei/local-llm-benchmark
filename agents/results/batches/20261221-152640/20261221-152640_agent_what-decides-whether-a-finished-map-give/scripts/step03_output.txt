@@ -1,0 +1,21 @@
+exit code: 0
+--- stdout ---
+non-setosa count: 100
+baseline seed42: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+alphaA=0.013190 alphaB=0.006595 (target 0.01319 / 0.006595)
+seed 100  n_own=10  A=0.500 B=0.500 C=0.800
+seed 101  n_own=10  A=0.500 B=0.500 C=0.800
+seed 102  n_own=10  A=0.500 B=0.500 C=0.800
+seed 103  n_own=10  A=0.500 B=0.500 C=0.700
+seed 104  n_own=10  A=0.500 B=0.500 C=0.800
+seed 105  n_own=10  A=0.500 B=0.500 C=0.700
+seed 106  n_own=10  A=0.500 B=0.500 C=0.800
+seed 107  n_own=11  A=0.545 B=0.545 C=0.818
+seed 108  n_own=10  A=0.500 B=0.500 C=0.700
+seed 109  n_own=10  A=0.500 B=0.500 C=0.800
+MEAN over 10 seeds: A=0.5045 B=0.5045 C=0.7718
+|A-B| mean = 0.0000 ; per-seed max |A-B| = 0.0000
+C-A mean = 0.2673 ; per-seed min C-A = 0.2000
+counts: seeds with |A-B|<=0.15: 10/10 ; seeds with C-A>=0.15: 10/10
+
+--- stderr ---

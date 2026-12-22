@@ -1,0 +1,35 @@
+exit code: 0
+--- stdout ---
+seed te_set te_vv te_all nerr_vv pairs_vv pairs_any
+  0 0.0000 0.0400 0.0267  4 11 13
+  1 0.0000 0.0000 0.0000  0 21 23
+  2 0.0000 0.0200 0.0133  2 12 17
+  3 0.0000 0.0600 0.0400  6 11 13
+  4 0.0000 0.0100 0.0067  1 15 17
+  5 0.0000 0.0000 0.0000  0 15 17
+  6 0.0000 0.0100 0.0067  1 13 15
+  7 0.0000 0.0300 0.0200  3 11 13
+  8 0.0000 0.0700 0.0467  7 17 19
+  9 0.0000 0.0000 0.0000  0 17 19
+ 10 0.0000 0.0000 0.0000  0 17 19
+ 11 0.0000 0.0000 0.0000  0 15 17
+ 12 0.0000 0.0000 0.0000  0 18 20
+ 13 0.0000 0.0200 0.0133  2 11 16
+ 14 0.0000 0.0500 0.0333  5 11 13
+ 15 0.0000 0.0400 0.0267  4 11 13
+ 16 0.0000 0.0500 0.0333  5 11 13
+ 17 0.0000 0.0400 0.0267  4 11 13
+ 18 0.0000 0.0200 0.0133  2 12 14
+ 19 0.0000 0.0100 0.0067  1 15 17
+mean te_set 0.0000  mean te_vv 0.0235  mean te_all 0.0157
+ratio mean_vv/mean_set = inf
+seeds with te_set<=0.005: 20 /20
+seeds with te_vv>=0.03: 8 /20
+seeds with ratio>=5: 14 /20 (setosa TE=0 -> inf)
+seeds with >=2 vv-boundary pairs: 20 /20; mean pairs 13.75, max 21
+seeds with >=2 any-majority-differing pairs: 20 /20
+total vv errors across seeds: 47 of 47
+
+--- stderr ---
+~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-201537_agent_the-topological-errors-are-not-spread-ra/scripts/step02.py:62: RuntimeWarning: divide by zero encountered in scalar divide
+  print("ratio mean_vv/mean_set = %.2f" % (tv.mean()/ts.mean()))

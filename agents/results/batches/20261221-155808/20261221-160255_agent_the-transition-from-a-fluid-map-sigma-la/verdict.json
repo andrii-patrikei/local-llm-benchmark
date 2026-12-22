@@ -1,0 +1,173 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The transition from a fluid map (sigma large, nodes still reshuffling) to a locked map (sigma small, nodes frozen in place) is sharp rather than gradual: there exists a critical sigma below which the map changes by less than 0.001 RMS per 1000 steps, and above which it changes by more than 0.01. The critical sigma scales with the grid diameter. On an 8x5 grid (diameter ~9 cells), the critical sigma is between 0.4 and 0.8. On a 16x10 grid (diameter ~18 cells), the critical sigma is between 0.8 and 1.6 — roughly doubling, because the coupling range must span more of the grid to keep nodes connected.",
+  "prediction": "Train with constant alpha=0.01 and sweep sigma from 0.2 to 2.0 in steps of 0.1 on an 8x5 grid (10 seeds each), measuring RMS weight change over the last 1000 steps. Find the sigma where RMS drops below 0.001 — predict it is in [0.4, 0.8]. Then repeat on 16x10 grid; predict critical sigma is 1.5-2.5x the 8x5 value. Wrong if: The critical sigma on 16x10 is not at least 1.3x the critical sigma on 8x5, or no sharp transition exists (RMS changes gradually without a clear threshold)."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "With constant alpha=0.01 and 10 seeds, RMS weight change over the last 1000 steps never drops below 0.001 on either grid: the lowest 8x5 values are a plateau of ~0.0106-0.0112 for sigma 0.02-0.25 (minimum mean 0.01061 at sigma 0.3, min seed 0.00801) and the 16x10 floor is 0.00344 (min seed 0.00286 at sigma 0.2). The sharp relative rise occurs at the same sigma on both grids (between 0.35 and 0.4: 8x5 0.0139→0.0268, 16x10 0.0050→0.0109, per-seed ranges non-overlapping in all 10 seeds), so the 16x10 transition sigma is ~1.0x the 8x5 value, not the predicted 1.3-2.5x.",
+  "reading": "I read the hypothesis as: critical sigma = where RMS weight change over the last 1000 steps falls below 0.001 (locked) vs above 0.01 (fluid), predicted 0.4-0.8 on 8x5 and 1.5-2.5x higher (at least 1.3x) on 16x10. I trained with constant alpha=0.01 via a loop verified bit-identical to som_lab (np.array_equal on final weights and sample order for seeds 42, 0, 1, 2), snapshotting weights at step 9000, sweeping sigma 0.2-2.0 step 0.1 plus an extension down to 0.02, 10 seeds per setting.",
+  "parts": [
+   {
+    "part": "A critical sigma exists below which RMS < 0.001 per 1000 steps",
+    "holds": "no",
+    "evidence": "Minimum RMS over all sigmas tested (0.02-2.0): 8x5 plateau ~0.0106-0.0112 for sigma 0.02-0.25, lowest mean 0.01061 at sigma 0.3 (min seed 0.00801); 16x10 floor 0.00344 (min seed 0.00286). Neither grid ever reaches 0.001."
+   },
+   {
+    "part": "Above the critical sigma RMS > 0.01",
+    "holds": "yes",
+    "evidence": "For sigma >= 0.4 the 8x5 mean RMS is 0.0268-0.0500; for 16x10 sigma 0.4 gives 0.01091 (per-seed min 0.01021, just above 0.01) and sigma >= 0.5 gives 0.02883-0.04752. All above 0.01, though 16x10 at 0.4 is only ~9% above the threshold."
+   },
+   {
+    "part": "Critical sigma on 8x5 is in [0.4, 0.8]",
+    "holds": "no",
+    "evidence": "At sigma 0.4-0.8 the 8x5 map is fluid: mean RMS 0.0268 (0.4) to 0.0391 (0.8), far above 0.01; the sharp jump is at 0.35->0.4, i.e. at/below 0.4, not inside a locked band."
+   },
+   {
+    "part": "Critical sigma on 16x10 is 1.5-2.5x (at least 1.3x) the 8x5 value",
+    "holds": "no",
+    "evidence": "The sharp relative transition is between sigma 0.35 and 0.4 on both grids (8x5: 0.0139->0.0268; 16x10: 0.0050->0.0109), ratio ~1.0, below the 1.3x wrong-criterion bound."
+   },
+   {
+    "part": "Transition is sharp rather than gradual (per the hypothesis's definition: RMS < 0.001 below, > 0.01 above)",
+    "holds": "no",
+    "evidence": "The defined threshold structure does not exist on 8x5: the mean is above 0.01 at every sigma from 0.02 to 2.0 and never below 0.001. A sharp relative doubling at 0.35->0.4 exists on both grids, but that is a weaker reading than the hypothesis's absolute-threshold definition."
+   }
+  ],
+  "numbers": {
+   "8x5_lowest_mean_rms": 0.01061,
+   "8x5_lowest_mean_rms_sigma": 0.3,
+   "8x5_min_seed_at_sigma0.3": 0.00801,
+   "8x5_plateau_sigma0.02-0.25_mean": 0.0112,
+   "8x5_sigma0.35_mean": 0.01394,
+   "8x5_sigma0.4_mean": 0.02676,
+   "8x5_sigma0.8_mean": 0.03913,
+   "16x10_floor_rms_sigma0.2": 0.00344,
+   "16x10_min_seed_sigma0.2": 0.00286,
+   "16x10_sigma0.35_mean": 0.00503,
+   "16x10_sigma0.4_mean": 0.01091,
+   "16x10_sigma0.4_min_seed": 0.01021,
+   "16x10_sigma0.5_mean": 0.02883,
+   "transition_ratio_16x10_vs_8x5": 1.0,
+   "seeds": 10,
+   "baseline_check": "QE 0.3706, TE 0.0267, nodes 35, purity 0.9667 reproduced at seed 42"
+  },
+  "not_tested": "Only constant alpha=0.01 as specified; did not test decaying alpha/sigma schedules, other grids between 8x5 and 16x10, or sigma above 2.0 beyond the 0.1-step sweep; RMS metric computed as sqrt(mean((W_10000 - W_9000)^2)) over all nodes and features (the natural reading of the prediction).",
+  "figure_notes": "No plots; all results are printed tables of per-seed RMS values (two sweeps plus a low-sigma extension down to 0.02)."
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "With constant alpha=0.01 and 10 seeds, RMS weight change over the last 1000 steps never drops below 0.001 on either grid: the 8x5 floor is 0.0112 (sigma 0.2, min seed 0.0082) and the 16x10 floor is 0.0034, even when sigma is reduced to 0.02. The sharp rise occurs at the same sigma on both grids (between 0.35 and 0.4: 8x5 0.0139→0.0268, 16x10 0.0050→0.0109, per-seed ranges non-overlapping in all 10 seeds), so the 16x10 critical sigma is ~1.0x the 8x5 value, not the predicted 1.3-2.5x.",
+  "reading": "I read the hypothesis as: critical sigma = where RMS weight change over the last 1000 steps falls below 0.001 (locked) vs above 0.01 (fluid), predicted 0.4-0.8 on 8x5 and 1.5-2.5x higher (at least 1.3x) on 16x10. I trained with constant alpha=0.01 via a loop verified bit-identical to som_lab (np.array_equal on final weights and sample order for seeds 42, 0, 1, 2), snapshotting weights at step 9000, sweeping sigma 0.2-2.0 step 0.1 plus an extension down to 0.02, 10 seeds per setting.",
+  "parts": [
+   {
+    "part": "A critical sigma exists below which RMS < 0.001 per 1000 steps",
+    "holds": "no",
+    "evidence": "Minimum RMS over all sigmas tested (0.02-2.0): 8x5 floor 0.0112 (min seed 0.0082 at sigma 0.2), 16x10 floor 0.0034 (min seed 0.0029); never below 0.001 on either grid."
+   },
+   {
+    "part": "Above the critical sigma RMS > 0.01",
+    "holds": "yes",
+    "evidence": "For sigma >= 0.4 both grids have mean RMS 0.027-0.05 (8x5) and 0.029-0.048 (16x10), all well above 0.01."
+   },
+   {
+    "part": "Critical sigma on 8x5 is in [0.4, 0.8]",
+    "holds": "no",
+    "evidence": "At sigma 0.4-0.8 the 8x5 map is fluid: mean RMS 0.0268 (0.4) to 0.0391 (0.8), far above 0.01; the sharp jump is at 0.35->0.4, i.e. the transition sits at/below 0.4, not inside the locked band."
+   },
+   {
+    "part": "Critical sigma on 16x10 is 1.5-2.5x (at least 1.3x) the 8x5 value",
+    "holds": "no",
+    "evidence": "The sharp transition is between sigma 0.35 and 0.4 on both grids (8x5: 0.0139->0.0268; 16x10: 0.0050->0.0109), ratio ~1.0, below the 1.3x wrong-criterion bound."
+   },
+   {
+    "part": "Transition is sharp rather than gradual",
+    "holds": "yes",
+    "evidence": "RMS roughly doubles between adjacent sigma values 0.35->0.4 with no per-seed overlap across all 10 seeds on both grids (8x5: 0.0104-0.0185 vs 0.0187-0.0336; 16x10: 0.0045-0.0054 vs 0.0102-0.0116)."
+   }
+  ],
+  "numbers": {
+   "8x5_floor_rms_sigma0.2": 0.0112,
+   "8x5_min_seed_sigma0.2": 0.00818,
+   "8x5_sigma0.35_mean": 0.01394,
+   "8x5_sigma0.4_mean": 0.02676,
+   "8x5_sigma0.8_mean": 0.03913,
+   "16x10_floor_rms_sigma0.2": 0.00344,
+   "16x10_min_seed_sigma0.2": 0.00286,
+   "16x10_sigma0.35_mean": 0.00503,
+   "16x10_sigma0.4_mean": 0.01091,
+   "transition_ratio_16x10_vs_8x5": 1.0,
+   "seeds": 10,
+   "baseline_check": "QE 0.3706, TE 0.0267, nodes 35, purity 0.9667 reproduced at seed 42"
+  },
+  "not_tested": "Only constant alpha=0.01 as specified; did not test decaying alpha/sigma schedules, other grids between 8x5 and 16x10, or sigma above 2.0 beyond the 0.1-step sweep to 2.0; RMS metric computed as sqrt(mean((W_10000 - W_9000)^2)) over all nodes and features (the natural reading of the prediction).",
+  "figure_notes": "No plots; all results are printed tables of per-seed RMS values (two sweeps plus a low-sigma extension down to 0.02)."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "\"Minimum RMS over all sigmas tested (0.02-2.0): 8x5 floor 0.0112 (min seed 0.0082 at sigma 0.2)\" and \"the 8x5 floor is 0.0112 (sigma 0.2, min seed 0.0082)\"",
+    "problem": "0.0112 / 0.00818 are the sigma-0.2 values, not the minimum over all tested sigmas. The lowest 8x5 values are at sigma 0.3 (mean 0.01061, min seed 0.00801), slightly below the quoted 'floor'. The conclusion (never near 0.001) is unaffected.",
+    "evidence": "step04 row \" 0.3   0.00859  0.01278  0.00801 ... 0.01266   0.01061\"; step05 \"sig 0.30: mean 0.01061  min 0.00801  max 0.01309\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "\"For sigma >= 0.4 both grids have mean RMS 0.027-0.05 (8x5) and 0.029-0.048 (16x10), all well above 0.01\"",
+    "problem": "At sigma 0.4 the 16x10 mean is 0.01091 (per-seed min 0.01021), which is outside the quoted 0.029-0.048 range and only ~9% above the 0.01 threshold, not 'well above'. The quoted 16x10 range corresponds to sigma >= 0.5. The substantive claim (RMS > 0.01 above the transition) still holds.",
+    "evidence": "step05 \"sig 0.40: mean 0.01091  min 0.01021  max 0.01155\" (16x10); step04 16x10 row \"0.5 ... 0.02883\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "Part \"Transition is sharp rather than gradual\" marked holds = \"yes\"",
+    "problem": "The hypothesis defines the sharp transition by absolute thresholds: below the critical sigma RMS < 0.001 and above it RMS > 0.01. No tested sigma on 8x5 gives RMS < 0.001 (plateau ~0.0106-0.0112), and the 8x5 mean is above 0.01 at every sigma from 0.02 to 2.0, so that threshold structure does not exist on 8x5. The 'yes' is based only on a relative doubling between sigma 0.35 and 0.4, i.e. a weaker reading than the hypothesis's definition, and it contradicts part 1 marked 'no'. (The overall REJECTED verdict is unaffected.)",
+    "evidence": "step05 \"sig 0.02: mean 0.01120  min 0.00818  max 0.01436\" and \"sig 0.20: mean 0.01120  min 0.00818  max 0.01436\" (8x5, no sigma below 0.001)",
+    "severity": "major"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 47.1,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "OK",
+  "coder_tokens": 12924,
+  "reviewer_tokens": 23815,
+  "last_prompt_tokens": 22081,
+  "max_context_used": 24583,
+  "hit_context_budget": false,
+  "seconds_total": 280.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "dac46e2",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T16:02:55",
+ "finished": "2026-12-21T16:07:35",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

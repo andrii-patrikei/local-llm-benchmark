@@ -1,0 +1,96 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The SOM's final weight configuration depends mainly on the order in which the three species first appear in the random sample order, not on the precise random values after that point.",
+  "prediction": "For each of seeds 0-19, record the step index of the first sample from each species. Re-run training with the same seed but shuffled labels y (species identities permuted) and the same sample order. The permutation that keeps the same first-appearance order of species should yield a QE within 0.01 of the original, while a permutation that changes the order should shift QE by more than 0.02. Compare 10 seeds and 3 label permutations each."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Baseline seed 42 reproduced (QE 0.3706, TE 0.0267). Permuting labels y cannot affect training (train_som never consumes y; sample order depends only on seed): all 50 seed-permutation pairs gave bit-identical W, QE shift exactly 0.0000 despite 50/50 changing the first-appearance order. At the data level (permuting Xz rows, which does change training): 2-row swaps that change the first-appearance order shifted QE by at most 0.0176 (means 0.0023/0.0048, 0/20 runs > 0.02) and full random order-changing permutations by at most 0.0141 (0/25 > 0.02), while order-preserving within-species value shuffles shifted QE by up to 0.0131 (3/10 exceed 0.01) — order changes produce no larger QE shift than value changes, contradicting both predicted thresholds.",
+  "reading": "The hypothesis says the final map depends mainly on the order species first appear in the sample order, with the prediction operationalized as label permutations of y at fixed seeds 0-19 (compare 10 seeds x 3 permutations). Since labels never enter training, the literal test is vacuous; I therefore also tested the only meaningful reading: permuting the data rows (Xz and y together) at the same seed so the first-appearance order of the presented species changes or is preserved, and measuring |dQE| vs baseline on seeds 0-9. Thresholds: order-kept -> |dQE| <= 0.01; order-changed -> |dQE| > 0.02.",
+  "parts": [
+   {
+    "part": "Order-preserving permutations yield QE within 0.01 of the original",
+    "holds": "partly",
+    "evidence": "Literal reading: trivially true (shift exactly 0.0000), but only the identity permutation preserves the order, so it tests nothing. Data-level: within-species value shuffles kept the order but |dQE| exceeded 0.01 in 3/10 seeds (max 0.0131); full permutations that kept the order (n=5) max |dQE| 0.0136."
+   },
+   {
+    "part": "Order-changing permutations shift QE by more than 0.02",
+    "holds": "no",
+    "evidence": "Literal: shift exactly 0.0000 for all 50 pairs. Data-level minimal swaps (20 runs): max |dQE| 0.0176, mean 0.0023-0.0048, none > 0.02. Full order-changing permutations (25 runs): max |dQE| 0.0141, mean 0.0065, none > 0.02."
+   },
+   {
+    "part": "Final configuration depends mainly on first-appearance order, not on later random values",
+    "holds": "no",
+    "evidence": "Changing the first-appearance order (even via minimal 2-row swaps) moves QE by <= 0.0176, while shuffling values while keeping the order moves it by up to 0.0131 - comparable magnitude, so neither order nor values dominate as predicted. Across seeds 0-19, seeds sharing a first-appearance order have QE spread up to 0.0103 vs overall spread 0.0139: the order does not cluster QE."
+   }
+  ],
+  "not_tested": "Per-node weight similarity (only QE/TE aggregates, which is what the prediction specifies); I could not permute the sample order itself (it is fixed by the seed in the module), only the data carried at each index; TE/purity side metrics were printed but their pattern was not systematically analyzed beyond the kept/changed comparison.",
+  "figure_notes": "No plots were made (not permitted). All numbers came from run_python outputs: baseline check, seeds 0-19 first-appearance/QE table, the literal and data-level permutation tables, and the full-random-permutation summary.",
+  "numbers": {
+   "baseline_seed42_QE": 0.3706,
+   "baseline_seed42_TE": 0.0267,
+   "literal_pairs_tested": 50,
+   "literal_order_changed": 50,
+   "literal_max_QE_shift": 0.0,
+   "minimal_swap_order_changed_runs": 20,
+   "minimal_swap_max_abs_dQE": 0.0176,
+   "minimal_swap_mean_abs_dQE_swap12": 0.0023,
+   "minimal_swap_mean_abs_dQE_swap13": 0.0048,
+   "keep_order_shuffle_runs": 10,
+   "keep_order_max_abs_dQE": 0.0131,
+   "keep_order_seeds_over_0.01": 3,
+   "full_perm_order_changed_runs": 25,
+   "full_perm_order_changed_max_abs_dQE": 0.0141,
+   "full_perm_order_changed_mean_abs_dQE": 0.0065,
+   "full_perm_order_kept_runs": 5,
+   "full_perm_order_kept_max_abs_dQE": 0.0136,
+   "seeds0_19_within_order_QE_spread_max": 0.0103,
+   "seeds0_19_overall_QE_spread": 0.0139
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 11.6,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 25634,
+  "reviewer_tokens": 10059,
+  "last_prompt_tokens": 29320,
+  "max_context_used": 32179,
+  "hit_context_budget": false,
+  "seconds_total": 241.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:21:59",
+ "finished": "2026-12-20T20:26:00",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

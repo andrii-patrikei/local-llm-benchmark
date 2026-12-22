@@ -1,0 +1,167 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A wider starting neighbourhood may preserve the observed low TE while causing an unnoticed species-labelling side effect through early mixing of the two non-setosa classes.",
+  "prediction": "With sigma=(5.0, 0.5), over seeds 0-19, versicolor-plus-virginica purity will fall by at least 0.02 relative to sigma=(3.0, 0.5), despite mean TE changing by less than 0.005."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-19 (paired, sigma=(3.0,0.5) vs (5.0,0.5), 8x5 grid, 10,000 steps, init=\"data\"): versicolor+virginica purity is 0.9385 vs 0.9450, i.e. +0.0065 (paired sd 0.0258; only 2/20 seeds drop by >=0.02), so no purity drop; mean TE 0.0157 vs 0.0150 (change -0.0007, sd 0.0126), which does satisfy the \"<0.005\" clause. Seeds 20-39 agree (+0.0065 purity, -0.0027 TE), and QE rises +0.0111.",
+  "reading": "Main reading: share of the 100 non-setosa samples whose BMU node's majority species (majority over all samples mapped to that node) equals their own species. Two corrected alternative readings were added: (B) majority computed only over non-setosa samples mapped to the node, averaged over non-setosa samples — gave exactly the same numbers as A (0.9385/0.9450) because setosa-dominated nodes are pure; (C) unweighted mean of per-node purity fractions over the nodes used by non-setosa samples — 0.9434 vs 0.9445 (+0.0010, sd 0.0170, 0/20 seeds <= -0.02). \"Mean TE changing by less than 0.005\" is read as the difference between the two settings' mean TE on the same seeds.",
+  "parts": [
+   {
+    "part": "Versicolor+virginica purity falls by >=0.02 with sigma start 5.0 vs 3.0 over seeds 0-19",
+    "holds": "no",
+    "evidence": "sample-weighted vv purity 0.9385 -> 0.9450 (+0.0065, sd 0.0258, 2/20 seeds <= -0.02); majority-over-non-setosa-only gives identical +0.0065; unweighted per-node purity 0.9434 -> 0.9445 (+0.0010, 0/20 seeds <= -0.02)"
+   },
+   {
+    "part": "Mean TE changes by less than 0.005",
+    "holds": "yes",
+    "evidence": "mean TE 0.0157 -> 0.0150, change -0.0007 (paired sd 0.0126); seeds 20-39 change -0.0027"
+   }
+  ],
+  "numbers": {
+   "seeds": "0-19 primary, 20-39 robustness",
+   "config": "rows=8, cols=5, steps=10000, alpha=(0.5,0.01), init='data' asserted in every run",
+   "mean_TE_3.0": 0.0157,
+   "mean_TE_5.0": 0.015,
+   "dTE_mean": -0.0007,
+   "dTE_sd": 0.0126,
+   "vv_A_3.0": 0.9385,
+   "vv_A_5.0": 0.945,
+   "dA_mean": 0.0065,
+   "dA_sd": 0.0258,
+   "dA_min": -0.03,
+   "dA_max": 0.06,
+   "n_dA_le_-0.02": 2,
+   "vv_B_mean_3.0": 0.9385,
+   "vv_B_mean_5.0": 0.945,
+   "dB_mean": 0.0065,
+   "C_mean_3.0": 0.9434,
+   "C_mean_5.0": 0.9445,
+   "dC_mean": 0.001,
+   "dC_sd": 0.017,
+   "n_dC_le_-0.02": 0,
+   "seeds20-39": "dA +0.0065, dC +0.0059, dTE -0.0027, dQE +0.0121",
+   "dQE_mean": 0.0111,
+   "QE_3.0": 0.3721,
+   "QE_5.0": 0.3832,
+   "baseline_seed42": "QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667"
+  },
+  "not_tested": "Only the sigma start value (5.0 vs 3.0) with final sigma 0.5, 8x5 grid, 10,000 steps, init=\"data\"; no other sigma starts, and no direct measurement of \"early mixing\" during the first training steps (e.g. BMU identity of versicolor/virginica samples early on).",
+  "figure_notes": "No plots made; numeric paired-difference summaries printed instead."
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-19 (paired, sigma=(3.0,0.5) vs (5.0,0.5)): mean versicolor+virginica purity is 0.9385 vs 0.9450, i.e. +0.0065 (sd of paired differences 0.0258), not the predicted drop of >=0.02; mean TE 0.0157 vs 0.0150 (change -0.0007, sd 0.0126), so the TE clause holds. Seeds 20-39 give the same direction (+0.0045 per-node purity, dTE -0.0027), and QE rises +0.0111.",
+  "reading": "\"Versicolor-plus-virginica purity\" = share of the 100 non-setosa samples whose BMU node's majority species (majority over all samples mapped to that node) is their own species. Two other readings were also tested: majority computed only over non-setosa samples (+0.0047) and mean per-node purity over nodes used by non-setosa samples (+0.0045 on seeds 20-39). \"Mean TE changing by less than 0.005\" read as |difference of the two settings' mean TE| over the same seeds.",
+  "parts": [
+   {
+    "part": "Versicolor+virginica purity falls by >=0.02 with sigma start 5.0 vs 3.0 over seeds 0-19",
+    "holds": "no",
+    "evidence": "mean 0.9385 -> 0.9450 (+0.0065); only 2/20 seeds drop by >=0.02 (min -0.03, max +0.06); alt readings +0.0047 and +0.0045 (seeds 20-39)"
+   },
+   {
+    "part": "Mean TE changes by less than 0.005",
+    "holds": "yes",
+    "evidence": "mean TE 0.0157 -> 0.0150, change -0.0007 (sd 0.0126); seeds 20-39 change -0.0027"
+   }
+  ],
+  "numbers": {
+   "seeds": "0-19 (robustness 20-39)",
+   "mean_TE_3.0": 0.0157,
+   "mean_TE_5.0": 0.015,
+   "dTE_mean": -0.0007,
+   "dTE_sd": 0.0126,
+   "mean_VV_3.0": 0.9385,
+   "mean_VV_5.0": 0.945,
+   "dVV_mean": 0.0065,
+   "dVV_sd": 0.0258,
+   "dVV_min": -0.03,
+   "dVV_max": 0.06,
+   "n_dVV_le_-0.02": 2,
+   "dVV_alt_mean": 0.0047,
+   "dQE_mean": 0.0111,
+   "mean_QE_3.0": 0.3721,
+   "mean_QE_5.0": 0.3832,
+   "mean_nodes_3.0": 35.05,
+   "mean_nodes_5.0": 35.1,
+   "baseline_seed42": "QE 0.3706, TE 0.0267, 35 nodes, purity 0.9667"
+  },
+  "not_tested": "Only the sigma start value (5.0 vs 3.0) with final sigma 0.5, 8x5 grid, 10,000 steps, init=\"data\"; no search over other sigma starts or intermediate values, and no direct measure of \"early mixing\" during training (e.g. BMU identity of versicolor/virginica samples in the first few hundred steps).",
+  "figure_notes": "No plots made (numeric paired-difference summaries printed instead)."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Two other readings were also tested: majority computed only over non-setosa samples (+0.0047) ...",
+    "problem": "The described reading does not match what the code computes. In vv_purity, maj[node] is always the majority species over ALL samples mapped to that node in both branches; the restrict flag only changes which samples are averaged. With restrict=False the function returns majority-correctness over all 150 samples (overall accuracy), not 'majority computed only over non-setosa samples', and it is therefore not a versicolor+virginica purity reading at all.",
+    "evidence": "step02.py: maj[node] = y[assign == node][np.argmax(counts)] ... if restrict: idx = np.where(ns)[0]; return ... else return float((maj[assign] == y).mean()); output 'dVValt mean 0.0047 sd 0.0168 min -0.0200 max 0.0400 n<=-0.02: 1'",
+    "severity": "major"
+   },
+   {
+    "claim": "mean per-node purity over nodes used by non-setosa samples (+0.0045 on seeds 20-39)",
+    "problem": "The reported statistic is a sample-weighted accuracy over the nodes used by non-setosa samples, not an unweighted mean of per-node purity fractions; it also counts setosa samples mapped to those nodes. cor/tot sums majority-correct counts over node sizes, so node sizes differ, the two quantities are not the same.",
+    "evidence": "step03.py: n = len(yy); cor += c.max(); ... tot += n; return cor / tot; output 'meanVVnodes=0.9430 / 0.9475', 'dVVnodes mean 0.0045 sd 0.0154'",
+    "severity": "minor"
+   },
+   {
+    "claim": "Only the sigma start value (5.0 vs 3.0) with final sigma 0.5, 8x5 grid, 10,000 steps, init=\"data\"",
+    "problem": "The training configuration details '10,000 steps' and 'init=\"data\"' appear in no script or output; train_som's info dict is never printed, so these specifics are unsupported by anything shown.",
+    "evidence": "All scripts call som_lab.train_som(Xz, sigma=sig, seed=s) and print only qe/te/nodes_used/purity; no output line mentions iteration count or initialization.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "(B) majority computed only over non-setosa samples mapped to the node ... gave exactly the same numbers as A (0.9385/0.9450) because setosa-dominated nodes are pure",
+    "problem": "The equality of A and B is supported (step05 prints B=0.9385 / B=0.9450 and dB identical to dA), but the stated causal reason is not tested by any script and does not follow logically: if a node used by non-setosa samples were setosa-majority, A would label it setosa while B would label it versicolor/virginica, so A=B actually means no such node exists. No output reports node composition by species or any setosa-purity check.",
+    "evidence": "step05 output: \"sigma start 3.0: A=0.9385 B=0.9385 ...\" and \"sigma start 5.0: A=0.9450 B=0.9450\"; no script prints per-node species counts or setosa purity",
+    "severity": "major"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 8,
+  "tool_calls": 7,
+  "scripts_run": 6,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 11.8,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 8563,
+  "reviewer_tokens": 13395,
+  "last_prompt_tokens": 15806,
+  "max_context_used": 17392,
+  "hit_context_budget": false,
+  "seconds_total": 155.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "e31aabb",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T09:43:37",
+ "finished": "2026-12-21T09:46:12",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+time 4.2 s
+(3.0,0.5) meanQE 0.3721  meanTE 0.0157  TE range [0.0000, 0.0467]  nTE<=0.01: 9/20  meanNodes 35.0  meanPurity 0.9603
+(3.0,1.0) meanQE 0.4776  meanTE 0.0020  TE range [0.0000, 0.0200]  nTE<=0.01: 19/20  meanNodes 32.5  meanPurity 0.9617
+(1.0,1.0) meanQE 0.4582  meanTE 0.0050  TE range [0.0000, 0.0200]  nTE<=0.01: 17/20  meanNodes 33.8  meanPurity 0.9603
+(3.0,1.0) vs (3.0,0.5) : dTE mean 0.0137 (sd 0.0134), dQE mean 0.1055 (sd 0.0068); TE better in 14/20, QE better in 20/20
+(1.0,1.0) vs (3.0,0.5) : dTE mean 0.0107 (sd 0.0137), dQE mean 0.0860 (sd 0.0073); TE better in 11/20, QE better in 20/20
+(1.0,1.0) vs (3.0,1.0) : dTE mean -0.0030 (sd 0.0068), dQE mean -0.0194 (sd 0.0077); TE better in 2/20, QE better in 0/20
+
+--- stderr ---

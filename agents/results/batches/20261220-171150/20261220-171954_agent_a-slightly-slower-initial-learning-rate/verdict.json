@@ -1,0 +1,94 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A slightly slower initial learning rate (alpha=0.3) compared to the baseline (alpha=0.5) will maintain high purity while slightly decreasing the quantization error.",
+  "prediction": "Mean purity across seeds 0-9 will be $\\ge 0.96$, and mean QE across seeds 0-9 will be $< 0.3706$, when comparing to the baseline seed 42."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "With alpha=(0.3,0.01), mean purity over seeds 0-9 is 0.9660 (>=0.96, holds; 18/20 seeds >=0.96 over seeds 0-19), but mean QE is 0.3727 over seeds 0-9 (0.3743 over 0-19), above the 0.3706 baseline: paired vs alpha=0.5 over 20 seeds, alpha=0.3 has mean QE +0.0022 higher (std 0.0033, lower in only 4/20 seeds), and only 4/20 seeds fall below 0.3706.",
+  "reading": "Hypothesis has two parts: (1) alpha=0.3 maintains high purity (mean purity across seeds 0-9 >= 0.96) and (2) alpha=0.3 slightly decreases QE below the baseline 0.3706. Only the initial learning rate was changed (0.5 -> 0.3, end kept at 0.01), everything else at baseline values; baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267, purity 0.9667).",
+  "not_tested": "Other end values of the alpha decay beyond a proportional (0.3, 0.006) check (QE 0.3885, purity 0.9620 on seeds 0-9); other grid sizes, step counts, sigma settings, or inits.",
+  "figure_notes": "No plots; all results are printed numeric summaries from train_som + evaluate.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.37062577,
+    "te": 0.02666667,
+    "purity": 0.9666667,
+    "nodes_used": 35
+   },
+   "alpha0.3_seeds0_9": {
+    "mean_qe": 0.3727,
+    "mean_te": 0.0153,
+    "mean_purity": 0.966
+   },
+   "alpha0.3_seeds0_19": {
+    "mean_qe": 0.3743,
+    "mean_purity": 0.966
+   },
+   "alpha0.5_seeds0_9": {
+    "mean_qe": 0.3711,
+    "mean_purity": 0.9613
+   },
+   "alpha0.5_seeds0_19": {
+    "mean_qe": 0.3721,
+    "mean_purity": 0.9603
+   },
+   "paired_qe_diff_0.3_minus_0.5_20seeds": {
+    "mean": 0.0022,
+    "std": 0.00328,
+    "seeds_0.3_lower": 4
+   },
+   "qe_below_0.3706_alpha0.3": "4/20",
+   "purity_ge_0.96_alpha0.3": "18/20",
+   "alpha_0.3_0.006_seeds0_9": {
+    "mean_qe": 0.3885,
+    "mean_purity": 0.962
+   }
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 5,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.2,
+  "searches": 1,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3555,
+  "reviewer_tokens": 1946,
+  "last_prompt_tokens": 7567,
+  "max_context_used": 8865,
+  "hit_context_budget": false,
+  "seconds_total": 44.2
+ },
+ "coder_prompt": "coder_agent_v6.2.md",
+ "coder_prompt_sha": "23855089077f",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "313214d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:19:54",
+ "finished": "2026-12-20T17:20:38",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

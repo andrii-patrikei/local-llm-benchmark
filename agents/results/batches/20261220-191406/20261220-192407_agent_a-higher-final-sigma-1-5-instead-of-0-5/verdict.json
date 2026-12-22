@@ -1,0 +1,112 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A higher final sigma (1.5 instead of 0.5) produces a purity gain on versicolor and virginica that is large enough to outweigh the QE trade-off already documented for sigma=1.0, because a wider neighbourhood prevents the two middle species from collapsing into the same node region.",
+  "prediction": "With sigma=(3.0, 1.5) versus baseline sigma=(3.0, 0.5), the purity computed on only the versicolor and virginica samples will increase by at least 0.02 on average over seeds 0-24, even though overall QE rises by roughly 0.10 or more (extrapolating the already-measured QE penalty from sigma=1.0)."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-24, versicolor+virginica purity (identical under both readings) fell from 0.9424 (sigma_end=0.5) to 0.9220 (sigma_end=1.5), mean change -0.0204 (sd 0.0231); only 2/25 seeds reached +0.02. QE did rise by +0.1954 on average (>=0.10 in 25/25 seeds) and TE fell from 0.0165 to 0.0003, confirming the QE penalty but no purity gain.",
+  "parts": [
+   {
+    "part": "Purity on versicolor+virginica increases by at least 0.02 on average (seeds 0-24)",
+    "holds": "no",
+    "evidence": "mean change -0.0204 (0.9424 -> 0.9220), sd 0.0231; only 2/25 seeds show +0.02 or more"
+   },
+   {
+    "part": "Wider neighbourhood prevents the two middle species collapsing into the same node region",
+    "holds": "no",
+    "evidence": "virginica per-species accuracy drops 0.9248 -> 0.8800; versicolor only slightly up 0.9600 -> 0.9640; overall purity also drops 0.9613 -> 0.9480"
+   },
+   {
+    "part": "QE rises by roughly 0.10 or more",
+    "holds": "yes",
+    "evidence": "mean dQE +0.1954 (sd 0.0073), >=0.10 in 25/25 seeds; consistent with the sigma=1.0 penalty direction"
+   }
+  ],
+  "reading": "\"purity computed on only the versicolor and virginica samples\" was read two ways: (a) majority votes from all samples but accuracy reported only on vs+vg samples, and (b) majority votes restricted to vs+vg samples only. Both gave identical values here (0.9424 vs 0.9220), so the reading does not matter. The main claim is the purity gain; it fails, while the QE-penalty side holds.",
+  "not_tested": "Seeds beyond 0-24; other sigma ends (e.g. 1.0 for direct comparison); intermediate grid sizes or step counts.",
+  "numbers": {
+   "qe_0.5": 0.372,
+   "qe_1.5": 0.5674,
+   "dqe_mean": 0.1954,
+   "dqe_sd": 0.0073,
+   "purity_vv_0.5": 0.9424,
+   "purity_vv_1.5": 0.922,
+   "dpurity_mean": -0.0204,
+   "dpurity_sd": 0.0231,
+   "seeds_gain_ge_0.02": 2,
+   "seeds_dqe_ge_0.10": 25,
+   "te_0.5": 0.0165,
+   "te_1.5": 0.0003,
+   "purity_all_0.5": 0.9613,
+   "purity_all_1.5": 0.948,
+   "acc_versicolor": [
+    0.96,
+    0.964
+   ],
+   "acc_virginica": [
+    0.9248,
+    0.88
+   ]
+  },
+  "figure_notes": "No plots; all results printed as numeric summaries from scripts/step01.py (baseline reproduction) and scripts/step02.py (25-seed comparison)."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Part: \"Wider neighbourhood prevents the two middle species collapsing into the same node region\" — holds: \"no\", evidence: virginica accuracy drops 0.9248 -> 0.8800, versicolor up 0.9600 -> 0.9640, purity_all drops",
+    "problem": "No script measured node-region composition, i.e. whether versicolor and virginica samples share nodes or collapse into the same node region. step02 computes only per-species accuracy and purity, so \"holds: no\" for the mechanism is an inference from purity/accuracy, not a direct test of the stated cause.",
+    "evidence": "step02 prints only \"acc_versicolor ... acc_virginica\" and purity values; no node-composition or node-sharing statistic is computed anywhere in the scripts.",
+    "severity": "minor"
+   },
+   {
+    "claim": "\"consistent with the sigma=1.0 penalty direction\" (QE part evidence)",
+    "problem": "No output measures sigma_end=1.0; step02 only runs sig in (0.5, 1.5). The verdict itself lists this in not_tested, so the remark relies on an external/documented prior rather than any printed number.",
+    "evidence": "step02 line: \"for sig in (0.5, 1.5):\" ; not_tested: \"other sigma ends (e.g. 1.0 for direct comparison)\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 3,
+  "tool_calls": 2,
+  "scripts_run": 2,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 3.9,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3540,
+  "reviewer_tokens": 4138,
+  "last_prompt_tokens": 6073,
+  "max_context_used": 7550,
+  "hit_context_budget": false,
+  "seconds_total": 54.6
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "8f2f995",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T19:24:07",
+ "finished": "2026-12-20T19:25:02",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

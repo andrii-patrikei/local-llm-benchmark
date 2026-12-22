@@ -1,0 +1,2 @@
+idea,mode,hypothesis,checker_predicts,verdict,searches,scripts,scripts_failed,review,review_issues,review_major,corrected,after_fix,seconds,folder
+1,nolib,"What decides whether a finished map gives up a removed class's nodes is the total pull over the whole period without it (pull x number of steps), not the pull per step.",,SUPPORTED,0,7,1,OK,0,0,False,,158.4,20261221-152640_agent_what-decides-whether-a-finished-map-give

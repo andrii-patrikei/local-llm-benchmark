@@ -1,0 +1,96 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "There is a smooth spatial gradient of petal length across the grid: if you take each node's mean petal length (from the raw iris data, not z-scored) of its assigned samples and correlate it with the node's column index, you will find a strong monotone gradient. Setosa (small petals) should cluster at one end and virginica (large petals) at the other, with versicolor in between, producing a correlation between node column position and mean petal length of at least |r| = 0.6 averaged over seeds.",
+  "prediction": "Over 20 seeds, the mean absolute Pearson correlation between node column index (0-4) and mean petal length of assigned samples will be at least 0.6. Additionally, over 20 seeds, at least 70% of setosa-majority nodes should have a lower mean column index than at least 70% of virginica-majority nodes (i.e., they occupy distinct ends of the grid along one axis). Wrong if: Over 20 seeds the mean |r| between column index and mean petal length is below 0.3, or the setosa and virginica districts overlap in column position (share the same column range in more than half the seeds)."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 20 seeds (8x5 grid, 10,000 steps, seed 0–19, baseline confirmed at QE 0.3706 / TE 0.0267 / 35 nodes for seed 42): mean |Pearson r| between node column index and mean raw petal length is 0.114 (mean r = -0.034; Spearman 0.168), far below 0.6 and below the 0.3 \"wrong if\" threshold; setosa- and virginica-majority node column ranges overlap in 20/20 seeds (second wrong-if condition met). The petal-length gradient does exist strongly but along the ROW axis: mean |r| = 0.958 (Pearson, 0.945 Spearman), row ranges of setosa and virginica districts never overlap (0/20), and versicolor's mean row lies between the two in 20/20 seeds — though which end is setosa varies by seed (11/20 vs 9/20, consistent with the known mirror-image finding).",
+  "reading": "The hypothesis specifically claims the gradient aligns with the node column index (0–4) of the 8x5 grid, with mean |r| >= 0.6 and setosa/virginica at distinct column ends. I read \"mean petal length of assigned samples\" as unweighted per-node means over nodes with at least one BMU-assigned sample, majority species by node vote; sample-weighted r (0.088) gives the same answer.",
+  "not_tested": "Other grid shapes/orientations (e.g. 5x8 transposition would put the gradient on the short axis), other step counts or init settings; only seeds 0–19 at baseline parameters.",
+  "figure_notes": "No plots; all numbers printed from scripts. Baseline reproduced exactly before experiments.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "mean_abs_r_column_pearson": 0.1139,
+   "mean_r_column_signed": -0.0335,
+   "mean_abs_r_column_spearman": 0.1682,
+   "mean_abs_r_row_pearson": 0.9578,
+   "mean_abs_r_row_spearman": 0.945,
+   "mean_abs_r_column_sample_weighted": 0.0882,
+   "seeds_column_ranges_overlap": "20/20",
+   "seeds_row_ranges_overlap": "0/20",
+   "seeds_setosa_mean_col_below_virginica": "7/20",
+   "seeds_versicolor_mean_row_between": "20/20",
+   "seeds": 20
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Over 20 seeds (8x5 grid, 10,000 steps, seed 0–19, ...)",
+    "problem": "The '10,000 steps' training length appears in no output; som.train_som is called without any step argument and no script prints the iteration count, so this configuration number is unverifiable from the provided runs. It does not affect the verdict.",
+    "evidence": "step02.py: `W, _ = som.train_som(Xz, seed=s)` — no step count given or printed in any stdout",
+    "severity": "minor"
+   },
+   {
+    "claim": "though which end is setosa varies by seed (11/20 vs 9/20, consistent with the known mirror-image finding)",
+    "problem": "The 11/20 count is printed, and 9/20 follows arithmetically given 0 row-range overlaps, but the explanation attributing the flip to a 'known mirror-image finding' is not tested by any script — no output compares orientations or maps across seeds. Harmless aside, not load-bearing.",
+    "evidence": "step03.py output: 'seeds setosa-mean-row < virginica-mean-row: 11 /20'; 'seeds overlapping ROW ranges: 0 /20' — no output addresses mirror-image/orientation invariance",
+    "severity": "minor"
+   },
+   {
+    "claim": "setosa- and virginica-majority node column ranges overlap in 20/20 seeds (second wrong-if condition met)",
+    "problem": "The script tests whether the two groups' column [min,max] intervals merely intersect (`not (sc.max() < vc.min() or vc.max() < sc.min())`), which is a weaker condition than the hypothesis wording 'share the same column range'. The verdict does not flag this reading difference. It does not change the REJECTED verdict, since the mean |r| = 0.114 already falls under the 0.3 wrong-if threshold.",
+    "evidence": "step02.py: `if len(sc) and len(vc) and not (sc.max() < vc.min() or vc.max() < sc.min()): overlap += 1` → 'seeds with overlapping column ranges: 20 /20'",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 3.1,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4966,
+  "reviewer_tokens": 3243,
+  "last_prompt_tokens": 9258,
+  "max_context_used": 10488,
+  "hit_context_budget": false,
+  "seconds_total": 58.3
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7e7b51c",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T17:38:22",
+ "finished": "2026-12-21T17:39:20",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

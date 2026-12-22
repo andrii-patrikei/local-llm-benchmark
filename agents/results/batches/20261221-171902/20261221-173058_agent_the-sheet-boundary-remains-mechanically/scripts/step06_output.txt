@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+0-19 sigma_end=0.5: main-def ratio mean=1.4726 med=1.4145 range=[0.568,3.045]; >=1.5:9 >=1.2:13
+          alt-def (1-ring boundary, 22/18 nodes): mean=1.5125 med=1.4806
+0-19 sigma_end=1.0: main-def ratio mean=1.2718 med=1.1718 range=[0.774,2.313]; >=1.5:4 >=1.2:8
+          alt-def (1-ring boundary, 22/18 nodes): mean=1.1021 med=1.1337
+20-39 sigma_end=0.5: main-def ratio mean=1.5206 med=1.3394 range=[1.073,2.675]; >=1.5:7 >=1.2:15
+          alt-def (1-ring boundary, 22/18 nodes): mean=1.5952 med=1.5480
+20-39 sigma_end=1.0: main-def ratio mean=1.3218 med=1.2986 range=[0.672,2.374]; >=1.5:6 >=1.2:13
+          alt-def (1-ring boundary, 22/18 nodes): mean=1.1652 med=1.1383
+
+--- stderr ---

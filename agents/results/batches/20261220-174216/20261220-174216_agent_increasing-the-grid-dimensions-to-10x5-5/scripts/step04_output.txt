@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+seed42 TE: 8x5=0.0267, 10x5=0.0067
+seeds0-9: mean diff=0.0013, paired t=0.21 (n=10)
+seeds0-29: mean diff=-0.0042, paired t=-1.40 (n=30)
+mean TE 8x5 seeds0-9 = 0.0160 (already < 0.0267)
+
+--- stderr ---

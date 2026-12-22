@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+baseline seed42: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-171902/20261221-173058_agent_the-sheet-boundary-remains-mechanically/scripts/step03.py", line 32, in <module>
+    print("array_equal vs lab W42:", np.array_equal(snaps[10000], W42))
+                                                    ~~~~~^^^^^^^
+KeyError: 10000

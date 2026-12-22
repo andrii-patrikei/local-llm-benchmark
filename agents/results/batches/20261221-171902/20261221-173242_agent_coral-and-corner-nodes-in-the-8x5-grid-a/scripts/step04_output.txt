@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+corner nodes: 4 /40
+60 seeds (0-19,100-119,200-219): k total 289, edge-empty total 70, corner-empty 0
+mean edge share 0.240, median 0.200, min 0.00, max 0.40
+seeds below chance 0.55: 60/60, above: 0/60; share>0.35: 5/60; share>=0.55: 0/60
+pooled binomial P(edge-empty <= 70 | k=289, p=0.55) = 1.71e-26
+corner share of empty: 0/289 = 0.000 vs chance 4/40 = 0.10
+interior share of empty: 219/289 = 0.758 vs chance 18/40 = 0.45
+
+--- stderr ---

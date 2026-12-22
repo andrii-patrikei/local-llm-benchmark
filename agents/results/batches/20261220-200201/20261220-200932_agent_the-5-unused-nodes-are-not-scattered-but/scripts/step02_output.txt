@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+chance fraction 26/40 = 0.65
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200932_agent_the-5-unused-nodes-are-not-scattered-but/scripts/step02.py", line 44, in <module>
+    H = hull2d(proj[used])
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200932_agent_the-5-unused-nodes-are-not-scattered-but/scripts/step02.py", line 17, in hull2d
+    lo = half(pts); up = half(pts[::-1])
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200932_agent_the-5-unused-nodes-are-not-scattered-but/scripts/step02.py", line 14, in half
+    while len(H)>=2 and np.cross(H[-1]-H[-2], p-H[-1]) <= 0: H.pop()
+                                 ~~~~~^~~~~~
+TypeError: unsupported operand type(s) for -: 'tuple' and 'tuple'

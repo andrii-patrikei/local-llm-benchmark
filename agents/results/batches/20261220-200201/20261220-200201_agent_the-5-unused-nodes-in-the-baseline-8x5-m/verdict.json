@@ -1,0 +1,90 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The 5 unused nodes in the baseline 8x5 map are disproportionately located in the versicolor-virginica boundary zone, meaning the map wastes resolution where species overlap and under-resolves the already-separable setosa region.",
+  "prediction": "Compute the 4D convex hull of versicolor and virginica weights. Over seeds 0-24, the fraction of unused nodes inside that hull will exceed the fraction of used nodes inside it by at least 15 percentage points (e.g., hull captures >50% of unused nodes while capturing <35% of used nodes), because nodes competing for the dense overlap zone lose to nodes pulled toward the sparse setosa cluster."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0–24 (baseline 8x5, 10000 steps, init=\"data\"), unused nodes lie inside the versicolor+virginica convex hull only 19.6% of the time vs 70.0% for used nodes (hull of vv node weights: 13.7% vs 65.1%); the per-seed difference is negative in all 25 seeds (mean −0.504, std 0.089, range −0.722 to −0.343), so 0/25 seeds reach the predicted ≥ +15 pp gap, and 0/25 meet the example thresholds (>50% unused, <35% used). Seed 42 itself: 1 of 5 unused nodes inside the vv-sample hull (0.20) vs 0.714 of used nodes. Conclusion is unchanged for hull-membership tolerances 1e-5 to 5e-2. Unused nodes are also never inside the setosa-sample hull (0.0% vs 25.8% of used nodes).",
+  "reading": "\"The 4D convex hull of versicolor and virginica weights\" was read two ways: (A) hull of node weights whose majority species is versicolor/virginica, (B) hull of the z-scored sample vectors of those species; both were tested. \"Fraction inside\" = share of the 3–6 unused nodes (per seed) whose weight lies in the hull (distance to hull ≈ 0, tol 1e-3). The prediction's example thresholds (>50% unused / <35% used inside) and the ≥15 pp gap were both checked per seed over seeds 0–24. The causal explanation (nodes in the overlap zone losing to setosa-pulled nodes) was not directly tested.",
+  "not_tested": "The proposed causal mechanism was not tested directly; only seeds 0–24 were used as specified (seed 42 checked separately as baseline detail); QE/TE were not re-examined since the hypothesis is purely about node placement.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "seeds": 25,
+   "reading_B_unused_in_vv_hull_mean": 0.196,
+   "reading_B_used_in_vv_hull_mean": 0.7,
+   "reading_B_diff_mean": -0.504,
+   "reading_B_diff_std": 0.089,
+   "seeds_with_diff_ge_0.15": 0,
+   "reading_A_diff_mean": -0.514,
+   "seed42_unused_in_vv_hull": 0.2,
+   "seed42_used_in_vv_hull": 0.714,
+   "unused_in_setosa_hull_mean": 0.0,
+   "used_in_setosa_hull_mean": 0.258
+  },
+  "figure_notes": "No plots (not permitted). Per-seed table printed: unused-inside fraction is 0.00–0.33 while used-inside is 0.54–0.72 in every seed; the two distributions never approach the predicted pattern."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "\"Fraction inside\" = share of the 3–6 unused nodes (per seed) whose weight lies in the hull",
+    "problem": "The per-seed table shows the unused-node count is always 4, 5 or 6, never 3 (counts: 5,5,4,5,5,6,5,5,6,6,5,4,5,4,5,5,5,5,5,4,5,4,5,5,5); the baseline run also reports nodes_used=35 of 40, i.e. 5 unused. The stated range '3–6' includes a value that was never observed.",
+    "evidence": "step08 output: \"seed  2 used 36 unused 4 hullA 26\"; \"seed  5 used 34 unused 6 hullA 24\"; step01 output: 'nodes_used': 35",
+    "severity": "minor"
+   },
+   {
+    "claim": "Over seeds 0–24 (baseline 8x5, 10000 steps, init=\"data\")",
+    "problem": "The '10000 steps' and init=\"data\" training settings do not appear in any printed output; the scripts only call som_lab.train_som(Xz, seed=seed) with no iteration or init argument, so these parameters are asserted without evidence (the 8x5 map size is supported by evaluate(Xz, W, y, 8, 5)). The verdict does not depend on them.",
+    "evidence": "step08: `W, info = som_lab.train_som(Xz, seed=seed)` — no iteration/init argument, and no output line prints the step count or init scheme",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 10,
+  "tool_calls": 9,
+  "scripts_run": 9,
+  "scripts_failed": 6,
+  "scripts_timed_out": 1,
+  "script_seconds": 88.6,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 19465,
+  "reviewer_tokens": 5538,
+  "last_prompt_tokens": 25789,
+  "max_context_used": 27080,
+  "hit_context_budget": false,
+  "seconds_total": 263.3
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:02:01",
+ "finished": "2026-12-20T20:06:24",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+10k schedule, frac captured by 2000 of 500->10000 reduction: mean 0.348 min 0.072 max 0.567 n>=0.8 0/20
+10k mean QE: 500 0.9200 2000 0.7205 10000 0.3721
+per-step QE drop in 20k runs: 500->2000 0.00000/step, 2000->10000 0.00000/step, 10000->20000 0.00000/step
+20k per-step QE drop: 500-2000 0.00009 | 2000-10000 0.00004 | 10000-20000 0.00002
+mean QE 20k run: 2000 %.4f  20000 %.4f ; all seeds QE20000<QE2000: 0.8368305618107049 0.353126225289332 True
+
+--- stderr ---

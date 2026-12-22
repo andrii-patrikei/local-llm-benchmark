@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+baseline seed42: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+PC1 explained var ratio: 0.73
+seed 42: W equal=True
+seed 0: W equal=True
+seed 1: W equal=True
+seed 2: W equal=True
+seed 7: W equal=True
+seed 13: W equal=True
+
+--- stderr ---

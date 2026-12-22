@@ -1,0 +1,97 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A slightly slower initial learning rate (alpha=0.3) compared to the baseline (alpha=0.5) will maintain high purity while slightly decreasing the quantization error.",
+  "prediction": "Mean purity across seeds 0-9 will be $\\ge 0.96$, and mean QE across seeds 0-9 will be $< 0.3706$, when comparing to the baseline seed 42."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Seeds 0-9: mean purity with alpha=(0.3,0.01) is 0.9660 (>= 0.96, holds), but mean QE is 0.3727, not < 0.3706 and not lower than the same-seed baseline mean of 0.3711 (QE higher on 8/10 seeds; 30 seeds confirm: +0.0023 mean QE increase, lower on only 6/30, purity 0.9658 vs 0.9618, TE slightly worse 0.0182 vs 0.0162).",
+  "reading": "\"alpha=0.3\" read as alpha=(0.3, 0.01), same exponential decay end, all else baseline. Hypothesis is a conjunction: high purity maintained (yes) AND QE slightly decreased (no). The prediction's QE < 0.3706 was checked both against seed 42's number and, per task rules, against the same seeds 0-9 baseline; both comparisons fail.",
+  "not_tested": "Other alpha values or decay endpoints (e.g. alpha=(0.3,0.005)), grid sizes, shorter training; other init settings; per-seed significance beyond counts and spread.",
+  "figure_notes": "No figures; all numeric summaries printed.",
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267,
+    "purity": 0.9667
+   },
+   "seeds0-9_alpha0.3": {
+    "QE_mean": 0.3727,
+    "purity_mean": 0.966,
+    "TE_mean": 0.0153
+   },
+   "seeds0-9_baseline": {
+    "QE_mean": 0.3711,
+    "purity_mean": 0.9613,
+    "TE_mean": 0.016
+   },
+   "QE_diff_slow_minus_base_10seeds": {
+    "mean": 0.0015,
+    "negative_on": "2/10",
+    "spread": 0.0032
+   },
+   "seeds0-30": {
+    "QE_base": 0.3717,
+    "QE_slow": 0.374,
+    "QE_diff_mean": 0.0023,
+    "slow_lower": "6/30",
+    "purity_base": 0.9618,
+    "purity_slow": 0.9658,
+    "TE_base": 0.0162,
+    "TE_slow": 0.0182
+   }
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "\"seeds0-30\" key in the numbers block (QE_base 0.3717, QE_slow 0.3740, purity_base 0.9618, TE_slow 0.0182)",
+    "problem": "step03 uses seeds = list(range(30)), i.e. seeds 0-29 (30 seeds), not seeds 0 through 30; the label overstates the range by one seed.",
+    "evidence": "step03.py: 'seeds = list(range(30))'; output '30 seeds: QE base mean 0.3717, slow mean 0.3740, diff mean +0.0023, slow lower on 6/30'",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.9,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3108,
+  "reviewer_tokens": 4348,
+  "last_prompt_tokens": 6121,
+  "max_context_used": 7173,
+  "hit_context_budget": false,
+  "seconds_total": 53.7
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:50:03",
+ "finished": "2026-12-20T17:50:57",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

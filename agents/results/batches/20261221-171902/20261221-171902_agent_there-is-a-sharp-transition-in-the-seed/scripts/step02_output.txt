@@ -1,0 +1,23 @@
+exit code: 0
+--- stdout ---
+500 QE mean 0.5058 min 0.4858 max 0.5302 ratio 0.0877 | TE mean 0.0056
+1000 QE mean 0.4669 min 0.4554 max 0.4787 ratio 0.0499 | TE mean 0.0022
+2000 QE mean 0.4326 min 0.4254 max 0.4457 ratio 0.0470 | TE mean 0.0056
+4000 QE mean 0.4027 min 0.3972 max 0.4091 ratio 0.0296 | TE mean 0.0106
+6000 QE mean 0.3892 min 0.3785 max 0.3960 ratio 0.0450 | TE mean 0.0128
+8000 QE mean 0.3810 min 0.3728 max 0.3921 ratio 0.0509 | TE mean 0.0167
+10000 QE mean 0.3711 min 0.3645 max 0.3784 ratio 0.0374 | TE mean 0.0133
+15000 QE mean 0.3608 min 0.3510 max 0.3702 ratio 0.0531 | TE mean 0.0217
+20000 QE mean 0.3534 min 0.3437 max 0.3652 ratio 0.0608 | TE mean 0.0261
+
+drops (ratio at prev - ratio at cur):
+500 -> 1000 : drop 0.0378
+1000 -> 2000 : drop 0.0029
+2000 -> 4000 : drop 0.0174
+4000 -> 6000 : drop -0.0154
+6000 -> 8000 : drop -0.0059
+8000 -> 10000 : drop 0.0135
+10000 -> 15000 : drop -0.0158
+15000 -> 20000 : drop -0.0077
+
+--- stderr ---

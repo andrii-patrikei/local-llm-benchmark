@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+30 seeds: bitwise-identical=9, mirror-identical=9, other=12
+exact-equal per seed over 30 seeds: TE=True QE=True purity=True
+seeds 20-39: TE std data=0.0121 pca=0.0121 ratio=1.000, TE arrays identical=True
+steps=300: identical weights? False | TE data=0.0000 pca=0.0067
+steps=1000: identical weights? False | TE data=0.0000 pca=0.0000
+
+--- stderr ---

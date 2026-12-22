@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+trained in 6.9 s
+s_end=0.200  QE mean 0.3434  TE mean 0.0300
+s_end=0.511  QE mean 0.3985  TE mean 0.0093
+s_end=0.822  QE mean 0.4545  TE mean 0.0033
+s_end=1.133  QE mean 0.5079  TE mean 0.0013
+s_end=1.444  QE mean 0.5586  TE mean 0.0000
+s_end=1.756  QE mean 0.6199  TE mean 0.0000
+s_end=2.067  QE mean 0.6906  TE mean 0.0000
+s_end=2.378  QE mean 0.7606  TE mean 0.0000
+s_end=2.689  QE mean 0.8351  TE mean 0.0000
+s_end=3.000  QE mean 0.9115  TE mean 0.0020
+
+--- stderr ---

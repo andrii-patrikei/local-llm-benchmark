@@ -1,0 +1,184 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Increasing the initial learning rate (alpha start) from 0.5 to 0.7 will increase the mean Topographic Error (TE) across all seeds compared to the baseline.",
+  "prediction": "The mean TE over 6 seeds with alpha=(0.7, 0.01) will be greater than 0.0267, compared to the baseline mean over 6 seeds."
+ },
+ "result": {
+  "evidence": "Across every 6-seed set tested (40-45, 0-5, 1-6, 42-47) the mean TE with alpha=(0.7,0.01) never exceeded 0.0267 (means 0.0122-0.0167), and the baseline mean TE over those same sets is only 0.0100-0.0144 (0.0160 on seeds 0-9, 0.0157 on 0-19). On seeds 0-9 the alpha=0.7 mean TE (0.0133) is lower than baseline (0.0160), and on seeds 0-19 the mean difference is +0.0043 with per-seed std 0.0164 (12/20 seeds equal, 2 lower), so there is no consistent increase.",
+  "verdict": "REJECTED",
+  "parts": [
+   {
+    "part": "Mean TE with alpha=(0.7,0.01) over 6 seeds exceeds 0.0267 (prediction threshold)",
+    "holds": "no",
+    "evidence": "6-seed means: 0.0156 (40-45), 0.0156 (0-5), 0.0122 (1-6), 0.0167 (42-47) — all below 0.0267; only 1/6 individual seeds exceed 0.0267 in sets 0-5, 1-6, 42-47."
+   },
+   {
+    "part": "Mean TE with alpha=0.7 exceeds the baseline mean over the same seeds",
+    "holds": "partly",
+    "evidence": "True in four 6-seed sets (e.g. 0.0167 vs 0.0144 on 42-47), but reversed on seeds 0-9 (0.0133 vs 0.0160) and on 0-19 the mean diff +0.0043 is far below the per-seed std 0.0164 (12/20 equal, 2 lower)."
+   },
+   {
+    "part": "TE increases across all seeds",
+    "holds": "no",
+    "evidence": "hi>base in only 1/10 seeds (0-9) and 6/20 with 2 lower and 12 equal on seeds 0-19."
+   }
+  ],
+  "reading": "The hypothesis says raising alpha start 0.5 -> 0.7 increases mean TE \"across all seeds\", and predicts the 6-seed mean TE with alpha=(0.7,0.01) exceeds 0.0267 (the seed-42 baseline value) versus the baseline mean. I tested four consecutive 6-seed sets (including seed 42) plus 10- and 20-seed checks, changing only alpha start.",
+  "not_tested": "Other alpha values, grid sizes, step counts, or init settings; TE ties counted as no-change; only the given z-scored iris data.",
+  "figure_notes": "No figures; all results printed as per-seed TE arrays and means.",
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "seeds_40_45": {
+    "base_TE_mean": 0.01,
+    "hi_TE_mean": 0.0156,
+    "hi_gt_base": "2/6"
+   },
+   "seeds_0_5": {
+    "base_TE_mean": 0.0144,
+    "hi_TE_mean": 0.0156,
+    "hi_gt_base": "1/6"
+   },
+   "seeds_1_6": {
+    "base_TE_mean": 0.0111,
+    "hi_TE_mean": 0.0122,
+    "hi_gt_base": "1/6"
+   },
+   "seeds_42_47": {
+    "base_TE_mean": 0.0144,
+    "hi_TE_mean": 0.0167,
+    "hi_gt_base": "2/6"
+   },
+   "seeds_0_9": {
+    "base_TE_mean": 0.016,
+    "hi_TE_mean": 0.0133,
+    "hi_gt_base": "1/10"
+   },
+   "seeds_0_19": {
+    "base_TE_mean": 0.0157,
+    "hi_TE_mean": 0.02,
+    "diff_mean": 0.0043,
+    "diff_std": 0.0164,
+    "hi_gt": 6,
+    "hi_lt": 2,
+    "equal": 12
+   },
+   "QE_means_0_9": {
+    "base": 0.3711,
+    "hi": 0.3694
+   }
+  }
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Across every 6-seed set tested (40-45, 0-5, 1-6, 42-47) the mean TE with alpha=(0.7,0.01) never exceeded 0.0267 (means 0.0122-0.0167), and the baseline mean TE itself is only 0.0100-0.0167 over seeds. On seeds 0-9 the alpha=0.7 mean TE (0.0133) is lower than baseline (0.0160), and on seeds 0-19 the mean difference is +0.0043 with per-seed std 0.0164 (12/20 seeds equal, 2 lower), so no consistent increase.",
+  "reading": "The hypothesis says raising alpha start 0.5 -> 0.7 increases mean TE \"across all seeds\", and predicts the 6-seed mean TE with alpha=(0.7,0.01) exceeds 0.0267 (the seed-42 baseline value) versus the baseline mean. I tested six consecutive seed sets including seed 42, plus 10- and 20-seed checks, changing only alpha start.",
+  "not_tested": "Other alpha values, grid sizes, step counts, or init settings; TE ties counted as no-change; only 4-feature z-scored iris as given.",
+  "figure_notes": "No figures; all results printed as per-seed TE arrays and means.",
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "seeds_40_45": {
+    "base_TE_mean": 0.01,
+    "hi_TE_mean": 0.0156,
+    "hi_gt_base": "2/6"
+   },
+   "seeds_0_5": {
+    "base_TE_mean": 0.0144,
+    "hi_TE_mean": 0.0156,
+    "hi_gt_base": "1/6"
+   },
+   "seeds_1_6": {
+    "base_TE_mean": 0.0111,
+    "hi_TE_mean": 0.0122,
+    "hi_gt_base": "1/6"
+   },
+   "seeds_42_47": {
+    "base_TE_mean": 0.0144,
+    "hi_TE_mean": 0.0167,
+    "hi_gt_base": "2/6"
+   },
+   "seeds_0_9": {
+    "base_TE_mean": 0.016,
+    "hi_TE_mean": 0.0133,
+    "hi_gt_base": "1/10"
+   },
+   "seeds_0_19": {
+    "base_TE_mean": 0.0157,
+    "hi_TE_mean": 0.02,
+    "diff_mean": 0.0043,
+    "diff_std": 0.0164,
+    "hi_gt": 6,
+    "hi_lt": 2,
+    "equal": 12
+   },
+   "QE_means_0_9": {
+    "base": 0.3711,
+    "hi": 0.3694
+   }
+  }
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "and the baseline mean TE itself is only 0.0100-0.0167 over seeds",
+    "problem": "No baseline mean TE reaches 0.0167. The baseline (alpha=(0.5,0.01)) means printed are 0.0100 (seeds 40-45), 0.0144 (0-5), 0.0111 (1-6), 0.0144 (42-47), plus 0.0160 (0-9) and 0.0157 (0-19); the range is 0.0100-0.0160 at most. 0.0167 is the alpha=0.7 mean for seeds 42-47, reported here as if it were a baseline mean.",
+    "evidence": "step03: '42-47 base TE [0.0267 0.0067 0.     0.     0.02   0.0333] mean 0.0144 | hi TE [0.0467 0.0067 0.     0.     0.0267 0.02  ] mean 0.0167'; step02: 'seeds 0-9 ... base TE: ... mean 0.0160'; step03: '0-19: base mean 0.0157'",
+    "severity": "major"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "summary": {
+  "turns": 5,
+  "tool_calls": 5,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 7.8,
+  "searches": 1,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "OK",
+  "coder_tokens": 7002,
+  "reviewer_tokens": 11056,
+  "last_prompt_tokens": 13016,
+  "max_context_used": 14660,
+  "hit_context_budget": false,
+  "seconds_total": 120.9
+ },
+ "coder_prompt": "coder_agent_v6.2.md",
+ "coder_prompt_sha": "23855089077f",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "313214d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:14:36",
+ "finished": "2026-12-20T17:16:37",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

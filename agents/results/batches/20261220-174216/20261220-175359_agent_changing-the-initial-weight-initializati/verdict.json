@@ -1,0 +1,85 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Changing the initial weight initialization to 'normal' (N(0, 0.05)) will produce a more stable, lower Topographic Error across seeds than the baseline 'data' initialization.",
+  "prediction": "Mean TE for init='normal' across seeds 0-9 will be less than 0.0267, comparing to baseline seed 42."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Across seeds 0-9, init='normal' gives exactly the same per-seed TE as init='data' (max |diff| = 0, mean TE 0.0160 for both; mean QE 0.3711 for both), so 'normal' is neither lower nor more stable than the baseline 'data' initialization. The literal number 0.0160 < 0.0267 only holds because seed 42 is an above-average seed; on the same seeds the two inits are indistinguishable.",
+  "reading": "The hypothesis claims init='normal' yields more stable, lower TE than the 'data' baseline; the prediction compares mean TE over seeds 0-9 to the seed-42 baseline number 0.0267. I compared both inits on identical seeds 0-9 (the fair comparison), and also verified the baseline reproduction (seed 42: QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667).",
+  "parts": [
+   {
+    "part": "init='normal' gives lower TE than init='data' across seeds",
+    "holds": "no",
+    "evidence": "Per-seed TE identical for all 10 seeds (0.0267, 0, 0.0133, 0.04, 0.0067, 0, 0.0067, 0.02, 0.0467, 0 for both inits); max |TE diff| = 0."
+   },
+   {
+    "part": "init='normal' is more stable (less seed-to-seed spread) than 'data'",
+    "holds": "no",
+    "evidence": "Spread identical: both inits have mean TE 0.0160 and identical per-seed values; weights differ for some seeds (e.g. seed 0 max |dW| = 2.76) but metrics match exactly, and for seed 42 weights are bit-identical."
+   },
+   {
+    "part": "Mean TE for normal over seeds 0-9 < 0.0267 (seed-42 baseline)",
+    "holds": "partly",
+    "evidence": "0.0160 < 0.0267 numerically, but this is only because seed 42 is above average; against the same-seed data-init mean (0.0160) there is no improvement. Only 7 of 10 seeds have TE below 0.0267 for either init."
+   }
+  ],
+  "not_tested": "Short-training regimes where init matters (established finding says init only matters for a few hundred steps); other step counts, grid sizes or sigma settings.",
+  "numbers": {
+   "baseline_seed42_qe": 0.3706,
+   "baseline_seed42_te": 0.0267,
+   "mean_TE_seeds0_9_data": 0.016,
+   "mean_TE_seeds0_9_normal": 0.016,
+   "mean_QE_seeds0_9_data": 0.3711,
+   "mean_QE_seeds0_9_normal": 0.3711,
+   "max_TE_diff": 0.0,
+   "seeds_TE_below_0.0267": 7
+  },
+  "figure_notes": "No figures; all results are printed metric summaries from three runs."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 2.8,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 2991,
+  "reviewer_tokens": 2714,
+  "last_prompt_tokens": 5719,
+  "max_context_used": 6875,
+  "hit_context_budget": false,
+  "seconds_total": 40.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:53:59",
+ "finished": "2026-12-20T17:54:40",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

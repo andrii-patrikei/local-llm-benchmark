@@ -1,0 +1,43 @@
+exit code: 0
+--- stdout ---
+hand adj_pairs {0,1,10}: 1 (expect 1)
+seed 0: used map (U=used, .=unused, S=top10 stationary used node):
+  SUUUU
+  UUUUU
+  SUSUS
+  U.USU
+  UUUUU
+  U....
+  USSUU
+  USSUU
+seed 1: used map (U=used, .=unused, S=top10 stationary used node):
+  UUUSU
+  UUUUU
+  USU.U
+  SSSUU
+  UUUSU
+  ....S
+  SUUSU
+  UUUUS
+seed 2: used map (U=used, .=unused, S=top10 stationary used node):
+  USUUU
+  UUSUU
+  ...UU
+  USUUS
+  USU.U
+  USUUS
+  UUSSU
+  SUUUU
+tA: mean=0.297 min=0.10 max=0.50
+bA: mean=0.342 min=0.25 max=0.44
+tB: mean=0.690 min=0.50 max=0.90
+bB: mean=0.821 min=0.75 max=0.91
+tI: mean=0.630 min=0.40 max=0.90
+bI: mean=0.658 min=0.56 max=0.75
+30 seeds: topA>0.5: 0 topB>0.5: 29 topI>0.5: 20
+30 seeds: topA>baseA: 10 topB>baseB: 3 topI>baseI: 16
+interior: topI mean 0.63 baseI mean 0.658 diff mean -0.028 sd 0.138
+adjacent pairs among top10: mean 3.83 vs random-used mean 3.9 seeds above random: 17 /30
+dist to used-centroid: top10 mean 1.493 all-used mean 1.658 seeds top10 farther: 6 /30
+
+--- stderr ---

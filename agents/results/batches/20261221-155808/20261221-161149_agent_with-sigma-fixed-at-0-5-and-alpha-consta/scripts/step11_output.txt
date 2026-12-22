@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+['s02_a.npz', 's02_b.npz', 's05_a.npz', 's05_b.npz', 'sigma0.2_seeds1019.npz.npy', 'sigma0.5_seeds1019.npz.npy']
+extra file: sigma0.5_seeds1019.npz.npy (7, 10)
+extra file: sigma0.2_seeds1019.npz.npy (7, 10)
+20 seeds per setting
+slope sigma=0.5: mean 0.177 range (0.121, 0.241)
+slope sigma=0.2: mean 0.291 range (0.183, 0.388)
+|slope diff|: mean 0.114, seeds with diff>0.2: 2/20
+pooled slope 0.5: 0.177  pooled 0.2: 0.291
+mean RMS ratio (0.5/0.2) per alpha: [4.36 3.96 2.07 2.35 4.8  2.57 1.34]
+alpha=1.0 ratio: mean 1.34, seeds <1.1: 10/20
+alpha=0.001 ratio: mean 4.36, seeds >3: 20/20
+frac of 140 ratios in [1.5,3]: 0.31
+mean RMS sigma=0.5: [0.04242 0.08252 0.16618 0.27379 0.07338 0.09583 0.34746]
+mean RMS sigma=0.2: [0.00953 0.02292 0.08346 0.26642 0.01602 0.04108 0.32564]
+
+--- stderr ---

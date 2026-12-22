@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-094124/20261221-094714_agent_the-remaining-classification-errors-are/scripts/step01.py", line 3, in <module>
+    W, info = som_lab.train_som(*som_lab.load_iris()[1:2] if False else som_lab.load_iris()[1], seed=42)
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: train_som() got multiple values for argument 'seed'

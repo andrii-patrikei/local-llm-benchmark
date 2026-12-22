@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+seed 0: identical=False max|dW|=2.76e+00
+seed 1: identical=False max|dW|=3.29e+00
+seed 2: identical=False max|dW|=2.71e+00
+seeds 10-19: data nu mean 35.3 normal nu mean 35.3 per-seed diffs [0 0 0 0 0 0 0 0 0 0]
+init_scale=0.0: nodes_used per seed [35, 35, 36, 35, 35, 34, 35, 35, 34, 34], mean 34.8
+init_scale=0.5: nodes_used per seed [35, 35, 36, 35, 35, 34, 35, 35, 34, 34], mean 34.8
+init_scale=2.0: nodes_used per seed [35, 35, 36, 35, 35, 34, 35, 35, 34, 34], mean 34.8
+
+--- stderr ---

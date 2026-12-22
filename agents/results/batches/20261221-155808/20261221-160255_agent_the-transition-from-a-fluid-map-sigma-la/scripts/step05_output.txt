@@ -1,0 +1,24 @@
+exit code: 0
+--- stdout ---
+=== 8x5, low-sigma extension ===
+sig 0.02: mean 0.01120  min 0.00818  max 0.01436
+sig 0.05: mean 0.01120  min 0.00818  max 0.01436
+sig 0.10: mean 0.01120  min 0.00818  max 0.01436
+sig 0.15: mean 0.01120  min 0.00818  max 0.01436
+sig 0.20: mean 0.01120  min 0.00818  max 0.01436
+sig 0.25: mean 0.01118  min 0.00821  max 0.01382
+sig 0.30: mean 0.01061  min 0.00801  max 0.01309
+sig 0.35: mean 0.01394  min 0.01042  max 0.01854
+sig 0.40: mean 0.02676  min 0.01874  max 0.03361
+=== 16x10, low-sigma extension ===
+sig 0.02: mean 0.00344  min 0.00286  max 0.00471
+sig 0.05: mean 0.00344  min 0.00286  max 0.00471
+sig 0.10: mean 0.00344  min 0.00286  max 0.00471
+sig 0.15: mean 0.00344  min 0.00286  max 0.00471
+sig 0.20: mean 0.00344  min 0.00286  max 0.00471
+sig 0.25: mean 0.00344  min 0.00286  max 0.00471
+sig 0.30: mean 0.00353  min 0.00298  max 0.00451
+sig 0.35: mean 0.00503  min 0.00448  max 0.00542
+sig 0.40: mean 0.01091  min 0.01021  max 0.01155
+
+--- stderr ---

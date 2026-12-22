@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+shapes (150, 4) (150, 4) (150,) (array(['setosa', 'versicolor', 'virginica'], dtype='<U10'), array([50, 50, 50]))
+baseline: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+sorted dists row0: [1.    1.    1.414 4.243   inf] -> 3rd NN = 1.4142 expect sqrt2=1.4142
+sig train_som: (Xz, rows=8, cols=5, steps=10000, alpha=(0.5, 0.01), sigma=(3.0, 0.5), seed=42, record_every=0, init='data', init_scale=0.05)
+
+--- stderr ---

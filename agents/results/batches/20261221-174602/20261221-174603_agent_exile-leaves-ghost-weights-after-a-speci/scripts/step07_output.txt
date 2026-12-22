@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-174602/20261221-174603_agent_exile-leaves-ghost-weights-after-a-speci/scripts/step07.py", line 32, in <module>
+    ab = np.argmin(som_lab.distances(Xz, Wb), axis=1)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-174602/20261221-174603_agent_exile-leaves-ghost-weights-after-a-speci/som_lab.py", line 147, in distances
+    return ((Xz[:, None, :] - W[None, :, :]) ** 2).sum(axis=2)
+                              ~^^^^^^^^^^^^
+TypeError: tuple indices must be integers or slices, not tuple

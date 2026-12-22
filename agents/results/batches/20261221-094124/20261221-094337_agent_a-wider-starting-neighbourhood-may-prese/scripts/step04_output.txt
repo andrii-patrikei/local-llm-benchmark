@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+train_som defaults: {'rows': 8, 'cols': 5, 'steps': 10000, 'alpha': (0.5, 0.01), 'sigma': (3.0, 0.5), 'init': 'data'}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-094124/20261221-094337_agent_a-wider-starting-neighbourhood-may-prese/scripts/step04.py", line 39, in <module>
+    R.append(list(readings(som_lab.distances(Xz, W), y, ns)) + [ev['te'], ev['qe']])
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-094124/20261221-094337_agent_a-wider-starting-neighbourhood-may-prese/scripts/step04.py", line 15, in readings
+    A = float((majA[assign[idx]] == y[idx]).mean())
+               ~~~~^^^^^^^^^^^^^
+TypeError: cannot use 'numpy.ndarray' as a dict key (unhashable type: 'numpy.ndarray')

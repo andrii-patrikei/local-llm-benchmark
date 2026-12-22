@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+seed 42: data nodes=35 normal nodes=35 identical_weights=True
+seed 43: data nodes=36 normal nodes=36 identical_weights=True
+seed 44: data nodes=36 normal nodes=36 identical_weights=False
+seed 45: data nodes=35 normal nodes=35 identical_weights=False
+seed 46: data nodes=35 normal nodes=35 identical_weights=False
+seed 47: data nodes=36 normal nodes=36 identical_weights=False
+seed 48: data nodes=35 normal nodes=35 identical_weights=False
+seed 49: data nodes=35 normal nodes=35 identical_weights=True
+seed 50: data nodes=36 normal nodes=36 identical_weights=False
+seed 51: data nodes=35 normal nodes=35 identical_weights=False
+identical weights per seed: 3 / 10
+nodes_used data: [35 36 36 35 35 36 35 35 36 35] mean 35.4
+nodes_used normal: [35 36 36 35 35 36 35 35 36 35] mean 35.4
+mean diff (normal - data): 0.0 max abs diff: 0
+QE equal per seed: True TE equal: True
+
+--- stderr ---

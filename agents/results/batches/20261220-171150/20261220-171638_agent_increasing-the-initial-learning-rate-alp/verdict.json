@@ -1,0 +1,166 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Increasing the initial learning rate (alpha start) from 0.5 to 0.7 will increase the mean Topographic Error (TE) across all seeds compared to the baseline.",
+  "prediction": "The mean TE over 6 seeds with alpha=(0.7, 0.01) will be greater than 0.0267, compared to the baseline mean over 6 seeds."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 20 seeds the mean TE is 0.0157 with alpha=(0.5,0.01) vs 0.0197 with alpha=(0.7,0.01): a +0.0040 difference inside the seed-to-seed spread (sd 0.0150 vs 0.0190), with 6 seeds up, 3 down, 11 tied. Only 3 of 15 sliding 6-seed blocks have alpha=0.7 mean TE > 0.0267 (seeds 13-18: 0.0244 -> 0.0300; 14-19: 0.0233 -> 0.0344; 15-20: 0.0222 -> 0.0311); the other 12 blocks stay below, e.g. seeds 1-6: 0.0111 -> 0.0122. Mean QE over the same 20 seeds slightly improves, 0.3719 -> 0.3706.",
+  "reading": "The hypothesis says raising the initial learning rate from 0.5 to 0.7 increases mean TE across seeds, predicting a 6-seed mean TE above 0.0267. Testing both readings over 20 seeds and all 15 sliding 6-seed blocks: (a) the general \"greater than 0.0267\" prediction holds in only 3 of 15 blocks and fails in 12, so it is not a general effect; (b) comparing to the baseline mean of the same block, the increases (+0.0011 for seeds 1-6 up to +0.0110 for seeds 14-19) are small relative to the seed-to-seed spread, with 11 of 20 seeds tied. The main claim of a consistent TE increase across seeds fails.",
+  "not_tested": "Other alpha values or decay endpoints, grid sizes, or step counts; purity/nodes_used not compared for the changed setting; only seeds 1-20 tested.",
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267,
+    "nodes_used": 35
+   },
+   "mean_TE_20seeds_alpha0.5": 0.0157,
+   "mean_TE_20seeds_alpha0.7": 0.0197,
+   "diff": 0.004,
+   "sd_base": 0.015,
+   "sd_new": 0.019,
+   "up_down_tied": [
+    6,
+    3,
+    11
+   ],
+   "blocks_above_0.0267": [
+    [
+     13,
+     18,
+     0.0244,
+     0.03
+    ],
+    [
+     14,
+     19,
+     0.0233,
+     0.0344
+    ],
+    [
+     15,
+     20,
+     0.0222,
+     0.0311
+    ]
+   ],
+   "blocks_total": 15,
+   "mean_QE_20seeds": [
+    0.3719,
+    0.3706
+   ]
+  },
+  "figure_notes": "No figures made; all results are printed summaries from som_lab.train_som/evaluate with fixed seeds."
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Over 20 seeds, mean TE is 0.0157 with alpha=(0.5,0.01) vs 0.0197 with alpha=(0.7,0.01), a +0.0040 difference well inside the seed-to-seed spread (sd 0.0150 vs 0.0190); 6 seeds up, 3 down, 11 tied. No 6-seed block reaches TE > 0.0267 (seeds 1-6: 0.0111 -> 0.0122; seeds 11-16: 0.0178 -> 0.0222), and QE slightly improves (0.3707 -> 0.3687), so no trade-off rescues the claim.",
+  "reading": "The hypothesis says raising the initial learning rate from 0.5 to 0.7 increases mean TE across seeds, predicting the 6-seed mean TE exceeds 0.0267 (the baseline seed-42 value). I tested both readings: (a) 6-seed mean TE > 0.0267 — fails in every 6-seed block tested; (b) 6-seed mean TE greater than the baseline 6-seed mean — only a tiny, seed-noise-level difference (+0.0011 for seeds 1-6, +0.0044 for seeds 11-16), not a reliable effect over 20 seeds.",
+  "not_tested": "Other alpha values or decay endpoints, grid sizes, or step counts; only TE and QE reported for the changed setting (purity/nodes_used not compared); the seeds 17-20 block showed TE 0.0183 -> 0.0317 but contains only 4 seeds, so it was not counted as a 6-seed test.",
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267,
+    "nodes_used": 35
+   },
+   "mean_TE_20seeds_alpha0.5": 0.0157,
+   "mean_TE_20seeds_alpha0.7": 0.0197,
+   "diff": 0.004,
+   "sd_base": 0.015,
+   "sd_new": 0.019,
+   "up_down_tied": [
+    6,
+    3,
+    11
+   ],
+   "seeds1-6_mean_TE": [
+    0.0111,
+    0.0122
+   ],
+   "seeds11-16_mean_TE": [
+    0.0178,
+    0.0222
+   ],
+   "mean_QE": [
+    0.3707,
+    0.3687
+   ],
+   "seed42_alpha0.7_TE": 0.0467
+  },
+  "figure_notes": "No figures made; all results are printed summaries from som_lab.train_som/evaluate with fixed seeds."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "No 6-seed block reaches TE > 0.0267 (seeds 1-6: 0.0111 -> 0.0122; seeds 11-16: 0.0178 -> 0.0222)",
+    "problem": "Only three contiguous 6-seed blocks were computed (seeds 1-6, 7-12, 11-16); the evidence states the result generally for '6-seed blocks'. From the printed per-seed 0.7 values, an untested block (seeds 13-18: 0.033+0.040+0.027+0.033+0.027+0.020 = 0.180) gives a mean of 0.0300 > 0.0267, so the general statement is not supported. The 'reading' section is careful ('every 6-seed block tested'), but the evidence sentence over-generalizes.",
+    "evidence": "step04: 'per-seed TE 0.7  : 0.000 0.000 0.060 0.007 0.000 0.007 0.020 0.013 0.000 0.027 0.000 0.000 0.033 0.040 0.027 0.033 0.027 0.020 0.060 0.020'; only 'seeds1-6', 'seeds7-12', 'seeds11-16', 'seeds17-20' means printed",
+    "severity": "major"
+   },
+   {
+    "claim": "and QE slightly improves (0.3707 -> 0.3687)",
+    "problem": "These QE means come from step02, which ran only 10 seeds (seeds 1-10), not from the 20-seed runs quoted elsewhere in the same sentence; no script reports mean QE over the 20 seeds.",
+    "evidence": "step02 (seeds = list(range(1,11))): 'mean QE: 0.3707 -> 0.3687'; step04 does not print QE means",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "the increases (+0.0011 for seeds 1-6 up to +0.0110 for seeds 14-19)",
+    "problem": "The block 14-19 increase implied by the printed means is +0.0111, not +0.0110 (0.0344 - 0.0233 = 0.0111). Trivial rounding slip, but the stated number does not follow from the output.",
+    "evidence": "step05: '6-seed sliding blocks with mean TE(0.7) > 0.0267: [(13, 18, 0.0244, 0.03), (14, 19, 0.0233, 0.0344), (15, 20, 0.0222, 0.0311)]'",
+    "severity": "minor"
+   },
+   {
+    "claim": "not_tested: \"only seeds 1-20 tested\"",
+    "problem": "Seed 42 was also run with the changed setting, so the tested seed set is 1-20 plus seed 42; the statement as written is inaccurate.",
+    "evidence": "step02: 'seed42 alpha0.7: TE=0.0467 QE=0.3670'",
+    "severity": "minor"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 7,
+  "tool_calls": 6,
+  "scripts_run": 5,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 8.8,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 6600,
+  "reviewer_tokens": 18743,
+  "last_prompt_tokens": 12842,
+  "max_context_used": 14116,
+  "hit_context_budget": false,
+  "seconds_total": 163.2
+ },
+ "coder_prompt": "coder_agent_v6.2.md",
+ "coder_prompt_sha": "23855089077f",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "313214d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:16:37",
+ "finished": "2026-12-20T17:19:21",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

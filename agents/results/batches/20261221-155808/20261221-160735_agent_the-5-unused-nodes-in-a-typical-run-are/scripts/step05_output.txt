@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+50 seeds (0-49): <=2 comps (4-neighbour) 44/50 ; (8-neighbour) 45/50 ; >=3 (4n) 6/50
+unused count histogram: [ 0  0  0  1 11 32  6]
+comps histogram (4n): [ 0  9 35  6  0  0  0]
+QE mean 0.3723  TE mean 0.0163  range TE 0.0000-0.0467
+random k=4: P(<=2)=0.0793 P(>=3)=0.9207 mean comps=3.485  (n=91390)
+random k=5: P(<=2)=0.0321 P(>=3)=0.9679 mean comps=4.143  (n=658008)
+random k=6: P(<=2)=0.0233 P(>=3)=0.9767 mean comps=4.506  (n=400000)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-160735_agent_the-5-unused-nodes-in-a-typical-run-are/scripts/step05.py", line 51, in <module>
+    exp_p = np.mean([base[k][0] for k in ks])
+                     ~~~~^^^
+KeyError: np.int64(3)

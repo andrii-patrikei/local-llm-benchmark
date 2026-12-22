@@ -1,0 +1,99 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A non-standard grid size (e.g., 7x3=21 nodes) will exhibit a higher node utilization (fewer unused nodes) than the baseline 8x5 grid, despite having fewer nodes overall.",
+  "prediction": "Mean nodes used for 7x3 grid across seeds 0-9 will be greater than 0.70 * 21, comparing to baseline seed 42's 35/40=0.875."
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "7x3 over seeds 0-9: mean nodes used 20.50/21 (util 0.976), far above the predicted threshold 0.70 (14.7 nodes). On the same seeds the 8x5 grid uses 34.80/40 (util 0.870), below seed 42's 0.875 and below 7x3; paired util difference is positive for 20/20 seeds 0-19 (mean +0.102, std 0.033).",
+  "reading": "\"Higher node utilization\" read as fraction of nodes used (nodes_used/nodes_total), also checked as absolute unused-node count. Prediction threshold 0.70*21=14.7 compared against the 7x3 mean over seeds 0-9; the baseline comparison uses both seed 42's 35/40 and the fair same-seed 8x5 means (seeds 0-9 and 0-19).",
+  "parts": [
+   {
+    "part": "7x3 grid exhibits higher node utilization than the 8x5 baseline",
+    "holds": "yes",
+    "evidence": "Util 0.976 (seeds 0-9) vs 0.870 same seeds; paired diff positive in 20/20 seeds (mean +0.102). Unused nodes: 0.50 avg vs 5.20 avg."
+   },
+   {
+    "part": "despite having fewer nodes overall",
+    "holds": "yes",
+    "evidence": "21 nodes vs 40; still 20.50 of 21 used on average (seeds 0-9)."
+   },
+   {
+    "part": "Mean nodes used for 7x3 across seeds 0-9 > 0.70*21 (=14.7)",
+    "holds": "yes",
+    "evidence": "Mean 20.50 (per-seed 19-21), i.e. util 0.976 >> 0.70; robust over seeds 0-19 (util 0.979)."
+   },
+   {
+    "part": "comparison to baseline seed 42's 35/40=0.875",
+    "holds": "yes",
+    "evidence": "7x3 util 0.976 > 0.875; baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267, 35/40)."
+   }
+  ],
+  "not_tested": "Other grid sizes besides 7x3 and 8x5; other step counts, alpha/sigma schedules, or init settings; seeds beyond 0-19.",
+  "numbers": {
+   "baseline_seed42_qe": 0.3706,
+   "baseline_seed42_te": 0.0267,
+   "baseline_seed42_nodes": "35/40 (0.875)",
+   "grid_7x3_seeds0_9_mean_nodes": 20.5,
+   "grid_7x3_seeds0_9_util": 0.976,
+   "grid_7x3_seeds0_19_util": 0.979,
+   "grid_8x5_seeds0_9_mean_nodes": 34.8,
+   "grid_8x5_seeds0_9_util": 0.87,
+   "paired_util_diff_mean": 0.102,
+   "paired_util_diff_std": 0.033,
+   "paired_7x3_higher": "20/20",
+   "qe_7x3_seeds0_9": 0.4734,
+   "qe_8x5_seeds0_9": 0.3711,
+   "te_7x3_seeds0_9": 0.0013,
+   "te_8x5_seeds0_9": 0.016,
+   "purity_7x3_seeds0_9": 0.9327,
+   "purity_8x5_seeds0_9": 0.9613
+  },
+  "figure_notes": "No plots (not permitted without view_image); results from printed summaries only."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 3,
+  "tool_calls": 2,
+  "scripts_run": 2,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 3.0,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3193,
+  "reviewer_tokens": 2091,
+  "last_prompt_tokens": 5667,
+  "max_context_used": 7471,
+  "hit_context_budget": false,
+  "seconds_total": 38.7
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:15:07",
+ "finished": "2026-12-20T18:15:46",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

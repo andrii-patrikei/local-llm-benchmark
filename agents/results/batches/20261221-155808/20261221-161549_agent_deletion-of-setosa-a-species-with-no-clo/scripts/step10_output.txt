@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+T=6000, 30 seeds (established mean3 ~0.13, no-lesion 0.94-0.99):
+  setosa: mean=0.266 med=0.236 min=0.111 max=0.500 nan=0 avg_nodes=8.8
+  versicolor: mean=0.524 med=0.545 min=0.333 max=0.750 nan=0 avg_nodes=12.6
+  virginica: mean=0.386 med=0.374 min=0.250 max=0.556 nan=0 avg_nodes=11.7
+  mean over species: 0.392; no-lesion control=0.952
+
+--- stderr ---

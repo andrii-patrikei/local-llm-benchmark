@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+baseline seed42 8x5: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+8x5 TE mean 0.0160 sd 0.0161 min 0.0000 max 0.0467 QE mean 0.3711 purity mean 0.9613 nodes_used mean 34.8 acc mean 0.9613
+8x5 TE per seed: [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0, 0.0067, 0.02, 0.0467, 0.0]
+10x5 TE mean 0.0173 sd 0.0061 min 0.0067 max 0.0267 QE mean 0.3437 purity mean 0.9633 nodes_used mean 44.1 acc mean 0.9633
+10x5 TE per seed: [0.0133, 0.0267, 0.02, 0.0067, 0.02, 0.0067, 0.02, 0.02, 0.02, 0.02]
+prediction check: 10x5 mean TE seeds0-9 = 0.0173 vs 0.0267 -> True
+8x5 mean TE seeds0-9 = 0.0160
+
+--- stderr ---

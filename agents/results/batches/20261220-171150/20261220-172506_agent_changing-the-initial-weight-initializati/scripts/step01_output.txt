@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+baseline seed42: QE=0.3706 TE=0.0267 nodes_used=35 purity=0.9667
+init=data: TE mean=0.0160 sd=0.0170 min=0.0000 max=0.0467
+   per-seed TE: [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0, 0.0067, 0.02, 0.0467, 0.0]
+   QE mean=0.3711 sd=0.0049; purity mean=0.9613
+init=normal: TE mean=0.0160 sd=0.0170 min=0.0000 max=0.0467
+   per-seed TE: [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0, 0.0067, 0.02, 0.0467, 0.0]
+   QE mean=0.3711 sd=0.0049; purity mean=0.9613
+seed42 init=data: QE=0.3706 TE=0.0267 purity=0.9667 nodes_used=35
+seed42 init=normal: QE=0.3706 TE=0.0267 purity=0.9667 nodes_used=35
+
+--- stderr ---

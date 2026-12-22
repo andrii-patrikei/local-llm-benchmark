@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+data nodes_used: [36, 35, 35, 35, 34, 36, 35, 35, 35, 35] mean=35.100 sd=0.568
+   QE mean=0.3683 TE mean=0.0167 purity mean=0.9627
+normal nodes_used: [36, 35, 35, 35, 34, 36, 35, 35, 35, 35] mean=35.100 sd=0.568
+   QE mean=0.3683 TE mean=0.0167 purity mean=0.9627
+per-seed diff normal-data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] mean=0.000 wins: 0 ties: 10 losses: 0
+
+--- stderr ---

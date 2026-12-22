@@ -1,0 +1,25 @@
+exit code: 0
+--- stdout ---
+hull check: inside True outside False
+seed  0 n_un=5 bnd=1 bf=0.20 ratio=0.70 outside=0 pos=[(3, 1), (5, 1), (5, 2), (5, 3), (5, 4)] sp=['versicolor', 'versicolor', 'setosa', 'setosa', 'setosa']
+seed  1 n_un=5 bnd=1 bf=0.20 ratio=0.59 outside=0 pos=[(2, 3), (5, 0), (5, 1), (5, 2), (5, 3)] sp=['versicolor', 'versicolor', 'versicolor', 'setosa', 'setosa']
+seed  2 n_un=4 bnd=1 bf=0.25 ratio=0.70 outside=0 pos=[(2, 0), (2, 1), (2, 2), (4, 3)] sp=['setosa', 'setosa', 'versicolor', 'versicolor']
+seed  3 n_un=5 bnd=1 bf=0.20 ratio=0.71 outside=0 pos=[(2, 0), (2, 1), (2, 2), (2, 3), (4, 3)] sp=['setosa', 'setosa', 'setosa', 'versicolor', 'versicolor']
+seed  4 n_un=5 bnd=2 bf=0.40 ratio=0.59 outside=0 pos=[(2, 0), (2, 1), (2, 2), (2, 3), (4, 0)] sp=['versicolor', 'versicolor', 'setosa', 'versicolor', 'virginica']
+seed  5 n_un=6 bnd=2 bf=0.33 ratio=0.83 outside=0 pos=[(0, 3), (3, 3), (5, 0), (5, 1), (5, 2), (5, 3)] sp=['virginica', 'versicolor', 'setosa', 'setosa', 'setosa', 'versicolor']
+seed  6 n_un=5 bnd=1 bf=0.20 ratio=0.72 outside=0 pos=[(2, 1), (2, 2), (2, 3), (2, 4), (4, 1)] sp=['versicolor', 'setosa', 'setosa', 'setosa', 'versicolor']
+seed  7 n_un=5 bnd=1 bf=0.20 ratio=0.72 outside=0 pos=[(2, 0), (2, 1), (2, 2), (2, 3), (4, 3)] sp=['setosa', 'setosa', 'setosa', 'versicolor', 'versicolor']
+seed  8 n_un=6 bnd=2 bf=0.33 ratio=0.71 outside=0 pos=[(0, 3), (3, 3), (5, 0), (5, 1), (5, 2), (5, 3)] sp=['virginica', 'versicolor', 'setosa', 'setosa', 'versicolor', 'versicolor']
+seed  9 n_un=6 bnd=2 bf=0.33 ratio=0.73 outside=0 pos=[(0, 3), (3, 3), (5, 0), (5, 1), (5, 2), (5, 3)] sp=['virginica', 'versicolor', 'setosa', 'setosa', 'setosa', 'versicolor']
+seed 10 n_un=5 bnd=1 bf=0.20 ratio=0.83 outside=0 pos=[(2, 0), (2, 1), (2, 2), (2, 3), (6, 2)] sp=['setosa', 'setosa', 'setosa', 'versicolor', 'virginica']
+seed 11 n_un=4 bnd=1 bf=0.25 ratio=0.71 outside=0 pos=[(2, 1), (2, 2), (2, 3), (2, 4)] sp=['versicolor', 'setosa', 'setosa', 'setosa']
+seed 12 n_un=5 bnd=1 bf=0.20 ratio=0.70 outside=0 pos=[(3, 1), (5, 1), (5, 2), (5, 3), (5, 4)] sp=['versicolor', 'versicolor', 'setosa', 'setosa', 'setosa']
+seed 13 n_un=4 bnd=1 bf=0.25 ratio=0.66 outside=0 pos=[(3, 1), (5, 2), (5, 3), (5, 4)] sp=['versicolor', 'versicolor', 'setosa', 'setosa']
+seed 14 n_un=5 bnd=1 bf=0.20 ratio=0.67 outside=0 pos=[(3, 3), (5, 0), (5, 1), (5, 2), (5, 3)] sp=['versicolor', 'setosa', 'setosa', 'setosa', 'versicolor']
+mean bf 0.250 (min 0.20 max 0.40); seeds bf>=0.80: 0/15
+mean ratio 0.704 (min 0.59 max 0.83); seeds ratio>=1.2: 0/15
+pooled boundary 19 of 75 unused nodes
+pooled outside hull 0 of 75
+nearest species of unused nodes: Counter({'setosa': 39, 'versicolor': 31, 'virginica': 5})
+
+--- stderr ---

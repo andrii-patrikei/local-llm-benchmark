@@ -1,0 +1,109 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The 5 unused nodes of the 40-node map are not uniformly distributed: they are concentrated at the map's perimeter/corners farthest from the data centroid, so 'nodes used' is mostly a dead-perimeter count and does not measure map quality.",
+  "prediction": "Over 20 baseline seeds, record the set of dead nodes (nodes that are not a sample's BMU) and compute the mean Manhattan distance from each dead node to the map centre ((rows-1)/2, (cols-1)/2). This mean will exceed the mean distance for used nodes by at least 0.8 grid units, and at least 16 of 20 seeds will have >= 3 of the 5 dead nodes in the outermost ring (row 0/7 or col 0/4)."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 20 baseline seeds (0-19, replicated on 40-59 and 100-119), the mean Manhattan distance from dead nodes to the map centre (3.5, 2) is LOWER than for used nodes: mean difference -0.912 (sd 0.157, range -1.056 to -0.627); 0/20 seeds reach the predicted +0.8 excess (replications: -0.883, -0.908). Dead nodes on the outermost ring (row 0/7 or col 0/4) average only 1.20 per seed (max 2); 0/20 seeds have >= 3. The same holds in feature space: dead nodes are closer to the data centroid than used nodes (mean -0.57, 0/20 seeds farther).",
+  "reading": "The hypothesis claims dead nodes concentrate at the perimeter/corners farthest from the data centroid; the prediction operationalises this as (a) mean Manhattan distance from dead to map centre exceeding used nodes by >= 0.8, and (b) >= 3 of 5 dead nodes in the outermost ring in >= 16/20 seeds. I tested both on the exact baseline setting (8x5, 10,000 steps, default alpha/sigma, init=\"data\") across seeds 0-19 plus two independent 20-seed replications, and also the alternative reading of \"far from centroid\" in feature space (distance of node weights from the z-scored data centroid).",
+  "not_tested": "I did not test the unrelated side claim that \"nodes used\" does not measure map quality (the established findings already say nodes-used is unrelated to TE); I did not test other grid sizes or step counts.",
+  "numbers": {
+   "baseline_qe": 0.3706,
+   "baseline_te": 0.0267,
+   "baseline_nodes_used": 35,
+   "diff_dead_minus_used_MD_seeds0_19_mean": -0.912,
+   "diff_sd": 0.157,
+   "diff_min": -1.056,
+   "diff_max": -0.627,
+   "seeds_diff_ge_0.8": "0/20",
+   "mean_ring_dead_seeds0_19": 1.2,
+   "seeds_ring_dead_ge_3": "0/20",
+   "replication_seeds40_59_diff": -0.883,
+   "replication_seeds100_119_diff": -0.908,
+   "feature_space_dead_vs_used_diff_mean": -0.574,
+   "feature_space_seeds_dead_farther": "0/20",
+   "dead_counts_per_seed_seeds0_19": [
+    5,
+    5,
+    4,
+    5,
+    5,
+    6,
+    5,
+    5,
+    6,
+    6,
+    5,
+    4,
+    5,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4
+   ]
+  },
+  "figure_notes": "No plots (not permitted in these runs). Printed per-seed tables: dead-node indices cluster at interior nodes such as 10-14 (row 2), 26-29, 11-14 (row 2-3 interiors), rarely on the outer ring."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "figure_notes: \"dead-node indices cluster at interior nodes such as 10-14 (row 2), 26-29, 11-14 (row 2-3 interiors)\"",
+    "problem": "With rows=8, cols=5, node k is at (k//5, k%5), so node 10 = (row 2, col 0), node 14 = (row 2, col 4) and node 29 = (row 5, col 4) are on the outermost ring (cc==0 or cc==cols-1), not interior. Only 11-13, 26-28 are interior. The ring counts themselves are computed correctly by the code, so the verdict is unaffected, but the note mislabels ring nodes as interior.",
+    "evidence": "step03 code: `ring = (rr == 0) | (rr == rows-1) | (cc == 0) | (cc == cols-1)` with cols=5; e.g. seed 0 dead [16, 26, 27, 28, 29] gives nRingDead 1, which can only be node 29 (row 5, col 4).",
+    "severity": "minor"
+   },
+   {
+    "claim": "not_tested: \"the established findings already say nodes-used is unrelated to TE\"",
+    "problem": "No script in this run measures or prints any relation between nodes-used and topographic error; this is asserted as prior/external background and is unsupported by the provided outputs.",
+    "evidence": "step03/step04 outputs print only dead/used Manhattan distances, ring counts and dead counts; no nodes-used-vs-TE analysis appears anywhere.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.9,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3795,
+  "reviewer_tokens": 4440,
+  "last_prompt_tokens": 9482,
+  "max_context_used": 10522,
+  "hit_context_budget": false,
+  "seconds_total": 62.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:20:57",
+ "finished": "2026-12-20T20:21:59",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

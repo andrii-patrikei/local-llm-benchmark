@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+7x3 used seeds 10-19: [20, 21, 19, 20, 21, 21, 21, 21, 21, 21]
+min used = 19 > 14.7 ? True
+baseline purity (seed42, 8x5): 0.9667, QE 0.3706
+7x3 purity seeds 0-9: mean 0.9327, range 0.9067-0.9667
+
+--- stderr ---

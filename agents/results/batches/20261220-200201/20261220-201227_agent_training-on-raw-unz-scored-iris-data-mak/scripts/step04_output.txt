@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-201227_agent_training-on-raw-unz-scored-iris-data-mak/scripts/step04.py", line 11, in <module>
+    gap=W[iset].mean(0)-W[~iset].mean(0)      # per feature gap between setosa-BMU and other-BMU nodes
+        ~^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 40 but size of corresponding boolean axis is 150

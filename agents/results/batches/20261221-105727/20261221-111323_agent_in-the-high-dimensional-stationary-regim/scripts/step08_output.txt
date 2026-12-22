@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+consistent slope = (-0.125)/(-0.250) = 0.500
+per-volume check: (1/2)/(1) ... using 1/spacing^4 vs 1/d3^4: (0.500)/(1.000) = 0.500
+
+--- stderr ---

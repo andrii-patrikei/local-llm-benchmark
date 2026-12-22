@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+equal: True (0.5, 0.01) (3.0, 0.5)
+equal: True (0.5, 0.01) (3.0, 1.0)
+(a) tail alpha=0.0100 sigma_end=0.50 | mean max|dW| last1000 steps: 0.00381 (sd 0.00011, 10 seeds)
+(b) tail alpha=0.0100 sigma_end=1.00 | mean max|dW| last1000 steps: 0.00587 (sd 0.00008, 10 seeds)
+
+--- stderr ---

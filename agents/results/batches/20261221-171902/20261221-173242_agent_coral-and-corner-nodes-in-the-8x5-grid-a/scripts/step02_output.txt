@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+edge nodes: 22 / 40 = 0.55
+adjacent pairs: 4-neighbour 67  8-neighbour 123
+
+seeds 0-19: k empty mean 4.95 (range 4-6)
+  edge share: mean 0.240, per-seed [0.2, 0.2, 0.25, 0.2, 0.4, 0.33, 0.2, 0.2, 0.33, 0.33, 0.2, 0.25, 0.2, 0.25, 0.2, 0.2, 0.2, 0.2, 0.2, 0.25]
+  seeds with share >= 0.55: 0, > 0.55: 0, >= 0.40: 1, > 0.35: 1
+  hypergeom p(edge>=obs): median 0.987, p(edge<=obs): median 0.115
+  clustering (8-adjacent pairs): mean p-value 0.204, seeds with p<0.05: 0
+
+seeds 100-119: k empty mean 4.75 (range 4-6)
+  edge share: mean 0.238, per-seed [0.25, 0.4, 0.2, 0.2, 0.33, 0.25, 0.2, 0.2, 0.2, 0.2, 0.25, 0.25, 0.4, 0.0, 0.2, 0.25, 0.2, 0.33, 0.25, 0.2]
+  seeds with share >= 0.55: 0, > 0.55: 0, >= 0.40: 2, > 0.35: 2
+  hypergeom p(edge>=obs): median 0.977, p(edge<=obs): median 0.173
+  clustering (8-adjacent pairs): mean p-value 0.182, seeds with p<0.05: 0
+
+--- stderr ---

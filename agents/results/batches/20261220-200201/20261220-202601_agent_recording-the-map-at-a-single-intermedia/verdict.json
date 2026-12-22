@@ -1,0 +1,119 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Recording the map at a single intermediate step (e.g., step 500) and evaluating it as a final solution yields a different species layout than the fully trained map, because early neighbourhood smoothing preserves global topology that later decay erodes.",
+  "prediction": "For seeds 0-9, the purity of the step-500 map will differ from the final-map purity by at least 0.05 in one direction for at least 5 seeds, and its QE will be higher than the final QE by at least 0.1. Compare 10 seeds, same grid and decay settings."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Seeds 0-9, snapshot at step 500 of the 10,000-step run vs final map: QE higher by +0.38 to +0.64 in 10/10 seeds (prediction's >=0.1 holds), but |purity difference| >= 0.05 in only 4/10 seeds (seeds 0,2,3,4: -0.067,-0.087,-0.053,-0.053), below the required 5. In a separate steps=500 run the purity part fails entirely (0/10, max |diff| 0.027) while QE still exceeds 0.1 in 10/10 (+0.11 to +0.16).",
+  "reading": "\"Record at step 500\" read as a snapshot of weights after 500 updates of the full 10,000-step training (same schedule); a secondary reading (independent 500-step run with compressed schedule) was also tested. The hypothesis's core claim — that the step-500 map differs from the final map — is true (QE far higher, purity lower, fewer nodes used), but the prediction's purity threshold (>=0.05 in >=5 seeds) fails.",
+  "parts": [
+   {
+    "part": "Step-500 map yields a different species layout than the fully trained map",
+    "holds": "yes",
+    "evidence": "Purity always lower at step 500 (10/10 seeds, e.g. seed 0: 0.9000 vs 0.9667); nodes used much lower (seed 42: 21 vs 35 of 40)"
+   },
+   {
+    "part": "Purity differs by >= 0.05 in one direction for >= 5 of seeds 0-9",
+    "holds": "no",
+    "evidence": "Only 4/10 seeds reach |diff| >= 0.05 (seeds 0,2,3,4); all diffs negative (one direction) but count falls short; alt reading 0/10"
+   },
+   {
+    "part": "QE of step-500 map higher than final QE by >= 0.1 for these seeds",
+    "holds": "yes",
+    "evidence": "10/10 seeds, diffs +0.379 to +0.638 (snapshot reading); alt reading also 10/10 (+0.107 to +0.164)"
+   },
+   {
+    "part": "Early smoothing preserves global topology that later decay erodes (TE reasoning)",
+    "holds": "partly",
+    "evidence": "TE at step 500 is mixed vs final across seeds (seed 0: 0.0133 vs 0.0267; seed 9: 0.0267 vs 0.0), so no consistent topology advantage"
+   }
+  ],
+  "numbers": {
+   "qe_diff_seeds": [
+    0.5619,
+    0.5006,
+    0.5503,
+    0.5418,
+    0.4156,
+    0.638,
+    0.4759,
+    0.3794,
+    0.5466,
+    0.5134
+   ],
+   "purity_diff_seeds": [
+    -0.0667,
+    -0.0067,
+    -0.0867,
+    -0.0533,
+    -0.0533,
+    -0.0133,
+    -0.0067,
+    -0.02,
+    -0.0133,
+    -0.0133
+   ],
+   "seeds_purity_ge_0.05": 4,
+   "seeds_qe_ge_0.1": 10,
+   "seed42_nodes_used_500": 21,
+   "seed42_nodes_used_final": 35,
+   "baseline_qe": 0.3706,
+   "baseline_te": 0.0267
+  },
+  "not_tested": "Other snapshot steps (e.g. 250, 1000, 2000) beyond 500; other grids/decays; whether \"species layout\" differences persist visually as connected regions — only metric-level differences (purity, QE, TE, nodes used) were checked.",
+  "figure_notes": "No figures made (no plots allowed); all checks numeric."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "The hypothesis's core claim ... is true (QE far higher, purity lower, fewer nodes used)",
+    "problem": "\"fewer nodes used\" is stated as a general property across the tested seeds, but nodes_used was only printed for the seed-42 verification run; no script reports nodes_used for seeds 0-9. Purity-lower and QE-higher do hold for all 10 seeds, so only the node-count part is unsupported as a general statement (the parts list does correctly attribute it to seed 42).",
+    "evidence": "step02: \"seed42 step500: {'qe': 0.9373, ... 'nodes_used': 21, 'nodes_total': 40, ...}\" / \"seed42 final: ... 'nodes_used': 35\"; step03 prints only purity, QE and TE per seed, no nodes_used.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 4,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 1.9,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 5186,
+  "reviewer_tokens": 3527,
+  "last_prompt_tokens": 10736,
+  "max_context_used": 12851,
+  "hit_context_budget": false,
+  "seconds_total": 62.4
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:26:00",
+ "finished": "2026-12-20T20:27:03",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

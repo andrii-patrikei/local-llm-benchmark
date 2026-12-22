@@ -1,0 +1,103 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Raising the initial neighbourhood radius from 3.0 to 5.0 (sigma=(5.0, 0.5)) while keeping all other parameters identical will produce maps where the versicolor–virginica boundary is split across multiple disconnected node clusters, because the large early sigma causes nodes in the middle of the map to be pulled by both species simultaneously before the radius shrinks enough to allow clean separation.",
+  "prediction": "Across seeds 0–19, the fraction of seeds in which versicolor samples occupy more than one 4-connected component will be at least 0.30 with sigma_start=5.0, compared to 0.0 or near-0.0 with sigma_start=3.0 (baseline). Mean QE will also be slightly higher under sigma_start=5.0."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Across seeds 0-19 (8x5, 10k steps, alpha=(0.5,0.01)), versicolor BMU nodes formed exactly 1 four-connected component in 20/20 seeds with sigma=(3.0,0.5) AND in 20/20 seeds with sigma=(5.0,0.5): split fraction 0.00 vs the predicted >=0.30. Mean QE was higher under sigma_start=5.0 (0.3832 vs 0.3721, +0.0111, higher in 19/20 seeds), and TE was essentially unchanged (0.0150 vs 0.0157). Baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267).",
+  "reading": "\"Versicolor samples occupy more than one 4-connected component\" was read as: the set of grid nodes that are the BMU of at least one versicolor sample splits into >=2 groups not orthogonally adjacent on the 8x5 map (node k at row k//5, col k%5). The hypothesis predicts a split fraction >=0.30 with sigma_start=5.0 vs ~0.0 with sigma_start=3.0, and slightly higher mean QE.",
+  "parts": [
+   {
+    "part": "Fraction of seeds 0-19 with versicolor in >1 4-connected component >= 0.30 under sigma_start=5.0",
+    "holds": "no",
+    "evidence": "0/20 seeds split (fraction 0.00); every seed's versicolor nodes form 1 component, verified by both flood-fill and union-find (0 mismatches over 40 runs). Seed 42 under sigma 5.0 also 1 component."
+   },
+   {
+    "part": "Baseline (sigma_start=3.0) split fraction 0.0 or near-0.0",
+    "holds": "yes",
+    "evidence": "0/20 seeds split, fraction 0.00 exactly as predicted."
+   },
+   {
+    "part": "Mean QE slightly higher under sigma_start=5.0",
+    "holds": "yes",
+    "evidence": "Mean QE 0.3832 vs 0.3721 (+0.0111), higher in 19/20 seeds (per-seed diff range -0.0017 to +0.0235)."
+   }
+  ],
+  "not_tested": "Other sigma values or schedules between 3.0 and 5.0; 8-connectivity readings (would only make splits less likely); seeds beyond 0-19; whether the mechanism (mid-map nodes pulled by both species early) operates - not directly measured, and not needed since the predicted outcome does not occur.",
+  "figure_notes": "No plots. Numeric summaries only. Note: virginica (not versicolor) split into 2 components in 4 of 20 seeds under the baseline sigma 3.0 (seeds 4, 10, 11, 19); setosa never split. This does not rescue the hypothesis, which is specifically about versicolor.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267
+   },
+   "sigma3_split_frac": 0.0,
+   "sigma5_split_frac": 0.0,
+   "n_seeds": 20,
+   "mean_qe_sigma3": 0.3721,
+   "mean_qe_sigma5": 0.3832,
+   "qe_diff_mean": 0.0111,
+   "qe_higher_seeds": 19,
+   "mean_te_sigma3": 0.0157,
+   "mean_te_sigma5": 0.015
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Across seeds 0-19 (8x5, 10k steps, alpha=(0.5,0.01))",
+    "problem": "The training hyperparameters (10k steps, alpha=(0.5,0.01)) do not appear in any printed output; the scripts only pass sigma and seed to som_lab.train_som and never print the iteration count or alpha, so these two numbers are unverifiable from the shown runs (the grid size 8x5 is confirmed by evaluate(...,8,5) and comps(...,8,5)).",
+    "evidence": "step02: `W,_ = som_lab.train_som(Xz, sigma=(sig,0.5), seed=s)` — no steps/alpha printed anywhere in the outputs.",
+    "severity": "minor"
+   },
+   {
+    "claim": "Baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267).",
+    "problem": "The numbers match the step01 output, but nothing in the scripts reproduces this value a second time: step01 prints it once with the default sigma, and step02's sigma=3.0 loop only covers seeds 0-19 (not seed 42). 'Reproduced exactly' implies a comparison that no output provides; it also sits next to the sigma 0-19 means (QE 0.3721, TE 0.0157), which are a different aggregation.",
+    "evidence": "step01 stdout: `baseline: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, ...}` (single run, default sigma); step02 loops `for s in range(20)` only.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 7.4,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 5125,
+  "reviewer_tokens": 5844,
+  "last_prompt_tokens": 8355,
+  "max_context_used": 9654,
+  "hit_context_budget": false,
+  "seconds_total": 79.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "8f2f995",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T19:19:13",
+ "finished": "2026-12-20T19:20:32",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

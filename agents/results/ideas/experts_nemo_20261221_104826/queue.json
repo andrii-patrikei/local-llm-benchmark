@@ -1,0 +1,65 @@
+[
+  {
+    "hypothesis": "In the high-dimensional stationary regime, node allocation approximately follows the classical distortion-optimal density power law, with more codebooks placed where samples are dense.",
+    "prediction": "Across 20 baseline seeds, estimate sample density p_i using each sample's distance to its third nearest sample and node density using distances among neighboring node weights; fit log(node density) against log(sample density) at BMU nodes. The fitted exponent should lie between 0.5 and 0.8 (classical 4D prediction 2/3), with correlation above 0.5 in at least 15 seeds. Wrong if: The median fitted exponent is outside 0.25-1.0, or fewer than 10 of 20 seeds have correlation above 0.5.",
+    "role": "mathematician",
+    "sources": [
+      "W2142126720"
+    ],
+    "checker_predicts": "INCONCLUSIVE",
+    "checker_confidence": 0.45
+  },
+  {
+    "hypothesis": "Setosa deprivation has a critical-period effect: removing setosa from the outset prevents its territory from forming, whereas removing it late leaves a persistent setosa map.",
+    "prediction": "Over seeds 0-9, train stage 1 for 5,000 steps on all flowers, then fine-tune for 500 steps on only versicolor and virginica using the resulting W as init with alpha=(0.05,0.01) and sigma=(1.0,0.5). At least 80% of the stage-1 setosa-winning nodes will remain setosa-exclusive when evaluated on all flowers; in contrast, training from the outset without setosa will yield zero setosa-winning nodes. Wrong if: Fewer than 80% of the stage-1 setosa nodes remain setosa-exclusive after late deprivation, or early deprivation still produces setosa-exclusive nodes.",
+    "role": "biologist",
+    "sources": [
+      "W2153065561",
+      "W2119556982"
+    ],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.52
+  },
+  {
+    "hypothesis": "The map will not reveal Anderson's setosa-by-virginica hybrid origin as an intermediate versicolor bridge; instead, its boundary mistakes will involve peripheral, outlying virginica flowers.",
+    "prediction": "Over seeds 0-9, among virginica samples assigned to versicolor-majority nodes, the median distance to the assigned BMU will be at least 1.5 times the median BMU distance of correctly assigned virginica samples; simultaneously, no more than 10% of versicolor samples will occupy nodes adjacent to both a setosa-only and a virginica-only region. Wrong if: Boundary virginica have a median BMU-distance ratio below 1.5, or more than 10% of versicolor samples occupy nodes bordering both setosa-only and virginica-only regions.",
+    "role": "biologist",
+    "sources": [
+      "W2001619934"
+    ],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.52
+  },
+  {
+    "hypothesis": "After training, constant-parameter SOMs retain a stationary fluctuation cloud rather than settling: the RMS node displacement during a fixed continuation is approximately proportional to the constant learning rate.",
+    "prediction": "For 20 seeds, train each baseline map, then continue it for 2,000 steps at constant sigma=0.5 with alpha in {0.01, 0.02, 0.04, 0.08}. Measure D = RMS over nodes and seeds of ||W_final - W_initial||; a log-log fit of D versus alpha should have slope 1.0 +/- 0.2, and quadrupling alpha should roughly quadruple D while mean QE changes by less than 10%. Wrong if: The fitted slope is below 0.6 or above 1.4, or D changes by less than twofold when alpha quadruples.",
+    "role": "mathematician",
+    "sources": [
+      "W2104878355",
+      "W4318485255"
+    ],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.55
+  },
+  {
+    "hypothesis": "Finished iris maps from different seeds are predominantly copies of one ordering, up to grid reflections, rather than many unrelated stable configurations.",
+    "prediction": "Over seeds 0-19, align each pair of 8x5 maps using the best of identity and the three nontrivial grid reflections; the median post-alignment RMS weight discrepancy should be below 0.15, and at least 80% of pairs should fall below 0.25. Without alignment, the corresponding median discrepancy should exceed 0.35. Wrong if: More than 20% of aligned pairs exceed RMS 0.25, or alignment reduces the median discrepancy by less than 30%.",
+    "role": "mathematician",
+    "sources": [
+      "W2128264585"
+    ],
+    "checker_predicts": "REJECTED",
+    "checker_confidence": 0.62
+  },
+  {
+    "hypothesis": "Like cortical magnification after sensory loss, removing setosa input should shrink its SOM territory and let the neighbouring species expand into it.",
+    "prediction": "Over seeds 0-9, compare full training with training on 15 setosa plus all 50 versicolor and 50 virginica samples, then evaluate every map on the original 150 flowers. Setosa-winning nodes will fall by at least 20% relative to full-data training, while versicolor or virginica will newly win at least 2 of the released nodes. Wrong if: The mean setosa node count does not decrease by at least 20%, or the other species do not occupy any released nodes.",
+    "role": "biologist",
+    "sources": [
+      "W2119556982",
+      "W2153065561"
+    ],
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.68
+  }
+]

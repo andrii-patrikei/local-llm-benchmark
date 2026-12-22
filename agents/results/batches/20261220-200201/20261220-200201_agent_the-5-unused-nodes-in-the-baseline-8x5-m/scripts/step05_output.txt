@@ -1,0 +1,5 @@
+exit code: None
+--- stdout ---
+
+--- stderr ---
+TIMEOUT: stopped after 60 s

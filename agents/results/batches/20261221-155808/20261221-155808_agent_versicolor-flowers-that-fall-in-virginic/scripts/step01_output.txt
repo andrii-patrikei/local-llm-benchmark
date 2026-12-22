@@ -1,0 +1,30 @@
+exit code: 0
+--- stdout ---
+shapes (150, 4) (150, 4) (array(['setosa', 'versicolor', 'virginica'], dtype='<U10'), array([50, 50, 50]))
+def evaluate(Xz, W, y, rows, cols):
+    """All four benchmark metrics in one dict."""
+    d2 = distances(Xz, W)
+    assign = np.argmin(d2, axis=1)
+    return {
+        "qe": quantisation_error(d2),
+        "te": topographic_error(d2, cols),
+        "nodes_used": int(len(np.unique(assign))),
+        "nodes_total": int(rows * cols),
+        "purity": purity(d2, y),
+    }
+
+def node_species(Xz, W, y):
+    """For each sample: its BMU node index. Handy for 'where does setosa go' tests."""
+    return np.argmin(distances(Xz, W), axis=1)
+
+def purity(d2, y):
+    """Sample-weighted majority purity over all used nodes."""
+    assign = np.argmin(d2, axis=1)
+    correct = 0
+    for node in np.unique(assign):
+        _, counts = np.unique(y[assign == node], return_counts=True)
+        correct += counts.max()
+    return float(correct / len(y))
+
+
+--- stderr ---

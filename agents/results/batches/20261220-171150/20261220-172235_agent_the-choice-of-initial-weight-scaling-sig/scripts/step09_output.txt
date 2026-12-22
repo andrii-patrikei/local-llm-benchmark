@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+samples with different BMU: 150 of 150
+max |mind_d - mind_n| per sample: 0.00e+00
+sample 0 bd 37 bn 2 top2 d2 data 0.020830 0.074727  normal 0.020830 0.074727
+sample 1 bd 34 bn 5 top2 d2 data 0.068308 0.232297  normal 0.068308 0.232297
+sample 2 bd 39 bn 0 top2 d2 data 0.017921 0.082131  normal 0.017921 0.082131
+sample 3 bd 39 bn 0 top2 d2 data 0.025163 0.035948  normal 0.025163 0.035948
+sample 4 bd 37 bn 2 top2 d2 data 0.035813 0.131273  normal 0.035813 0.131273
+
+--- stderr ---

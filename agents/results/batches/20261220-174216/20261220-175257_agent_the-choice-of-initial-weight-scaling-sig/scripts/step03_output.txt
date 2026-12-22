@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+data          mean_nu=34.80 nu=[35, 35, 36, 35, 35, 34, 35, 35, 34, 34] mean_qe=0.3711 mean_te=0.0160
+normal0.05    mean_nu=34.80 nu=[35, 35, 36, 35, 35, 34, 35, 35, 34, 34] mean_qe=0.3711 mean_te=0.0160
+normal0.5     mean_nu=34.80 nu=[35, 35, 36, 35, 35, 34, 35, 35, 34, 34] mean_qe=0.3711 mean_te=0.0160
+normal2.0     mean_nu=34.80 nu=[35, 35, 36, 35, 35, 34, 35, 35, 34, 34] mean_qe=0.3711 mean_te=0.0160
+uniform0.05   mean_nu=34.80 nu=[35, 35, 36, 35, 35, 34, 35, 35, 34, 34] mean_qe=0.3711 mean_te=0.0160
+pca           mean_nu=34.80 nu=[35, 35, 36, 35, 35, 34, 35, 35, 34, 34] mean_qe=0.3711 mean_te=0.0160
+paired nu diff (normal0.05 - data), per seed: [0 0 0 0 0 0 0 0 0 0]
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-174216/20261220-175257_agent_the-choice-of-initial-weight-scaling-sig/scripts/step03.py", line 20, in <module>
+    nus=[som_lab.evaluate(*som_lab.train_som(Xz, steps=300, seed=s, **kw)[:1], y,8,5)["nodes_used"] for s in seeds10]
+         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: evaluate() missing 1 required positional argument: 'cols'

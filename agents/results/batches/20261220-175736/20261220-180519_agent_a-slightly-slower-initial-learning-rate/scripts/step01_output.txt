@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+seed42 baseline: QE=0.3706 TE=0.0267 used=35 purity=0.9667
+base0.5 QE mean=0.3711 sd=0.0049  TE mean=0.0160 sd=0.0170  purity mean=0.9613 sd=0.0108 min=0.9467
+slow0.3 QE mean=0.3727 sd=0.0049  TE mean=0.0153 sd=0.0134  purity mean=0.9660 sd=0.0091 min=0.9467
+QE diff (0.3 - 0.5) per seed: [ 0.0009  0.0041  0.0008 -0.0033  0.0003  0.0008 -0.0016  0.0004  0.004
+  0.0089]
+QE mean diff=0.0015 sd=0.0034  seeds lower with 0.3: 2/10
+purity diff per seed: [-0.0067  0.      0.0133 -0.0133  0.      0.      0.0267  0.0067 -0.0067
+  0.0267]  seeds higher: 4/10
+purity mean diff=0.00467
+TE mean diff=-0.0007 seeds worse: 3/10
+slow0.3 purity < 0.96 on seeds: [5]
+slow0.3 QE vs 0.3706 per seed: [ 0.0035 -0.0019  0.0084  0.0045 -0.0038  0.0007  0.     -0.0016 -0.0008
+  0.0116]
+
+--- stderr ---

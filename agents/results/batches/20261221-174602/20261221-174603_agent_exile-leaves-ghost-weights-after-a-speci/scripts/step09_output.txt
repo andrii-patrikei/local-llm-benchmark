@@ -1,0 +1,30 @@
+exit code: 0
+--- stdout ---
+seed  0 surv=4 obs=0.50 rand_mean=0.28 p(>=obs)=0.296 | baseline: vo_nodes 0.89, used-rest nodes 0.24
+seed  1 surv=4 obs=0.50 rand_mean=0.25 p(>=obs)=0.267 | baseline: vo_nodes 0.89, used-rest nodes 0.27
+seed  2 surv=3 obs=0.33 rand_mean=0.24 p(>=obs)=0.591 | baseline: vo_nodes 0.80, used-rest nodes 0.26
+seed  3 surv=4 obs=0.25 rand_mean=0.22 p(>=obs)=0.653 | baseline: vo_nodes 0.89, used-rest nodes 0.26
+seed  4 surv=3 obs=0.33 rand_mean=0.23 p(>=obs)=0.542 | baseline: vo_nodes 0.75, used-rest nodes 0.28
+seed  5 surv=3 obs=0.33 rand_mean=0.25 p(>=obs)=0.597 | baseline: vo_nodes 1.00, used-rest nodes 0.28
+seed  6 surv=4 obs=0.25 rand_mean=0.22 p(>=obs)=0.643 | baseline: vo_nodes 1.00, used-rest nodes 0.29
+seed  7 surv=3 obs=0.00 rand_mean=0.25 p(>=obs)=1.000 | baseline: vo_nodes 0.78, used-rest nodes 0.22
+seed  8 surv=3 obs=0.00 rand_mean=0.20 p(>=obs)=1.000 | baseline: vo_nodes 0.62, used-rest nodes 0.28
+seed  9 surv=3 obs=0.33 rand_mean=0.25 p(>=obs)=0.597 | baseline: vo_nodes 0.88, used-rest nodes 0.27
+seed 10 surv=5 obs=0.40 rand_mean=0.25 p(>=obs)=0.383 | baseline: vo_nodes 1.00, used-rest nodes 0.27
+seed 11 surv=4 obs=0.25 rand_mean=0.25 p(>=obs)=0.698 | baseline: vo_nodes 0.90, used-rest nodes 0.26
+seed 12 surv=4 obs=0.25 rand_mean=0.23 p(>=obs)=0.672 | baseline: vo_nodes 1.00, used-rest nodes 0.29
+seed 13 surv=4 obs=0.25 rand_mean=0.23 p(>=obs)=0.667 | baseline: vo_nodes 0.80, used-rest nodes 0.25
+seed 14 surv=4 obs=0.25 rand_mean=0.24 p(>=obs)=0.696 | baseline: vo_nodes 0.89, used-rest nodes 0.22
+seed 15 surv=3 obs=0.00 rand_mean=0.25 p(>=obs)=1.000 | baseline: vo_nodes 0.78, used-rest nodes 0.24
+seed 16 surv=4 obs=0.50 rand_mean=0.27 p(>=obs)=0.294 | baseline: vo_nodes 0.78, used-rest nodes 0.26
+seed 17 surv=3 obs=0.33 rand_mean=0.27 p(>=obs)=0.627 | baseline: vo_nodes 0.78, used-rest nodes 0.23
+seed 18 surv=4 obs=0.25 rand_mean=0.25 p(>=obs)=0.700 | baseline: vo_nodes 0.80, used-rest nodes 0.31
+seed 19 surv=6 obs=0.50 rand_mean=0.25 p(>=obs)=0.134 | baseline: vo_nodes 0.90, used-rest nodes 0.29
+
+primary reading (lesion at 8000, survivors = BMU of the 100 remaining samples):
+ seeds with obs>=0.50: 4 /20   mean obs 0.291   median 0.292
+ mean random-node chance 0.244   seeds where obs > chance: 16/20   mean p(>=obs) 0.603
+ baseline map: versicolor-only nodes closer to versicolor centroid 0.856; nodes used by remaining samples 0.265
+ lesion maps QE 0.430 TE 0.039 | baseline QE 0.372 TE 0.016 (20 seeds)
+
+--- stderr ---

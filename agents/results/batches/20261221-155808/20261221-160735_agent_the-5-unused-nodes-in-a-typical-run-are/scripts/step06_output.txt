@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+random k=3: P(<=2 comps)=0.2409 mean comps=2.742 (n=9880)
+random k=4: P(<=2 comps)=0.0793 mean comps=3.485 (n=91390)
+random k=5: P(<=2 comps)=0.0321 mean comps=4.143 (n=658008)
+random k=6: P(<=2 comps)=0.0233 mean comps=4.506 (n=400000)
+50 seeds: k histogram {np.int64(3): np.int64(1), np.int64(4): np.int64(11), np.int64(5): np.int64(32), np.int64(6): np.int64(6)}
+comps(4n) histogram {np.int64(1): np.int64(9), np.int64(2): np.int64(35), np.int64(3): np.int64(6)}
+<=2 comps: 4n 44/50 ; 8n 45/50 ; >=3 (4n) 6/50
+expected P(<=2) under random placement, matched to observed k: 0.0456
+first 20 seeds (0-19): <=2 comps = 17/20
+binomial p for 17/20 with p=0.0456: 1.582e-20 ; for 44/50: 1.173e-52
+under the hypothesis' claimed baseline p=0.275, P(>=17 of 20)=1.362e-07
+seeds with >=3 comps (4n): [5, 8, 9, 28, 36, 37]
+seeds with >=3 comps (8n): [5, 8, 9, 36, 37]
+seed 42: unused 5 [18, 25, 26, 27, 28] comps4=2 comps8=2
+
+--- stderr ---

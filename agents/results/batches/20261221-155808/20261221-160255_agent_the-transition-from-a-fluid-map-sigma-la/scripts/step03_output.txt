@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+42 W equal: True sample order equal: True
+0 W equal: True sample order equal: True
+1 W equal: True sample order equal: True
+2 W equal: True sample order equal: True
+16x10 per-run time: 0.094 s
+
+--- stderr ---

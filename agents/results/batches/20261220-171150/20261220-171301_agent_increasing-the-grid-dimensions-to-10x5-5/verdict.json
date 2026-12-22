@@ -1,0 +1,94 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Increasing the grid dimensions to 10x5 (50 nodes) will lead to better separation between versicolor and virginica than the 8x5 grid, evidenced by a lower topographic error.",
+  "prediction": "Mean TE across seeds 0-9 for 10x5 will be $< 0.0267$, when comparing to the baseline seed 42."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "The literal prediction holds: 10x5 TE mean over seeds 0-9 is 0.0173 < 0.0267 (and 20/20 seeds are below 0.0267). But seed-matched over 20 seeds the TE difference is not an effect (10x5 mean 0.0120 vs 8x5 mean 0.0157; paired mean diff -0.0037, sd 0.0176, 10 neg / 9 pos / 1 tie, sign-test p=1.0), so the baseline seed 42 (0.0267) is an unusually high 8x5 draw. The versicolor/virginica separation improves only on a node-mixing metric (mean 0.2005 vs 0.2265, 16/20 seeds better, sign-test p=0.0013), not on TE (vc/vg-restricted TE diff -0.0070, sd 0.0258, 11/20 neg). QE improved clearly as a side effect: 0.3427 vs 0.3721, 20/20 seeds, diff -0.0294.",
+  "reading": "I read the hypothesis as two claims: (a) the numeric prediction \"mean TE over seeds 0-9 for 10x5 < 0.0267 (baseline seed 42)\", and (b) the substantive claim that 10x5 gives better versicolor/virginica separation than 8x5, \"evidenced by lower topographic error\". (a) is literally true, but comparing a 10-seed mean to a single baseline seed is weak: 8x5 itself averages 0.0157 over seeds 0-19, already below 0.0267. (b) is only partly supported: TE is not significantly lower for 10x5 in paired comparisons; the separation gain appears in a direct metric (share of vc/vg samples sharing a node with the other species), not in TE.",
+  "not_tested": "Other grid shapes (e.g. 10x6, 12x5), other step counts/decay settings, init variants, and purity as a separation measure beyond the node-mixing metric; only seeds 0-19 and seed 42.",
+  "figure_notes": "No plots (not permitted). Numeric summaries only: per-seed TE arrays for both grids printed in step02/step03 runs; 10x5 TE is tightly clustered around 0.007-0.027, 8x5 more spread (0 to 0.047).",
+  "numbers": {
+   "baseline_seed42_qe": 0.3706,
+   "baseline_seed42_te": 0.0267,
+   "baseline_nodes_used": "35/40",
+   "baseline_purity": 0.9667,
+   "10x5_seeds0_9_te_mean": 0.0173,
+   "10x5_seeds0_19_te_mean": 0.012,
+   "8x5_seeds0_19_te_mean": 0.0157,
+   "paired_te_mean_diff": -0.0037,
+   "paired_te_sd": 0.0176,
+   "te_signs_10neg_9pos_1tie": true,
+   "vcvg_mix_10x5_mean": 0.2005,
+   "vcvg_mix_8x5_mean": 0.2265,
+   "vcvg_mix_paired_diff": -0.026,
+   "vcvg_mix_signs": "16 neg / 2 pos / 2 tie, p=0.0013",
+   "te_vcvg_restricted_diff": -0.007,
+   "te_vcvg_restricted_sd": 0.0258,
+   "qe_10x5_mean": 0.3427,
+   "qe_8x5_mean": 0.3721,
+   "qe_paired_diff": -0.0294,
+   "qe_signs": "20/20 negative",
+   "10x5_seed42": {
+    "qe": 0.3434,
+    "te": 0.0067,
+    "nodes_used": "43/50",
+    "purity": 0.9667
+   },
+   "n_seeds_10x5_te_below_0.0267": "20/20"
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "so the baseline seed 42 (0.0267) is an unusually high 8x5 draw",
+    "problem": "No output supports 'unusually high'. The 8x5 TE values over seeds 0-19 (step03) are 0.027, 0., 0.013, 0.04, 0.007, 0., 0.007, 0.02, 0.047, 0., ... , which places 0.0267 near the middle-upper part of the distribution (mean 0.0157, sd ~0.017 from step02), i.e. above typical but not unusual; the direction (higher than the average) is supported, the word 'unusually' is not.",
+    "evidence": "step03: \"8x5 (20 seeds): ... TE=0.0157\" and \"TE vals: [0.027 0.    0.013 0.04  0.007 0.    0.007 0.02  0.047 0.    0.    0. 0.    0.013 0.033 0.027 0.033 0.027 0.013 0.007]\"; step01: \"te': 0.02666666666666667\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 5,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 8.2,
+  "searches": 1,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 7574,
+  "reviewer_tokens": 6167,
+  "last_prompt_tokens": 11184,
+  "max_context_used": 12709,
+  "hit_context_budget": false,
+  "seconds_total": 96.2
+ },
+ "coder_prompt": "coder_agent_v6.2.md",
+ "coder_prompt_sha": "23855089077f",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "313214d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:13:00",
+ "finished": "2026-12-20T17:14:36",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

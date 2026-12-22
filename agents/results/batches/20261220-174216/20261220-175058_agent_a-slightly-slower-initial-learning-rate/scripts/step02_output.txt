@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+a0.3 30 seeds: mean QE=0.3740 sd=0.0047 | mean purity=0.9658 sd=0.0089 | mean TE=0.0182
+a0.5 30 seeds: mean QE=0.3717 sd=0.0042 | mean purity=0.9618 sd=0.0111 | mean TE=0.0162
+30-seed paired diff (a0.3-a0.5) QE: mean 0.0023 sd 0.0033 | lower on 6/30
+30-seed paired diff purity: mean 0.0040 | higher on 12/30, equal 11, lower 7
+mean purity a0.3 >= 0.96 (30 seeds)? True value 0.9658
+mean QE a0.3 < 0.3706 (30 seeds)? False value 0.3740
+mean QE a0.5 (30 seeds) = 0.3717
+
+--- stderr ---

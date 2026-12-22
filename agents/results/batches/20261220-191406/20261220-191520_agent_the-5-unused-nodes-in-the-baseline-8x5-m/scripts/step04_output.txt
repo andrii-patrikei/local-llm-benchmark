@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-191406/20261220-191520_agent_the-5-unused-nodes-in-the-baseline-8x5-m/scripts/step04.py", line 34, in <module>
+    print("square dists (expect 0,0.5,0,~0.283,0,0):", np.round(hull_dist(sq, P, iters=5000), 6))
+                                                                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-191406/20261220-191520_agent_the-5-unused-nodes-in-the-baseline-8x5-m/scripts/step04.py", line 25, in hull_dist
+    lam_new = proj_simplex_rows(y - step * g)
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-191406/20261220-191520_agent_the-5-unused-nodes-in-the-baseline-8x5-m/scripts/step04.py", line 10, in proj_simplex_rows
+    theta = css[np.arange(m), rho - 1] / rho
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index 9 is out of bounds for axis 1 with size 4

@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+T=6000, 30 seeds (target mean3 ~0.13):
+  V1: seto=0.891(nan 0) vers=0.172(nan 1) virg=nan(nan 30)  mean3=0.532
+  V2: seto=0.901(nan 0) vers=0.139(nan 0) virg=0.000(nan 0)  mean3=0.346
+  V3: seto=0.083(nan 0) vers=0.190(nan 1) virg=nan(nan 30)  mean3=0.136
+  V4: seto=0.901(nan 0) vers=0.063(nan 0) virg=0.000(nan 0)  mean3=0.321
+
+--- stderr ---
+~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-161549_agent_deletion-of-setosa-a-species-with-no-clo/scripts/step08.py:48: RuntimeWarning: Mean of empty slice
+  ms = {sp: np.nanmean(res[v][sp]) for sp in species}

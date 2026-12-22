@@ -1,0 +1,120 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The sigma/alpha schedules interact non-additively: raising the final sigma to 1.0 fixes TE only because the last steps effectively stop moving nodes, so if the sigma decay is slowed (e.g. sigma=(3.0,1.0) combined with a shorter tail of low alpha, alpha=(0.5,0.05)) the QE penalty disappears while the TE gain survives.",
+  "prediction": "Compare 5 settings over 25 seeds each: (a) baseline alpha=(0.5,0.01), sigma=(3.0,0.5); (b) sigma=(3.0,1.0); (c) sigma=(3.0,1.0) with alpha=(0.5,0.05); (d) sigma=(3.0,0.75) with alpha=(0.5,0.02); (e) sigma=(3.0,0.5) with alpha=(0.5,0.05). Prediction: setting (d) or (c) gives mean QE within 0.02 of baseline (<=0.39) AND mean TE <= 0.008, beating baseline (TE ~0.016) and beating (b) which has TE ~0.002 but QE ~0.48."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 25 seeds: (c) sigma=(3,1.0)+alpha=(0.5,0.05) gives QE 0.4639 / TE 0.0048 and (d) sigma=(3,0.75)+alpha=(0.5,0.02) gives QE 0.4194 / TE 0.0096 (50 seeds: 0.4187 / 0.0087, with 0/50 seeds at QE<=0.39); neither meets the prediction's QE<=0.39 AND TE<=0.008, and neither beats (b)'s TE 0.0021 (QE 0.4779). The claimed mechanism also fails: with sigma_end=1.0 the last 1000 steps move nodes more (mean max|dW| 0.00587 vs 0.00381 for baseline), so TE is not fixed by nodes stopping.",
+  "reading": "The hypothesis has a mechanism claim (sigma_end=1.0 lowers TE only because the last steps stop moving nodes; slowing sigma decay plus a shorter low-alpha tail removes the QE penalty while keeping the TE gain) and a numeric prediction (setting (c) or (d) over 25 seeds: mean QE <= 0.39 and mean TE <= 0.008, beating baseline TE ~0.016 and (b)'s TE). I tested both with the lab module's train_som/evaluate on seeds 0-24 (and 25-49 for the borderline settings).",
+  "parts": [
+   {
+    "part": "Mechanism: raising final sigma to 1.0 lowers TE because the last steps effectively stop moving nodes",
+    "holds": "no",
+    "evidence": "Mean max |dW| over the last 1000 steps (10 seeds): (b) sigma_end=1.0 = 0.00587 vs baseline 0.00381 — nodes keep moving MORE with the wider final neighborhood, not less; final alpha is identical (0.01) in both."
+   },
+   {
+    "part": "Prediction: setting (c) or (d) gives mean QE <= 0.39 AND mean TE <= 0.008 over 25 seeds",
+    "holds": "no",
+    "evidence": "(c): QE 0.4639, TE 0.0048 (QE fails). (d): QE 0.4194, TE 0.0096 (both fail; 50 seeds: QE 0.4187 with 0/50 seeds <=0.39, TE 0.0087)."
+   },
+   {
+    "part": "Slowing sigma decay with a shorter low-alpha tail removes the QE penalty while the TE gain survives",
+    "holds": "partly",
+    "evidence": "For (c) the TE gain survives (0.0048 vs baseline 0.0165) but the QE penalty remains (+0.0919 vs baseline, sd 0.0081); for (d) the TE gain is within seed spread (better in only 13/25 seeds, diff sd 0.0162)."
+   },
+   {
+    "part": "(c) or (d) beats baseline TE (~0.016) and beats (b) TE (~0.002)",
+    "holds": "no",
+    "evidence": "Both beat baseline TE ((c) 0.0048, (d) 0.0096 vs 0.0165) but neither beats (b)'s TE 0.0021, and both have much worse QE than baseline (0.3720)."
+   }
+  ],
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267
+   },
+   "25seeds_a": {
+    "QE": 0.372,
+    "TE": 0.0165
+   },
+   "25seeds_b": {
+    "QE": 0.4779,
+    "TE": 0.0021
+   },
+   "25seeds_c": {
+    "QE": 0.4639,
+    "TE": 0.0048
+   },
+   "25seeds_d": {
+    "QE": 0.4194,
+    "TE": 0.0096
+   },
+   "25seeds_e": {
+    "QE": 0.3374,
+    "TE": 0.0277
+   },
+   "50seeds_a": {
+    "QE": 0.3723,
+    "TE": 0.0163
+   },
+   "50seeds_d": {
+    "QE": 0.4187,
+    "TE": 0.0087
+   },
+   "d_seeds_TE_le_0.008": "30/50",
+   "d_seeds_QE_le_0.39": "0/50",
+   "tail_max_dW_a": 0.00381,
+   "tail_max_dW_b": 0.00587,
+   "c_vs_a_dQE": 0.0919,
+   "d_vs_a_dTE_better_seeds": "13/25"
+  },
+  "not_tested": "Only the 8x5 grid, 10,000 steps and the five listed schedules; purity and nodes-used were not compared across settings; seeds 50+ not run; no other alpha/sigma combinations beyond (c)-(e) were explored.",
+  "figure_notes": "No plots (not permitted); all numbers printed from runs. Custom training loop verified np.array_equal with som_lab weights for both settings at seed 42 before measuring tail movement."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 7,
+  "tool_calls": 6,
+  "scripts_run": 6,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 16.1,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 9572,
+  "reviewer_tokens": 7066,
+  "last_prompt_tokens": 13345,
+  "max_context_used": 16316,
+  "hit_context_budget": false,
+  "seconds_total": 125.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "8f2f995",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T19:20:33",
+ "finished": "2026-12-20T19:22:38",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

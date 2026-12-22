@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+def distances(Xz, W):
+    """Squared distances, shape (n_samples, n_nodes)."""
+    return ((Xz[:, None, :] - W[None, :, :]) ** 2).sum(axis=2)
+
+def quantisation_error(d2):
+    """Mean distance from each sample to its BMU."""
+    return float(np.sqrt(d2.min(axis=1)).mean())
+
+min-d2 data mean 0.1763858664  normal mean 0.1763858664
+qe data 0.3645323976  normal 0.3645323976
+max |Wd-Wn| 3.2916
+
+--- stderr ---

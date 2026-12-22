@@ -1,0 +1,79 @@
+[
+  {
+    "hypothesis": "Training on raw (unz-scored) iris data makes sepal length dominate the SOM because its variance is much larger than the other features, so the map separates setosa from the others mainly on sepal length and the topological clustering of the two similar species (versicolor, virginica) degrades. Prediction: on raw data, TE is higher than on z-scored data by at least 0.02 on average across 20 seeds, while purity is unchanged or lower; compare 20 seeds each of train_som(Xz,...) and train_som(X,...) at baseline settings, measuring TE and purity via evaluate(). why: z-scoring is standard, so training on raw data is a cheap, untested perturbation that could reveal feature-scale artefacts in the map.",
+    "prediction": "",
+    "role": "skeptical statistician who distrusts single-seed results",
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.55
+  },
+  {
+    "hypothesis": "Because iris is ordered by species, the random sample order (seed-dependent) determines which species' node region forms first and therefore which species gets the corner node on the 8x5 grid. Seed 42 places setosa in a corner (high purity), but other seeds place setosa away from a corner.",
+    "prediction": "Over seeds 0-19, compute purity minus the TE of only setosa samples (call it S). The mean of S for seeds where setosa occupies a corner node should exceed the mean for seeds where it does not, by at least 0.05. Compare 10 corner seeds vs 10 non-corner seeds.",
+    "role": "confound hunter who looks for hidden side effects of a change",
+    "checker_predicts": "INCONCLUSIVE",
+    "checker_confidence": 0.55
+  },
+  {
+    "hypothesis": "Because the setosa cluster is compact and separated from the other two, setosa's node region is stable across seeds, whereas versicolor and virginica regions swap positions. Consequently, the number of nodes used should be strongly correlated with how many setosa samples land in their own node, and the purity of non-setosa nodes should vary more across seeds than setosa-node purity.",
+    "prediction": "Over seeds 0-19, the node containing the majority of setosa samples should have purity > 0.9 in all seeds, while the purity of the node containing the majority of virginica samples should range by at least 0.2 across seeds. Additionally, compute the correlation between nodes_used and the number of nodes whose majority species is setosa: it should exceed 0.6.",
+    "role": "confound hunter who looks for hidden side effects of a change",
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.6
+  },
+  {
+    "hypothesis": "The SOM's final weight configuration depends mainly on the order in which the three species first appear in the random sample order, not on the precise random values after that point.",
+    "prediction": "For each of seeds 0-19, record the step index of the first sample from each species. Re-run training with the same seed but shuffled labels y (species identities permuted) and the same sample order. The permutation that keeps the same first-appearance order of species should yield a QE within 0.01 of the original, while a permutation that changes the order should shift QE by more than 0.02. Compare 10 seeds and 3 label permutations each.",
+    "role": "confound hunter who looks for hidden side effects of a change",
+    "checker_predicts": "REJECTED",
+    "checker_confidence": 0.65
+  },
+  {
+    "hypothesis": "A PCA initialisation that lies on the first two principal components should make the map more sensitive to the seed because the ordering of the samples determines which PCA directions the nodes capture first, whereas random data-row initialisation averages out the ordering. Prediction: the standard deviation of TE across seeds 0-19 is at least 30% larger for init=\"pca\" than for init=\"data\"; compare 20 seeds of each at baseline settings, measuring TE via evaluate(). why: init=\"data\" is already tested to match init=\"normal\"/\"uniform\" after 10,000 steps, so PCA is the remaining init that could change seed sensitivity without being a trivial repeat.",
+    "prediction": "",
+    "role": "skeptical statistician who distrusts single-seed results",
+    "checker_predicts": "REJECTED",
+    "checker_confidence": 0.68
+  },
+  {
+    "hypothesis": "Training on raw, unnormalized iris features produces a map where setosa is cleanly separated but versicolor and virginica overlap, lowering purity relative to z-scored data.",
+    "prediction": "On seeds 0-9, purity on raw X will be at least 0.05 lower than the baseline 0.9667, driven by a drop in versicolor/virginica purity, while QE changes by less than 0.1. Compare 10 seeds using load_iris raw X and the same 8x5, 10000-step settings.",
+    "role": "minimalist who looks for the simplest possible explanation",
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.72
+  },
+  {
+    "hypothesis": "Adding an explicit stop when QE reaches the baseline value (0.3706 on seed 42) before 10,000 steps produces lower final QE than training to 10,000 steps, because continuing training after the first convergence plateau adds unnecessary topographic distortion.",
+    "prediction": "Mean final QE over seeds 0-9 is lower than baseline 0.3706 (direction: decrease). Compare 5 seeds for early-stop runs versus 5 seeds for 10,000-step runs.",
+    "role": "SOM and clustering theory expert",
+    "checker_predicts": "REJECTED",
+    "checker_confidence": 0.72
+  },
+  {
+    "hypothesis": "The TE mean across seeds is driven almost entirely by seed 42's above-average TE, so the other seeds cluster near a lower level; excluding the highest and lowest seeds will shrink the TE variance dramatically and make the baseline look more stable.",
+    "prediction": "For TE over seeds 0-19, the mean after removing the single highest and single lowest seed will be at least 30% lower than the full-seed mean, and the standard deviation will drop by more than half, compared with the untrimmed baseline over the same seeds.",
+    "role": "curious data scientist",
+    "checker_predicts": "REJECTED",
+    "checker_confidence": 0.75
+  },
+  {
+    "hypothesis": "The final neighbourhood radius is the dominant lever for topological ordering, so raising the final sigma from 0.5 to 1.0 should reduce TE more than the QE increases, while leaving the setosa cluster connected and pure.",
+    "prediction": "Over seeds 0-19, sigma=(3.0, 1.0) will produce mean TE below 0.005 while mean QE stays below 0.50; additionally, in at least 18 of 20 seeds the setosa BMU nodes will remain one connected 4-neighbour component with purity above 0.95 for setosa nodes.",
+    "role": "curious data scientist",
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.78
+  },
+  {
+    "hypothesis": "Recording the map at a single intermediate step (e.g., step 500) and evaluating it as a final solution yields a different species layout than the fully trained map, because early neighbourhood smoothing preserves global topology that later decay erodes.",
+    "prediction": "For seeds 0-9, the purity of the step-500 map will differ from the final-map purity by at least 0.05 in one direction for at least 5 seeds, and its QE will be higher than the final QE by at least 0.1. Compare 10 seeds, same grid and decay settings.",
+    "role": "minimalist who looks for the simplest possible explanation",
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.78
+  },
+  {
+    "hypothesis": "Because the iris manifold is essentially two-dimensional, the SOM's topology is insensitive to grid aspect ratio once the node count is fixed, but QE improves with more nodes; a 6x7 grid (42 nodes) should therefore beat the 8x5 grid (40 nodes) on QE with no consistent TE change.",
+    "prediction": "Over seeds 0-9, a 6x7 grid will give mean QE at least 5% lower than the 8x5 grid while mean TE stays within ±0.01 of the 8x5 grid's mean TE, and nodes_used will be at least 38 of 42.",
+    "role": "curious data scientist",
+    "checker_predicts": "REJECTED",
+    "checker_confidence": 0.8
+  }
+]

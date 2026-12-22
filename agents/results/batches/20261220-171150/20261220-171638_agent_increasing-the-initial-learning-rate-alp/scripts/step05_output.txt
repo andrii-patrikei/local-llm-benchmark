@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+20-seed mean QE: 0.3719 -> 0.3706
+20-seed mean TE: 0.0157 -> 0.0197 diff +0.0040
+6-seed sliding blocks with mean TE(0.7) > 0.0267: [(13, 18, np.float64(0.0244), np.float64(0.03)), (14, 19, np.float64(0.0233), np.float64(0.0344)), (15, 20, np.float64(0.0222), np.float64(0.0311))]
+total sliding blocks: 15
+
+--- stderr ---

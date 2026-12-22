@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+seed 0: W equal=False max|dW|=2.76e+00 | TE d=0.026667 n=0.026667 | QE d=0.373207 n=0.373207 | purity d=0.9667 n=0.9667 | used d=35 n=35
+seed 1: W equal=False max|dW|=3.29e+00 | TE d=0.000000 n=0.000000 | QE d=0.364532 n=0.364532 | purity d=0.9733 n=0.9733 | used d=35 n=35
+seed 2: W equal=False max|dW|=2.71e+00 | TE d=0.013333 n=0.013333 | QE d=0.378195 n=0.378195 | purity d=0.9600 n=0.9600 | used d=36 n=36
+seed 3: W equal=False max|dW|=2.79e+00 | TE d=0.040000 n=0.040000 | QE d=0.378400 n=0.378400 | purity d=0.9733 n=0.9733 | used d=35 n=35
+seed 4: W equal=True max|dW|=0.00e+00 | TE d=0.006667 n=0.006667 | QE d=0.366500 n=0.366500 | purity d=0.9667 n=0.9667 | used d=35 n=35
+seed 5: W equal=True max|dW|=0.00e+00 | TE d=0.000000 n=0.000000 | QE d=0.370505 n=0.370505 | purity d=0.9467 n=0.9467 | used d=34 n=34
+seed 6: W equal=False max|dW|=3.08e+00 | TE d=0.006667 n=0.006667 | QE d=0.372239 n=0.372239 | purity d=0.9467 n=0.9467 | used d=35 n=35
+seed 7: W equal=False max|dW|=3.44e+00 | TE d=0.020000 n=0.020000 | QE d=0.368603 n=0.368603 | purity d=0.9667 n=0.9667 | used d=35 n=35
+seed 8: W equal=True max|dW|=0.00e+00 | TE d=0.046667 n=0.046667 | QE d=0.365728 n=0.365728 | purity d=0.9667 n=0.9667 | used d=34 n=34
+seed 9: W equal=False max|dW|=2.41e+00 | TE d=0.000000 n=0.000000 | QE d=0.373231 n=0.373231 | purity d=0.9467 n=0.9467 | used d=34 n=34
+
+--- stderr ---

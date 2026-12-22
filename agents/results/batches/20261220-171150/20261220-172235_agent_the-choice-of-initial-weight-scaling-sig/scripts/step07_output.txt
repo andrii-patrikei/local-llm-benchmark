@@ -1,0 +1,53 @@
+exit code: 0
+--- stdout ---
+def train_som(Xz, rows=8, cols=5, steps=10_000, alpha=(0.5, 0.01),
+              sigma=(3.0, 0.5), seed=42, record_every=0, init="data",
+              init_scale=0.05):
+    """Train a SOM. Same random draws and update rule as the benchmark script.
+
+    Random draws (in this order, from numpy.random.default_rng(seed)):
+      1. rows*cols initial weight rows (random data rows)
+      2. one sample index per step
+    Draw 1 happens for every init, so the sample order depends only on the
+    seed. init="data" (default) is the benchmark start; "uniform", "normal",
+    "pca" or an array use initial_weights() instead.
+
+    Returns (W, info). W has shape (rows*cols, n_features), node k sits at
+    grid row k // cols, column k % cols. info holds W0, the sample order, the
+    BMU per step and, if record_every > 0, the QE every record_every steps.
+    """
+    n = len(Xz)
+    rng = np.random.default_rng(seed)
+    init_rows = rng.integers(0, n, size=rows * cols)
+    sample_idx = rng.integers(0, n, size=steps)
+    if isinstance(init, str) and init == "data":
+        W0 = Xz[init_rows].astype(float)          # the benchmark's start
+    else:
+        W0 = initial_weights(Xz, rows, cols, init, seed, init_scale)
+
+    W = W0.copy()
+    r = np.repeat(np.arange(rows), cols).astype(float)
+    c = np.tile(np.arange(cols), rows).astype(float)
+    bmus = np.empty(steps, dtype=int)
+    qe_trace = []
+    for t in range(steps):
+        a, s = schedule(t, steps, alpha, sigma)
+        x = Xz[sample_idx[t]]
+        d2 = ((W - x) ** 2).sum(axis=1)
+        bmu = int(np.argmin(d2))
+        bmus[t] = bmu
+        dr = r - bmu // cols
+        dc = c - bmu % cols
+        h = np.exp(-(dr ** 2 + dc ** 2) / (2.0 * s ** 2))
+        W += a * h[:, None] * (x - W)
+        if record_every and (t + 1) % record_every == 0:
+            qe_trace.append((t + 1, quantisation_error(distances(Xz, W))))
+    info = {"W0": W0, "sample_idx": sample_idx, "bmus": bmus,
+            "qe_trace": qe_trace, "rows": rows, "cols": cols, "init": init if isinstance(init, str) else "array"}
+    return W, info
+
+W equal? False max|diff| 3.2916
+qe 0.364532 vs 0.364532
+BMU assignment equal? False
+
+--- stderr ---

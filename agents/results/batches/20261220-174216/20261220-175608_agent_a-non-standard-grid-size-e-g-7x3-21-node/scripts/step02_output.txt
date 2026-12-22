@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+baseline seed42: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+7x3 nodes_used: [21, 20, 21, 21, 21, 21, 19, 21, 20, 20]
+7x3 frac: [1.0, 0.9524, 1.0, 1.0, 1.0, 1.0, 0.9048, 1.0, 0.9524, 0.9524]
+7x3 mean used: 20.5  threshold 0.70*21 = 14.7
+7x3 mean frac: 0.9761904761904763  seeds with frac>0.70: 10  seeds with frac>0.875: 10
+7x3 QE mean/min/max: 0.4734049418115343 0.46501757763764884 0.485573404022284
+7x3 TE mean: 0.0013333333333333335  purity mean: 0.9326666666666666
+8x5 nodes_used: [35, 35, 36, 35, 35, 34, 35, 35, 34, 34]
+8x5 frac: [0.875, 0.875, 0.9, 0.875, 0.875, 0.85, 0.875, 0.875, 0.85, 0.85]
+8x5 mean used: 34.8  mean frac: 0.8699999999999999
+8x5 seeds frac>0.70: 10  seeds frac>0.875: 1
+8x5 QE mean: 0.37111398694479103  TE mean: 0.016
+paired frac diff (7x3 - 8x5): mean 0.10619047619047617 min 0.029761904761904767 max 0.15000000000000002  positive seeds: 10
+
+--- stderr ---

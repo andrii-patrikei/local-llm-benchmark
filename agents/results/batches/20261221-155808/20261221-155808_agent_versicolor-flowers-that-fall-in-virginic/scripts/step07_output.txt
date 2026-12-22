@@ -1,0 +1,20 @@
+exit code: 0
+--- stdout ---
+versicolor: n_mis=37 n_cor=963
+   f1_sepal_len: mis +0.475 (sd 0.286) | cor +0.098 (sd 0.625)
+   f2_sepal_wid: mis -0.879 (sd 0.341) | cor -0.653 (sd 0.725)
+   f3_petal_len: mis +0.675 (sd 0.101) | cor +0.270 (sd 0.257)
+   f4_petal_wid: mis +0.474 (sd 0.085) | cor +0.155 (sd 0.255)
+   mean squared dev per feature (sum = 4-feature dist^2):
+     mis [0.211 0.16  0.162 0.101] sum 0.634
+     cor [0.39  0.525 0.066 0.065] sum 1.046
+virginica: n_mis=86 n_cor=914
+   f1_sepal_len: mis +0.043 (sd 0.752) | cor +0.983 (sd 0.713)
+   f2_sepal_wid: mis -0.978 (sd 0.736) | cor -0.118 (sd 0.691)
+   f3_petal_len: mis +0.705 (sd 0.218) | cor +1.049 (sd 0.302)
+   f4_petal_wid: mis +0.622 (sd 0.199) | cor +1.132 (sd 0.338)
+   mean squared dev per feature (sum = 4-feature dist^2):
+     mis [1.296 1.153 0.146 0.256] sum 2.852
+     cor [0.515 0.482 0.092 0.116] sum 1.205
+
+--- stderr ---

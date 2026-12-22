@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+slow QE mean 0.3721 TE mean 0.0157 flip(sum) med/mean 1.5 1.45 flip(min) med 1.5 flip(strict>0.05) med/mean 1.5 1.05 maps with >=1 flip(sum) 12 /20 maps with >=1 strict 11 /20
+fast QE mean 0.3099 TE mean 0.039 flip(sum) med/mean 2.0 2.4 flip(min) med 2.0 flip(strict>0.05) med/mean 1.0 1.9 maps with >=1 flip(sum) 20 /20 maps with >=1 strict 18 /20
+paired diff fast-slow: mean 0.95 wins fast 12 ties 4 wins slow 4
+median ratio fast/slow: 1.3333333333333333
+
+--- stderr ---

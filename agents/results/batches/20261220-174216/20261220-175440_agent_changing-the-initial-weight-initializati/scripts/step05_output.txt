@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+seed0 d2_normal == d2_data[identity]: False
+seed0 d2_normal == d2_data[flip_cols]: False
+seed0 d2_normal == d2_data[flip_rows]: True
+seed0 d2_normal == d2_data[rot180]: False
+seeds 0-29: TE differs on 0 of 30 seeds
+TE data  mean 0.0162 std 0.0137 min 0.0000 max 0.0467
+TE normal mean 0.0162 std 0.0137 min 0.0000 max 0.0467
+mean diff (normal - data) over 30 seeds: 0.000000
+
+--- stderr ---

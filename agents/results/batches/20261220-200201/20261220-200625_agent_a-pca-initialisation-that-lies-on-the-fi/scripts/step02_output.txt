@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+init=data  TE mean=0.0157 std=0.0150 min=0.0000 max=0.0467 | QE mean=0.3721 std=0.0043 | purity mean=0.9603
+init=pca   TE mean=0.0157 std=0.0150 min=0.0000 max=0.0467 | QE mean=0.3721 std=0.0043 | purity mean=0.9603
+std ratio pca/data = 1.000  (prediction needs >= 1.30)
+per-seed TE (data): [0.0267 0.     0.0133 0.04   0.0067 0.     0.0067 0.02   0.0467 0.
+ 0.     0.     0.     0.0133 0.0333 0.0267 0.0333 0.0267 0.0133 0.0067]
+per-seed TE (pca) : [0.0267 0.     0.0133 0.04   0.0067 0.     0.0067 0.02   0.0467 0.
+ 0.     0.     0.     0.0133 0.0333 0.0267 0.0333 0.0267 0.0133 0.0067]
+paired diff mean=0.0000 std=0.0000 wins(pca worse)=0 ties=20
+QE diff mean=0.0000
+purity diff mean=0.0000
+
+--- stderr ---

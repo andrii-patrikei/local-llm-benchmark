@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+train_som defaults: {'Xz': <class 'inspect._empty'>, 'rows': 8, 'cols': 5, 'steps': 10000, 'alpha': (0.5, 0.01), 'sigma': (3.0, 0.5), 'seed': 42, 'record_every': 0, 'init': 'data', 'init_scale': 0.05}
+cached seed-0 baseline == explicit steps=10000 run: True
+
+--- stderr ---

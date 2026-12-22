@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200625_agent_a-pca-initialisation-that-lies-on-the-fi/scripts/step03.py", line 5, in <module>
+    Wd = som_lab.initial_weights(Xz, 8, 5, "data", 0)
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200625_agent_a-pca-initialisation-that-lies-on-the-fi/som_lab.py", line 94, in initial_weights
+    raise ValueError(f"unknown init {init!r}: use 'data', 'uniform', 'normal', 'pca' or an array")
+ValueError: unknown init 'data': use 'data', 'uniform', 'normal', 'pca' or an array

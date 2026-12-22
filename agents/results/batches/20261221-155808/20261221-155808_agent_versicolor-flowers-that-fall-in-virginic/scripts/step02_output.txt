@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+{'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+bmus sample [22  5 14 26 35] W0 (40, 4)
+
+--- stderr ---

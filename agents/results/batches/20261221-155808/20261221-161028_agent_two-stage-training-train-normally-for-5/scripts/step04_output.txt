@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+time 2.8s
+two-stage: mean TE 0.0223 (sd 0.0127), mean QE 0.3469 (sd 0.0065)
+baseline same seeds: mean TE 0.0157, mean QE 0.3721
+paired diff TE (ts-bl): mean 0.0067, better in 4/20
+paired diff QE (ts-bl): mean -0.0252, lower in 20/20
+per-seed TE ts: [0.0267 0.02   0.0333 0.04   0.0467 0.0267 0.0267 0.0067 0.0133 0.0133
+ 0.0267 0.     0.     0.02   0.04   0.02   0.02   0.0333 0.02   0.0133]
+per-seed QE ts: [0.3382 0.3453 0.359  0.3474 0.3413 0.3449 0.343  0.3523 0.3598 0.3448
+ 0.3461 0.3499 0.3585 0.3486 0.3443 0.3435 0.3465 0.3488 0.3369 0.3388]
+pred TE<=0.012: False  pred QE<=0.39: True
+wrong if TE>0.015: True  QE>0.42: False
+seeds with TE<=0.012 AND QE<=0.39: 3
+two-stage purity mean 0.9683, nodes_used mean 35.2
+
+--- stderr ---

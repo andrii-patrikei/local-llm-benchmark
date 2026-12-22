@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+weight relation over 40 seeds: {'v': 13, 'identical': 12, 'h': 11, 'r180': 4}
+40 seeds TE: data std=0.0135, pca std=0.0135, ratio=1.000, arrays identical=True
+
+--- stderr ---

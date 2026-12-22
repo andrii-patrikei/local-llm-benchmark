@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+seeds 0-39 purity mean 5k 0.9640, 10k 0.9612
+purity >0.95: 5k 38/40, 10k 31/40
+comparable purity (|diff|<=0.02): 31/40; <=0.03: 40/40
+QE: 5k worse on 40/40 seeds, mean diff +0.0227
+TE mean 5k 0.0153 vs 10k 0.0167
+purity mean seeds 0-19 only: 5k 0.9637
+
+--- stderr ---

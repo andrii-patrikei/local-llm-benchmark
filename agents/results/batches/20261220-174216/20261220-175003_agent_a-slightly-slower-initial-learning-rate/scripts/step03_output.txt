@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+30 seeds: QE base mean 0.3717, slow mean 0.3740, diff mean +0.0023, slow lower on 6/30
+purity base mean 0.9618, slow mean 0.9658; slow purity<0.96 on 5/30
+slow seeds with QE<0.3706: 7/30
+TE base mean 0.0162, slow mean 0.0182
+
+--- stderr ---

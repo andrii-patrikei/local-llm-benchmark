@@ -1,0 +1,20 @@
+exit code: 0
+--- stdout ---
+seed42: first identical weights after step 219; BMU mismatches up to then: 12
+  pre-update max|dW| = 1.110e-16; post = 0.0
+  max|update_d-update_n| = 5.551e-17; ULP of largest weight = 2.220e-16
+  deltas bit-equal: False; BMUs equal at that step: True
+first_eq: 219
+  step 30: max|dW| = 1.661e-02
+  step 50: max|dW| = 8.491e-04
+  step 100: max|dW| = 4.575e-08
+  step 150: max|dW| = 2.240e-12
+  step 200: max|dW| = 1.887e-15
+  step 250: max|dW| = 0.000e+00
+  step 300: max|dW| = 0.000e+00
+  step 350: max|dW| = 0.000e+00
+  step 400: max|dW| = 0.000e+00
+  step 450: max|dW| = 0.000e+00
+  step 500: max|dW| = 0.000e+00
+
+--- stderr ---

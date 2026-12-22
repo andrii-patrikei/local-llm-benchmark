@@ -1,0 +1,102 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Finished iris maps from different seeds are predominantly copies of one ordering, up to grid reflections, rather than many unrelated stable configurations.",
+  "prediction": "Over seeds 0-19, align each pair of 8x5 maps using the best of identity and the three nontrivial grid reflections; the median post-alignment RMS weight discrepancy should be below 0.15, and at least 80% of pairs should fall below 0.25. Without alignment, the corresponding median discrepancy should exceed 0.35. Wrong if: More than 20% of aligned pairs exceed RMS 0.25, or alignment reduces the median discrepancy by less than 30%."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Over seeds 0-19 (190 pairs), aligning each pair by the best of identity + 3 grid reflections cuts the median RMS weight discrepancy from 1.5153 (unaligned) to 0.2098 (86.2% reduction), and 90.0% of aligned pairs fall below 0.25, so neither \"wrong if\" condition fires; but the predicted median < 0.15 fails (0.2098 per-entry RMS; 0.4196 under a per-node Euclidean reading; only a mean-absolute-difference reading, 0.1234, would pass, and that is not RMS). Replication on seeds 100-119 gives median 0.2243 and 73.2% below 0.25 (81.6% pooled over 40 seeds).",
+  "reading": "\"RMS weight discrepancy\" read as RMS over all 40x4 weight-matrix entries after applying the best of the 4 grid symmetries to one map of each pair; the per-node Euclidean reading (2x larger) and a mean-absolute-difference reading were also tested. The hypothesis set is seeds 0-19 as stated; seeds 100-119 used only as an independent replication.",
+  "parts": [
+   {
+    "part": "Median post-alignment RMS discrepancy < 0.15",
+    "holds": "no",
+    "evidence": "Median 0.2098 over 190 pairs (seeds 0-19); 0.4196 per-node-Euclidean reading; only the MAD reading (0.1234) passes, which is not RMS. Seeds 100-119: 0.2243."
+   },
+   {
+    "part": "At least 80% of aligned pairs below 0.25",
+    "holds": "yes",
+    "evidence": "90.0% (171/190) on seeds 0-19; 73.2% on seeds 100-119, 81.6% pooled over 40 seeds."
+   },
+   {
+    "part": "Unaligned median discrepancy > 0.35",
+    "holds": "yes",
+    "evidence": "1.5153 on seeds 0-19 (0.7754 on seeds 100-119)."
+   },
+   {
+    "part": "Neither wrong-if condition fires (>20% aligned pairs above 0.25, or alignment reducing median by <30%)",
+    "holds": "yes",
+    "evidence": "Only 10.0% of aligned pairs exceed 0.25; alignment reduces the median by 86.2%."
+   },
+   {
+    "part": "Main claim: maps are predominantly copies of one ordering up to reflections",
+    "holds": "yes",
+    "evidence": "Alignment shrinks discrepancy ~86% at the median; best transform is spread across all four symmetries (43 id, 51 flip_rows, 48 flip_cols, 48 flip_both), consistent with one ordering seen in different grid orientations; worst pair still only 0.2976."
+   }
+  ],
+  "not_tested": "Global (non-pairwise) alignment to a single reference map; other grid sizes or step counts; whether the residual 10% of pairs above 0.25 correspond to genuinely different stable orderings (e.g., versicolor/virginica region swaps) rather than noise.",
+  "figure_notes": "No figures made (not permitted); all checks were numeric, including a hand-made 2x3 map verifying the reflection index mapping (node 0 -> 3/2/5 as expected).",
+  "numbers": {
+   "pairs_seeds_0_19": 190,
+   "median_rms_aligned": 0.2098,
+   "median_rms_unaligned": 1.5153,
+   "frac_aligned_below_0.25": 0.9,
+   "frac_aligned_above_0.25": 0.1,
+   "frac_aligned_below_0.15": 0.405,
+   "median_reduction_pct": 86.2,
+   "median_rms_aligned_pernode": 0.4196,
+   "median_mad_aligned": 0.1234,
+   "seeds_100_119_median_rms": 0.2243,
+   "seeds_100_119_frac_below_0.25": 0.732,
+   "pooled_40_seeds_median_rms": 0.2118,
+   "pooled_40_seeds_frac_below_0.25": 0.816,
+   "baseline_qe_seed42": 0.3706,
+   "baseline_te_seed42": 0.0267
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 4.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 8632,
+  "reviewer_tokens": 3908,
+  "last_prompt_tokens": 10865,
+  "max_context_used": 13724,
+  "hit_context_budget": false,
+  "seconds_total": 86.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "a943123",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T11:11:56",
+ "finished": "2026-12-21T11:13:22",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+20 seeds nodes_used: data mean 35.050  normal mean 35.050  equal per seed 20/20  diffs [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+QE mean data 0.372112 normal 0.372112; TE mean data 0.0157 normal 0.0157
+data nodes distribution: [ 0  0  0  0  3 13  4]
+init_scale 0.05/0.5/2.0 mean nodes: 35.05 35.05 35.05 | equal to data per seed: 20 20
+steps=100 mean nodes data 28.10 normal 28.50 equal 4/20  meanQE 0.6806/0.6651
+steps=300 mean nodes data 31.65 normal 31.40 equal 5/20  meanQE 0.5410/0.5418
+steps=1000 mean nodes data 34.15 normal 34.05 equal 19/20  meanQE 0.4677/0.4676
+
+--- stderr ---

@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+cols: [[0.0, 0.0], [2.0, 0.0], [0.0, 2.0]]
+inside(1,1)=1.41e+00  outside(2,2)=2.8284  vertex(0,0)=1.41e+00
+
+--- stderr ---

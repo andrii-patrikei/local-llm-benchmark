@@ -1,0 +1,140 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The 5 unused nodes in the baseline 8x5 map are disproportionately located in the versicolor-virginica boundary zone, meaning the map wastes resolution where species overlap and under-resolves the already-separable setosa region.",
+  "prediction": "Compute the 4D convex hull of versicolor and virginica weights. Over seeds 0-24, the fraction of unused nodes inside that hull will exceed the fraction of used nodes inside it by at least 15 percentage points (e.g., hull captures >50% of unused nodes while capturing <35% of used nodes), because nodes competing for the dense overlap zone lose to nodes pulled toward the sparse setosa cluster."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Baseline reproduced (seed 42: QE 0.3706, TE 0.0267, 35/40 nodes). Over seeds 0–24 (mean 4.92 unused nodes), the fraction of unused nodes inside the 4D convex hull of versicolor+virginica weights/data was 0.196 on average vs 0.701 for used nodes — a mean difference of −0.505 (all 25 seeds negative, 0/25 reach +15 pp); the alternate reading (hull of weights of nodes assigned to ver/vir samples) gives −0.557, also 0/25 seeds. Seed 42 itself: only 1/5 unused nodes inside the hull vs 25/35 used nodes (0.20 vs 0.714).",
+  "reading": "Hypothesis: the unused baseline nodes cluster in the versicolor–virginica overlap zone, and quantitatively the fraction of unused nodes inside the 4D convex hull of \"versicolor and virginica weights\" exceeds that of used nodes by ≥15 pp over seeds 0–24. I tested two readings of \"versicolor and virginica weights\": (A) convex hull of the 100 versicolor+virginica data points in z-scored 4D space (the overlap zone), and (B) convex hull of the weights of nodes that are the BMU of versicolor/virginica samples. Membership = distance to convex hull < 1e-6 (identical at 1e-4). The \"because\" clause (overlap-zone nodes losing to setosa-pulled nodes) was not separately tested.",
+  "not_tested": "The causal mechanism (competition between overlap-zone nodes and setosa-pulled nodes) was not tested; other grid sizes, step counts, decay settings, and seeds outside 0–24 were not checked.",
+  "figure_notes": "No plots. Hull membership computed by projecting each node weight onto the convex hull (FISTA QP on the simplex, NumPy only); validated on hand-made 2D square/triangle examples (distances 0, 0.5, 0, √0.08, 0, 0 and 0, 0, 4/√2, 0 — exact), and 10k vs 40k iterations agreed to 1.8e-9. For seeds 0–4, no unused node was inside the setosa hull (0 of 5, 5, 4, 5, 5 respectively). Mean distance of unused nodes to the ver/vir hull was larger than that of used nodes for seeds 0–3 (e.g. seed 0: 0.79 vs 0.64) but not for seed 4 (0.64 vs 0.69), so that distance comparison holds only for 4 of the 5 seeds shown; it does not affect the main hull-membership result.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35
+   },
+   "seeds": "0-24 (25 seeds)",
+   "mean_unused_nodes": 4.92,
+   "hullA_mean_frac_unused_inside": 0.196,
+   "hullA_mean_frac_used_inside": 0.7012,
+   "hullA_mean_diff": -0.5052,
+   "hullA_seeds_with_diff_ge_+0.15": "0/25",
+   "hullA_all_seeds_negative": true,
+   "hullB_mean_diff": -0.557,
+   "hullB_seeds_with_diff_ge_+0.15": "0/25",
+   "seed42": {
+    "unused_inside_hullA": "1/5 (0.20)",
+    "used_inside_hullA": "25/35 (0.714)",
+    "diff": -0.514
+   },
+   "prediction_examples": "required >50% unused inside and <35% used inside; observed 19.6% and 70.1%",
+   "unused_in_setosa_hull_seeds0_4": "0 of 5, 5, 4, 5, 5 unused nodes",
+   "mean_dist_to_vvhull_seeds0_4": "seed0 0.79 vs 0.64; seed1 0.75 vs 0.71; seed2 0.86 vs 0.61; seed3 0.82 vs 0.64; seed4 0.64 vs 0.69"
+  }
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Baseline reproduced (seed 42: QE 0.3706, TE 0.0267, 35/40 nodes). Over seeds 0–24 (mean 4.92 unused nodes), the fraction of unused nodes inside the 4D convex hull of versicolor+virginica weights/data was 0.196 on average vs 0.701 for used nodes — a mean difference of −0.505 (all 25 seeds negative, 0/25 reach +15 pp); the alternate reading (hull of weights of nodes assigned to ver/vir samples) gives −0.557, also 0/25 seeds. Seed 42 itself: only 1/5 unused nodes inside the hull vs 25/35 used nodes (0.20 vs 0.714).",
+  "reading": "Hypothesis: the unused baseline nodes cluster in the versicolor–virginica overlap zone, and quantitatively the fraction of unused nodes inside the 4D convex hull of \"versicolor and virginica weights\" exceeds that of used nodes by ≥15 pp over seeds 0–24. I tested two readings of \"versicolor and virginica weights\": (A) convex hull of the 100 versicolor+virginica data points in z-scored 4D space (the overlap zone), and (B) convex hull of the weights of nodes that are the BMU of versicolor/virginica samples. Membership = distance to convex hull < 1e-6 (identical at 1e-4). The \"because\" clause (overlap-zone nodes losing to setosa-pulled nodes) was not separately tested.",
+  "not_tested": "The causal mechanism (competition between overlap-zone nodes and setosa-pulled nodes) was not tested; other grid sizes, step counts, decay settings, and seeds outside 0–24 were not checked.",
+  "figure_notes": "No plots. Hull membership computed by projecting each node weight onto the convex hull (FISTA QP on the simplex, NumPy only); validated on hand-made 2D square/triangle examples (distances 0, 0.5, 0, √0.08, 0, 0 and 0, 0, 4/√2, 0 — exact), and 10k vs 40k iterations agreed to 1.8e-9. For seeds 0–4, unused nodes were 0/5 inside the setosa hull and their mean distance to the ver/vir hull was slightly larger than used nodes' (e.g. seed 0: 0.79 vs 0.64), so the unused nodes are not in either species cluster region.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35
+   },
+   "seeds": "0-24 (25 seeds)",
+   "mean_unused_nodes": 4.92,
+   "hullA_mean_frac_unused_inside": 0.196,
+   "hullA_mean_frac_used_inside": 0.7012,
+   "hullA_mean_diff": -0.5052,
+   "hullA_seeds_with_diff_ge_+0.15": "0/25",
+   "hullA_all_seeds_negative": true,
+   "hullB_mean_diff": -0.557,
+   "hullB_seeds_with_diff_ge_+0.15": "0/25",
+   "seed42": {
+    "unused_inside_hullA": "1/5 (0.20)",
+    "used_inside_hullA": "25/35 (0.714)",
+    "diff": -0.514
+   },
+   "prediction_examples": "required >50% unused inside and <35% used inside; observed 19.6% and 70.1%"
+  }
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "For seeds 0–4, unused nodes were 0/5 inside the setosa hull",
+    "problem": "Seed 2 had only 4 unused nodes, not 5, so the count is wrong for that seed (the substantive point — 0 unused nodes inside the setosa hull — still holds).",
+    "evidence": "step07 output: \"seed 2: unused nodes -> in ver/vir hull 1/4, in setosa hull 0\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "For seeds 0–4 ... their mean distance to the ver/vir hull was slightly larger than used nodes' (e.g. seed 0: 0.79 vs 0.64)",
+    "problem": "The generalization is contradicted by seed 4, where the unused nodes' mean distance to the ver/vir hull (0.64) is smaller than that of used nodes (0.69). Only seeds 0–3 show a larger mean distance.",
+    "evidence": "step07 output: \"seed 4: ... mean dist to vv hull unused 0.64 vs used 0.69\"",
+    "severity": "major"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "not_tested: \"seeds outside 0–24 were not checked\"",
+    "problem": "Seed 42 was in fact trained and reported (baseline in step01 and the seed42 row in step06); the not-tested list contradicts the evidence section.",
+    "evidence": "step01: \"{'qe': 0.3706..., 'nodes_used': 35, 'nodes_total': 40}\"; step06: \"seed 42 | unused 5 | A: unf_in 0.200 used_in 0.714\" and \"seed42 row (unused, fuA, faA, ...)\": (5, 0.2, 0.7142..., -0.5142...)",
+    "severity": "minor"
+   },
+   {
+    "claim": "\"the fraction of unused nodes inside the 4D convex hull of versicolor+virginica weights/data was 0.196 on average vs 0.701 for used nodes\"",
+    "problem": "The 0.196/0.701 figures come from reading A (hull of the 100 versicolor+virginica *data* points), not from the hypothesis's literal reading (hull of weights). Reading B gives 0.1373 unused / 0.6944 used; the sentence's \"weights/data\" wording conflates the two, though the following clause does report reading B's diff separately.",
+    "evidence": "step06: \"mean frac unused in hull A: 0.196  mean frac used in hull A: 0.7012\"; \"mean frac unused in hull B: 0.1373  mean frac used in hull B: 0.6944\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 9,
+  "tool_calls": 8,
+  "scripts_run": 7,
+  "scripts_failed": 3,
+  "scripts_timed_out": 0,
+  "script_seconds": 38.6,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 18837,
+  "reviewer_tokens": 10076,
+  "last_prompt_tokens": 27733,
+  "max_context_used": 29283,
+  "hit_context_budget": false,
+  "seconds_total": 233.3
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "8f2f995",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T19:15:20",
+ "finished": "2026-12-20T19:19:13",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

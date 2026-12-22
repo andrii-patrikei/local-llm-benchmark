@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+base0.5 QE mean=0.3731 sd=0.0036 TE mean=0.0153 purity mean=0.9593 min=0.9400
+slow0.3 QE mean=0.3760 sd=0.0044 TE mean=0.0160 purity mean=0.9660 min=0.9533
+slow0.3_prop QE mean=0.3901 sd=0.0049 TE mean=0.0173 purity mean=0.9693 min=0.9600
+pooled 20 seeds: QE base=0.3721 slow=0.3743 diff=0.0022 sd=0.0034 lower:4/20
+pooled purity base=0.9603 slow=0.9660 diff=0.00567 higher:9/20; slow seeds purity<0.96: [5, 10]
+
+--- stderr ---

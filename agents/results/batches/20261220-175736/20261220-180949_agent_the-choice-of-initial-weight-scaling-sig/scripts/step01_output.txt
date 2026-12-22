@@ -1,0 +1,48 @@
+exit code: 0
+--- stdout ---
+def evaluate(Xz, W, y, rows, cols):
+    """All four benchmark metrics in one dict."""
+    d2 = distances(Xz, W)
+    assign = np.argmin(d2, axis=1)
+    return {
+        "qe": quantisation_error(d2),
+        "te": topographic_error(d2, cols),
+        "nodes_used": int(len(np.unique(assign))),
+        "nodes_total": int(rows * cols),
+        "purity": purity(d2, y),
+    }
+
+def initial_weights(Xz, rows, cols, init, seed, init_scale=0.05):
+    """Starting weights for the options other than "data".
+
+    Uses its own random stream (seed, 1), so the SAMPLE ORDER in train_som is
+    the same for every init: comparisons between inits are then fair.
+      "uniform": uniform in [-init_scale, init_scale]
+      "normal":  normal with mean 0 and sd init_scale
+      "pca":     a flat sheet spanned by the first two principal components
+                 (rows along PC1, cols along PC2, +-2 sd), no randomness
+      an array:  used as given, shape (rows*cols, n_features)
+    """
+    n_nodes, p = rows * cols, Xz.shape[1]
+    if isinstance(init, np.ndarray):
+        if init.shape != (n_nodes, p):
+            raise ValueError(f"init array must have shape {(n_nodes, p)}, got {init.shape}")
+        return init.astype(float).copy()
+    rng = np.random.default_rng([seed, 1])
+    if init == "uniform":
+        return rng.uniform(-init_scale, init_scale, size=(n_nodes, p))
+    if init == "normal":
+        return rng.normal(0.0, init_scale, size=(n_nodes, p))
+    if init == "pca":
+        mean = Xz.mean(axis=0)
+        _, s, vt = np.linalg.svd(Xz - mean, full_matrices=False)
+        sd = s / np.sqrt(len(Xz))
+        a = np.linspace(-2, 2, rows) if rows > 1 else np.zeros(1)
+        b = np.linspace(-2, 2, cols) if cols > 1 else np.zeros(1)
+        r = np.repeat(a, cols)
+        c = np.tile(b, rows)
+        return mean + np.outer(r * sd[0], vt[0]) + np.outer(c * sd[1], vt[1])
+    raise ValueError(f"unknown init {init!r}: use 'data', 'uniform', 'normal', 'pca' or an array")
+
+
+--- stderr ---

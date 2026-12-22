@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+seeds 10-19: TE data mean=0.0153, normal mean=0.0153, max abs diff=0.00e+00
+per-seed TE data: [0.0, 0.0, 0.0, 0.0133, 0.0333, 0.0267, 0.0333, 0.0267, 0.0133, 0.0067]
+per-seed TE normal: [0.0, 0.0, 0.0, 0.0133, 0.0333, 0.0267, 0.0333, 0.0267, 0.0133, 0.0067]
+
+--- stderr ---

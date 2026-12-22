@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+W0 differ: 2.245845841392538
+W max diff: 2.757114376982525
+eval data  : {'qe': 0.3732066712850956, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+eval normal: {'qe': 0.3732066712850956, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-171150/20261220-172838_agent_changing-the-initial-weight-initializati/scripts/step09.py", line 10, in <module>
+    ad = node_species(Xz, Wd); an = node_species(Xz, Wn)
+TypeError: node_species() missing 1 required positional argument: 'y'

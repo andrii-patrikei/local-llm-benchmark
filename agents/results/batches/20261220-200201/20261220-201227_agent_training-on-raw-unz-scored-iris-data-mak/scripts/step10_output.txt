@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-201227_agent_training-on-raw-unz-scored-iris-data-mak/scripts/step10.py", line 21, in <module>
+    print("sanity my purity: z %.4f (lab %.4f) raw %.4f (lab %.4f)"%(sp_purity(bz,yi),ez['purity'],sp_purity(br,yi),er['purity']))
+                                                                     ~~~~~~~~~^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-201227_agent_training-on-raw-unz-scored-iris-data-mak/scripts/step10.py", line 14, in sp_purity
+    return float(np.mean([names[cnt[yy[i]] if False else bmu[i]]==names[yy[i]] for i in range(len(yy))]))
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index 31 is out of bounds for axis 0 with size 3

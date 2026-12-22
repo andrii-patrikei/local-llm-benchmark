@@ -1,0 +1,29 @@
+exit code: 0
+--- stdout ---
+seed   0 data nu=35 te=0.0267 qe=0.3732 pur=0.9667 | normal nu=35 te=0.0267 qe=0.3732 pur=0.9667 identical_W=False
+seed   1 data nu=35 te=0.0000 qe=0.3645 pur=0.9733 | normal nu=35 te=0.0000 qe=0.3645 pur=0.9733 identical_W=False
+seed   2 data nu=36 te=0.0133 qe=0.3782 pur=0.9600 | normal nu=36 te=0.0133 qe=0.3782 pur=0.9600 identical_W=False
+seed   3 data nu=35 te=0.0400 qe=0.3784 pur=0.9733 | normal nu=35 te=0.0400 qe=0.3784 pur=0.9733 identical_W=False
+seed   4 data nu=35 te=0.0067 qe=0.3665 pur=0.9667 | normal nu=35 te=0.0067 qe=0.3665 pur=0.9667 identical_W=True
+seed   5 data nu=34 te=0.0000 qe=0.3705 pur=0.9467 | normal nu=34 te=0.0000 qe=0.3705 pur=0.9467 identical_W=True
+seed   6 data nu=35 te=0.0067 qe=0.3722 pur=0.9467 | normal nu=35 te=0.0067 qe=0.3722 pur=0.9467 identical_W=False
+seed   7 data nu=35 te=0.0200 qe=0.3686 pur=0.9667 | normal nu=35 te=0.0200 qe=0.3686 pur=0.9667 identical_W=False
+seed   8 data nu=34 te=0.0467 qe=0.3657 pur=0.9667 | normal nu=34 te=0.0467 qe=0.3657 pur=0.9667 identical_W=True
+seed   9 data nu=34 te=0.0000 qe=0.3732 pur=0.9467 | normal nu=34 te=0.0000 qe=0.3732 pur=0.9467 identical_W=False
+seed 100 data nu=36 te=0.0000 qe=0.3571 pur=0.9733 | normal nu=36 te=0.0000 qe=0.3571 pur=0.9733 identical_W=False
+seed 101 data nu=35 te=0.0067 qe=0.3692 pur=0.9733 | normal nu=35 te=0.0067 qe=0.3692 pur=0.9733 identical_W=True
+seed 102 data nu=35 te=0.0267 qe=0.3751 pur=0.9667 | normal nu=35 te=0.0267 qe=0.3751 pur=0.9667 identical_W=False
+seed 103 data nu=35 te=0.0267 qe=0.3716 pur=0.9600 | normal nu=35 te=0.0267 qe=0.3716 pur=0.9600 identical_W=False
+seed 104 data nu=34 te=0.0000 qe=0.3712 pur=0.9533 | normal nu=34 te=0.0000 qe=0.3712 pur=0.9533 identical_W=False
+seed 105 data nu=36 te=0.0067 qe=0.3582 pur=0.9667 | normal nu=36 te=0.0067 qe=0.3582 pur=0.9667 identical_W=False
+seed 106 data nu=35 te=0.0067 qe=0.3656 pur=0.9467 | normal nu=35 te=0.0067 qe=0.3656 pur=0.9467 identical_W=False
+seed 107 data nu=35 te=0.0067 qe=0.3694 pur=0.9533 | normal nu=35 te=0.0067 qe=0.3694 pur=0.9533 identical_W=False
+seed 108 data nu=35 te=0.0533 qe=0.3735 pur=0.9600 | normal nu=35 te=0.0533 qe=0.3735 pur=0.9600 identical_W=False
+seed 109 data nu=35 te=0.0333 qe=0.3721 pur=0.9733 | normal nu=35 te=0.0333 qe=0.3721 pur=0.9733 identical_W=False
+nodes_used data mean 34.95 normal mean 34.95 diff 0.0 equal per seed: True
+qe data mean 0.36970845337094554 normal mean 0.36970845337094554 diff 0.0 equal per seed: True
+te data mean 0.01633333333333333 normal mean 0.01633333333333333 diff 0.0 equal per seed: True
+purity data mean 0.962 normal mean 0.962 diff 0.0 equal per seed: True
+identical weights seeds: 4 / 20
+
+--- stderr ---

@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+base mean qe 0.3721 te 0.0157 purity 0.9603 nodes 35.0
+hi mean qe 0.3322 te 0.0337 purity 0.9700 nodes 35.6
+dQE mean 0.0399 sd 0.0060  min 0.0288 max 0.0527  seeds QE-lowered: 20/20
+dTE mean 0.0180 sd 0.0156  min -0.0133 max 0.0467
+dPurity mean -0.0097 sd 0.0093  min -0.0267 max 0.0067
+
+--- stderr ---

@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+40 seeds: base mean TE 0.0167, alpha0.7 mean 0.0200, diff 0.0033, sd 0.0141
+wins 13, ties 21, losses 6; t=1.50
+QE 40 seeds: base 0.3723, high 0.3710, diff -0.0013
+seeds 0-5: base mean 0.0144, high mean 0.0156, high>0.0267? False
+seeds 35-40: base mean 0.0178, high mean 0.0178, high>0.0267? False
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-175736/20261220-180345_agent_increasing-the-initial-learning-rate-alp/scripts/step03.py", line 23, in <module>
+    b6 = bt[ii]; h6 = ht[ii]
+         ~~^^^^
+IndexError: index 42 is out of bounds for axis 0 with size 40

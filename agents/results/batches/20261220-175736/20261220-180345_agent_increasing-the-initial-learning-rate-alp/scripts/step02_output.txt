@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+n=6 seeds: baseline mean TE 0.0144, alpha0.7 mean TE 0.0156, mean diff 0.0011, sd 0.0107, wins(0.7>base) 1/6, ties 4
+        QE: baseline 0.3719, alpha0.7 0.3711
+n=20 seeds: baseline mean TE 0.0157, alpha0.7 mean TE 0.0200, mean diff 0.0043, sd 0.0168, wins(0.7>base) 6/20, ties 12
+        QE: baseline 0.3721, alpha0.7 0.3710
+seed 0-5 detail (qe,te,nodes,purity) base vs high:
+ seed 0: base (0.3732, 0.0267, 35, 0.9667) | high (0.3729, 0.0267, 35, 0.96)
+ seed 1: base (0.3645, 0.0, 35, 0.9733) | high (0.3632, 0.0, 35, 0.9733)
+ seed 2: base (0.3782, 0.0133, 36, 0.96) | high (0.3762, 0.0, 36, 0.96)
+ seed 3: base (0.3784, 0.04, 35, 0.9733) | high (0.3776, 0.06, 35, 0.9733)
+ seed 4: base (0.3665, 0.0067, 35, 0.9667) | high (0.3676, 0.0067, 35, 0.9667)
+ seed 5: base (0.3705, 0.0, 34, 0.9467) | high (0.3694, 0.0, 34, 0.9467)
+TE arrays 20 seeds base: [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0, 0.0067, 0.02, 0.0467, 0.0, 0.0, 0.0, 0.0, 0.0133, 0.0333, 0.0267, 0.0333, 0.0267, 0.0133, 0.0067]
+TE arrays 20 seeds high: [0.0267, 0.0, 0.0, 0.06, 0.0067, 0.0, 0.0067, 0.02, 0.0133, 0.0, 0.0267, 0.0, 0.0, 0.0333, 0.04, 0.0267, 0.0333, 0.0267, 0.02, 0.06]
+nodes_used mean base/high (20 seeds): 35.05 35.1
+purity mean base/high (20 seeds): 0.9603 0.9627
+
+--- stderr ---

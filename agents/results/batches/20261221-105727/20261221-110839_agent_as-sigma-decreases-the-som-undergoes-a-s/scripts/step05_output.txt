@@ -1,0 +1,36 @@
+exit code: 0
+--- stdout ---
+sigma | Frobenius-normalized meanPairRMS
+0.200 | 0.0423
+0.511 | 0.0356
+0.822 | 0.0263
+1.133 | 0.0197
+1.444 | 0.0126
+1.756 | 0.0154
+2.067 | 0.0198
+2.378 | 0.0202
+2.689 | 0.0230
+3.000 | 0.0209
+
+seeds 10-19, z-score normalized canonical RMS:
+0.200 | mean 0.4244 | modalPerm 1/10
+0.511 | mean 0.4279 | modalPerm 1/10
+0.822 | mean 0.3561 | modalPerm 1/10
+1.133 | mean 0.2109 | modalPerm 2/10
+1.444 | mean 0.1520 | modalPerm 1/10
+
+mean Kendall tau between canonical orderings (seeds 0-9):
+0.200 | 0.538 | pairs with tau==1: 0
+0.511 | 0.542 | pairs with tau==1: 0
+0.822 | 0.530 | pairs with tau==1: 0
+1.133 | 0.533 | pairs with tau==1: 0
+1.444 | 0.535 | pairs with tau==1: 1
+1.756 | 0.534 | pairs with tau==1: 0
+2.067 | 0.530 | pairs with tau==1: 0
+2.378 | 0.527 | pairs with tau==1: 0
+2.689 | 0.522 | pairs with tau==1: 0
+3.000 | 0.522 | pairs with tau==1: 0
+
+init check at s_end=0.2 seed42: data==normal: False  max|data-normal| 2.70e+00  max|data-pca| 2.72e+00
+
+--- stderr ---

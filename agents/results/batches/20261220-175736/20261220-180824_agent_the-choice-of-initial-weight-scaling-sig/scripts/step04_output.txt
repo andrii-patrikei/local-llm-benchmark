@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+assignments identical: False
+unused nodes (data): [16, 26, 27, 28, 29] (normal): [11, 12, 13, 14, 21]
+max|dW| per node (top 6): [2.65057223 2.65057223 2.7155933  2.7155933  2.75711438 2.75711438]
+max|dW| among used nodes: 2.757114376982525
+max|dW| among unused nodes: 1.5809276200480809
+
+--- stderr ---

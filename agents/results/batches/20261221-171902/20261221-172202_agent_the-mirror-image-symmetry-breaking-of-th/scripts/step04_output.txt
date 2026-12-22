@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+all 12 seeds: final W matches train_som exactly
+seeds with a flip involving checkpoints >=3000 (conv A): 5
+seeds with sign NOT constant over 3000..10000 (conv B): 2
+purity at 3000: min 0.927 max 0.967; below 0.90: 0/12
+first step purity>=0.90: {0: 500, 1: 500, 2: 1000, 3: 500, 4: 500, 5: 500, 6: 500, 7: 500, 8: 500, 9: 500, 10: 1000, 11: 500}
+|corr(column,PC1)| at step 3000: min 0.042 max 0.295
+
+--- stderr ---

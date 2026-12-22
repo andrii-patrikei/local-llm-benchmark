@@ -1,0 +1,21 @@
+exit code: 0
+--- stdout ---
+
+versicolor: n_mis=72 n_cor=1628
+  petal_len (col2) z: mis +0.6799 (sd 0.0925) | cor +0.2679 (sd 0.2559) | diff +0.4120 = +1.61 corSD | per-seed +0.4217 sd 0.0461 pos 34/34
+  petal_wid (col3) z: mis +0.4963 (sd 0.1048) | cor +0.1522 (sd 0.2528) | diff +0.3442 = +1.36 corSD | per-seed +0.3463 sd 0.0604 pos 34/34
+  mean squared dev (mis): {'sepal_len': np.float64(0.239), 'sepal_wid': np.float64(0.195), 'petal_len': np.float64(0.164), 'petal_wid': np.float64(0.119)}
+  mean squared dev (cor): {'sepal_len': np.float64(0.39), 'sepal_wid': np.float64(0.525), 'petal_len': np.float64(0.066), 'petal_wid': np.float64(0.064)}
+
+virginica: n_mis=172 n_cor=1828
+  petal_len (col2) z: mis +0.6897 (sd 0.2047) | cor +1.0507 (sd 0.3007) | diff -0.3610 = -1.20 corSD | per-seed -0.3822 sd 0.0749 pos 0/40
+  petal_wid (col3) z: mis +0.6116 (sd 0.1987) | cor +1.1330 (sd 0.3363) | diff -0.5214 = -1.55 corSD | per-seed -0.5558 sd 0.0707 pos 0/40
+  mean squared dev (mis): {'sepal_len': np.float64(1.286), 'sepal_wid': np.float64(1.154), 'petal_len': np.float64(0.15), 'petal_wid': np.float64(0.266)}
+  mean squared dev (cor): {'sepal_len': np.float64(0.515), 'sepal_wid': np.float64(0.482), 'petal_len': np.float64(0.091), 'petal_wid': np.float64(0.115)}
+
+mismatch landing (node majority species), 40 seeds:
+  versicolor {np.str_('virginica'): 72}
+  virginica {np.str_('versicolor'): 172}
+ total mismatches (v+vi): 244
+
+--- stderr ---

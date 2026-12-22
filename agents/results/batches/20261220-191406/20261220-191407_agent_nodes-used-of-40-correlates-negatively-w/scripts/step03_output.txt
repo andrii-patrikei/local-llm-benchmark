@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+seeds 20-59 (n=40): nodes_used counts: {np.float64(34.0): np.int64(4), np.float64(35.0): np.int64(25), np.float64(36.0): np.int64(10), np.float64(37.0): np.int64(1)}
+TE mean 0.0162 max 0.0333
+Pearson r = 0.0841, two-sided p = 0.9340
+combined seeds 0-59 (n=60): Pearson r = -0.0085, p = 0.9944
+check betainc_p(-0.1679, 20) = 0.8131 (step02 gave 0.4791)
+
+--- stderr ---

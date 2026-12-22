@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+=== lesion at step 7000, constant alpha/sigma after ===
+ strict_rest surv_total=  96 pooled_frac_versicolor=0.083 (vs virginica 0.292, vs setosa 0.792) seeds>=0.5: 1/20 chance_all40=0.175 chance_usedrest=0.106
+ strict_all  surv_total= 135 pooled_frac_versicolor=0.326 (vs virginica 0.474, vs setosa 0.852) seeds>=0.5: 3/20 chance_all40=0.175 chance_usedrest=0.106
+ maj_rest    surv_total= 160 pooled_frac_versicolor=0.281 (vs virginica 0.419, vs setosa 0.863) seeds>=0.5: 0/20 chance_all40=0.175 chance_usedrest=0.106
+=== lesion at step 8000, constant alpha/sigma after ===
+ strict_rest surv_total=  75 pooled_frac_versicolor=0.307 (vs virginica 0.493, vs setosa 0.813) seeds>=0.5: 4/20 chance_all40=0.245 chance_usedrest=0.155
+ strict_all  surv_total= 163 pooled_frac_versicolor=0.601 (vs virginica 0.687, vs setosa 0.914) seeds>=0.5: 19/20 chance_all40=0.245 chance_usedrest=0.155
+ maj_rest    surv_total= 140 pooled_frac_versicolor=0.471 (vs virginica 0.579, vs setosa 0.893) seeds>=0.5: 10/20 chance_all40=0.245 chance_usedrest=0.155
+=== lesion at step 9000, constant alpha/sigma after ===
+ strict_rest surv_total=  13 pooled_frac_versicolor=nan (vs virginica nan, vs setosa nan) seeds>=0.5: 6/20 chance_all40=0.338 chance_usedrest=0.174
+ strict_all  surv_total= 178 pooled_frac_versicolor=0.831 (vs virginica 0.831, vs setosa 1.000) seeds>=0.5: 20/20 chance_all40=0.338 chance_usedrest=0.174
+ maj_rest    surv_total=  79 pooled_frac_versicolor=0.684 (vs virginica 0.684, vs setosa 1.000) seeds>=0.5: 20/20 chance_all40=0.338 chance_usedrest=0.174
+random-node chance baseline (300 draws/seed, lesion 8000): mean 0.244 sd 0.220 min 0.000 max 1.000
+
+--- stderr ---

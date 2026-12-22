@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+A: mean QE=0.4993 TE=0.0027 nodes_used=34.1 purity=0.9587 (10 seeds)
+B: mean QE=0.5013 TE=0.0013 nodes_used=34.3 purity=0.9593 (10 seeds)
+C: mean QE=0.4457 TE=0.0033 nodes_used=35.4 purity=0.9613 (10 seeds)
+
+--- stderr ---

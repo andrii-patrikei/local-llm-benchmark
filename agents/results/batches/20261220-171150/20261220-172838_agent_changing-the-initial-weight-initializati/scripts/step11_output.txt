@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+seed0 Wn vs Wd[id]: max diff 2.757114
+seed0 Wn vs Wd[fliprows]: max diff 0.000000
+seed0 Wn vs Wd[flipcols]: max diff 3.471243
+seed0 Wn vs Wd[rot180]: max diff 2.510575
+uniform TE per seed: [np.float64(0.0267), np.float64(0.0), np.float64(0.0133), np.float64(0.04), np.float64(0.0067), np.float64(0.0), np.float64(0.0067), np.float64(0.02), np.float64(0.0467), np.float64(0.0)] mean 0.0160 sd 0.0170
+seeds10-19 data  TE mean 0.0153 sd 0.0137
+seeds10-19 normal TE mean 0.0153 sd 0.0137
+paired equal on seeds10-19: True
+
+--- stderr ---

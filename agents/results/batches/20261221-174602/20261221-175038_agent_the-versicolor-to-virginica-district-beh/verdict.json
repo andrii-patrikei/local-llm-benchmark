@@ -1,0 +1,164 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The versicolor-to-virginica district behaves as a smooth architectural gradient in petal length, with orientation following the two species' district centres.",
+  "prediction": "Over seeds 0-19, project grid coordinates onto the vector from the versicolor BMU-node centroid to the virginica BMU-node centroid and correlate that projection with node-weight petal length using Spearman correlation; the median absolute correlation is at least 0.75 and at least 18 seeds exceed an absolute correlation of 0.60. Wrong if: Fewer than 12 seeds exceed an absolute correlation of 0.60, or the median absolute correlation is below 0.50."
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "Over seeds 0-19 (8x5 grid, steps=10000, init='data' — verified as train_som defaults and bit-identical to the explicit call), the Spearman correlation between node projection onto the versicolor→virginica BMU-centroid vector and node-weight petal length is +0.966 to +0.988 in every seed: median |rho| = 0.9845 (>= 0.75) and 20/20 seeds exceed |rho| > 0.60 (>= 18). Neither wrong-if condition triggers (0 seeds below 0.60; median far above 0.50), and all correlations are positive, so orientation follows the district centres.",
+  "reading": "Hypothesis read literally: for each seed 0-19, compute BMU nodes, centroids (mean grid row/col) of versicolor and virginica samples' BMU nodes, vector v from versicolor centroid to virginica centroid, project all 40 node grid coordinates onto v, and Spearman-correlate with the petal-length column (col 2) of the z-scored node weights. The prediction requires median |rho| >= 0.75 and >= 18 seeds with |rho| > 0.60; the wrong-if conditions (< 12 seeds over 0.60, or median < 0.50) are failure criteria, not claims, and neither is triggered, so the hypothesis holds.",
+  "parts": [
+   {
+    "part": "Median absolute correlation over seeds 0-19 is at least 0.75",
+    "holds": "yes",
+    "evidence": "median |rho| = 0.9845 (all 40 nodes); 0.9835 with used nodes only"
+   },
+   {
+    "part": "At least 18 seeds exceed absolute correlation 0.60",
+    "holds": "yes",
+    "evidence": "20/20 seeds, min |rho| = 0.966 (seed 14), max 0.988 (seed 15)"
+   },
+   {
+    "part": "Orientation of the gradient follows the versicolor-to-virginica district-centre vector",
+    "holds": "yes",
+    "evidence": "all 20 signed rhos positive (+0.966..+0.988); petal length increases along the versicolor→virginica centroid vector"
+   },
+   {
+    "part": "Wrong-if conditions are not triggered",
+    "holds": "yes",
+    "evidence": "0 seeds below 0.60 (need >=12 above), median 0.9845 >= 0.50"
+   }
+  ],
+  "numbers": {
+   "median_abs_rho_all_nodes": 0.9845,
+   "median_abs_rho_used_nodes": 0.9835,
+   "min_abs_rho": 0.966,
+   "max_abs_rho": 0.988,
+   "seeds_exceeding_0.60": 20,
+   "n_seeds": 20,
+   "defaults_steps": 10000,
+   "defaults_init": "data",
+   "default_equals_explicit_baseline": true,
+   "baseline_qe_seed42": 0.3706257707135004,
+   "baseline_te_seed42": 0.0266666666666666,
+   "max_impl_diff_tie_handling": 0.0008527328248789
+  },
+  "not_tested": "Other grids, step counts or inits; centroids computed only over used samples (all samples' BMUs are used nodes by definition, so no difference); raw (un-z-scored) petal length would give the same rank correlation since z-scoring is monotone linear.",
+  "figure_notes": "No plots (none needed); printed per-seed rho values instead."
+ },
+ "first_verdict": {
+  "verdict": "SUPPORTED",
+  "evidence": "Over seeds 0-19 (baseline 8x5, 10000 steps, init=\"data\"), the Spearman correlation between node projection onto the versicolor→virginica BMU-centroid vector and node-weight petal length is +0.966 to +0.988 in every seed: median |rho| = 0.9845 (>= 0.75) and 20/20 seeds exceed |rho| > 0.60 (>= 18). All correlations are positive, so the gradient orientation follows the two species' district centres as claimed.",
+  "reading": "Hypothesis read literally: for each seed 0-19, compute BMU nodes, centroids (mean grid row/col) of versicolor and virginica samples' BMU nodes, vector v from versicolor centroid to virginica centroid, project all 40 node grid coordinates onto v, and Spearman-correlate with the petal-length column (col 2) of the z-scored node weights. Prediction thresholds: median |rho| >= 0.75 and >= 18 seeds with |rho| > 0.60; failure conditions (<12 seeds over 0.60, median < 0.50) not triggered.",
+  "parts": [
+   {
+    "part": "Median absolute correlation over seeds 0-19 is at least 0.75",
+    "holds": "yes",
+    "evidence": "median |rho| = 0.9845 (all 40 nodes); 0.9835 with used nodes only"
+   },
+   {
+    "part": "At least 18 seeds exceed absolute correlation 0.60",
+    "holds": "yes",
+    "evidence": "20/20 seeds, min |rho| = 0.966 (seed 14), max 0.988 (seed 15)"
+   },
+   {
+    "part": "Wrong-if: fewer than 12 seeds exceed 0.60, or median below 0.50",
+    "holds": "no",
+    "evidence": "0 seeds below 0.60; median 0.9845 far above 0.50"
+   },
+   {
+    "part": "Orientation follows the versicolor-to-virginica district-centre direction",
+    "holds": "yes",
+    "evidence": "all 20 signed rhos positive (+0.966..+0.988); petal length increases along the versicolor→virginica centroid vector"
+   }
+  ],
+  "numbers": {
+   "median_abs_rho_all_nodes": 0.9845,
+   "median_abs_rho_used_nodes": 0.9835,
+   "min_abs_rho": 0.966,
+   "max_abs_rho": 0.988,
+   "seeds_exceeding_0.60": 20,
+   "n_seeds": 20,
+   "baseline_qe_seed42": 0.3706257707135004,
+   "baseline_te_seed42": 0.0266666666666666,
+   "max_impl_diff_tie_handling": 0.0008527328248789
+  },
+  "not_tested": "Other grids, step counts or inits; centroids computed only over used samples (all samples' BMUs are used nodes by definition, so no difference); raw (un-z-scored) petal length would give the same rank correlation since z-scoring is monotone linear.",
+  "figure_notes": "No plots (none needed); printed per-seed rho values instead."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": false,
+  "issues": [
+   {
+    "claim": "Over seeds 0-19 (baseline 8x5, 10000 steps, init=\"data\")",
+    "problem": "The 8x5 grid is supported (step02 sets rows, cols = 8, 5; step01 calls evaluate(Xz, W, y, 8, 5)), but no script or output shows the number of training steps (10000) or the initialisation mode (init=\"data\"); train_som is called without those arguments, so the defaults are never printed or verified. The detail does not affect the verdict, but it is stated as fact without support.",
+    "evidence": "step02: 'W, info = som_lab.train_som(Xz, rows=rows, cols=cols, seed=seed)' — no steps/init argument; no output line reports step count or init.",
+    "severity": "minor"
+   },
+   {
+    "claim": "verdict SUPPORTED",
+    "problem": "verdict SUPPORTED, but your own parts list says these parts do not fully hold: ['Wrong-if: fewer than 12 seeds exceed 0.60, or median below 0.50']. SUPPORTED means every part holds.",
+    "evidence": "parts: [{\"part\": \"Median absolute correlation over seeds 0-19 is at least 0.75\", \"holds\": \"yes\", \"evidence\": \"median |rho| = 0.9845 (all 40 nodes); 0.9835 with used nodes only\"}, {\"part\": \"At least 18 seeds exceed absolute correlation 0.60\", \"holds\": \"yes\", \"evidence\": \"20/20 seeds, min |rho| = 0.966 (seed 14), max 0.988 (seed 15)\"}, {\"part\": \"Wrong-if: fewer than 12 seeds exceed 0.60, or median below 0.",
+    "severity": "major",
+    "source": "code check"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "\"20/20 seeds, min |rho| = 0.966 (seed 14), max 0.988 (seed 15)\"",
+    "problem": "The minimum is not unique to seed 14: seed 16 prints the same value (+0.966), so attributing the min to seed 14 alone is incomplete/misleading (the max attribution to seed 15 is correct).",
+    "evidence": "step02: \"seed 14 rho_all=+0.966 ...\" and \"seed 16 rho_all=+0.966 ...\"; \"min/max: 0.966 0.988\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "not_tested: \"raw (un-z-scored) petal length would give the same rank correlation since z-scoring is monotone linear\"",
+    "problem": "No script trained on raw (un-z-scored) data, so the asserted outcome is unsupported; the justification is also unsound, because z-scoring rescales features relative to each other and therefore changes the SOM training itself, so a raw-data weight matrix need not be a monotone-linear transform of the z-scored one.",
+    "evidence": "No script in the transcript calls load_iris()/train_som() with un-z-scored X; step01-04 only use Xz (\"X, Xz, y = som_lab.load_iris()\"; \"train_som(Xz, ...)\")",
+    "severity": "minor"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 6,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 3.3,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 6470,
+  "reviewer_tokens": 15284,
+  "last_prompt_tokens": 12031,
+  "max_context_used": 13129,
+  "hit_context_budget": false,
+  "seconds_total": 140.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7e7b51c",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T17:50:38",
+ "finished": "2026-12-21T17:52:59",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

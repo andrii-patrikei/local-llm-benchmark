@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+lesion@6000 (established: mean over 3 species ~0.13; no-lesion 0.94-0.99):
+  setosa: mean=0.891 median=0.902 min=0.786 max=1.000 n_nan=0
+  versicolor: mean=0.172 median=0.000 min=0.000 max=1.000 n_nan=1
+  virginica: mean=nan median=nan min=nan max=nan n_nan=30
+  mean over species: 0.538; no-lesion control mean=0.937
+
+--- stderr ---
+~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-161549_agent_deletion-of-setosa-a-species-with-no-clo/scripts/step07.py:59: RuntimeWarning: Mean of empty slice
+  print(f"  {sp}: mean={np.nanmean(v):.3f} median={np.nanmedian(v):.3f} "
+~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-161549_agent_deletion-of-setosa-a-species-with-no-clo/scripts/step07.py:59: RuntimeWarning: All-NaN slice encountered
+  print(f"  {sp}: mean={np.nanmean(v):.3f} median={np.nanmedian(v):.3f} "
+~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-161549_agent_deletion-of-setosa-a-species-with-no-clo/scripts/step07.py:60: RuntimeWarning: All-NaN slice encountered
+  f"min={np.nanmin(v):.3f} max={np.nanmax(v):.3f} n_nan={int(np.isnan(v).sum())}")

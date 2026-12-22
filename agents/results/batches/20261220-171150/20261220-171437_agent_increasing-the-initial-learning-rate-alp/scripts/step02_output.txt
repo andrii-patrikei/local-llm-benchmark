@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+seeds 40-45
+  base TE: [0.0133 0.0133 0.0267 0.0067 0.     0.    ] mean 0.0100
+  hi   TE: [0.0333 0.0067 0.0467 0.0067 0.     0.    ] mean 0.0156
+  diff(hi-base): [ 0.02   -0.0067  0.02    0.      0.      0.    ] mean 0.0056 hi>base in 2/6 seeds
+  base QE mean 0.3716, hi QE mean 0.3698
+  purity base 0.9644 hi 0.9589
+seeds 0-9
+  base TE: [0.0267 0.     0.0133 0.04   0.0067 0.     0.0067 0.02   0.0467 0.    ] mean 0.0160
+  hi   TE: [0.0267 0.     0.     0.06   0.0067 0.     0.0067 0.02   0.0133 0.    ] mean 0.0133
+  diff(hi-base): [ 0.      0.     -0.0133  0.02    0.      0.      0.      0.     -0.0333
+  0.    ] mean -0.0027 hi>base in 1/10 seeds
+  base QE mean 0.3711, hi QE mean 0.3694
+  purity base 0.9613 hi 0.9633
+
+--- stderr ---

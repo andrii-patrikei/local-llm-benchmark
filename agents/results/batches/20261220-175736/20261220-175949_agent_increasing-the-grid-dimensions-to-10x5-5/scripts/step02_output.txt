@@ -1,0 +1,37 @@
+exit code: 0
+--- stdout ---
+8x5
+  seed 0: TE=0.0267 QE=0.3732 pur=0.9667 nodes=35 TE_vv=0.0400 pur_vv=0.960/0.940 pur_set=1.000
+  seed 1: TE=0.0000 QE=0.3645 pur=0.9733 nodes=35 TE_vv=0.0000 pur_vv=1.000/0.920 pur_set=1.000
+  seed 2: TE=0.0133 QE=0.3782 pur=0.9600 nodes=36 TE_vv=0.0200 pur_vv=0.960/0.920 pur_set=1.000
+  seed 3: TE=0.0400 QE=0.3784 pur=0.9733 nodes=35 TE_vv=0.0600 pur_vv=0.960/0.960 pur_set=1.000
+  seed 4: TE=0.0067 QE=0.3665 pur=0.9667 nodes=35 TE_vv=0.0100 pur_vv=0.980/0.940 pur_set=0.980
+  seed 5: TE=0.0000 QE=0.3705 pur=0.9467 nodes=34 TE_vv=0.0000 pur_vv=1.000/0.840 pur_set=1.000
+  seed 6: TE=0.0067 QE=0.3722 pur=0.9467 nodes=35 TE_vv=0.0100 pur_vv=0.960/0.880 pur_set=1.000
+  seed 7: TE=0.0200 QE=0.3686 pur=0.9667 nodes=35 TE_vv=0.0300 pur_vv=0.960/0.940 pur_set=1.000
+  seed 8: TE=0.0467 QE=0.3657 pur=0.9667 nodes=34 TE_vv=0.0700 pur_vv=0.940/0.960 pur_set=1.000
+  seed 9: TE=0.0000 QE=0.3732 pur=0.9467 nodes=34 TE_vv=0.0000 pur_vv=0.920/0.920 pur_set=1.000
+  mean te: 0.0160  min 0.0000  max 0.0467
+  mean qe: 0.3711  min 0.3645  max 0.3784
+  mean purity: 0.9613  min 0.9467  max 0.9733
+  mean te_vv: 0.0240  min 0.0000  max 0.0700
+10x5
+  seed 0: TE=0.0133 QE=0.3418 pur=0.9667 nodes=45 TE_vv=0.0200 pur_vv=0.960/0.940 pur_set=1.000
+  seed 1: TE=0.0267 QE=0.3425 pur=0.9533 nodes=45 TE_vv=0.0400 pur_vv=0.920/0.940 pur_set=1.000
+  seed 2: TE=0.0200 QE=0.3429 pur=0.9600 nodes=43 TE_vv=0.0300 pur_vv=0.940/0.940 pur_set=1.000
+  seed 3: TE=0.0067 QE=0.3433 pur=0.9667 nodes=43 TE_vv=0.0100 pur_vv=0.960/0.940 pur_set=1.000
+  seed 4: TE=0.0200 QE=0.3378 pur=0.9667 nodes=45 TE_vv=0.0300 pur_vv=0.980/0.920 pur_set=1.000
+  seed 5: TE=0.0067 QE=0.3428 pur=0.9667 nodes=44 TE_vv=0.0100 pur_vv=0.940/0.960 pur_set=1.000
+  seed 6: TE=0.0200 QE=0.3524 pur=0.9600 nodes=42 TE_vv=0.0100 pur_vv=0.940/0.940 pur_set=1.000
+  seed 7: TE=0.0200 QE=0.3451 pur=0.9600 nodes=44 TE_vv=0.0200 pur_vv=0.960/0.920 pur_set=1.000
+  seed 8: TE=0.0200 QE=0.3443 pur=0.9667 nodes=45 TE_vv=0.0300 pur_vv=0.960/0.940 pur_set=1.000
+  seed 9: TE=0.0200 QE=0.3437 pur=0.9667 nodes=45 TE_vv=0.0300 pur_vv=0.980/0.920 pur_set=1.000
+  mean te: 0.0173  min 0.0067  max 0.0267
+  mean qe: 0.3437  min 0.3378  max 0.3524
+  mean purity: 0.9633  min 0.9533  max 0.9667
+  mean te_vv: 0.0230  min 0.0100  max 0.0400
+per-seed TE diff (10x5 - 8x5): [-0.0133  0.0267  0.0067 -0.0333  0.0133  0.0067  0.0133  0.     -0.0267
+  0.02  ] mean: 0.0013 wins 10x5: 3 ties: 1
+10x5 mean TE vs 0.0267: 0.017333333333333333
+
+--- stderr ---

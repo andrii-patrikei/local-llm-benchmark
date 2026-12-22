@@ -1,0 +1,20 @@
+exit code: 0
+--- stdout ---
+baseline seed42: QE=0.3706 TE=0.0267 nodes_used=35 purity=0.9667
+seed 0: TE data=0.0267 normal=0.0267 | QE data=0.3732 normal=0.3732 | W identical=False
+seed 1: TE data=0.0000 normal=0.0000 | QE data=0.3645 normal=0.3645 | W identical=False
+seed 2: TE data=0.0133 normal=0.0133 | QE data=0.3782 normal=0.3782 | W identical=False
+seed 3: TE data=0.0400 normal=0.0400 | QE data=0.3784 normal=0.3784 | W identical=False
+seed 4: TE data=0.0067 normal=0.0067 | QE data=0.3665 normal=0.3665 | W identical=True
+seed 5: TE data=0.0000 normal=0.0000 | QE data=0.3705 normal=0.3705 | W identical=True
+seed 6: TE data=0.0067 normal=0.0067 | QE data=0.3722 normal=0.3722 | W identical=False
+seed 7: TE data=0.0200 normal=0.0200 | QE data=0.3686 normal=0.3686 | W identical=False
+seed 8: TE data=0.0467 normal=0.0467 | QE data=0.3657 normal=0.3657 | W identical=True
+seed 9: TE data=0.0000 normal=0.0000 | QE data=0.3732 normal=0.3732 | W identical=False
+mean TE data=0.0160  normal=0.0160  diff=0.0000
+mean QE data=0.3711  normal=0.3711
+max |TE_n - TE_d| = 0.00e+00 ; all weights identical: False
+TE range data: 0.0000..0.0467 ; normal: 0.0000..0.0467
+count seeds where normal TE < data TE: 0  equal: 10
+
+--- stderr ---

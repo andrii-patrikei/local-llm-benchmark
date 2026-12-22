@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+train_som signature: (Xz, rows=8, cols=5, steps=10000, alpha=(0.5, 0.01), sigma=(3.0, 0.5), seed=42, record_every=0, init='data', init_scale=0.05)
+baseline schedule: step0 alpha=0.500 sigma=3.000; step9999 alpha=0.0100 sigma=0.5000
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-175736/20261220-180613_agent_a-slightly-slower-initial-learning-rate/scripts/step04.py", line 8, in <module>
+    W0 = som_lab.initial_weights(Xz, 8, 5, "data", 42, 0.05)
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-175736/20261220-180613_agent_a-slightly-slower-initial-learning-rate/som_lab.py", line 94, in initial_weights
+    raise ValueError(f"unknown init {init!r}: use 'data', 'uniform', 'normal', 'pca' or an array")
+ValueError: unknown init 'data': use 'data', 'uniform', 'normal', 'pca' or an array

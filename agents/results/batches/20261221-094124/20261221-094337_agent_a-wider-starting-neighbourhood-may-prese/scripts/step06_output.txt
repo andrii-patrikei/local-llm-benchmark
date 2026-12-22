@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+restrict=False branch value: 0.9666666666666667
+evaluate purity          : 0.9666666666666667
+
+--- stderr ---

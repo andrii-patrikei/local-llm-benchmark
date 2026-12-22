@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+seed 0: max |W_data - W_normal| = 2.76e+00, TE diff = 0.000000, W identical=False
+seed 1: max |W_data - W_normal| = 3.29e+00, TE diff = 0.000000, W identical=False
+seed 2: max |W_data - W_normal| = 2.71e+00, TE diff = 0.000000, W identical=False
+seed 3: max |W_data - W_normal| = 2.79e+00, TE diff = 0.000000, W identical=False
+seed 4: max |W_data - W_normal| = 0.00e+00, TE diff = 0.000000, W identical=True
+seed 5: max |W_data - W_normal| = 0.00e+00, TE diff = 0.000000, W identical=True
+seed 6: max |W_data - W_normal| = 3.08e+00, TE diff = 0.000000, W identical=False
+seed 7: max |W_data - W_normal| = 3.44e+00, TE diff = 0.000000, W identical=False
+seed 8: max |W_data - W_normal| = 0.00e+00, TE diff = 0.000000, W identical=True
+seed 9: max |W_data - W_normal| = 2.41e+00, TE diff = 0.000000, W identical=False
+seed 10: max |W_data - W_normal| = 2.54e+00, TE diff = 0.000000, W identical=False
+max weight diff over seeds 0-9: 3.44e+00
+per-seed TE differences (data - normal), seeds 0-9: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+--- stderr ---

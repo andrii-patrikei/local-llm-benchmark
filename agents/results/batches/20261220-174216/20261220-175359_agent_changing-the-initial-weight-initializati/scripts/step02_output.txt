@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+0 weights bit-identical: False
+3 weights bit-identical: False
+9 weights bit-identical: False
+seed42 identical: True 0.02666666666666667 0.02666666666666667
+seeds with TE < 0.0267: 7 of 10; seeds equal/above: 3
+
+--- stderr ---

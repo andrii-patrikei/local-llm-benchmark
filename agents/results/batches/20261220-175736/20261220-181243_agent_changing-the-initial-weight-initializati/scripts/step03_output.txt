@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+30 seeds: identical TE in 30/30, QE in 30/30, purity in 30/30, BMU assignment in 10/30
+mean TE data=0.0162 std=0.0140 | normal=0.0162 std=0.0140 | max diff=0.00e+00
+mean QE data=0.3717 normal=0.3717
+mean TE normal < 0.0267 ? True
+seed42 TE=0.0267
+seeds with TE<0.0267: data=24, normal=24 of 30
+
+--- stderr ---

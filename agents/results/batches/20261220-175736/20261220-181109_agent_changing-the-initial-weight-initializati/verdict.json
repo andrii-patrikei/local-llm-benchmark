@@ -1,0 +1,164 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Changing the initial weight initialization to 'normal' (N(0, 0.05)) will produce a more stable, lower Topographic Error across seeds than the baseline 'data' initialization.",
+  "prediction": "Mean TE for init='normal' across seeds 0-9 will be less than 0.0267, comparing to baseline seed 42."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "With steps=10000 (train_som default confirmed as 10000 via inspect.signature, and passed explicitly), init='normal' gives TE identical to init='data' on all 10 seeds 0-9 (mean TE 0.0160 for both, max |TE difference| = 0.00e+00; seeds 10-19 also identical, mean 0.0153 both). The effect is zero on the measured TE/QE metrics, though the weight matrices are NOT identical: max weight difference is 2.4-3.44 for seeds 0,1,2,3,6,7,9 and 0 for seeds 4,5,8. The literal prediction (mean normal TE 0.0160 < 0.0267) holds only because seed 42 is above average; on the same seeds 'data' also gives 0.0160. Baseline reproduced: seed 42 QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667.",
+  "reading": "The hypothesis claims switching init from 'data' to 'normal' (N(0,0.05)) yields lower and more stable TE than the baseline 'data' init at the baseline setup (8x5, 10,000 steps), phrased against seed 42's 0.0267. I read this as: init='normal' should improve TE relative to init='data' compared on the same seeds. The seed-42-only comparison was treated as invalid, since seed 42 (TE 0.0267) is above the ~0.016 average.",
+  "parts": [
+   {
+    "part": "init='normal' produces lower mean TE than baseline init='data' at the baseline setup (10,000 steps)",
+    "holds": "no",
+    "evidence": "Mean TE = 0.0160 for both inits on seeds 0-9 with steps=10000; per-seed TE equal on 10/10 seeds (max |diff| = 0.00e+00), also on seeds 10-19."
+   },
+   {
+    "part": "init='normal' is more stable across seeds than init='data'",
+    "holds": "no",
+    "evidence": "Stability is identical: per-seed TE values equal for both inits (range 0.0000-0.0467 over seeds 0-9), so no variance reduction is possible."
+   },
+   {
+    "part": "Literal prediction: mean TE for 'normal' over seeds 0-9 < 0.0267 (seed-42 baseline)",
+    "holds": "partly",
+    "evidence": "Numerically true (0.0160 < 0.0267), but only because seed 42 is above average: 'data' also gives 0.0160 on the same seeds, so this does not reflect any effect of the initialization."
+   }
+  ],
+  "numbers": {
+   "train_som_default_steps": 10000,
+   "baseline_seed42_QE": 0.3706,
+   "baseline_seed42_TE": 0.0267,
+   "mean_TE_data_seeds0_9_steps10000": 0.016,
+   "mean_TE_normal_seeds0_9_steps10000": 0.016,
+   "max_abs_TE_diff_seeds0_9": 0.0,
+   "seeds_TE_equal": 10,
+   "mean_QE_both_inits_seeds0_9": 0.3711,
+   "max_weight_diff_per_seed": [
+    2.757114,
+    3.291599,
+    2.713495,
+    2.791337,
+    0.0,
+    0.0,
+    3.084078,
+    3.443096,
+    0.0,
+    2.405183
+   ],
+   "mean_TE_seeds10_19_both": 0.0153,
+   "steps300_seeds0_4_TE_data": [
+    0.0133,
+    0.0067,
+    0.0333,
+    0.0067,
+    0.0067
+   ],
+   "steps300_seeds0_4_TE_normal": [
+    0.0067,
+    0.0,
+    0.0133,
+    0.0,
+    0.0067
+   ]
+  },
+  "not_tested": "Other step counts besides 300 and 10000; other grid sizes and decay settings. Note: at 300 steps (seeds 0-4) 'normal' gave lower TE on 4 seeds and equal on 1 (e.g., seed 0: 0.0133 vs 0.0067), showing init does matter for short training, but this is outside the hypothesis's baseline setup. Also not tested: why weights differ yet TE/QE are identical at 10,000 steps (untested guess: differing weight coordinates leave the BMU assignment and distances unchanged).",
+  "figure_notes": "No figures (no plots allowed); all results printed as per-seed TE/QE values, weight-difference maxima, and means."
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Across seeds 0-9 (and confirmed on seeds 10-19), init='normal' gives TE identical to init='data' on every seed (max |diff| = 0.00e+00 in both ranges); mean TE = 0.0160 for both over seeds 0-9. The literal prediction (mean normal TE 0.0160 < 0.0267) holds only because seed 42 is above average — 'data' init scores 0.0160 on the same seeds, so the initialization change itself has zero effect at 10,000 steps. Baseline reproduced: seed 42 QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667.",
+  "reading": "The hypothesis claims switching init from 'data' to 'normal' (N(0,0.05)) yields lower and more stable TE than the baseline 'data' init, with the prediction phrased against the seed-42 baseline value 0.0267. I read this as: init='normal' should improve TE relative to init='data' when compared on the same seeds. The comparison against seed 42 alone was treated as invalid per the rules, since seed 42's TE 0.0267 is above the ~0.016 average.",
+  "parts": [
+   {
+    "part": "init='normal' produces lower mean TE than baseline init='data' across seeds 0-9",
+    "holds": "no",
+    "evidence": "Mean TE = 0.0160 for both inits on seeds 0-9; per-seed difference exactly 0 on all 10 seeds (and all 10 seeds of 10-19)."
+   },
+   {
+    "part": "init='normal' is more stable across seeds than init='data'",
+    "holds": "no",
+    "evidence": "Stability is identical: TE values per seed are equal (range 0.0000-0.0467 for both over seeds 0-9); no variance reduction possible when per-seed results are identical."
+   },
+   {
+    "part": "Literal prediction: mean TE for 'normal' over seeds 0-9 < 0.0267 (seed-42 baseline)",
+    "holds": "partly",
+    "evidence": "Numerically true (0.0160 < 0.0267), but this is entirely due to seed 42 being above average: 'data' also gives 0.0160 on the same seeds, so the threshold does not reflect any effect of the initialization."
+   }
+  ],
+  "numbers": {
+   "baseline_seed42_QE": 0.3706,
+   "baseline_seed42_TE": 0.0267,
+   "mean_TE_data_seeds0_9": 0.016,
+   "mean_TE_normal_seeds0_9": 0.016,
+   "mean_diff_normal_minus_data": 0.0,
+   "seeds_normal_lower": 0,
+   "seeds_equal": 10,
+   "TE_range_seeds0_9": "0.0000-0.0467",
+   "mean_TE_seeds10_19_both": 0.0153,
+   "max_abs_TE_diff_seeds10_19": 0.0
+  },
+  "not_tested": "Short training (a few hundred steps) where init does matter per the established findings; other grid sizes, step counts, decay settings; purity/nodes-used were not separately tabulated but QE and TE were identical per seed.",
+  "figure_notes": "No figures (no plots allowed); all results printed as per-seed TE/QE values and means."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "the initialization change itself has zero effect at 10,000 steps",
+    "problem": "No output states the training length anywhere (train_som is called with no step argument and no script prints a step count), so the number '10,000 steps' appears in no output. Additionally, 'zero effect' is too strong: the outputs show the weight matrices are NOT identical for most seeds ('W identical=False' for seeds 0,1,2,3,6,7,9; only seeds 4,5,8 are True), so only the measured TE/QE are identical, not the initialization effect on the map.",
+    "evidence": "seed 0: TE data=0.0267 normal=0.0267 | QE data=0.3732 normal=0.3732 | W identical=False ... max |TE_n - TE_d| = 0.00e+00 ; all weights identical: False",
+    "severity": "major"
+   },
+   {
+    "claim": "Short training (a few hundred steps) where init does matter per the established findings",
+    "problem": "This asserts, as fact, that initialization does matter at short training, but no script in this run tested short training or any other step count; the 'established findings' are not present in any of the provided outputs.",
+    "evidence": "step01.py and step02.py contain only default-length train_som calls; no output mentions step counts other than the unsupported '10,000'",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "summary": {
+  "turns": 5,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.9,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "OK",
+  "coder_tokens": 6720,
+  "reviewer_tokens": 6471,
+  "last_prompt_tokens": 9763,
+  "max_context_used": 11718,
+  "hit_context_budget": false,
+  "seconds_total": 93.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:11:09",
+ "finished": "2026-12-20T18:12:42",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

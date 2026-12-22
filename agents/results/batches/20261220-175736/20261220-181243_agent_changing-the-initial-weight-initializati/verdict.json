@@ -1,0 +1,160 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Changing the initial weight initialization to 'normal' (N(0, 0.05)) will produce a more stable, lower Topographic Error across seeds than the baseline 'data' initialization.",
+  "prediction": "Mean TE for init='normal' across seeds 0-9 will be less than 0.0267, comparing to baseline seed 42."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-29, init='normal' and init='data' give identical TE, QE and purity per seed (30/30 equal, max TE difference 0.0; mean TE 0.0162 for both, std 0.0140 for both). The 'normal' map is the 'data' map under a node relabeling that is a grid symmetry in all 30 seeds: identity in 10/30, row flip in 7/30, column flip in 6/30, 180-degree rotation in 7/30 (no other permutations; weight multisets match 30/30). The literal prediction (mean TE over seeds 0-9 = 0.0160 < 0.0267) holds, but only because seed 42 is an above-average seed — the 'normal' run matches 'data' exactly on the same seeds.",
+  "reading": "The hypothesis claims switching init from 'data' to 'normal' lowers TE and increases stability across seeds; the prediction compares the seeds-0-9 mean of 'normal' to the seed-42 baseline value 0.0267. Per the task rules, the hypothesis must be judged by comparing the two inits on the same seeds, since the 0.0267 threshold is only beaten because seed 42 is above average.",
+  "parts": [
+   {
+    "part": "init='normal' produces a lower Topographic Error than baseline 'data'",
+    "holds": "no",
+    "evidence": "TE identical per seed on all 30 seeds (mean 0.0162 vs 0.0162, max per-seed difference 0.0; seeds 0-9: 0.0160 vs 0.0160)."
+   },
+   {
+    "part": "init='normal' is more stable across seeds than 'data'",
+    "holds": "no",
+    "evidence": "std of TE across seeds is identical: 0.0170 for both (seeds 0-9) and 0.0140 for both (seeds 0-29); the normal map is the data map up to grid symmetry (identity 10/30, row flip 7/30, column flip 6/30, rot180 7/30), so all evaluated metrics coincide."
+   },
+   {
+    "part": "Prediction: mean TE for init='normal' over seeds 0-9 < 0.0267",
+    "holds": "yes",
+    "evidence": "Mean TE = 0.0160 < 0.0267, but init='data' gives the same 0.0160 on the same seeds; the margin comes from seed 42 being above average, not from the init change."
+   }
+  ],
+  "not_tested": "Short training lengths (where init does matter per the established findings), other grids/sigma/alpha settings, and whether the relabeled BMU assignments have any qualitative consequence beyond the TE/QE/purity metrics.",
+  "figure_notes": "No figures; all results from printed summaries. Baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267, nodes 35/40, purity 0.9667). Node-bijection test matched each normal node to its nearest data node weight and compared the resulting permutation against identity/row-flip/column-flip/180-rotation.",
+  "numbers": {
+   "baseline_seed42_qe": 0.3706,
+   "baseline_seed42_te": 0.0267,
+   "mean_te_normal_seeds0_9": 0.016,
+   "mean_te_data_seeds0_9": 0.016,
+   "std_te_seeds0_9": 0.017,
+   "mean_te_30seeds_both": 0.0162,
+   "std_te_30seeds_both": 0.014,
+   "identical_te_seeds": "30/30",
+   "identical_weight_multisets_seeds": "30/30",
+   "symmetry_counts_30seeds": {
+    "identity": 10,
+    "rowflip": 7,
+    "colflip": 6,
+    "rot180": 7,
+    "other": 0
+   },
+   "mean_qe_30seeds_both": 0.3717,
+   "seeds_with_te_below_0.0267": "24/30 for both inits"
+  }
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-29, init='normal' and init='data' give identical TE, QE and purity per seed (30/30 equal, max TE difference 0.0; mean TE 0.0162 for both, std 0.0140 for both). The literal prediction (mean TE over seeds 0-9 = 0.0160 < 0.0267) holds, but only because seed 42 is an above-average seed — the 'normal' run matches 'data' exactly on the same seeds.",
+  "reading": "The hypothesis claims switching init from 'data' to 'normal' lowers TE and increases stability across seeds; the prediction compares the seeds-0-9 mean of 'normal' to the seed-42 baseline value 0.0267. Per the task rules, the hypothesis must be judged by comparing the two inits on the same seeds, since the 0.0267 threshold is only beaten because seed 42 is above average.",
+  "parts": [
+   {
+    "part": "init='normal' produces a lower Topographic Error than baseline 'data'",
+    "holds": "no",
+    "evidence": "TE identical per seed on all 30 seeds (mean 0.0162 vs 0.0162, max per-seed difference 0.0; seeds 0-9: 0.0160 vs 0.0160)."
+   },
+   {
+    "part": "init='normal' is more stable across seeds than 'data'",
+    "holds": "no",
+    "evidence": "std of TE across seeds is identical: 0.0170 for both (seeds 0-9) and 0.0140 for both (seeds 0-29); the maps differ only by node relabeling/mirroring, with identical QE, TE, purity."
+   },
+   {
+    "part": "Prediction: mean TE for init='normal' over seeds 0-9 < 0.0267",
+    "holds": "yes",
+    "evidence": "Mean TE = 0.0160 < 0.0267, but init='data' gives the same 0.0160 on the same seeds; the margin comes from seed 42 being above average, not from the init change."
+   }
+  ],
+  "not_tested": "Short training lengths (where init does matter per the established findings), other grids/sigma/alpha settings, and whether node-level BMU relabeling has any qualitative topographic consequence beyond the TE metric.",
+  "figure_notes": "No figures; all results from printed summaries. Baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267, nodes 35/40, purity 0.9667).",
+  "numbers": {
+   "baseline_seed42_qe": 0.3706,
+   "baseline_seed42_te": 0.0267,
+   "mean_te_normal_seeds0_9": 0.016,
+   "mean_te_data_seeds0_9": 0.016,
+   "std_te_seeds0_9": 0.017,
+   "mean_te_30seeds_both": 0.0162,
+   "std_te_30seeds_both": 0.014,
+   "identical_te_seeds": "30/30",
+   "mean_qe_30seeds_both": 0.3717,
+   "seeds_with_te_below_0.0267": "24/30 for both inits"
+  }
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "the maps differ only by node relabeling/mirroring, with identical QE, TE, purity",
+    "problem": "The outputs only show that the weight matrices differ (weights not bit-identical; BMU assignment identical in just 10/30) while TE/QE/purity coincide. No script examined node positions, label permutations, or any reflection of the map, so the specific mechanism 'node relabeling/mirroring' is untested.",
+    "evidence": "step02: 'weights bit-identical per seed (all 10): False'; step03: '30 seeds: identical TE in 30/30, QE in 30/30, purity in 30/30, BMU assignment in 10/30' — nothing computes or compares node geometry/labels.",
+    "severity": "major"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "the normal map is the data map up to grid symmetry (...), so all evaluated metrics coincide",
+    "problem": "Not all evaluated metrics coincide: the per-sample BMU / node-species assignment differs between the two inits in 20 of 30 seeds, and this output is never mentioned in the evidence. The claim as written overstates the agreement.",
+    "evidence": "step03 output: \"30 seeds: identical TE in 30/30, QE in 30/30, purity in 30/30, BMU assignment in 10/30\" (also step02: \"weights bit-identical per seed (all 10): False\")",
+    "severity": "major"
+   },
+   {
+    "claim": "the 'normal' run matches 'data' exactly on the same seeds",
+    "problem": "Only the reported metrics (TE/QE/purity) match exactly; the weight matrices are not identical (the identity check returned False, and the maps differ by a relabeling in 20/30 seeds). 'Exactly' is misleading without that qualification.",
+    "evidence": "step02 output: \"weights bit-identical per seed (all 10): False\"; step04: symmetry breakdown {'identity': 10, 'rowflip': 7, 'colflip': 6, 'rot180': 7}",
+    "severity": "minor"
+   },
+   {
+    "claim": "Short training lengths (where init does matter per the established findings)",
+    "problem": "No script or output in this set tests training length, and no output establishes that init matters at short training lengths; this is an assertion imported from outside the tested evidence.",
+    "evidence": "step01-step04 outputs contain only seeds 0-9 and 0-29 at the default setting; no training-length variation appears anywhere",
+    "severity": "minor"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 10.2,
+  "searches": 1,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 6094,
+  "reviewer_tokens": 9788,
+  "last_prompt_tokens": 10594,
+  "max_context_used": 11912,
+  "hit_context_budget": false,
+  "seconds_total": 113.3
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:12:42",
+ "finished": "2026-12-20T18:14:35",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

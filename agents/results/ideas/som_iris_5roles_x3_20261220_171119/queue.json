@@ -1,0 +1,72 @@
+[
+  {
+    "hypothesis": "Increasing the grid dimensions to 10x5 (50 nodes) will lead to better separation between versicolor and virginica than the 8x5 grid, evidenced by a lower topographic error.",
+    "prediction": "Mean TE across seeds 0-9 for 10x5 will be $< 0.0267$, when comparing to the baseline seed 42.",
+    "role": "SOM and clustering theory expert",
+    "checker_predicts": "INCONCLUSIVE",
+    "checker_confidence": 0.45
+  },
+  {
+    "hypothesis": "Increasing the initial learning rate (alpha start) from 0.5 to 0.7 will increase the mean Topographic Error (TE) across all seeds compared to the baseline.",
+    "prediction": "The mean TE over 6 seeds with alpha=(0.7, 0.01) will be greater than 0.0267, compared to the baseline mean over 6 seeds.",
+    "role": "curious data scientist",
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.52
+  },
+  {
+    "hypothesis": "A slightly slower initial learning rate (alpha=0.3) compared to the baseline (alpha=0.5) will maintain high purity while slightly decreasing the quantization error.",
+    "prediction": "Mean purity across seeds 0-9 will be $\\ge 0.96$, and mean QE across seeds 0-9 will be $< 0.3706$, when comparing to the baseline seed 42.",
+    "role": "SOM and clustering theory expert",
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.52
+  },
+  {
+    "hypothesis": "The choice of initial weight scaling significantly impacts the final node usage, not just the QE.",
+    "prediction": "The average 'nodes_used' over 10 seeds using init=\"normal\" will be higher than the average 'nodes_used' over 10 seeds using init=\"data\"",
+    "role": "skeptical statistician who distrusts single-seed results",
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.55
+  },
+  {
+    "hypothesis": "Changing the initial weight initialization to 'normal' (N(0, 0.05)) will produce a more stable, lower Topographic Error across seeds than the baseline 'data' initialization.",
+    "prediction": "Mean TE for init='normal' across seeds 0-9 will be less than 0.0267, comparing to baseline seed 42.",
+    "role": "minimalist who looks for the simplest possible explanation",
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.55
+  },
+  {
+    "hypothesis": "A non-standard grid size (e.g., 7x3=21 nodes) will exhibit a higher node utilization (fewer unused nodes) than the baseline 8x5 grid, despite having fewer nodes overall.",
+    "prediction": "Mean nodes used for 7x3 grid across seeds 0-9 will be greater than 0.70 * 21, comparing to baseline seed 42's 35/40=0.875.",
+    "role": "minimalist who looks for the simplest possible explanation",
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.55
+  },
+  {
+    "hypothesis": "The final quantization error (QE) is highly sensitive to the initial learning rate, even if the decay schedule is maintained.",
+    "prediction": "The mean QE over seeds 0-9 using alpha=(0.2, 0.01) will be lower than the mean QE over seeds 0-9 using alpha=(0.5, 0.01)",
+    "role": "confound hunter who looks for hidden side effects of a change",
+    "checker_predicts": "REJECTED",
+    "checker_confidence": 0.6
+  },
+  {
+    "hypothesis": "A non-square grid that is significantly elongated (e.g., 2x20) forces a different kind of local organization compared to a compact grid (8x5), affecting node usage.",
+    "prediction": "The mean nodes_used over seeds 0-9 on a 2x20 grid will be less than 30 nodes, whereas the mean on 8x5 is > 30 nodes",
+    "role": "confound hunter who looks for hidden side effects of a change",
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.72
+  },
+  {
+    "hypothesis": "Using a normal distribution for initial weights (init=\"normal\") will lead to a lower average Quantisation Error (QE) across all seeds compared to the baseline (init=\"data\").",
+    "prediction": "The mean QE over 7 seeds using init=\"normal\" will be less than 0.3706, compared to the baseline mean over 7 seeds.",
+    "role": "curious data scientist",
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.72
+  },
+  {
+    "hypothesis": "Reducing the number of training steps from 10,000 to 5,000 will increase the mean Quantisation Error (QE) across all seeds compared to the baseline.",
+    "prediction": "The mean QE over 8 seeds with steps=5000 will be greater than 0.3706, compared to the baseline mean over 8 seeds.",
+    "role": "curious data scientist",
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.88
+  }
+]

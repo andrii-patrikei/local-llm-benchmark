@@ -1,0 +1,37 @@
+exit code: 1
+--- stdout ---
+init W0 identical data vs pca? False | max|diff| = 3.4410342476802853
+seed 0: differ, max|diff|=2.7571, TE data=0.0267 pca=0.0267
+seed 1: differ, max|diff|=2.6988, TE data=0.0000 pca=0.0000
+seed 3: differ, max|diff|=2.3897, TE data=0.0400 pca=0.0400
+seed 5: differ, max|diff|=3.0960, TE data=0.0000 pca=0.0000
+seed 6: differ, max|diff|=2.4282, TE data=0.0067 pca=0.0067
+seed 8: differ, max|diff|=3.0622, TE data=0.0467 pca=0.0467
+seed 9: differ, max|diff|=3.0195, TE data=0.0000 pca=0.0000
+seed 12: differ, max|diff|=3.0542, TE data=0.0000 pca=0.0000
+seed 13: differ, max|diff|=3.3832, TE data=0.0133 pca=0.0133
+seed 14: differ, max|diff|=2.7517, TE data=0.0333 pca=0.0333
+seed 17: differ, max|diff|=2.4485, TE data=0.0267 pca=0.0267
+seed 18: differ, max|diff|=3.4923, TE data=0.0133 pca=0.0133
+seed 19: differ, max|diff|=2.4813, TE data=0.0067 pca=0.0067
+seed 20: differ, max|diff|=2.4230, TE data=0.0267 pca=0.0267
+seed 21: differ, max|diff|=2.4840, TE data=0.0067 pca=0.0067
+seed 22: differ, max|diff|=2.9169, TE data=0.0000 pca=0.0000
+seed 23: differ, max|diff|=2.5738, TE data=0.0333 pca=0.0333
+seed 24: differ, max|diff|=2.7451, TE data=0.0333 pca=0.0333
+seed 26: differ, max|diff|=1.9831, TE data=0.0200 pca=0.0200
+seed 27: differ, max|diff|=2.7596, TE data=0.0067 pca=0.0067
+seed 29: differ, max|diff|=2.5605, TE data=0.0133 pca=0.0133
+bitwise-identical weights, data vs pca, all 30 seeds: False
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200625_agent_a-pca-initialisation-that-lies-on-the-fi/scripts/step05.py", line 22, in <module>
+    te_d = np.array([som_lab.evaluate(*som_lab.train_som(Xz, seed=s, init="data"), y, 8, 5)["te"] for s in range(20,40)])
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200625_agent_a-pca-initialisation-that-lies-on-the-fi/som_lab.py", line 177, in evaluate
+    d2 = distances(Xz, W)
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200625_agent_a-pca-initialisation-that-lies-on-the-fi/som_lab.py", line 147, in distances
+    return ((Xz[:, None, :] - W[None, :, :]) ** 2).sum(axis=2)
+                              ~^^^^^^^^^^^^
+KeyError: (None, slice(None, None, None), slice(None, None, None))

@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+n samples with different assignment: 150 [0 1 2 3 4 5 6 7 8 9]
+QE data: 0.3732066712850956 QE normal: 0.3732066712850956
+TE data: 0.02666666666666667 TE normal: 0.02666666666666667
+evaluate data: {'qe': 0.3732066712850956, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+evaluate normal: {'qe': 0.3732066712850956, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+sample 0: two smallest d2 data 0.021963 0.111430; normal 0.021963
+sample 1: two smallest d2 data 0.064519 0.135013; normal 0.064519
+sample 2: two smallest d2 data 0.011502 0.152181; normal 0.011502
+sample 3: two smallest d2 data 0.053102 0.060503; normal 0.053102
+sample 4: two smallest d2 data 0.016596 0.065480; normal 0.016596
+
+--- stderr ---

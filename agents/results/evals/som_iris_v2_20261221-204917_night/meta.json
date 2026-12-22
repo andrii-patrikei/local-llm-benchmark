@@ -1,0 +1,45 @@
+{
+  "name": "som_iris_v2_20261221-204917_night",
+  "started": "20261221-204917",
+  "repeats": 1,
+  "extra": [
+    "--script-threads",
+    "4"
+  ],
+  "task": "som_iris",
+  "findings_shown": false,
+  "set": "hypotheses_v2.json",
+  "items": [
+    "te_10x4",
+    "te_alpha_end",
+    "te_sigma0_same",
+    "qe_alpha0_07",
+    "purity_alpha_end_same",
+    "corr_qe_te",
+    "corr_used_te",
+    "te_zero_share",
+    "half_steps",
+    "long_grid",
+    "sigma04_three_parts",
+    "bigger_better",
+    "transpose",
+    "raw_cm",
+    "constant_alpha",
+    "diminishing",
+    "stretch_or_finetune",
+    "million",
+    "no_free_lunch",
+    "forget_setosa",
+    "forget_grid",
+    "manhattan_winner",
+    "untestable_colour",
+    "untestable_botanist"
+  ],
+  "jobs": 4,
+  "coder_prompt": "coder_agent_v6.3.md",
+  "code_version": {
+    "commit": "0a30401",
+    "uncommitted_changes": true
+  },
+  "minutes": 25.3
+}

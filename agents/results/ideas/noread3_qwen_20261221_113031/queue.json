@@ -1,0 +1,106 @@
+[
+  {
+    "hypothesis": "As sigma is lowered at a finished map (constant alpha 0.01, sigma end values {1.5, 1.2, 1.0, 0.8, 0.65, 0.5, 0.35}), the map does not deform smoothly: there is a sharp topological transition where the versicolor/virginica sheet tears into two disconnected components. The number of connected components of the versicolor region (4-neighbour rule) should jump from 1 to 2 at a threshold sigma between 0.65 and 0.8, and the jump should be abrupt (within one sigma step), not gradual, because the sheet is a nearly linear elastic system that buckles once the coupling can no longer span the boundary.",
+    "prediction": "Connected-component count of the versicolor node set is 1 for sigma >= 0.8 and 2 for sigma <= 0.65, with the transition inside one grid step of sigma; at sigma=0.5 about 70% of seeds show 2 components. 7 sigma values x 10 seeds. Wrong if: The component count changes gradually (e.g. 1,1,1,1,2,2,2 spread over sigma 1.5 to 0.5 with no single step containing the jump) or the transition sigma lies outside [0.6, 0.8] in more than 30% of seeds.",
+    "role": "mathematician",
+    "sources": [],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.38
+  },
+  {
+    "hypothesis": "Two-stage training that first freezes a setosa-dominant map and then trains all species with a small sigma will produce higher purity than single-stage training, because setosa — which in the brain analogy acts like a 'pioneer species' establishing the early map geometry — anchors one corner of the map before versicolor/virginica compete for the remaining territory. Concretely: stage 1 trains only on the 50 setosa samples for 5,000 steps with sigma=(3.0, 1.0), then stage 2 trains all 150 samples for 5,000 steps with sigma=(1.0, 0.5), passing stage 1 weights as init. This should yield mean purity >= 0.97 over 20 seeds, compared to the baseline mean purity (~0.967 at seed 42, expect ~0.95-0.96 mean over seeds).",
+    "prediction": "Two-stage training produces mean purity >= 0.97 over 20 seeds, which is higher than the single-stage baseline mean purity (expected ~0.955 over the same 20 seeds). If the two-stage purity is not higher by at least 0.005 on average, the hypothesis is wrong. Wrong if: Mean purity over 20 seeds for two-stage training is less than or equal to single-stage baseline mean purity minus 0.005, or setosa loses more than 2 nodes in stage 2 compared to stage 1.",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "INCONCLUSIVE",
+    "checker_confidence": 0.45
+  },
+  {
+    "hypothesis": "The transition from a flexible to a rigid map as sigma decays is not gradual but happens at a sharp threshold sigma_c ~ 0.7 (consistent with the lesion window closing at sigma 0.6-0.7). At this critical sigma, the topological reorganisation rate (fraction of samples whose BMU changes per 100 steps) drops abruptly. Train with constant alpha=0.1 and scan sigma over {1.5, 1.2, 1.0, 0.8, 0.7, 0.6, 0.5, 0.4} (8 values), recording BMU stability: for each, train 10000 steps, then measure the fraction of samples whose BMU changes over the last 1000 steps. The transition from high BMU churn to near-zero churn should happen between sigma=0.8 and sigma=0.6. Prediction: at sigma=0.8, BMU change fraction > 0.30; at sigma=0.6, BMU change fraction < 0.05, measured over 8 seeds per sigma value.",
+    "prediction": "At sigma=0.8, the fraction of samples whose BMU changes over the last 1000 steps is > 0.30. At sigma=0.6, it is < 0.05. The threshold sigma_c is between 0.6 and 0.8 (exclusive of both endpoints), confirmed across 8 seeds per sigma value (64 runs total).",
+    "role": "mathematician",
+    "sources": [],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.5
+  },
+  {
+    "hypothesis": "The proportion of 'topologically distinct' map pairs (RMS weight difference > 0.25 after best reflection) depends on the final sigma: maps trained with larger sigma are more likely to fall into distinct topological basins because the neighbourhood couples distant nodes and can create global folds. The team found 10-27% of pairs differ by >0.25 at baseline (sigma_end=0.5). Prediction: raising sigma_end from 0.5 to 1.5 increases the fraction of topologically distinct pairs from ~15% to ~40%, measured over 20 seed pairs per condition (train seeds 0-39, compare consecutive pairs, take best of 4 reflections). At sigma_end=0.5, the fraction should be ~15%; at sigma_end=1.5, ~40%.",
+    "prediction": "The fraction of seed pairs with post-reflection RMS weight difference > 0.25 is approximately 0.15 at sigma_end=0.5 and approximately 0.40 at sigma_end=1.5, measured over 20 pairs (seeds 0-1 vs 1-2 vs ... consecutive pairs from seeds 0-39), so 80 training runs per sigma_end value.",
+    "role": "mathematician",
+    "sources": [],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.5
+  },
+  {
+    "hypothesis": "Two-stage training — first train normally for 5,000 steps, then resume with the neighbourhood frozen at sigma=1.0 and alpha=0.05 for 5,000 more steps — will reduce TE below the baseline mean (~0.016) while keeping QE below the single-stage sigma=1.0 penalty (~0.48), because the early phase carves out sharp boundaries at small sigma and the late phase smooths only the topographic connectivity without re-opening the setosa/virginica boundary (which by the critical-period finding has already solidified by step 5,000).",
+    "prediction": "Over 25 seeds, mean TE of the two-stage run ≤ 0.008 (below baseline mean of ~0.016) AND mean QE ≤ 0.42 (below the single-stage sigma-end=1.0 QE of ~0.48). Both improvements simultaneously, which no single-stage setting tested so far has achieved. Wrong if: Mean TE remains above 0.014 over 25 seeds, or mean QE exceeds 0.45, or purity drops below 0.93, meaning the second phase does not selectively fix topology without damaging quantisation.",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.52
+  },
+  {
+    "hypothesis": "In the frozen-noise regime (late training), the RMS weight displacement scales as alpha^(1/2) * sigma^(-1) because each sample only updates the ~1/(sigma^2) nodes within the neighbourhood, and the per-node step size is alpha * (overlap). If sigma shrinks exponentially, the late-phase dynamics is a random walk with effective step alpha/sigma^0 in displacement per node. Concretely: train at constant alpha and sigma (alpha=start=end) with sigma fixed at 0.5 and vary alpha over {0.005, 0.01, 0.02, 0.04, 0.08}, measuring RMS weight movement over the last 500 steps. The exponent beta in RMS ~ alpha^beta should be close to 0.5 (the team found alpha^0.5 at decaying alpha). Now do the same with sigma constant at 1.0 vs 0.5: the ratio of RMS movement at the same alpha should scale as sigma^gamma. If the effective number of perturbed nodes is proportional to sigma^2 (area of Gaussian kernel in 2D), then gamma should be about +1 (larger sigma = more nodes move = more total displacement). Prediction: at alpha=0.04, RMS displacement at sigma=1.0 is about 2x that at sigma=0.5 (gamma ~ 1), measured over 8 seeds per setting.",
+    "prediction": "At constant alpha=0.04, the ratio of RMS weight movement (last 500 steps, sigma=1.0 vs sigma=0.5) is approximately 2.0 (within 0.5-2.5), with 8 seeds per condition. The exponent gamma = log2(ratio) is close to 1.",
+    "role": "mathematician",
+    "sources": [],
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.55
+  },
+  {
+    "hypothesis": "If setosa were removed from training entirely (lesion experiment), the remaining versicolor and virginica samples would reorganise so that their boundary sharpens — purity on the versicolor+virginica subset would increase — because the setosa territory collapses and the two remaining species can specialise more grid area. This is analogous to cortical reorganisation after sensory deprivation: removing one input group lets the remaining groups expand and refine their representations at the expense of shared or ambiguous territory.",
+    "prediction": "Train on versicolor + virginica only (100 samples, no setosa) for 10,000 steps with the same schedule and grid size (8x5), over 20 seeds. Purity restricted to these 100 samples should be at least 0.98, compared to baseline purity computed on just those 100 samples from full-iris training (approximately 0.93 = 0.9667 overall adjusted). The increase should be at least 0.03 on average. Wrong_if: purity on the 100-sample subset does not increase (difference < 0.02), meaning removing setosa does not sharpen the remaining species boundary. Wrong if: Purity on the versicolor+virginica subset is not at least 0.03 higher without setosa than with setosa (20 seeds).",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.55
+  },
+  {
+    "hypothesis": "Setosa's territory dominance under oversampling (4× frequency → ~21 nodes vs ~10) is not symmetric with virginica: doubling virginica's representation will NOT produce a proportional territorial gain, because virginica shares a boundary with versicolor and the neighbourhood must split that boundary. Specifically, the virginica territory gain from 2× oversampling will be less than half the gain setosa got from its 4× oversampling, measured in nodes gained per unit of frequency increase.",
+    "prediction": "Over 15 seeds: oversample setosa to 4× (baseline ~10 nodes → ~21 nodes, gain ~11). Oversample virginica to 2× (baseline ~15 nodes → predict gain of ≤5 nodes, i.e. ratio of nodes-gained-per-frequency-unit is ≤0.25 for virginica vs 1.0 for setosa). Additionally, versicolor purity should drop by ≥0.02 (e.g. 0.967 → ≤0.947) when virginica is oversampled, because virginica expands into versicolor territory but setosa does not encroach on versicolor. Wrong if: Virginica's node gain from 2× oversampling is ≥8 nodes (ratio ≥0.4), or versicolor purity does not drop (stays ≥0.955) over 15 seeds, meaning virginica expansion is as cost-free as setosa's.",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.58
+  },
+  {
+    "hypothesis": "The map state does not converge to a point but to a fluctuating cloud, and the cloud is not isotropic: it is overwhelmingly concentrated in one or two directions of the 160-dimensional weight space (the directions that slide the whole sheet along the versicolor-virginica axis). Taking a finished map and re-running with constant alpha 0.01, sigma 0.5 for 2,000 extra steps, the displacement from the frozen state projected onto its top principal component should account for more than 50% of the total squared displacement, whereas an isotropic cloud would give about 1/40 = 2.5% per direction.",
+    "prediction": "Top-2 principal components of the displacement cloud explain 50-75% of total squared displacement (vs 5% for isotropic); top-1 alone explains 30-50%. 15 seeds, constant alpha 0.01 and sigma 0.5 for the perturbation phase. Wrong if: The top-2 components explain less than 20% of the squared displacement across the 15 seeds (cloud nearly isotropic), or the explained share varies by more than 40 percentage points between seeds.",
+    "role": "mathematician",
+    "sources": [],
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.62
+  },
+  {
+    "hypothesis": "In wild populations versicolor is often intermediate between virginica and setosa (Anderson's hybrid origin), so individual versicolor flowers should vary in how 'between' they sit on the map. Specifically, the versicolor samples that land in virginica-majority nodes (the known purity errors) should be the versicolor samples with the largest average distance to the setosa centroid in the original 4-D data — i.e., the more setosa-like (or more intermediate) individuals drift toward the virginica territory, because the SOM places them along the setosa–virginica axis where they are topologically nearest to virginica.",
+    "prediction": "Over 30 seeds, rank all 50 versicolor samples by their Euclidean distance to the setosa centroid (in Xz). The ~15 versicolor samples closest to the setosa centroid (i.e. the most intermediate ones) should account for at least 75% of all versicolor samples that land in a virginica-majority node; the remaining 35 versicolor samples should account for ≤25% of those errors. A Mann-Whitney test of 'misplaced' vs 'correctly placed' versicolor samples on their distance-to-setosa-centroid should be significant (p < 0.05) with the misplaced group having HIGHER mean distance to setosa. Wrong if: The versicolor samples that land in virginica-majority nodes are NOT the ones closest to the setosa centroid (e.g. they are equally distributed, or the misplaced group is actually closer to setosa), with p > 0.1 over 30 seeds.",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "REJECTED",
+    "checker_confidence": 0.68
+  },
+  {
+    "hypothesis": "In the baseline SOM the versicolor samples that land in virginica-majority nodes are the morphologically intermediate flowers — those whose petal length and sepal width are closer to the virginica centroid than to the versicolor centroid — mirroring the botanical observation (Anderson) that some 'versicolor' accessions are essentially introgressed individuals. If true, those misplaced flowers should be systematically more virginica-like in feature space than correctly-placed versicolor flowers.",
+    "prediction": "Over 30 seeds, compute the mean Euclidean distance (in z-scored 4D feature space) from each versicolor sample to the virginica centroid minus its distance to the versicolor centroid. Misplaced versicolor samples (in virginica-majority nodes) should have a mean (virginica-dist minus versicolor-dist) that is at least 0.15 SD lower than correctly-placed versicolor samples, with the difference significant at a paired t-test threshold. Wrong_if: the mean difference is less than 0.05 SD, or the misplaced versicolor flowers are equally close to both centroids. Wrong if: Misplaced versicolor flowers are not significantly closer to the virginica centroid than correctly placed ones (difference < 0.05 SD over 30 seeds).",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.68
+  },
+  {
+    "hypothesis": "Versicolor flowers that sit between setosa and virginica nodes in feature space (i.e., whose distances to the setosa cluster and virginica cluster are nearly equal) are the ones that land in impure nodes, and these boundary flowers are morphologically extreme — they have larger petal measurements than typical versicolor, consistent with Anderson's hypothesis that some are recent hybrids. Specifically, if we identify the ~10 versicolor samples with the smallest absolute difference in squared distance to the setosa centroid vs. the virginica centroid (in z-scored space), at least 7 of them should be in nodes that contain virginica or that are non-majority-versicolor, averaged over 20 seeds.",
+    "prediction": "Out of 150 samples and 20 seeds, the 10 most 'topographically intermediate' versicolor samples (smallest |d(setosa centroid) - d(virginica centroid)|) will be misassigned or placed in mixed-species nodes in at least 70% of those sample-seed pairs (i.e., at least 14 of 200 assignments). If fewer than 50% land in impure/non-versicolor-majority nodes, the hypothesis is wrong. Wrong if: Fewer than 50% of the top-10 intermediate versicolor samples land in impure or non-versicolor-majority nodes across 20 seeds, or their mean distance ratio (setosa/virginica) is not significantly closer to 1 than other versicolor samples.",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.72
+  },
+  {
+    "hypothesis": "Because versicolor is intermediate between setosa and virginica in the full 4D feature space, the versicolor territory on the SOM should sit topologically between the setosa cluster and the virginica cluster — i.e., the shortest-grid-path from a setosa node to a virginica node should pass through at least one versicolor node. This is a topographic prediction: the SOM should recapitulate the phylogenetic ordering setosa → versicolor → virginica along grid geodesics, just as retinotopic maps recapitulate the spatial ordering of stimuli.",
+    "prediction": "Over 20 seeds, compute all shortest grid paths (BFS) from each setosa BMU node to each virginica BMU node. At least 80% of these paths should pass through at least one node whose majority species is versicolor. Wrong_if: fewer than 50% of setosa-to-virginica shortest paths pass through a versicolor node, meaning versicolor is not topologically sandwiched. Wrong if: Fewer than 50% of setosa-to-virginica shortest grid paths include a versicolor-majority node across 20 seeds.",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "SUPPORTED",
+    "checker_confidence": 0.82
+  }
+]

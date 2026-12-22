@@ -1,0 +1,126 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A PCA initialisation that lies on the first two principal components should make the map more sensitive to the seed because the ordering of the samples determines which PCA directions the nodes capture first, whereas random data-row initialisation averages out the ordering. Prediction: the standard deviation of TE across seeds 0-19 is at least 30% larger for init=\"pca\" than for init=\"data\"; compare 20 seeds of each at baseline settings, measuring TE via evaluate(). why: init=\"data\" is already tested to match init=\"normal\"/\"uniform\" after 10,000 steps, so PCA is the remaining init that could change seed sensitivity without being a trivial repeat.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Across seeds 0-19 at baseline settings, TE std is 0.0150 for both init=\"data\" and init=\"pca\" (mean 0.0157 each), with per-seed TE exactly equal — ratio 1.000, far below the predicted >=1.30. The same holds for seeds 20-39 (std 0.0121 both) and all 40 seeds (std 0.0135 both, TE arrays identical); per-seed QE and purity are also exactly equal.",
+  "reading": "The hypothesis claims PCA initialization increases seed sensitivity, measured as TE standard deviation at least 30% larger for init=\"pca\" than init=\"data\" over seeds 0-19 at baseline settings (8x5, 10,000 steps, evaluate() TE). I read \"at least 30% larger\" as std(pca)/std(data) >= 1.30. I verified the pca option is live (W0 differs from data init by up to 3.44; at 300 steps TE differs) before comparing.",
+  "parts": [
+   {
+    "part": "TE std across seeds 0-19 is >=30% larger for init='pca' than init='data'",
+    "holds": "no",
+    "evidence": "std 0.0150 vs 0.0150, ratio 1.000; per-seed TE arrays exactly identical for all 20 seeds (paired diff mean 0, 20 ties). Also identical over seeds 20-39 and 0-39."
+   },
+   {
+    "part": "PCA init changes the map enough to alter seed sensitivity (not a trivial repeat)",
+    "holds": "partly",
+    "evidence": "Final weights differ per seed (not bitwise equal in 28/40 seeds) but only by grid symmetries: 12 bitwise identical, 11 horizontal flips, 13 vertical flips, 4 180-degree rotations; TE/QE/purity exactly equal per seed in all 40 seeds, so sensitivity is unchanged. PCA init is itself deterministic (no seed dependence), so sample ordering cannot alter it."
+   }
+  ],
+  "not_tested": "Short-training regimes (only a sanity check at 300/1000 steps), other grid sizes or schedules, and a formal test of whether symmetry class correlates with seed.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706257707135004,
+    "te": 0.0266666666666667,
+    "nodes_used": 35,
+    "purity": 0.966666666666667
+   },
+   "seeds0_19_TE": {
+    "data_mean": 0.0157,
+    "data_std": 0.015,
+    "pca_mean": 0.0157,
+    "pca_std": 0.015,
+    "std_ratio": 1.0,
+    "per_seed_identical": true
+   },
+   "seeds20_39_TE_std": {
+    "data": 0.0121,
+    "pca": 0.0121,
+    "ratio": 1.0
+   },
+   "seeds0_39_TE_std": {
+    "data": 0.0135,
+    "pca": 0.0135,
+    "ratio": 1.0
+   },
+   "weight_relations_40seeds": {
+    "identical": 12,
+    "hflip": 11,
+    "vflip": 13,
+    "rot180": 4,
+    "other": 0
+   },
+   "QE": {
+    "data_mean": 0.3721,
+    "data_std": 0.0043,
+    "pca_mean": 0.3721,
+    "pca_std": 0.0043
+   },
+   "purity_mean": {
+    "data": 0.9603,
+    "pca": 0.9603
+   },
+   "W0_max_abs_diff_data_vs_pca": 3.441
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "TE/QE/purity exactly equal per seed in all 40 seeds",
+    "problem": "Exact per-seed QE and purity equality was only checked over 30 seeds; the 40-seed script only verifies TE identity. Over-generalising to 40 seeds for QE/purity is not shown by any output.",
+    "evidence": "step06: \"exact-equal per seed over 30 seeds: TE=True QE=True purity=True\"; step07: \"40 seeds TE: data std=0.0135, pca std=0.0135, ratio=1.000, arrays identical=True\" (TE only)",
+    "severity": "minor"
+   },
+   {
+    "claim": "at baseline settings (8x5, 10,000 steps, evaluate() TE)",
+    "problem": "The 10,000-step figure appears in no output; the scripts call train_som with default steps and never print the step count or info dict, so the training length of the 'baseline settings' is unverified (does not affect the verdict).",
+    "evidence": "step02: \"W, info = som_lab.train_som(Xz, seed=s, init=init)\" followed only by print of TE/QE/purity statistics; no step count printed anywhere",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 8,
+  "tool_calls": 7,
+  "scripts_run": 7,
+  "scripts_failed": 2,
+  "scripts_timed_out": 0,
+  "script_seconds": 23.0,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 7469,
+  "reviewer_tokens": 4985,
+  "last_prompt_tokens": 12364,
+  "max_context_used": 14114,
+  "hit_context_budget": false,
+  "seconds_total": 109.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:06:25",
+ "finished": "2026-12-20T20:08:14",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

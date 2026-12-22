@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+array_equal vs lab: True True
+max abs diff: 0.0
+seed7 equal: True
+sigma1.0 equal: True
+
+--- stderr ---

@@ -1,0 +1,281 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Versicolor flowers that fall in virginica or setosa nodes (the ~233 mismatches) are morphologically more extreme on feature 3 (petal width) — they sit closer to the setosa/virginica boundary in feature space, making them 'unusual plants' per Anderson's hybrid hypothesis [W2027987815]. These flowers have higher raw-feature variance relative to same-species neighbours.",
+  "prediction": "For the ~233 mismatched samples across 20 seeds, the mean z-scored distance from their same-species centroid (in all 4 features) is at least 0.4 SD above the mean for correctly-classified samples of that species. Specifically, compute per-sample Mahalanobis-like distance to same-species centroid, compare mismatched vs correctly-classified versicolor and virginica samples over 20 seeds. Wrong if: Mismatched versicolor or virginica samples have equal or lower distance to their species centroid than correctly-classified samples of the same species."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Baseline reproduced (seed 42: QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667) with som_lab defaults confirmed as rows=8, cols=5, steps=10000, alpha=(0.5,0.01), sigma=(3.0,0.5), init='data'. Over 20 seeds there were 124 node-majority mismatches (1 setosa, 37 versicolor, 86 virginica); over 40 seeds 72 versicolor + 172 virginica (244 total). Virginica supports the prediction under every distance metric: mean 4-feature z-distance to its own centroid 1.527 (mismatched) vs 0.976 (correct), diff +0.551 = +1.10 correct-sample SD, positive and >=0.4 SD in 20/20 seeds (Mahalanobis +0.493 = +0.61 SD). Versicolor fails it under the stated z-scored 4-feature distance: 0.777 vs 0.920, diff -0.144 = -0.32 SD, positive in only 2/16 seeds with mismatches (40 seeds: -0.099, 9/34 positive), though it becomes +0.646 = +1.06 SD under a Mahalanobis metric. On petal width (column 3) the \"more extreme\" part holds for versicolor (+0.344 z = +1.36 SD, 34/34 seeds) but reverses for virginica (-0.521 z = -1.55 SD, 0/40 seeds positive).",
+  "reading": "\"Distance from same-species centroid (all 4 features)\" read primarily as Euclidean distance in z-scored space; Mahalanobis (pooled and own-species covariance) and raw-feature readings also tested since the prediction says both \"z-scored distance\" and \"Mahalanobis-like\". \"Mismatched\" = sample whose BMU node's majority species differs from its own species (the purity definition). The 0.4-SD threshold used the SD of correctly-classified samples' distances pooled over seeds, and separately a per-seed threshold of 0.4 x that seed's correct SD. \"Feature 3 (petal width)\" read as 0-based column 3 = petal width (column 2 is petal length; both are reported below). The claim requires both versicolor AND virginica, so the versicolor result decides it.",
+  "parts": [
+   {
+    "part": "Mismatched virginica samples are >=0.4 SD farther from the virginica centroid than correctly classified virginica samples",
+    "holds": "yes",
+    "evidence": "20 seeds: mis 1.5271 vs cor 0.9763, diff +0.5508 = +1.10 corSD, bootstrap CI [+0.390,+0.708]; 20/20 seeds positive and >=0.4 corSD; 40 seeds +0.560 (+1.11 SD); Mahalanobis pooled +0.493 (+0.61 SD, 15/20 seeds >=0.4SD)"
+   },
+   {
+    "part": "Mismatched versicolor samples are >=0.4 SD farther from the versicolor centroid (z-scored 4-feature distance)",
+    "holds": "no",
+    "evidence": "20 seeds: mis 0.7765 vs cor 0.9204, diff -0.1439 = -0.32 corSD (CI [-0.206,-0.080]), positive in 2/16 seeds with mismatches; 40 seeds -0.0992 (-0.22 SD), 9/34 seeds positive. Under Mahalanobis it is +0.6461 (+1.06 SD, 16/16 seeds), so the direction is metric-dependent, not robust"
+   },
+   {
+    "part": "Mismatched samples are more extreme on petal width (column 3)",
+    "holds": "partly",
+    "evidence": "versicolor: mismatched petal-width z +0.4963 vs correct +0.1522, diff +0.3442 = +1.36 corSD, 34/34 seeds positive (40 seeds); virginica: +0.6116 vs +1.1330, diff -0.5214 = -1.55 corSD, 0/40 seeds positive - all 172 mismatched virginica land in versicolor-majority nodes and all 72 mismatched versicolor land in virginica-majority nodes"
+   },
+   {
+    "part": "Mismatched samples show higher dispersion around the same-species group (raw-feature variance)",
+    "holds": "partly",
+    "evidence": "raw-feature Euclidean distance: versicolor +0.1472 (+0.43 corSD, 11/20 seeds >=0.4SD), virginica +0.3976 (+0.95 corSD, 20/20 seeds). Mean squared deviation for mismatched vs correct virginica is higher on all four features (sepal_len 1.286 vs 0.515, sepal_wid 1.154 vs 0.482, petal_len 0.150 vs 0.091, petal_wid 0.266 vs 0.115), but the petal features are shifted downward (toward versicolor) rather than outward, so 'extreme' is true on the sepals and false in direction on the petals"
+   }
+  ],
+  "numbers": {
+   "train_som_defaults": {
+    "rows": 8,
+    "cols": 5,
+    "steps": 10000,
+    "alpha": [
+     0.5,
+     0.01
+    ],
+    "sigma": [
+     3.0,
+     0.5
+    ],
+    "init": "data"
+   },
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "mismatches_20_seeds": {
+    "setosa": 1,
+    "versicolor": 37,
+    "virginica": 86,
+    "total": 124
+   },
+   "mismatches_40_seeds": {
+    "versicolor": 72,
+    "virginica": 172,
+    "total": 244
+   },
+   "landing_40_seeds": {
+    "versicolor_to_virginica_nodes": 72,
+    "virginica_to_versicolor_nodes": 172
+   },
+   "versicolor_eu_z_20seeds": {
+    "mis": 0.7765,
+    "cor": 0.9204,
+    "diff": -0.1439,
+    "in_cor_sd": -0.32,
+    "seeds_positive": "2/16"
+   },
+   "virginica_eu_z_20seeds": {
+    "mis": 1.5271,
+    "cor": 0.9763,
+    "diff": 0.5508,
+    "in_cor_sd": 1.1,
+    "seeds_positive": "20/20",
+    "seeds_ge_0.4sd": "20/20"
+   },
+   "versicolor_maha_pooled": {
+    "diff": 0.6461,
+    "in_cor_sd": 1.06,
+    "seeds_positive": "16/16"
+   },
+   "virginica_maha_pooled": {
+    "diff": 0.4928,
+    "in_cor_sd": 0.61,
+    "seeds_ge_0.4sd": "15/20"
+   },
+   "petal_width_z_diff_40seeds": {
+    "versicolor": 0.3442,
+    "virginica": -0.5214
+   },
+   "petal_length_z_diff_40seeds": {
+    "versicolor": 0.412,
+    "virginica": -0.361
+   },
+   "raw_feature_diff_20seeds": {
+    "versicolor": 0.1472,
+    "virginica": 0.3976
+   },
+   "sq_dev_virginica_mis": {
+    "sepal_len": 1.286,
+    "sepal_wid": 1.154,
+    "petal_len": 0.15,
+    "petal_wid": 0.266
+   },
+   "sq_dev_virginica_cor": {
+    "sepal_len": 0.515,
+    "sepal_wid": 0.482,
+    "petal_len": 0.091,
+    "petal_wid": 0.115
+   }
+  },
+  "not_tested": "Did not test the Anderson hybrid-biological interpretation (no hybrid data available). Grid, steps and init were the module defaults (verified by inspect.signature: rows=8, cols=5, steps=10000, init='data'), so alternative grid sizes, step counts and init variants were not swept; alpha/sigma schedules were not varied. Samples across seeds are not independent draws of the same flower, so pooled counts overstate independence; no formal test beyond bootstrap CIs of the mean difference. Setosa was not analysed (only 1 mismatch in 20 seeds).",
+  "figure_notes": "No plots (no view_image). All numbers come from printed summaries: per-seed mismatch counts, pooled mis/correct means and SDs, bootstrap 95% CIs, per-seed sign counts, node-majority landing counts, and per-feature squared-deviation means."
+ },
+ "first_verdict": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Baseline reproduced (seed 42: QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667). Over 20 seeds there were 124 node-majority mismatches (1 setosa, 37 versicolor, 86 virginica); 40 seeds gave 72 versicolor + 172 virginica. For virginica the prediction holds under every distance metric (mean 4-feature z-distance to own centroid: mismatched 1.527 vs correct 0.976, diff +0.551 = +1.10 correct-sample SD, positive in 20/20 seeds and >=0.4 SD in 20/20; Mahalanobis +0.493 = +0.61 SD). For versicolor it fails under the stated z-scored 4-feature distance (0.777 vs 0.920, diff -0.144 = -0.32 SD, positive in only 2/16 seeds with >=1 mismatch; 40 seeds: -0.099, 9/34 seeds), though it flips to +0.65 = +1.06 SD under a Mahalanobis metric. The \"more extreme on feature 3\" part holds for versicolor (+0.40 z, 16/16 seeds) but reverses for virginica (-0.34 z, 0/20 seeds positive).",
+  "reading": "\"Distance from same-species centroid (all 4 features)\" was read primarily as the Euclidean distance in z-scored space; a Mahalanobis reading (pooled or own-species covariance) and a raw-feature reading were also tested, since the prediction says \"z-scored distance\" but also \"Mahalanobis-like\". \"MISMATCHED\" = sample whose BMU node's majority species differs from its own species (the purity definition). The 0.4-SD threshold was evaluated with the SD of the correctly-classified samples' distances (pooled over seeds); a per-seed threshold (0.4 x that seed's correct SD) was also reported. The claim requires both versicolor AND virginica, so the versicolor result decides it.",
+  "parts": [
+   {
+    "part": "Mismatched virginica samples are >=0.4 SD farther from the virginica centroid than correctly classified virginica samples",
+    "holds": "yes",
+    "evidence": "20 seeds: mis 1.527 vs cor 0.976 (diff +0.551 = +1.10 corSD, bootstrap CI [+0.390,+0.708]); 20/20 seeds positive and >=0.4 corSD; 40 seeds +0.560 (+1.11 SD); Mahalanobis pooled +0.493 (+0.61 SD, 15/20 seeds >=0.4SD)"
+   },
+   {
+    "part": "Mismatched versicolor samples are >=0.4 SD farther from the versicolor centroid (z-scored 4-feature distance)",
+    "holds": "no",
+    "evidence": "20 seeds: mis 0.777 vs cor 0.920, diff -0.144 (-0.32 corSD, CI [-0.206,-0.080]), positive in 2/16 seeds with mismatches; 40 seeds -0.099 (-0.22 SD), 9/34 seeds positive. Under Mahalanobis it is +0.646 (+1.06 SD, 16/16 seeds), so the direction is metric-dependent, not robust"
+   },
+   {
+    "part": "Mismatched samples are more extreme on feature 3 (petal width)",
+    "holds": "partly",
+    "evidence": "versicolor: mismatched petal-width z +0.675 vs correct +0.270 (diff +0.405, 16/16 seeds, 34/34 over 40 seeds); virginica: +0.705 vs +1.049 (diff -0.345, 0/20 seeds positive) because virginica mismatches sit in versicolor nodes"
+   },
+   {
+    "part": "Mismatched samples have higher raw-feature variance/dispersion around the same-species group",
+    "holds": "partly",
+    "evidence": "raw-feature Euclidean distance: versicolor +0.147 (+0.43 corSD, 11/20 seeds >=0.4SD) and virginica +0.398 (+0.95 corSD, 20/20 seeds); per-feature squared deviations show virginica mismatches are extreme in sepal length/width (1.30/1.15 vs 0.52/0.48) not petal width"
+   }
+  ],
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "mismatches_20_seeds": {
+    "setosa": 1,
+    "versicolor": 37,
+    "virginica": 86,
+    "total": 124
+   },
+   "mismatches_40_seeds": {
+    "versicolor": 72,
+    "virginica": 172
+   },
+   "versicolor_eu_z": {
+    "mis": 0.7765,
+    "cor": 0.9204,
+    "diff": -0.1439,
+    "in_cor_sd": -0.32,
+    "seeds_positive": "2/16"
+   },
+   "virginica_eu_z": {
+    "mis": 1.5271,
+    "cor": 0.9763,
+    "diff": 0.5508,
+    "in_cor_sd": 1.1,
+    "seeds_positive": "20/20",
+    "seeds_ge_0.4sd": "20/20"
+   },
+   "versicolor_maha_pooled": {
+    "diff": 0.6461,
+    "in_cor_sd": 1.06,
+    "seeds_positive": "16/16"
+   },
+   "virginica_maha_pooled": {
+    "diff": 0.4928,
+    "in_cor_sd": 0.61,
+    "seeds_ge_0.4sd": "15/20"
+   },
+   "petalwidth_z_diff": {
+    "versicolor": 0.4049,
+    "virginica": -0.3447
+   },
+   "raw_feature_diff": {
+    "versicolor": 0.1472,
+    "virginica": 0.3976
+   }
+  },
+  "not_tested": "Did not test the Anderson hybrid-biological interpretation (no hybrid data), did not test grid sizes, step counts, or init variants (only baseline 8x5, 10,000 steps, init=\"data\"), did not check whether mismatched versicolor specifically land in virginica nodes vs setosa nodes per seed, and did not use a formal hypothesis test beyond bootstrap CIs of the mean difference (samples across seeds are not independent draws of the same flower, so pooled counts overstate independence).",
+  "figure_notes": "No plots made (no view_image). All numbers come from printed summaries: per-seed mismatch counts, pooled mismatch/correct means and SDs, bootstrap 95% CIs, per-seed sign counts, and a per-feature squared-deviation decomposition."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "\"The 'more extreme on feature 3' part holds for versicolor (+0.40 z, 16/16 seeds) but reverses for virginica (-0.34 z, 0/20 seeds positive)\" / part 3 evidence / numbers.petalwidth_z_diff",
+    "problem": "The numbers quoted are for column index 2, which the agent's own step07 labels as petal LENGTH, not petal width. Step04/step05 print Xz[:,2] under the label \"feature3 z (petal width)\", but step07 lists ['f1_sepal_len','f2_sepal_wid','f3_petal_len','f4_petal_wid'] and the same value appears there as f3_petal_len (mis +0.675). So the reported '+0.405' and '-0.345' are petal-length z differences, not petal-width ones; the petal-width numbers (index 3) were printed in step07 but never used (versicolor mis +0.474 vs cor +0.155 -> +0.319; virginica mis +0.622 vs cor +1.132 -> -0.510). The direction of the conclusion is unchanged, but the numbers are reported under the wrong meaning.",
+    "evidence": "step04: \"feature3 z (petal width):  mis mean +0.6752 ... cor mean +0.2703 ... diff +0.4049\"; step07: \"f3_petal_len: mis +0.675 (sd 0.101) | cor +0.270\" and \"f4_petal_wid: mis +0.474 ... cor +0.155\"",
+    "severity": "major"
+   },
+   {
+    "claim": "not_tested: \"did not test grid sizes, step counts, or init variants (only baseline 8x5, 10,000 steps, init=\\\"data\\\")\"",
+    "problem": "The 8x5 grid is supported (evaluate called with 8,5; nodes_total 40), but \"10,000 steps\" and \"init='data'\" appear nowhere in any output. train_som is called only as som_lab.train_som(Xz, seed=sd) and its source/default arguments were never printed (step01 printed only evaluate, node_species, purity).",
+    "evidence": "step02: \"W,info = som_lab.train_som(Xz, seed=42)\"; step01 prints sources of evaluate, node_species, purity only; no output contains 10000 or 'data'",
+    "severity": "major"
+   },
+   {
+    "claim": "part 3 evidence: \"... virginica: +0.705 vs +1.049 (diff -0.345, 0/20 seeds positive) because virginica mismatches sit in versicolor nodes\"",
+    "problem": "The 'because' clause is an untested causal claim: no script prints which node species the mismatched samples land in (only that the node majority differs from their own species), and not_tested itself admits the node-landing was not checked. The printed feature means are only indirectly consistent with it.",
+    "evidence": "no output reports node-majority species for mismatched samples; not_tested: \"did not check whether mismatched versicolor specifically land in virginica nodes vs setosa nodes per seed\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "part 4 evidence: \"per-feature squared deviations show virginica mismatches are extreme in sepal length/width (1.30/1.15 vs 0.52/0.48) not petal width\"",
+    "problem": "The squared-deviation decomposition shows mismatched virginica DO deviate more on petal width than correctly classified virginica (0.256 vs 0.116), so \"not petal width\" contradicts the printed numbers; the support for that phrasing is the mean-z direction (+0.622 vs +1.132), not the squared deviations cited.",
+    "evidence": "step07: \"mis [1.296 1.153 0.146 0.256] sum 2.852\" / \"cor [0.515 0.482 0.092 0.116] sum 1.205\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": false,
+  "issues": [
+   {
+    "claim": "verdict: \"PARTLY_SUPPORTED\" (with reading: \"The claim requires both versicolor AND virginica, so the versicolor result decides it\")",
+    "problem": "The hypothesis states an explicit falsification rule — \"Wrong if: Mismatched versicolor OR virginica samples have equal or lower distance to their species centroid than correctly-classified samples of the same species\" — and the versicolor mismatched samples do have a LOWER distance (diff -0.1439 = -0.32 correct-SD, bootstrap CI entirely negative, positive in only 2/16 seeds). By the agent's own stated reading that the claim requires both species and that the versicolor result decides it, the main prediction fails, so the verdict should be REJECTED, not PARTLY_SUPPORTED.",
+    "evidence": "step05: \"EU_z        versicolor n_mis= 37 n_cor= 963 mis=0.7765 cor=0.9204 diff=-0.1439 (-0.32 corSD) CI[-0.206,-0.080]\"; step04: \"per-seed (n=16): EU diff mean -0.1631 sd 0.0857, positive 2/16\"; verdict reading: \"The claim requires both versicolor AND virginica, so the versicolor result decides it.\"",
+    "severity": "major"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 11,
+  "tool_calls": 10,
+  "scripts_run": 10,
+  "scripts_failed": 3,
+  "scripts_timed_out": 0,
+  "script_seconds": 19.0,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 4,
+  "review_major": 2,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 16821,
+  "reviewer_tokens": 23677,
+  "last_prompt_tokens": 25450,
+  "max_context_used": 28307,
+  "hit_context_budget": false,
+  "seconds_total": 286.3
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "dac46e2",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T15:58:08",
+ "finished": "2026-12-21T16:02:54",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

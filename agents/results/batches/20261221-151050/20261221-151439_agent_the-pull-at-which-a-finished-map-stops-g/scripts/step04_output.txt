@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+const 8x5 {'nodeA': np.float64(0.7227), 'nodeB': np.float64(1.0), 'sampA': np.float64(1.0), 'sampB': np.float64(1.0)}
+const 16x10 {'nodeA': np.float64(0.9574), 'nodeB': np.float64(0.9832), 'sampA': np.float64(0.99), 'sampB': np.float64(0.99)}
+  |diff 8x5 vs 16x10|: {'nodeA': np.float64(0.2347), 'nodeB': np.float64(0.0168), 'sampA': np.float64(0.01), 'sampB': np.float64(0.01)}
+a_over_exp 8x5 {'nodeA': np.float64(0.5045), 'nodeB': np.float64(1.0), 'sampA': np.float64(1.0), 'sampB': np.float64(1.0)}
+a_over_exp 16x10 {'nodeA': np.float64(0.9345), 'nodeB': np.float64(0.9726), 'sampA': np.float64(0.98), 'sampB': np.float64(0.98)}
+  |diff 8x5 vs 16x10|: {'nodeA': np.float64(0.4299), 'nodeB': np.float64(0.0274), 'sampA': np.float64(0.02), 'sampB': np.float64(0.02)}
+decay 8x5 {'nodeA': np.float64(0.5045), 'nodeB': np.float64(1.0), 'sampA': np.float64(1.0), 'sampB': np.float64(1.0)}
+decay 16x10 {'nodeA': np.float64(0.9478), 'nodeB': np.float64(0.9765), 'sampA': np.float64(0.986), 'sampB': np.float64(0.986)}
+  |diff 8x5 vs 16x10|: {'nodeA': np.float64(0.4433), 'nodeB': np.float64(0.0235), 'sampA': np.float64(0.014), 'sampB': np.float64(0.014)}
+
+--- stderr ---

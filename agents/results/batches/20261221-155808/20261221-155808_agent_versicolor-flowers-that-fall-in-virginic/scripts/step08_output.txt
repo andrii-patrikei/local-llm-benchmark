@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+train_som defaults: (Xz, rows=8, cols=5, steps=10000, alpha=(0.5, 0.01), sigma=(3.0, 0.5), seed=42, record_every=0, init='data', init_scale=0.05)
+
+== petal WIDTH (column 3), z-scored, 40 seeds pooled ==
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-155808_agent_versicolor-flowers-that-fall-in-virginic/scripts/step08.py", line 27, in <module>
+    a=acc[s]['m'][:,pwid]; b=acc[s]['c'][:,pwid]
+      ~~~~~~~~~~~^^^^^^^^
+TypeError: list indices must be integers or slices, not tuple

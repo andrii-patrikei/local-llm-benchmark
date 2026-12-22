@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+alpha=0.5 seed42 (baseline): {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+alpha=0.3 seed42: {'qe': 0.3689, 'te': 0.0467, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+
+--- stderr ---

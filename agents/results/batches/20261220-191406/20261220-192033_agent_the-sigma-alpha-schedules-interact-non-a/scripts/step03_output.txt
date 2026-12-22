@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+seed42 baseline: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+(a) QE mean 0.3720  TE mean 0.0165  TE min 0.0000 max 0.0467
+(b) QE mean 0.4779  TE mean 0.0021  TE min 0.0000 max 0.0200
+
+--- stderr ---

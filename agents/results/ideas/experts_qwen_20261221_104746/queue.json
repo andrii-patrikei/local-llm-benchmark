@@ -1,0 +1,50 @@
+[
+  {
+    "hypothesis": "There is a critical period for map plasticity in the SOM: if the map is trained normally for 5,000 steps, then one species is removed entirely (lesion) and training continues for 5,000 more steps, the surviving species do NOT re-expand into the lesioned territory the way adult S1 does after digit amputation; the empty region stays empty. A lesion applied in the first 1,000 steps instead should let the map reorganise fully, because the neighbourhood decay (sigma 3.0 -> 0.5) has not yet collapsed.",
+    "prediction": "Over 15 seeds, run three conditions at identical seeds: (a) full training (control), (b) virginica removed at step 1000 then continue 9,000 steps, (c) virginica removed at step 5000 then continue 5,000 steps. Predict mean nodes won by versicolor+setosa rises by at least +2 nodes in condition (b) but by less than +0.5 nodes in condition (c), and condition (c) TE stays within 0.005 of condition (b) while nodes-used in (c) is at most 1 node higher than (b). If (c) expands versicolor territory as much as (b), there is no critical period. Wrong if: Condition (c) versicolor/setosa node gain is within 1 node of condition (b) gain over 15 seeds.",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.4
+  },
+  {
+    "hypothesis": "The final node density tracks the input density raised to a power near 2/3 rather than exactly 1, because the SOM’s neighborhood dynamics spreads nodes more than an optimal quantizer would.",
+    "prediction": "For 10 seeds at baseline settings, estimate local input density in z-scored 4D space by the number of samples within a fixed radius and local node density by the number of nodes whose BMUs are within a comparable radius after grid-neighbor scaling. Across 5 density bins, the log-log slope of node density versus input density should be about 0.65-0.75, not 1.0. Wrong if: The fitted log-log slope is outside the interval 0.5-0.85, or the correlation between node density and input density across bins has r<0.6 over 10 seeds.",
+    "role": "mathematician",
+    "sources": [
+      "W2142126720"
+    ],
+    "checker_predicts": "INCONCLUSIVE",
+    "checker_confidence": 0.45
+  },
+  {
+    "hypothesis": "Anderson's hybrid-origin claim predicts that the samples the SOM cannot place cleanly are not random: versicolor samples that sit in virginica-majority nodes (and virginica samples in versicolor nodes) should be morphometric intermediates, i.e. their z-scored feature vectors lie closer to the other species' centroid than the median sample of their own species is. If versicolor is of hybrid origin, its within-species variance should also be inflated specifically along the petal-length/petal-width axis that separates it from virginica.",
+    "prediction": "Over 40 seeds (counting each sample once by majority vote across seeds): at least 60% of versicolor samples mis-assigned to virginica nodes have petal length above the versicolor median, and the mean Euclidean distance from these 'boundary' versicolor samples to the virginica centroid is smaller than that of correctly placed versicolor samples. Also, versicolor within-species variance on the petal axes should be at least 1.5x that of virginica. If boundary versicolor samples are not shifted toward virginica centroids (share under 50%), the hybrid-intermediate reading is wrong. Wrong if: Fewer than 50% of mis-placed versicolor samples lie closer to the virginica centroid than correctly placed versicolor samples.",
+    "role": "biologist",
+    "sources": [],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.5
+  },
+  {
+    "hypothesis": "As sigma decreases, the SOM undergoes a sharp topology-locking transition: above the transition, maps from different seeds are not alignment-canonical and often differ in fold orientation, while below it they collapse into essentially one stable folded map.",
+    "prediction": "Fix alpha=(0.01,0.01) and train for 10000 steps from the same initial map with sigma end values scanned over 10 values from 0.2 to 3.0, using 10 seeds per value. Compare weight maps after alignment by reflection/translation and by BMU permutation; below a threshold sigma between 0.6 and 1.0, the pairwise RMS distance between normalized maps should drop from >0.5 to <0.1, and more than 8/10 seeds should share the same canonical ordering. Wrong if: Pairwise RMS distance between canonicalized maps decreases smoothly with sigma and never drops below 0.1, or fewer than 5/10 seeds share the same canonical ordering at any scanned sigma.",
+    "role": "mathematician",
+    "sources": [
+      "W4318485255",
+      "W2142126720"
+    ],
+    "checker_predicts": "PARTLY_SUPPORTED",
+    "checker_confidence": 0.5
+  },
+  {
+    "hypothesis": "The stationary jitter of the weight cloud is governed by the ratio of final alpha to the squared effective neighborhood area, and once sigma is small enough relative to alpha, the map enters a diffusive regime where node displacement per step grows as a random walk rather than settling.",
+    "prediction": "Using constant alpha and sigma over the final 2000 steps (by retraining from a finished baseline map), scan alpha/sigma^2 across at least 6 values. If the ratio is the control variable, mean squared displacement over the last 1000 steps should follow a power law in alpha/sigma^2 with exponent near 1.0, measured over 10 seeds per setting. Wrong if: Mean squared displacement over the final 1000 steps changes by less than 20% across the alpha/sigma^2 scan, or its best-fit exponent is below 0.5 or above 1.5.",
+    "role": "mathematician",
+    "sources": [
+      "W2104878355",
+      "W4318485255"
+    ],
+    "checker_predicts": "REJECTED",
+    "checker_confidence": 0.62
+  }
+]

@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+500 QE mean 0.5068 sd 0.0118 ratio 0.1227
+1000 QE mean 0.4666 sd 0.0076 ratio 0.0532
+2000 QE mean 0.4314 sd 0.0068 ratio 0.0722
+4000 QE mean 0.4043 sd 0.0050 ratio 0.0530
+6000 QE mean 0.3880 sd 0.0047 ratio 0.0451
+8000 QE mean 0.3803 sd 0.0063 ratio 0.0577
+10000 QE mean 0.3719 sd 0.0045 ratio 0.0432
+15000 QE mean 0.3599 sd 0.0048 ratio 0.0533
+20000 QE mean 0.3533 sd 0.0058 ratio 0.0655
+relative drop 2000->6000: 37.6%
+steepest drop: (500, 1000, np.float64(0.06951134780269676))
+
+--- stderr ---

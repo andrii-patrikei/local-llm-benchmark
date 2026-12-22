@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+seed 42 array_equal: True
+seed 0 array_equal: True
+seed 7 array_equal: True
+
+--- stderr ---

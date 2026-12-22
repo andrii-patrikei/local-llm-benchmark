@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-152640/20261221-152640_agent_what-decides-whether-a-finished-map-give/scripts/step05.py", line 10, in <module>
+    print("own nodes:", own.tolist(), "(expect [0])")
+                        ^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'tolist'

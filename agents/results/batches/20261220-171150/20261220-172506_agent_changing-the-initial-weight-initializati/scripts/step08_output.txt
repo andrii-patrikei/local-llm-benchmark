@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+seeds 0-9  identical per seed: True
+seeds 10-19 identical per seed: True
+seeds 10-19 TE data: [0.0, 0.0, 0.0, 0.0133, 0.0333, 0.0267, 0.0333, 0.0267, 0.0133, 0.0067]
+seeds 10-19 TE normal: [0.0, 0.0, 0.0, 0.0133, 0.0333, 0.0267, 0.0333, 0.0267, 0.0133, 0.0067]
+seeds 0-9: data mean=0.0160 sd=0.0170 | normal mean=0.0160 sd=0.0170
+seeds 0-19: data mean=0.0157 sd=0.0150 | normal mean=0.0157 sd=0.0150
+baseline seed42 TE = 0.0267; normal seeds0-9 mean < 0.0267? True
+normal seeds 0-9 with TE < 0.0267: 8 of 10
+
+--- stderr ---

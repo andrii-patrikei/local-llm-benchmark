@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+seeds 0-19: diff(dead-used) mean -0.912 sd 0.157, seeds diff>=+0.8: 0/20; ring-dead mean 1.20, seeds >=3 ring: 0/20; feature-space dead-vs-used dist diff mean -0.574, seeds dead farther in feature space: 0/20
+seeds 100-119: diff(dead-used) mean -0.908 sd 0.149, seeds diff>=+0.8: 0/20; ring-dead mean 1.15, seeds >=3 ring: 0/20; feature-space dead-vs-used dist diff mean -0.575, seeds dead farther in feature space: 0/20
+seeds 40-59: diff(dead-used) mean -0.883 sd 0.202, seeds diff>=+0.8: 0/20; ring-dead mean 1.15, seeds >=3 ring: 0/20; feature-space dead-vs-used dist diff mean -0.551, seeds dead farther in feature space: 0/20
+
+--- stderr ---

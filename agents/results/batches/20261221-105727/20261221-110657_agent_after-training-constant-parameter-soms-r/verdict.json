@@ -1,0 +1,89 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "After training, constant-parameter SOMs retain a stationary fluctuation cloud rather than settling: the RMS node displacement during a fixed continuation is approximately proportional to the constant learning rate.",
+  "prediction": "For 20 seeds, train each baseline map, then continue it for 2,000 steps at constant sigma=0.5 with alpha in {0.01, 0.02, 0.04, 0.08}. Measure D = RMS over nodes and seeds of ||W_final - W_initial||; a log-log fit of D versus alpha should have slope 1.0 +/- 0.2, and quadrupling alpha should roughly quadruple D while mean QE changes by less than 10%. Wrong if: The fitted slope is below 0.6 or above 1.4, or D changes by less than twofold when alpha quadruples."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "With the specified setting (20 seeds, 2,000-step continuation, constant sigma=0.5), the log-log slope of D vs alpha is 0.528 (below the 0.6 \"wrong\" bound; 18/20 per-seed slopes < 0.6), and quadrupling alpha (0.01->0.04) gives only 2.34x D (per-seed range 2.00-2.92), not ~4x. Mean QE changes by -5.9%, -8.9%, -11.5%, -12.8% for alpha 0.01-0.08, exceeding 10% for the two largest alphas (QE improves, i.e. gets better, not worse).",
+  "reading": "Tested the hypothesis at its stated setting: baseline 8x5 map (init=\"data\", 10,000 steps) trained per seed, then continued 2,000 steps with constant sigma=0.5 and constant alpha in {0.01,0.02,0.04,0.08}; D = RMS over nodes and seeds of ||W_cont - W_base_final|| (equivalently ||W - info[\"W0\"]|| since init is the array W_base). \"Roughly quadruple\" read as the explicit wrong-bound: D ratio >= 2 when alpha quadruples (2.34x passes that bound but is far from 4x); \"mean QE changes < 10%\" read as the seed-averaged QE change per alpha relative to the baseline seed-averaged QE.",
+  "not_tested": "Other continuation lengths beyond 1,000/2,000/4,000 steps (slope decreases with length: 0.70/0.53/0.35, so the claim is length-sensitive but fails at the specified 2,000); TE and purity after continuation were not measured; seeds 1-20 only (not 42 or other seed ranges); no explanation of the sub-linearity was tested (guess: updates shrink as nodes approach the data, saturating displacement).",
+  "figure_notes": "No figures (no plots allowed); all numbers printed from the runs: baseline QE 0.3706/TE 0.0267 reproduced; D = 0.0682/0.1114/0.1593/0.2051 for alpha 0.01-0.08; slope 0.528; doubling ratios 1.63/1.43/1.29.",
+  "numbers": {
+   "baseline_qe_seed42": 0.3706,
+   "baseline_te_seed42": 0.0267,
+   "baseline_mean_qe_20seeds": 0.3719,
+   "D_alpha": {
+    "0.01": 0.0682,
+    "0.02": 0.1114,
+    "0.04": 0.1593,
+    "0.08": 0.2051
+   },
+   "loglog_slope_2000steps": 0.528,
+   "per_seed_slope_mean": 0.525,
+   "per_seed_slope_below_0.6": "18/20",
+   "D_ratio_quadruple_alpha": 2.338,
+   "D_ratio_per_seed_min_med_max": [
+    2.0,
+    2.28,
+    2.92
+   ],
+   "mean_qe_change_pct": {
+    "0.01": -5.93,
+    "0.02": -8.85,
+    "0.04": -11.47,
+    "0.08": -12.83
+   },
+   "slope_vs_cont_steps": {
+    "1000": 0.696,
+    "2000": 0.528,
+    "4000": 0.349
+   }
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 13.0,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 8589,
+  "reviewer_tokens": 4672,
+  "last_prompt_tokens": 13374,
+  "max_context_used": 15527,
+  "hit_context_budget": false,
+  "seconds_total": 101.4
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "a943123",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T11:06:57",
+ "finished": "2026-12-21T11:08:38",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

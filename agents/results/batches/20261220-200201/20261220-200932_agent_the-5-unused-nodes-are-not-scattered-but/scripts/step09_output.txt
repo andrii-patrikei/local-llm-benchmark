@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+S shape (3, 2) cols [[0. 2. 0.]
+ [0. 0. 2.]]
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200932_agent_the-5-unused-nodes-are-not-scattered-but/scripts/step09.py", line 17, in <module>
+    resid(np.array([1.,1.]),S), resid(np.array([2.,2.]),S), resid(np.array([0.,0.]),S)))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200932_agent_the-5-unused-nodes-are-not-scattered-but/scripts/step09.py", line 10, in resid
+    g=-2.0*S.T@(S@z-p); ln=proj_simplex(z-g/L); t=(1+np.sqrt(1+4*tk*tk))/2
+                ~~~^~
+ValueError: operands could not be broadcast together with shapes (3,) (2,) 

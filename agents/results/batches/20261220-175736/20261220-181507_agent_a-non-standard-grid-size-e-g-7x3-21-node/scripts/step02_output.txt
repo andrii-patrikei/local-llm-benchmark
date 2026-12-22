@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+7x3 seeds0-9: nodes_used/total mean=20.50 util mean=0.976
+  per-seed nodes_used: [np.int64(21), np.int64(20), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(19), np.int64(21), np.int64(20), np.int64(20)]
+  QE mean=0.4734  TE mean=0.0013  purity mean=0.9327
+7x3 seeds0-19: nodes_used/total mean=20.55 util mean=0.979
+  per-seed nodes_used: [np.int64(21), np.int64(20), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(19), np.int64(21), np.int64(20), np.int64(20), np.int64(20), np.int64(21), np.int64(19), np.int64(20), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21), np.int64(21)]
+  QE mean=0.4723  TE mean=0.0007  purity mean=0.9400
+8x5 seeds0-9: nodes_used/total mean=34.80 util mean=0.870
+  per-seed nodes_used: [np.int64(35), np.int64(35), np.int64(36), np.int64(35), np.int64(35), np.int64(34), np.int64(35), np.int64(35), np.int64(34), np.int64(34)]
+  QE mean=0.3711  TE mean=0.0160  purity mean=0.9613
+8x5 seeds0-19: nodes_used/total mean=35.05 util mean=0.876
+  per-seed nodes_used: [np.int64(35), np.int64(35), np.int64(36), np.int64(35), np.int64(35), np.int64(34), np.int64(35), np.int64(35), np.int64(34), np.int64(34), np.int64(35), np.int64(36), np.int64(35), np.int64(36), np.int64(35), np.int64(35), np.int64(35), np.int64(35), np.int64(35), np.int64(36)]
+  QE mean=0.3721  TE mean=0.0157  purity mean=0.9603
+paired util diff (7x3 - 8x5): mean=0.102 std=0.033 min=0.030 max=0.150, #7x3 higher=20/20
+threshold check seeds0-9: 7x3 util mean=0.976 > 0.70? True ; 0.70*21=14.7, mean nodes=20.50
+
+--- stderr ---

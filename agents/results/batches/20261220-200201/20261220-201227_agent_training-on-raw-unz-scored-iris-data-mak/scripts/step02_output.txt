@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+z TE mean 0.0157 min 0.0000 max 0.0467 | purity mean 0.9607 | QE mean 0.3719 | nodes mean 35.0
+raw TE mean 0.0177 min 0.0000 max 0.0400 | purity mean 0.9730 | QE mean 0.2943 | nodes mean 35.0
+per-seed dTE (raw-z): [ 0.0067 -0.0133 -0.02    0.0133  0.0067  0.0267 -0.0133 -0.0267  0.
+  0.0267  0.0333  0.0133  0.0267 -0.0133 -0.0067  0.0067 -0.02    0.0133
+  0.     -0.02  ]
+mean dTE 0.0020, sd 0.0182, #raw>z: 10/20, #raw<z: 8, #equal: 2
+mean dPurity 0.0123, #lower: 0/20; mean dQE -0.0776
+
+--- stderr ---

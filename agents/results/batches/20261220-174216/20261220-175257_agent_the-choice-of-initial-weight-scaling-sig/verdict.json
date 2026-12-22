@@ -1,0 +1,136 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The choice of initial weight scaling significantly impacts the final node usage, not just the QE.",
+  "prediction": "The average 'nodes_used' over 10 seeds using init=\"normal\" will be higher than the average 'nodes_used' over 10 seeds using init=\"data\""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 10 seeds (0-9) at baseline (8x5, 10,000 steps), mean nodes_used is 34.80 for init=\"data\" and 34.80 for init=\"normal\", with paired per-seed differences of exactly 0 for all 10 seeds; a 20-seed check (0-9 and 100-109) also gave 34.95 vs 34.95 with identical QE, TE and purity per seed (means 0.3697, 0.0163, 0.9620 for both inits). Same result holds for larger init scalings (normal with init_scale 0.5 and 2.0) and for uniform/pca inits: all six settings gave the identical nodes_used vector [35,35,36,35,35,34,35,35,34,34].",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "10_seeds_mean_nodes_used": {
+    "data": 34.8,
+    "normal": 34.8
+   },
+   "paired_diff_per_seed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "20_seeds_mean_nodes_used": {
+    "data": 34.95,
+    "normal": 34.95
+   },
+   "20_seeds_mean_qe": {
+    "data": 0.3697084533709455,
+    "normal": 0.3697084533709455
+   },
+   "20_seeds_mean_te": {
+    "data": 0.0163333333333333,
+    "normal": 0.0163333333333333
+   },
+   "20_seeds_mean_purity": {
+    "data": 0.962,
+    "normal": 0.962
+   },
+   "identical_weights_seeds": "4 of 20",
+   "all_six_init_settings_10_seeds_nodes_used": [
+    35,
+    35,
+    36,
+    35,
+    35,
+    34,
+    35,
+    35,
+    34,
+    34
+   ],
+   "300_steps_mean_nodes_used": {
+    "data": 31.6,
+    "normal0.05": 31.1,
+    "normal2.0": 31.8,
+    "pca": 32.4
+   }
+  },
+  "parts": [
+   {
+    "part": "Initial weight scaling significantly impacts final node usage at the baseline setting (8x5, 10,000 steps)",
+    "holds": "no",
+    "evidence": "nodes_used is identical for every seed under init=\"data\", \"normal\" (scales 0.05, 0.5, 2.0), \"uniform\" and \"pca\"; paired differences are 0 on all 10 seeds."
+   },
+   {
+    "part": "Mean nodes_used over 10 seeds with init=\"normal\" is higher than with init=\"data\"",
+    "holds": "no",
+    "evidence": "Both means are 34.80 (vectors identical: [35,35,36,35,35,34,35,35,34,34]); no seed differs."
+   }
+  ],
+  "reading": "\"Initial weight scaling\" was read as the init option and its init_scale (data vs normal with 0.05, 0.5, 2.0, plus uniform and pca), compared per seed on the same seeds at the baseline 8x5 / 10,000-step setting; \"nodes_used higher\" read as the mean over seeds of the integer count of used nodes.",
+  "not_tested": "Other grids or step counts besides the 300-step side check; other data sets; whether the raw weight matrices differ numerically (they do in 16/20 seeds, yet all reported metrics are exactly equal, so I did not analyse the residual weight differences).",
+  "figure_notes": "No figures produced (no plotting). All evidence is from printed tables of per-seed nodes_used, QE, TE and purity."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "at baseline (8x5, 10,000 steps) / 'at the baseline setting (8x5, 10,000 steps)'",
+    "problem": "The step count '10,000' does not appear in any script output; train_som is called with its default steps in step01/step02/step03, and no output prints the default value (only steps=300 is explicit, in step04). The 8x5 grid is supported (evaluate(..., 8, 5) and nodes_total 40), but the default step count is unverified. It does not affect the verdict numbers.",
+    "evidence": "step01 output: \"baseline: {'qe': 0.3706, ..., 'nodes_used': 35, 'nodes_total': 40, ...}\"; no printed default steps anywhere; step04 explicitly passes steps=300",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 7.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3133,
+  "reviewer_tokens": 4723,
+  "last_prompt_tokens": 8226,
+  "max_context_used": 9393,
+  "hit_context_budget": false,
+  "seconds_total": 61.7
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:52:57",
+ "finished": "2026-12-20T17:53:59",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

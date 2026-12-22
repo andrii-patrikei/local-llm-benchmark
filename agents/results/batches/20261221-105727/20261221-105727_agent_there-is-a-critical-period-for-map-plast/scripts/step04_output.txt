@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+control    cnt_all=22.40 cnt_surv=22.40 TE=0.0138 nodes_used=35.00
+b1000_rs   cnt_all=30.67 cnt_surv=30.67 TE=0.0062 nodes_used=35.47
+c5000_rs   cnt_all=30.13 cnt_surv=30.13 TE=0.0249 nodes_used=35.00
+b1000_sk   cnt_all=30.40 cnt_surv=30.40 TE=0.0053 nodes_used=35.13
+c5000_sk   cnt_all=29.00 cnt_surv=29.00 TE=0.0182 nodes_used=35.00
+variant=all lesion=sk: gain_b=8.00 gain_c=6.60 mean diff=1.40 seeds |diff|<=1: 7/15
+variant=all lesion=rs: gain_b=8.27 gain_c=7.73 mean diff=0.53 seeds |diff|<=1: 8/15
+variant=surv lesion=sk: gain_b=8.00 gain_c=6.60 mean diff=1.40 seeds |diff|<=1: 7/15
+variant=surv lesion=rs: gain_b=8.27 gain_c=7.73 mean diff=0.53 seeds |diff|<=1: 8/15
+lesion=sk: fraction of control virginica nodes taken over by vs/ss: b=0.67  c=0.50
+lesion=rs: fraction of control virginica nodes taken over by vs/ss: b=0.65  c=0.60
+
+--- stderr ---

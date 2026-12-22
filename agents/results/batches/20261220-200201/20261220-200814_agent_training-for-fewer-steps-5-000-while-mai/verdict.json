@@ -1,0 +1,75 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Training for fewer steps (5,000) while maintaining the baseline decay schedules will achieve comparable clustering quality to 10,000 steps for the majority of seeds.",
+  "prediction": "The mean purity over seeds 0-19 will be greater than 0.95 over 7 seeds"
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "Over seeds 0-19 with 5,000 steps (baseline decay schedules), mean purity is 0.9637 > 0.95, and 18 of 20 seeds individually exceed 0.95 (>= the 7 required); purity is comparable to 10,000 steps for the majority of seeds (31/40 seeds within 0.02, all 40 within 0.03, means 0.9640 vs 0.9612 over seeds 0-39). Caveat: QE is systematically worse at 5k (worse on 40/40 seeds, mean +0.0227), though TE is comparable (0.0153 vs 0.0167).",
+  "reading": "\"Clustering quality\" read as purity, the lab's clustering metric (and the metric the prediction names). \"Greater than 0.95 over 7 seeds\" read both as mean purity over seeds 0-19 > 0.95 and as at least 7 seeds individually > 0.95; both hold. \"Comparable for the majority\" taken as within 0.02 purity on a majority of seeds.",
+  "not_tested": "Other step counts (e.g. 3k, 7k), other grids/decays; no check of per-species purity breakdown; QE degradation was measured but not attributed to a cause.",
+  "figure_notes": "No figures; all results are numeric summaries printed from training runs.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "purity": 0.9667,
+    "nodes_used": 35
+   },
+   "mean_purity_5k_seeds0_19": 0.9636666666666667,
+   "mean_purity_10k_seeds0_19": 0.9603333333333332,
+   "seeds_purity_gt_0.95_5k": "18/20 (seeds 0-19), 38/40 (seeds 0-39)",
+   "comparable_purity_seeds": "31/40 within 0.02, 40/40 within 0.03 (seeds 0-39)",
+   "QE_mean_5k_seeds0_19": 0.3958,
+   "QE_mean_10k_seeds0_19": 0.3721,
+   "QE_worse_5k_seeds": "40/40, mean diff +0.0227",
+   "TE_mean_5k_seeds0_39": 0.0153,
+   "TE_mean_10k_seeds0_39": 0.0167
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 6.6,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 5460,
+  "reviewer_tokens": 5810,
+  "last_prompt_tokens": 7654,
+  "max_context_used": 10094,
+  "hit_context_budget": false,
+  "seconds_total": 77.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:08:14",
+ "finished": "2026-12-20T20:09:32",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

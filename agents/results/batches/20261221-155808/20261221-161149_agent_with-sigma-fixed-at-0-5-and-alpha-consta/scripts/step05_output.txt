@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+a=0.001: rms mean=0.00679 range=(0.00598,0.00797)  QE mean=0.3396  TE mean=0.8133
+a=0.003: rms mean=0.01227 range=(0.01004,0.01448)  QE mean=0.3170  TE mean=0.8013
+a=0.01: rms mean=0.01853 range=(0.01284,0.02533)  QE mean=0.2965  TE mean=0.8100
+a=0.03: rms mean=0.02730 range=(0.02142,0.03839)  QE mean=0.2810  TE mean=0.8233
+
+--- stderr ---

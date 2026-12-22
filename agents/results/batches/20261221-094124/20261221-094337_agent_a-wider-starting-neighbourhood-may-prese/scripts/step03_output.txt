@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+sigma=(3.0, 0.5) seeds20-39: meanTE=0.0177 meanQE=0.3725 meanVVnodes=0.9430
+sigma=(5.0, 0.5) seeds20-39: meanTE=0.0150 meanQE=0.3846 meanVVnodes=0.9475
+dTE mean -0.0027 sd 0.0167 | dVVnodes mean 0.0045 sd 0.0154 n<=-0.02: 2
+
+--- stderr ---

@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+seeds with TE rise > 0.005: 17 /20; values: [ 0.0267  0.0133  0.02   -0.0133  0.0467  0.02    0.04    0.0067  0.
+  0.0467  0.02    0.0333  0.0067  0.0267  0.0133  0.0133  0.      0.0067
+  0.02    0.0133]
+seeds with purity fall > 0.02: 0 /20
+seeds with QE drop >= 0.01: 20 /20
+base mean qe 0.3725 te 0.0177 purity 0.9620
+hi mean qe 0.3323 te 0.0327 purity 0.9657
+seeds 20-39: dQE 0.0402 dTE 0.0150 dPurity -0.0037
+
+--- stderr ---

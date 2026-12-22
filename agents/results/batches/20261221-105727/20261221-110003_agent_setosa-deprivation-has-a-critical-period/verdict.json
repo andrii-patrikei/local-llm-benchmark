@@ -1,0 +1,137 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Setosa deprivation has a critical-period effect: removing setosa from the outset prevents its territory from forming, whereas removing it late leaves a persistent setosa map.",
+  "prediction": "Over seeds 0-9, train stage 1 for 5,000 steps on all flowers, then fine-tune for 500 steps on only versicolor and virginica using the resulting W as init with alpha=(0.05,0.01) and sigma=(1.0,0.5). At least 80% of the stage-1 setosa-winning nodes will remain setosa-exclusive when evaluated on all flowers; in contrast, training from the outset without setosa will yield zero setosa-winning nodes. Wrong if: Fewer than 80% of the stage-1 setosa nodes remain setosa-exclusive after late deprivation, or early deprivation still produces setosa-exclusive nodes."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Late deprivation holds: 92/99 = 92.9% of stage-1 setosa-exclusive nodes remain setosa-exclusive over seeds 0-9 (per-seed 0.9-1.0, 10/10 seeds >= 0.8; identical 92/99 with stage-2 seed 100+s). Early deprivation yields zero setosa-EXCLUSIVE nodes in 10/10 seeds (both 5,000 and 5,500 steps), but the literal prediction clause fails: setosa still wins 3-6 nodes per seed (step03: [4,4,3,4,5,4,4,4,4,4]; step04: [4,5,6,5,4,5,5,4,5,5]), all shared with versicolor/virginica, so \"zero setosa-winning nodes\" is not met under the literal wording.",
+  "reading": "The hypothesis uses \"setosa-winning nodes\" and \"setosa-exclusive\" as distinct terms. Under the literal reading of the early-deprivation clause (\"zero setosa-winning nodes\" = no node won by any setosa sample at all-flower evaluation), that clause fails: 3-6 nodes per seed have a setosa winner. Under the \"setosa-exclusive\" reading (consistent with the hypothesis's own wrong-if clause and with \"territory formation\"), early deprivation holds: 0 exclusive nodes in all seeds. The core critical-period claim — late deprivation preserves the setosa territory, early deprivation prevents it from ever forming — is supported; the verdict is PARTLY_SUPPORTED because the literal prediction wording of the second clause is not met.",
+  "parts": [
+   {
+    "part": "Late deprivation: >=80% of stage-1 setosa nodes remain setosa-exclusive after fine-tuning",
+    "holds": "yes",
+    "evidence": "92/99 = 92.9% pooled over seeds 0-9; per-seed fractions 0.9-1.0, all 10 seeds >= 0.8; robust to stage-2 seed (92/99 with seed 100+s)"
+   },
+   {
+    "part": "Early deprivation: zero setosa-winning nodes (literal wording)",
+    "holds": "no",
+    "evidence": "Setosa wins 3-6 nodes per seed under early deprivation (step03: [4,4,3,4,5,4,4,4,4,4]; step04 at 5000 steps: [4,5,6,5,4,5,5,4,5,5]), so the literal clause fails"
+   },
+   {
+    "part": "Early deprivation: zero setosa-exclusive nodes / no setosa territory forms",
+    "holds": "yes",
+    "evidence": "0 setosa-exclusive nodes in 10/10 seeds at both 5,000 and 5,500 steps; all setosa-winning nodes are shared with versicolor/virginica"
+   }
+  ],
+  "numbers": {
+   "baseline_qe": 0.3706,
+   "baseline_te": 0.0267,
+   "stage1_setosa_excl_nodes_total": 99,
+   "kept_after_late_deprivation": 92,
+   "pooled_kept_frac": 0.929,
+   "min_per_seed_frac": 0.9,
+   "seeds_ge_0.8": 10,
+   "early_deprivation_exclusive_nodes": 0,
+   "early_deprivation_setosa_winner_nodes_5500": "3-6 per seed",
+   "early_deprivation_setosa_winner_nodes_5000": "4-6 per seed",
+   "stage2_qe_mean": 0.4069,
+   "stage2_te_mean": 0.0187
+  },
+  "not_tested": "Other stage-1 lengths, fine-tune lengths or schedules; mechanism behind the 7/99 lost nodes; purity of the setosa region after deprivation; seeds beyond 0-9.",
+  "figure_notes": "No figures; results printed as per-seed tables and pooled fractions in steps 01-04."
+ },
+ "first_verdict": {
+  "verdict": "SUPPORTED",
+  "evidence": "Over seeds 0-9, late deprivation (5,000 steps all flowers, then 500 vv-only steps with alpha=(0.05,0.01), sigma=(1.0,0.5)) kept 92/99 = 92.9% of stage-1 setosa-exclusive nodes setosa-exclusive (per-seed 0.9-1.0, 10/10 seeds >= 0.8; identical 92/99 with stage-2 seed 100+s). Early deprivation (vv-only from the outset) gave 0 setosa-exclusive nodes in all 10 seeds at both 5,000 and 5,500 steps.",
+  "reading": "\"Setosa-exclusive\" = node won only by setosa samples when evaluated on all flowers (the hypothesis's wrong-if clause uses this term). \"Setosa-winning nodes\" of stage 1 read as the setosa-exclusive nodes; in every seed all setosa-winning stage-1 nodes were exclusive, so the two readings coincide for the denominator. The critical-period claim holds: late deprivation preserves the setosa territory, early deprivation prevents it from ever forming.",
+  "parts": [
+   {
+    "part": "Late deprivation: >=80% of stage-1 setosa nodes remain setosa-exclusive",
+    "holds": "yes",
+    "evidence": "92/99 = 92.9% pooled over seeds 0-9; per-seed 0.9-1.0, all 10 seeds >= 0.8; robust to stage-2 seed (92/99 with seed 100+s)"
+   },
+   {
+    "part": "Early deprivation (no setosa from the outset) yields zero setosa-exclusive nodes",
+    "holds": "yes",
+    "evidence": "0 exclusive nodes in 10/10 seeds at 5,000 steps and 0/10 at 5,500 steps; setosa samples still win 3-6 nodes per seed but always shared with vv"
+   }
+  ],
+  "numbers": {
+   "baseline_qe": 0.3706,
+   "baseline_te": 0.0267,
+   "stage1_setosa_excl_nodes_total": 99,
+   "kept_after_late_deprivation": 92,
+   "pooled_kept_frac": 0.929,
+   "min_per_seed_frac": 0.9,
+   "seeds_ge_0.8": 10,
+   "early_deprivation_exclusive_nodes": 0,
+   "stage2_qe_mean": 0.4069,
+   "stage2_te_mean": 0.0187
+  },
+  "not_tested": "Other stage-1 lengths or fine-tune lengths/schedules; whether the lost 7/99 nodes are explained by a specific mechanism; purity of the setosa region after deprivation; seeds beyond 0-9.",
+  "figure_notes": "No figures; all results printed as tables (per-seed counts, pooled fractions, robustness runs)."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": false,
+  "issues": [
+   {
+    "claim": "Part 2: \"Early deprivation (no setosa from the outset) yields zero setosa-exclusive nodes\" — holds \"yes\"",
+    "problem": "The hypothesis's prediction sentence says early deprivation \"will yield zero setosa-winning nodes\", and the hypothesis uses 'setosa-winning' and 'setosa-exclusive' as distinct terms elsewhere in the same sentence (\"At least 80% of the stage-1 setosa-winning nodes will remain setosa-exclusive\"). The outputs show that under early deprivation setosa still wins 3-6 nodes per seed (all shared with versicolor/virginica), so the literal prediction clause is not met; the part silently substitutes the narrower, easier-to-satisfy term 'setosa-exclusive'. The 'reading' paragraph justifies that substitution only for the stage-1 denominator, never for the early-deprivation clause, and the verdict does not note that under the literal wording the second prediction fails (which would make the verdict PARTLY_SUPPORTED rather than SUPPORTED). The wrong-if clause does use 'setosa-exclusive', so this discrepancy must be reconciled explicitly rather than passed over.",
+    "evidence": "step03: \"early deprivation: nodes with >=1 setosa winner per seed: [4, 4, 3, 4, 5, 4, 4, 4, 4, 4]\"; step04: \"early 5000 steps: exclusive per seed: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  has-setosa-winner per seed: [4, 5, 6, 5, 4, 5, 5, 4, 5, 5]\"",
+    "severity": "major"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "\"early_deprivation_setosa_winner_nodes_5500\": \"3-6 per seed\"",
+    "problem": "The 5,500-step early-deprivation run (step03) gives 3-5 setosa-winner nodes per seed ([4,4,3,4,5,4,4,4,4,4]); the value 6 only occurs in the 5,000-step run (step04, [4,5,6,5,4,5,5,4,5,5]). The range is misattributed to the 5,500-step condition (the evidence text lists both arrays correctly, so the union 3-6 is only right when the two experiments are pooled).",
+    "evidence": "step03: \"early deprivation: nodes with >=1 setosa winner per seed: [4,4,3,4,5,4,4,4,4,4]\" (steps=5500); step04: \"early 5000 steps: ... has-setosa-winner per seed: [4,5,6,5,4,5,5,4,5,5]\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 6,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 1.9,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 10997,
+  "reviewer_tokens": 13629,
+  "last_prompt_tokens": 14384,
+  "max_context_used": 16372,
+  "hit_context_budget": false,
+  "seconds_total": 159.3
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "a943123",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T11:00:03",
+ "finished": "2026-12-21T11:02:42",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

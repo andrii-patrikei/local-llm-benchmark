@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200201_agent_the-5-unused-nodes-in-the-baseline-8x5-m/scripts/step06.py", line 32, in <module>
+    print("check inside:", dist_to_hull(P, [0.5,0.5]), "outside:", dist_to_hull(P, [2.,2.]))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200201_agent_the-5-unused-nodes-in-the-baseline-8x5-m/scripts/step06.py", line 29, in dist_to_hull
+    d = dists_to_hull_batch(P, np.array([p]), iters)
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200201_agent_the-5-unused-nodes-in-the-baseline-8x5-m/scripts/step06.py", line 20, in dists_to_hull_batch
+    g = (z @ Pt - Q) @ P
+         ~~^~~~
+ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 4)

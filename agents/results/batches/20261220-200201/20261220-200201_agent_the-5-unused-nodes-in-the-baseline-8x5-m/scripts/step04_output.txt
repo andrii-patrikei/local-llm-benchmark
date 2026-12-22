@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200201_agent_the-5-unused-nodes-in-the-baseline-8x5-m/scripts/step04.py", line 41, in <module>
+    node_sp[k] = np.unique(sp, return_counts=True)[0][-1] if len(np.unique(sp))==1 else sp[np.argsort(-np.bincount(sp, minlength=3))]
+                                                                                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+TypeError: Cannot cast array data from dtype('<U10') to dtype('int64') according to the rule 'safe'

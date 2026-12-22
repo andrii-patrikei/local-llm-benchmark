@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+identical BMU partition per seed: 3/10
+seeds 100-109: data [36 35 35 35 34 36 35 35 35 35] normal [36 35 35 35 34 36 35 35 35 35]
+means: data 35.10 normal 35.10
+
+--- stderr ---

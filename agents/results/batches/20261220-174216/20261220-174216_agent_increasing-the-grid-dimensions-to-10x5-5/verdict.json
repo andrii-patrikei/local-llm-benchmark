@@ -1,0 +1,115 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Increasing the grid dimensions to 10x5 (50 nodes) will lead to better separation between versicolor and virginica than the 8x5 grid, evidenced by a lower topographic error.",
+  "prediction": "Mean TE across seeds 0-9 for 10x5 will be $< 0.0267$, when comparing to the baseline seed 42."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-9, 10x5 mean TE = 0.0173 vs 8x5 = 0.0160 (diff +0.0013, paired t=0.21, 3 wins/1 tie/6 losses); over seeds 0-29, 10x5 = 0.0120 vs 8x5 = 0.0162 (diff -0.0042, paired t=-1.40, 15 wins/2 ties/13 losses) — the sign flips and both differences are smaller than the seed-to-seed spread, so no consistent TE improvement. Versicolor/virginica separation is unchanged (0.9430 vs 0.9450 on seeds 0-9; 0.9430 vs 0.9413 on seeds 0-29).",
+  "reading": "The hypothesis claims 10x5 (50 nodes) gives better versicolor/virginica separation, evidenced by lower TE than 8x5, with the prediction that mean TE over seeds 0-9 for 10x5 is < 0.0267. I tested the literal prediction and the fair same-seed comparison (task notes forbid judging against seed 42's above-average baseline alone). \"Lower TE\" and \"better separation\" were read as a consistent improvement on matched seeds; the versicolor/virginica separation was measured as the share of versicolor+virginica samples whose BMU node's majority species matches their species.",
+  "parts": [
+   {
+    "part": "10x5 gives lower TE than 8x5",
+    "holds": "no",
+    "evidence": "Seeds 0-9: mean diff (10x5-8x5) = +0.0013, t=0.21, 3 wins/1 tie/6 losses; seeds 0-29: mean diff = -0.0042, t=-1.40, 15 wins/2 ties/13 losses; sign flips between seed sets, within seed spread."
+   },
+   {
+    "part": "Better separation between versicolor and virginica",
+    "holds": "no",
+    "evidence": "vv-separation (share of versicolor+virginica samples matching node majority species): 0.9430 (8x5) vs 0.9450 (10x5) on seeds 0-9; 0.9430 vs 0.9413 on seeds 0-29; purity 0.9618 vs 0.9609 (seeds 0-29) — no improvement."
+   },
+   {
+    "part": "Literal prediction: mean TE 10x5 (seeds 0-9) < 0.0267",
+    "holds": "partly",
+    "evidence": "Numerically true (0.0173 < 0.0267, and 0.0067 at seed 42), but the threshold is seed 42's above-average value: 8x5 on the same seeds averages 0.0160, already below 0.0267, so the threshold does not distinguish the grids."
+   }
+  ],
+  "not_tested": "Other grid sizes (e.g. 10x4 was already found inconsistent), other step counts, init settings, or a formal significance correction; only the 10000-step baseline schedule was used.",
+  "numbers": {
+   "baseline_seed42_8x5": {
+    "QE": 0.3706,
+    "TE": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "seeds_0_9": {
+    "TE_mean_8x5": 0.016,
+    "TE_mean_10x5": 0.0173,
+    "mean_diff": 0.0013,
+    "paired_t": 0.21,
+    "wins10_ties_losses": "3/1/6",
+    "vv_sep_8x5": 0.943,
+    "vv_sep_10x5": 0.945
+   },
+   "seeds_0_29": {
+    "TE_mean_8x5": 0.0162,
+    "TE_mean_10x5": 0.012,
+    "mean_diff": -0.0042,
+    "paired_t": -1.4,
+    "wins10_ties_losses": "15/2/13",
+    "QE_mean_8x5": 0.3717,
+    "QE_mean_10x5": 0.3431,
+    "purity_8x5": 0.9618,
+    "purity_10x5": 0.9609,
+    "vv_sep_8x5": 0.943,
+    "vv_sep_10x5": 0.9413
+   },
+   "seed42_TE": {
+    "8x5": 0.0267,
+    "10x5": 0.0067
+   }
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "not_tested: \"Other grid sizes (e.g. 10x4 was already found inconsistent)\"",
+    "problem": "No script in this run trained or evaluated a 10x4 grid, so the statement that 10x4 \"was already found inconsistent\" is not backed by any output provided; it refers to prior results outside these scripts and cannot be verified here.",
+    "evidence": "All four scripts only call som_lab.train_som/evaluate with (8,5) and (10,5): step01.py `rows=8, cols=5`; step02/step03 `[('8x5',(8,5)), ('10x5',(10,5))]`; step04 `te(8,5,42)` and `te(10,5,...)`. No 10x4 run appears in any stdout.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 12.4,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 6417,
+  "reviewer_tokens": 5562,
+  "last_prompt_tokens": 8137,
+  "max_context_used": 10649,
+  "hit_context_budget": false,
+  "seconds_total": 87.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:42:16",
+ "finished": "2026-12-20T17:43:43",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

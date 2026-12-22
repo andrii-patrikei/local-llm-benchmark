@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+(e) QE mean 0.3374 TE mean 0.0277 (recomputed)
+(c) vs (a): dQE mean +0.0919 sd 0.0081 | dTE mean -0.0117 sd 0.0146 | TE better in 16/25
+(d) vs (a): dQE mean +0.0474 sd 0.0051 | dTE mean -0.0069 sd 0.0162 | TE better in 13/25
+(e) vs (a): dQE mean -0.0346 sd 0.0061 | dTE mean +0.0112 sd 0.0191 | TE better in 6/25
+50 seeds: (a) QE 0.3723 TE 0.0163 | (d) QE 0.4187 TE 0.0087
+(d) TE <=0.008 in 30/50 seeds; (d) QE <=0.39 in 0/50
+
+--- stderr ---

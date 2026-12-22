@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+flood-fill vs union-find mismatches over 40 runs: 0
+split at sigma3.0 seed4: v=1 g=2 s=1
+split at sigma3.0 seed10: v=1 g=2 s=1
+split at sigma3.0 seed11: v=1 g=2 s=1
+split at sigma3.0 seed19: v=1 g=2 s=1
+seed42 sigma5.0: versicolor comps=1, virginica=1, setosa=1
+no splits printed above = no seed (0-19) has any species in >1 component, either sigma
+
+--- stderr ---

@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+tie test: 0.866025 expect 0.5 (ranks 1.5,1.5,3 vs 1,2,3 ->  0.8660254037844387 )
+tie occurrences across 20 seeds: 2 max impl diff: 0.0008527328248789656
+
+--- stderr ---

@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+baseline: {'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667} qe=0.3706 te=0.0267
+seed 0 7x3 used 21 qe 0.4694 te 0.0000
+seed 1 7x3 used 20 qe 0.4806 te 0.0000
+seed 2 7x3 used 21 qe 0.4698 te 0.0000
+seed 3 7x3 used 21 qe 0.4706 te 0.0000
+seed 4 7x3 used 21 qe 0.4685 te 0.0067
+seed 5 7x3 used 21 qe 0.4696 te 0.0000
+seed 6 7x3 used 19 qe 0.4856 te 0.0000
+seed 7 7x3 used 21 qe 0.4789 te 0.0000
+seed 8 7x3 used 20 qe 0.4650 te 0.0067
+seed 9 7x3 used 20 qe 0.4760 te 0.0000
+8x5 used seeds0-9: [35, 35, 36, 35, 35, 34, 35, 35, 34, 34]
+mean used 7x3 = 20.50, mean util = 0.9762, thr 0.70*21=14.7
+mean used 8x5 = 34.80, mean util = 0.8700
+baseline seed42 util = 35/40 = 0.875
+
+--- stderr ---

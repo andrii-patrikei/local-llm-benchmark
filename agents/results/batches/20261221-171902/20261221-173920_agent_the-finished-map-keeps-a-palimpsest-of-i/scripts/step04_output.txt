@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+seed  0: changed=65  displacement setosa mean 1.04, vv mean 1.08; disp<=1: 88%
+   best reflection agreement between 5k and 10k maps: 1000000000.00 (no-reflection: 0.57)
+seed  1: changed=83  displacement setosa mean 1.02, vv mean 1.22; disp<=1: 80%
+   best reflection agreement between 5k and 10k maps: 1000000000.00 (no-reflection: 0.45)
+seed 14: changed=60  displacement setosa mean 1.10, vv mean 1.19; disp<=1: 75%
+   best reflection agreement between 5k and 10k maps: 1000000000.00 (no-reflection: 0.60)
+reading A seed14: setosa disp mean 2.73, vv 3.10
+
+--- stderr ---

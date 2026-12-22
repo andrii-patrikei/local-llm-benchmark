@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+base0.5 QE mean 0.3711 min 0.3645 max 0.3784 | purity mean 0.9613 min 0.9467 | TE mean 0.0160
+slow0.3 QE mean 0.3727 min 0.3668 max 0.3822 | purity mean 0.9660 min 0.9467 | TE mean 0.0153
+per-seed QE base: [0.3732 0.3645 0.3782 0.3784 0.3665 0.3705 0.3722 0.3686 0.3657 0.3732]
+per-seed QE slow: [0.3741 0.3687 0.379  0.3751 0.3668 0.3713 0.3706 0.369  0.3698 0.3822]
+diff slow-base: mean 0.0015, negative on 2/10 seeds, spread 0.0032
+per-seed purity base: [0.9667 0.9733 0.96   0.9733 0.9667 0.9467 0.9467 0.9667 0.9667 0.9467]
+per-seed purity slow: [0.96   0.9733 0.9733 0.96   0.9667 0.9467 0.9733 0.9733 0.96   0.9733]
+seeds with slow purity < 0.96: [5]
+seeds with slow QE < 0.3706: [1, 4, 7, 8]
+
+--- stderr ---

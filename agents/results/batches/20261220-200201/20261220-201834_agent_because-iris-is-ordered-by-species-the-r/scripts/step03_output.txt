@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+species order: (array(['setosa', 'versicolor', 'virginica'], dtype='<U10'), array([50, 50, 50]))
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-201834_agent_because-iris-is-ordered-by-species-the-r/scripts/step03.py", line 39, in <module>
+    B = any(assign[setosa] == c for c in corners)             # some setosa sample's BMU is a corner node
+        ^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()

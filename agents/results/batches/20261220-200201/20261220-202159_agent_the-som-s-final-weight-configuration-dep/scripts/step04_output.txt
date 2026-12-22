@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+literal: 50 pairs, first-appearance order changed in 50/50; W bit-identical to baseline in all: True; max QE shift = 0.0000
+full random perms: order kept n=5, |dQE| max=0.0136 mean=0.0082; order changed n=25, |dQE| max=0.0141 mean=0.0065
+  |dTE| kept max=0.0267 mean=0.0133 | changed max=0.0467 mean=0.0160
+
+--- stderr ---

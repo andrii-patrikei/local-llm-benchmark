@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+proj_simplex([1,2,3]) = [0. 0. 1.] sum 1.0
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200932_agent_the-5-unused-nodes-are-not-scattered-but/scripts/step08.py", line 17, in <module>
+    print("inside(1,1):", resid(np.array([1.,1.]),S), " outside(2,2):", resid(np.array([2.,2.]),S))
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200932_agent_the-5-unused-nodes-are-not-scattered-but/scripts/step08.py", line 14, in resid
+    g=-2.0*S@(S.T@z-p); ln=proj_simplex(z-g/L); t=(1+np.sqrt(1+4*tk*tk))/2
+              ~~~^~
+ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 2)

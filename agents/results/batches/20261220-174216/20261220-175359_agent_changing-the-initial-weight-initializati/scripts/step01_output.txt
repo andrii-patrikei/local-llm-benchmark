@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+baseline seed42: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+per-seed TE data  : [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0, 0.0067, 0.02, 0.0467, 0.0]
+per-seed TE normal: [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0, 0.0067, 0.02, 0.0467, 0.0]
+mean TE data : 0.0160  mean TE normal: 0.0160
+mean QE data : 0.3711  mean QE normal: 0.3711
+TE identical per seed: True
+QE identical per seed: True
+max |TE diff|: 0.0
+
+--- stderr ---

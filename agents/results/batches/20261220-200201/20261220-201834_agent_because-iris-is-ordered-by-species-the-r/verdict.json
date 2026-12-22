@@ -1,0 +1,151 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Because iris is ordered by species, the random sample order (seed-dependent) determines which species' node region forms first and therefore which species gets the corner node on the 8x5 grid. Seed 42 places setosa in a corner (high purity), but other seeds place setosa away from a corner.",
+  "prediction": "Over seeds 0-19, compute purity minus the TE of only setosa samples (call it S). The mean of S for seeds where setosa occupies a corner node should exceed the mean for seeds where it does not, by at least 0.05. Compare 10 corner seeds vs 10 non-corner seeds."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-19 (baseline defaults; verified reproduction QE 0.3706 / TE 0.0267 at seed 42), setosa's BMUs occupy a two-row band of the 8x5 grid — nodes 0-9 (grid rows 0-1, corners 0 and 4) or nodes 30-39 (grid rows 6-7, corners 35 and 39), with seed 4 also having node 14. So in 20 of 20 seeds a corner node is setosa-majority and setosa BMUs sit at corners; there are 0 non-corner seeds, making the 10-vs-10 comparison and any mean difference in S impossible. Setosa-only purity is 1.000 for 19/20 seeds (0.980 at seed 4) and setosa-only TE is 0.000 for all 20 seeds, so S spans only 0.980-1.000.",
+  "reading": "\"Setosa occupies a corner node\" was read two ways: (A) any of the 4 corner nodes has setosa as its majority species, (B) any setosa sample's BMU is a corner node. Both readings give the same split (20 corner / 0 non-corner), so the choice does not matter. S = setosa-only purity minus setosa-only TE, computed per seed exactly as the prediction describes. Grid position labels (top/bottom) are not used since the output convention for which grid row is drawn first is not established.",
+  "parts": [
+   {
+    "part": "Sample order (seed) determines which species gets the corner node",
+    "holds": "no",
+    "evidence": "Setosa gets corner nodes in all 20 seeds (0-19); the seed only chooses whether setosa's two-row band is nodes 0-9 (corners 0/4) or 30-39 (corners 35/39), never removes setosa from a corner."
+   },
+   {
+    "part": "Seed 42 places setosa in a corner, unlike other seeds",
+    "holds": "no",
+    "evidence": "Seed 42's setosa nodes are 30-39 with corners 35/39 setosa-majority (purS=1.000, teS=0.000), the same node set as seeds 0, 5, 8, 9, 12, 13, 14, 18; seed 42 is not special."
+   },
+   {
+    "part": "Mean S for corner seeds exceeds mean for non-corner seeds by >= 0.05 (10 vs 10)",
+    "holds": "no",
+    "evidence": "Cannot be evaluated as stated: 20 corner seeds, 0 non-corner seeds. All S values are 0.980-1.000 (19 seeds at 1.000, seed 4 at 0.980); there is no group difference to measure."
+   }
+  ],
+  "numbers": {
+   "baseline_qe_seed42": 0.3706,
+   "baseline_te_seed42": 0.0267,
+   "corner_seeds": 20,
+   "noncorner_seeds": 0,
+   "purS_range": "0.980-1.000",
+   "teS_all_seeds": 0.0,
+   "seed42_purS": 1.0,
+   "seed42_teS": 0.0,
+   "seed42_setosa_nodes": "30-39, corners 35 and 39",
+   "same_node_set_as_seed42": "seeds 0, 5, 8, 9, 12, 13, 14, 18"
+  },
+  "not_tested": "Seeds outside 0-19; other grid sizes; the causal story about which species' region forms first during training (not probed, since the corner-occupancy claim already fails directly).",
+  "figure_notes": "No figures (no plots allowed). Printed a per-seed table of setosa node lists, setosa-only purity, setosa-only TE, and corner flags for seeds 0-19 (step05 output)."
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-19 (baseline defaults, verified reproduction QE 0.3706 / TE 0.0267 at seed 42), setosa occupies a full grid row — nodes 0-9 (top corners 0,4) or 30-39 (bottom corners 35,39) — so in 20 of 20 seeds a corner node is setosa-majority and setosa BMUs sit at corners; there are 0 non-corner seeds, making the 10-vs-10 comparison and any mean difference in S impossible. Setosa-only purity is 1.000 for 19/20 seeds (0.980 at seed 4) and setosa-only TE is 0.000 for all seeds, so S spans only 0.98-1.00 with essentially no variation.",
+  "reading": "\"Setosa occupies a corner node\" was read two ways: (A) any of the 4 corner nodes has setosa as its majority species, (B) any setosa sample's BMU is a corner node. Both readings give the same split (20 corner / 0 non-corner), so the choice does not matter. S = setosa-only purity minus setosa-only TE, computed per seed exactly as the prediction describes.",
+  "parts": [
+   {
+    "part": "Sample order (seed) determines which species gets the corner node",
+    "holds": "no",
+    "evidence": "Setosa gets corner nodes in all 20 seeds (0-19); the seed only chooses the top row (nodes 0-9, corners 0/4) vs bottom row (nodes 30-39, corners 35/39), never removes setosa from corners."
+   },
+   {
+    "part": "Seed 42 places setosa in a corner, unlike other seeds",
+    "holds": "no",
+    "evidence": "Seed 42 setosa nodes are 30-39 with corners 35,39 setosa-majority (purS=1.000, teS=0.000) — identical to seeds 5, 8, 9, 12, 13, 14, 18; seed 42 is not special."
+   },
+   {
+    "part": "Mean S for corner seeds exceeds mean for non-corner seeds by >= 0.05 (10 vs 10)",
+    "holds": "no",
+    "evidence": "Cannot be evaluated as stated: 20 corner seeds, 0 non-corner seeds. All S values are 0.98-1.00 (19 seeds at 1.000, seed 4 at 0.980); there is no group difference to measure."
+   }
+  ],
+  "numbers": {
+   "baseline_qe_seed42": 0.3706,
+   "baseline_te_seed42": 0.0267,
+   "corner_seeds": 20,
+   "noncorner_seeds": 0,
+   "purS_range": "0.980-1.000",
+   "teS_all_seeds": 0.0,
+   "seed42_purS": 1.0,
+   "seed42_teS": 0.0,
+   "seed42_setosa_nodes": "30-39, corners 35 and 39"
+  },
+  "not_tested": "Seeds outside 0-19; other grid sizes; whether the top-vs-bottom row choice correlates with anything else; the causal story about which species' region forms first (not probed, since the corner-occupancy claim already fails directly).",
+  "figure_notes": "No figures (no plots allowed). Printed a per-seed table of setosa node lists, setosa-only purity, setosa-only TE, and corner flags for seeds 0-19."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "setosa occupies a full grid row — nodes 0-9 (top corners 0,4) or 30-39 (bottom corners 35,39)",
+    "problem": "On an 8x5 grid each row holds 5 nodes, so nodes 0-9 are grid rows 0-1 and nodes 30-39 are rows 6-7 — a two-row band, not \"a full grid row\". Seed 4 is also not in either set (its setosa nodes are 0-9 plus 14). Moreover the \"top\"/\"bottom\" labels have no support in any output: no plotting script was run, and nothing establishes which grid row is drawn at the top (train_som only states \"node k sits at grid row k // cols, column k % cols\", which under origin=\"lower\" puts row 0 at the bottom, inverting the labels).",
+    "evidence": "step05 output: \" 4 0.980 0.000 +0.980  True  True  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 14]\" and \" 0 1.000 0.000 +1.000  True  True  [30, 31, ..., 39]\"; step01 docstring: \"node k sits at grid row k // cols, column k % cols\"",
+    "severity": "major"
+   },
+   {
+    "claim": "identical to seeds 5, 8, 9, 12, 13, 14, 18; seed 42 is not special",
+    "problem": "The list of seeds with the same setosa node set (30-39) omits seed 0, which has exactly the same setosa nodes [30..39] and hence the same corner nodes 35, 39; the enumeration reads as complete.",
+    "evidence": "step05 output: \" 0 1.000 0.000 +1.000  True  True  [30, 31, 32, 33, 34, 35, 36, 37, 38, 39]\" vs \"seed42: ... setosa nodes=[30, 31, 32, 33, 34, 35, 36, 37, 38, 39]\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "setosa's BMUs occupy a two-row band of the 8x5 grid — nodes 0-9 (grid rows 0-1, corners 0 and 4) or nodes 30-39 (grid rows 6-7, corners 35 and 39), with seed 4 also having node 14.",
+    "problem": "The description is not accurate for seed 1: its setosa BMUs span nodes 29-39, i.e. three grid rows (5, 6, 7), not two. The agent noted seed 4's extra node 14 but omitted seed 1's extra node 29. The corner conclusion is unaffected (29 is not a corner), so this is a loose detail, not a verdict-changing error.",
+    "evidence": "step05 output: \" 1 1.000 0.000 +1.000  True  True  [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "S = setosa-only purity minus setosa-only TE, computed per seed exactly as the prediction describes.",
+    "problem": "The prediction reads \"compute purity minus the TE of only setosa samples\", which can also be read as overall purity (0.9667 for seed 42, per step02) minus setosa-only TE; step05 computes setosa-only purity for both terms. Presenting the choice as unambiguous overstates the fidelity to the wording. Immaterial to the verdict, since with 20 corner / 0 non-corner seeds no group difference can be computed under either reading.",
+    "evidence": "prediction: \"compute purity minus the TE of only setosa samples (call it S)\"; step02: \"qe 0.37062577071350045 te 0.02666666666666667 used 35 purity 0.9666666666666667\"; step05 computes pur_s over setosa BMU nodes only",
+    "severity": "minor"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 3.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 7994,
+  "reviewer_tokens": 13110,
+  "last_prompt_tokens": 14481,
+  "max_context_used": 15860,
+  "hit_context_budget": false,
+  "seconds_total": 143.4
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:18:33",
+ "finished": "2026-12-20T20:20:57",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

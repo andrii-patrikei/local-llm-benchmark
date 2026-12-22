@@ -1,0 +1,129 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The quantisation error will show strong diminishing returns: most of the improvement available from longer training will already occur early.",
+  "prediction": "Using record_every over seeds 0-9, the 2,000-step QE will capture at least 80% of each seed's QE reduction from step 500 to step 20,000, even though the 20,000-step map has lower mean QE."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 20 seeds (0-19), one 20,000-step run each with record_every=100, the QE captured by step 2000 of the step-500→20,000 reduction averaged 0.199 (min -0.104, max 0.484) and no seed reached 0.80 (0/20); the same holds for seeds 0-9 alone (mean 0.156, 0/10) and for separate per-length runs (mean 0.486, 0/20). A different-endpoint check (fraction of the 500→10,000 reduction captured by step 2000 in a 10,000-step run) also stayed below the threshold: mean 0.348, min 0.072, max 0.567, 0/20 seeds ≥0.80. Only by step 10,000 does the captured fraction of the 500→20,000 reduction reach 0.738 (1/20 seeds ≥0.80), while the 20,000-step map does have lower mean QE (0.8368 at step 2000 vs 0.3531 at step 20,000, all 20 seeds lower).",
+  "reading": "Hypothesis: QE improvement from longer training is strongly front-loaded, so the step-2000 QE should already capture ≥80% of the step-500→20,000 QE reduction on every seed (record_every inside a single run, seeds 0-9), while still ending at a lower mean QE. I read \"QE reduction\" as QE(500) - QE(final) and \"captured by 2000\" as QE(500) - QE(2000); the trace QE at a recorded step equals evaluate() on the weights at that step (verified identical for seed 0 at step 20000). I also tested a weaker reading in which each checkpoint comes from its own training run with its own decay schedule.",
+  "not_tested": "Other grids, step counts beyond 20,000/10,000, other alpha/sigma schedules, TE/purity along the trace, and seeds beyond 0-19.",
+  "figure_notes": "No plots. Numeric summaries only: QE traces at steps 100/500/1000/2000/4000/10000/20000 for 10 and 20 seeds, and per-step QE drop rates in the 20k runs (0.00009 per step over 500-2000, 0.00004 over 2000-10000, 0.00002 over 10000-20000) — the rate declines, but the bulk of the cumulative reduction happens after step 2000.",
+  "numbers": {
+   "baseline_seed42_qe": 0.3706257707135004,
+   "baseline_seed42_te": 0.0266666666666666,
+   "seeds_tested": 20,
+   "frac_captured_by_2000_mean_20k_schedule": 0.199,
+   "frac_captured_by_2000_min": -0.104,
+   "frac_captured_by_2000_max": 0.484,
+   "seeds_ge_0.80": 0,
+   "seeds_0_9_mean_frac": 0.1557,
+   "frac_by_4000_mean": 0.395,
+   "frac_by_10000_mean": 0.738,
+   "frac_by_10000_seeds_ge_0.80": 1,
+   "frac_500_to_10000_reduction_captured_by_2000_mean_10k_run": 0.348,
+   "frac_500_to_10000_reduction_min": 0.072,
+   "frac_500_to_10000_reduction_max": 0.567,
+   "frac_separate_runs_mean": 0.486,
+   "mean_qe_step2000": 0.8368305618107049,
+   "mean_qe_step20000": 0.353126225289332,
+   "mean_qe_separate_500": 0.5076,
+   "mean_qe_separate_2000": 0.4324,
+   "mean_qe_separate_20000": 0.3531,
+   "per_step_qe_drop_500_2000": 9e-05,
+   "per_step_qe_drop_2000_10000": 4e-05,
+   "per_step_qe_drop_10000_20000": 2e-05
+  }
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Over 20 seeds (0-19), one 20,000-step run each with record_every=100, the QE captured by step 2000 of the step-500→20,000 reduction averaged 0.199 (min -0.104, max 0.484) and no seed reached 0.80 (0/20); the same holds for seeds 0-9 alone (mean 0.156, 0/10), for a 10,000-step schedule (mean 0.348, 0/20) and for separate per-length runs (mean 0.486, 0/20). Only by step 10,000 does the mean captured fraction reach 0.738 (1/20 seeds ≥0.80), while the 20,000-step map does have lower mean QE (0.8368 at step 2000 vs 0.3531 at step 20,000, all 20 seeds lower).",
+  "reading": "Hypothesis: QE improvement from longer training is strongly front-loaded, so the step-2000 QE should already capture ≥80% of the step-500→20,000 QE reduction on every seed (record_every in a single run, seeds 0-9), while still ending at a lower mean QE. I read \"QE reduction\" as QE(500) - QE(final) and \"captured by 2000\" as QE(500) - QE(2000); the trace QE at a recorded step equals evaluate() on the weights at that step (verified identical for seed 0 at step 20000). I also tested the weaker reading in which each checkpoint comes from its own training run with its own decay schedule.",
+  "not_tested": "Other grids, step counts beyond 20,000/10,000, other alpha/sigma schedules, TE/purity along the trace, and seeds beyond 0-19.",
+  "figure_notes": "No plots. Numeric summaries only: QE traces at steps 100/500/1000/2000/4000/10000/20000 for 10 and 20 seeds, and per-step QE drop rates in the 20k runs (0.00009 per step over 500-2000, 0.00004 over 2000-10000, 0.00002 over 10000-20000) — the rate declines, but the bulk of the cumulative reduction happens after step 2000.",
+  "numbers": {
+   "baseline_seed42_qe": 0.3706257707135004,
+   "baseline_seed42_te": 0.0266666666666666,
+   "seeds_tested": 20,
+   "frac_captured_by_2000_mean_20k_schedule": 0.199,
+   "frac_captured_by_2000_min": -0.104,
+   "frac_captured_by_2000_max": 0.484,
+   "seeds_ge_0.80": 0,
+   "seeds_0_9_mean_frac": 0.1557,
+   "frac_by_4000_mean": 0.395,
+   "frac_by_10000_mean": 0.738,
+   "frac_by_10000_seeds_ge_0.80": 1,
+   "frac_10k_schedule_mean": 0.348,
+   "frac_separate_runs_mean": 0.486,
+   "mean_qe_step2000": 0.8368305618107049,
+   "mean_qe_step20000": 0.353126225289332,
+   "mean_qe_separate_500": 0.5076,
+   "mean_qe_separate_2000": 0.4324,
+   "mean_qe_separate_20000": 0.3531,
+   "per_step_qe_drop_500_2000": 9.0,
+   "per_step_qe_drop_2000_10000": 4.0,
+   "per_step_qe_drop_10000_20000": 2.0
+  }
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "numbers: \"per_step_qe_drop_500_2000\": 9.0, \"per_step_qe_drop_2000_10000\": 4.0, \"per_step_qe_drop_10000_20000\": 2.0",
+    "problem": "These values do not appear in any output; the script printed 0.00009, 0.00004, 0.00002 per step (the figure_notes quote them correctly, so the numbers block is inconsistent with both the output and the notes).",
+    "evidence": "step07 stdout: \"20k per-step QE drop: 500-2000 0.00009 | 2000-10000 0.00004 | 10000-20000 0.00002\"",
+    "severity": "major"
+   },
+   {
+    "claim": "\"the same holds ... for a 10,000-step schedule (mean 0.348, 0/20)\"",
+    "problem": "The 0.348 figure is not the same quantity: it is the fraction of the 500→10,000 reduction captured by step 2000 in a 10,000-step run, not the fraction of the 500→20,000 reduction. Listing it under \"the same holds\" blurs the endpoint difference.",
+    "evidence": "step07 stdout: \"10k schedule, frac captured by 2000 of 500->10000 reduction: mean 0.348 min 0.072 max 0.567 n>=0.8 0/20\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "summary": {
+  "turns": 8,
+  "tool_calls": 7,
+  "scripts_run": 7,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 13.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "OK",
+  "coder_tokens": 8366,
+  "reviewer_tokens": 9212,
+  "last_prompt_tokens": 15694,
+  "max_context_used": 17175,
+  "hit_context_budget": false,
+  "seconds_total": 132.8
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "e31aabb",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T09:41:24",
+ "finished": "2026-12-21T09:43:37",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

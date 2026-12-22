@@ -1,0 +1,101 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Late QE gains can be obtained simply by keeping BMU updates active, rather than by widening the neighbourhood or extending training.",
+  "prediction": "Over seeds 0-19, changing only alpha from (0.5, 0.01) to (0.5, 0.1) will lower mean QE by at least 0.01 relative to baseline, while mean TE rises by no more than 0.005 and mean purity falls by no more than 0.02."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Over seeds 0-19, alpha (0.5,0.1) vs (0.5,0.01) lowered mean QE by 0.0399 (0.3721->0.3322; 20/20 seeds, sd 0.0060) and mean purity rose 0.0097 (0.9603->0.9700, no seed fell >0.02), but mean TE rose 0.0180 (0.0157->0.0337), four times the allowed +0.005, with 17/20 seeds exceeding it; seeds 20-39 reproduce this (dQE +0.0402, dTE +0.0150, dPurity -0.0037).",
+  "reading": "The hypothesis is a conjunction: raising the final alpha lowers QE by >=0.01 while TE rises <=0.005 and purity falls <=0.02. QE gain and purity bound hold (purity actually improves); the TE bound fails badly, so the claim of a cost-free QE gain does not hold.",
+  "parts": [
+   {
+    "part": "Mean QE falls by at least 0.01 (seeds 0-19)",
+    "holds": "yes",
+    "evidence": "mean dQE +0.0399 (sd 0.0060), 20/20 seeds, min +0.0288, max +0.0527; seeds 20-39: +0.0402"
+   },
+   {
+    "part": "Mean TE rises by no more than 0.005",
+    "holds": "no",
+    "evidence": "mean dTE +0.0180 (seeds 0-19) and +0.0150 (seeds 20-39); 17/20 seeds individually exceed +0.005, max +0.0467"
+   },
+   {
+    "part": "Mean purity falls by no more than 0.02",
+    "holds": "yes",
+    "evidence": "mean purity change -0.0097 (i.e., purity rose 0.0097); 0/20 seeds fell by more than 0.02 (worst -0.0267 is a rise, per-seed dPurity min -0.0267 max 0.0067)"
+   }
+  ],
+  "numbers": {
+   "seeds": "0-19 (plus 20-39 cross-check)",
+   "base_mean_qe": 0.3721,
+   "alpha_hi_mean_qe": 0.3322,
+   "dQE_mean": 0.0399,
+   "dQE_sd": 0.006,
+   "QE_lowered_seeds": "20/20",
+   "base_mean_te": 0.0157,
+   "alpha_hi_mean_te": 0.0337,
+   "dTE_mean": 0.018,
+   "TE_violation_seeds": "17/20",
+   "base_mean_purity": 0.9603,
+   "alpha_hi_mean_purity": 0.97,
+   "dPurity_mean": -0.0097,
+   "seeds20_39_dQE": 0.0402,
+   "seeds20_39_dTE": 0.015,
+   "seeds20_39_dPurity": -0.0037,
+   "baseline_seed42": "QE 0.3706, TE 0.0267 reproduced"
+  },
+  "not_tested": "Other step counts, grid sizes, or combinations with sigma changes; whether the TE rise concentrates near the versicolor/virginica boundary; no per-seed TE comparison against seed 42 alone.",
+  "figure_notes": "No plots; all results are printed summaries from train_som/evaluate."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "mean TE rose 0.0180 (0.0157->0.0337), four times the allowed +0.005",
+    "problem": "The ratio is 0.0180/0.005 = 3.6, not 4; the rounding-up overstates the violation slightly (the bound is still clearly exceeded).",
+    "evidence": "step02: \"dTE mean 0.0180 sd 0.0156  min -0.0133 max 0.0467\" and \"base mean qe 0.3721 te 0.0157 ... hi mean qe 0.3322 te 0.0337\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 4,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.9,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4081,
+  "reviewer_tokens": 4131,
+  "last_prompt_tokens": 8759,
+  "max_context_used": 10854,
+  "hit_context_budget": false,
+  "seconds_total": 60.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "e31aabb",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T09:46:12",
+ "finished": "2026-12-21T09:47:13",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-175736/20261220-180345_agent_increasing-the-initial-learning-rate-alp/scripts/step04.py", line 15, in <module>
+    (bt[42], ht[42], base[42][0], high[42][0]))
+     ~~^^^^
+KeyError: 42

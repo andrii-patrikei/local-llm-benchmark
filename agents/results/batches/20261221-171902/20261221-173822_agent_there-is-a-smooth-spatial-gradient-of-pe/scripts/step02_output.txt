@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+mean |r| col: 0.1139
+mean r col: -0.0335
+per-seed r col: [ 0.09  -0.234 -0.11  -0.091 -0.142 -0.114  0.094 -0.095 -0.12  -0.124
+ -0.134  0.133  0.097  0.106 -0.095 -0.096  0.091  0.098  0.094 -0.119]
+mean |r| row: 0.9578
+mean |r| weighted col: 0.0882
+seeds setosa-mean-col < virginica-mean-col: 7 /20; opposite: 13
+mean diff (setosa-virg mean col): 0.084 range -0.4 0.85
+seeds with overlapping column ranges: 20 /20
+
+--- stderr ---

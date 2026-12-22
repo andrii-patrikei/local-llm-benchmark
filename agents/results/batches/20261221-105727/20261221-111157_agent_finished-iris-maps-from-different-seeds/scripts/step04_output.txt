@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+hand-check node0 -> 3 2 5 expect 3 2 5
+seeds 0-19:  median rms 0.2098  frac<0.25 0.900  frac<0.15 0.405
+             median MAD 0.1234  frac MAD<0.15 0.868  frac MAD<0.25 1.000
+             unaligned median 1.5153
+seeds 100-119: median rms 0.2243  frac<0.25 0.732  median MAD 0.1348  unaligned median 0.7754
+40 seeds pooled: median rms 0.2118  frac<0.25 0.816  frac<0.15 0.361  median MAD 0.1284
+
+--- stderr ---

@@ -1,0 +1,153 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The 5 unused nodes are not scattered but cluster at the extreme virginica corner: if we relabel the grid nodes by species and check whether unused nodes lie outside the convex hull of used nodes, we can predict that >80% of unused nodes sit at the boundary of the node graph (rows 0 or 7, or cols 0 or 4) AND that those boundary nodes are the ones whose BMU-owning samples are all virginica. In other words, unused nodes are 'dead virginica corners', not random empty cells.",
+  "prediction": "Over seeds 0-14, compute for each seed the set of unused nodes and their grid positions. Predict that the fraction of unused nodes lying on the grid boundary (first/last row or first/last column) is >= 0.80 on average, versus ~0.71 expected by chance for an 8x5 grid (26 of 40 nodes are boundary). Also predict that the mean Euclidean distance from unused-node weights to the overall weight centroid is >= 1.2x the mean distance for used-node weights, averaged over the same 15 seeds."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-14 the mean fraction of unused nodes on the 8x5 grid boundary is 0.250 (min 0.20, max 0.40; 0/15 seeds reach 0.80; pooled 19/75 = 0.253, one-sided binomial p = 3.4e-13 against the 26/40 = 0.65 chance level), and the mean distance from unused-node weights to the weight centroid is 0.704x that of used-node weights (min 0.59, max 0.83; 0/15 seeds reach 1.2) — unused nodes are interior and CLOSER to the centroid, and none of the printed grid positions is a corner.",
+  "reading": "I read the hypothesis as three testable parts over seeds 0-14 at baseline settings (8x5, 10k steps, alpha 0.5->0.01, sigma 3.0->0.5, init=\"data\"): (1) >=0.80 of unused nodes on the grid boundary vs ~0.71 chance; (2) mean unused-to-centroid distance >= 1.2x the used-node mean distance; (3) unused nodes are \"dead virginica corners\", i.e. the BMU-owning samples of those boundary nodes are all virginica. Note that chance for an 8x5 grid is 26/40 = 0.65, not 0.71, and unused nodes by definition own no samples, so part 3 can only be tested via the species nearest each unused node and via the species owned by the boundary nodes that ARE used.",
+  "parts": [
+   {
+    "part": ">=0.80 of unused nodes lie on the grid boundary (rows 0/7 or cols 0/4), averaged over seeds 0-14, vs ~0.71 chance",
+    "holds": "no",
+    "evidence": "mean boundary fraction 0.250 (min 0.20, max 0.40); 0/15 seeds >= 0.80; pooled 19/75 = 0.253; chance is 26/40 = 0.65, and unused nodes are significantly UNDER-represented on the boundary (one-sided binomial p = 3.42e-13). Most unused nodes sit at rows 2 and 5, cols 0-4."
+   },
+   {
+    "part": "mean distance from unused-node weights to the overall weight centroid >= 1.2x the mean for used-node weights (seeds 0-14)",
+    "holds": "no",
+    "evidence": "mean ratio 0.704 (min 0.59, max 0.83); 0/15 seeds reach 1.2 — unused nodes are closer to the centroid than used ones. Mean distance to nearest used node is 0.919 for unused nodes."
+   },
+   {
+    "part": "unused nodes are 'dead virginica corners' (boundary nodes whose owning samples are all virginica; unused nodes outside the used-node convex hull at an extreme corner)",
+    "holds": "no",
+    "evidence": "Nearest-species of the 75 unused nodes: setosa 39, versicolor 31, virginica 5; mean distance to the virginica centroid is 1.30x larger for unused than used nodes (2.512 vs 1.936), i.e. unused nodes lie away from virginica. No printed unused-node position is a grid corner. Boundary nodes that ARE used own mostly setosa/versicolor samples (e.g. seed 0: 'setosa:7/versicolor:0/virginica:0', 'setosa:5/...', 'versicolor:4/virginica:0'), so they are not all-virginica."
+   }
+  ],
+  "numbers": {
+   "seeds": "0-14 (15 seeds)",
+   "mean_boundary_fraction": 0.25,
+   "boundary_min": 0.2,
+   "boundary_max": 0.4,
+   "seeds_boundary_ge_0.80": "0/15",
+   "pooled_boundary": "19/75",
+   "pooled_boundary_with_seed42": "20/80",
+   "chance_fraction": 0.65,
+   "binomial_p_fewer_boundary": 3.42e-13,
+   "mean_distance_ratio": 0.704,
+   "ratio_min": 0.59,
+   "ratio_max": 0.83,
+   "seeds_ratio_ge_1.2": "0/15",
+   "nearest_species_of_unused": {
+    "setosa": 39,
+    "versicolor": 31,
+    "virginica": 5
+   },
+   "unused_vs_used_dist_to_virginica_centroid": [
+    2.512,
+    1.936
+   ],
+   "mean_dist_to_nearest_used_node_unused": 0.919,
+   "baseline_seed42": {
+    "qe": 0.3706257707135004,
+    "te": 0.0266666666666666,
+    "nodes_used": 35,
+    "purity": 0.9666666666666667,
+    "unused_positions": [
+     [
+      3,
+      3
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   }
+  },
+  "not_tested": "The convex-hull containment test: my 2-D PC-projection hull gave 0/75 outside, but my 4-D hull-membership solver (simplex-constrained least squares) failed validation — a used node returned residual ~3.9-4.4 instead of 0 — so I could not run a trustworthy 4-D hull test; that part is left untested (and the projection version, though validated on a hand-made triangle, gave 0/75 outside). Also not tested: other grid sizes, step counts or decay settings, and seeds beyond 0-14 (seed 42 was checked separately and behaves the same).",
+  "figure_notes": "No plots. Printed per-seed tables of unused-node grid positions, boundary counts, distance ratios, nearest-species labels, and species composition of boundary vs interior used nodes (seed 0). Unused nodes concentrate in rows 2 and 5 across all 15 seeds — an interior band, not a corner."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "pooled 19/75 = 0.253, one-sided binomial p = 3.4e-13 against the 26/40 = 0.65 chance level",
+    "problem": "The p-value 3.42e-13 was computed in step05 on the pooled totals over seeds 0-14 PLUS seed 42 (tot_un=80, tot_b=20), not on the seeds 0-14 pooled count 19/75 cited in the same sentence. The conclusion (significantly fewer boundary nodes than chance) is unchanged, but the number is attributed to a different sample.",
+    "evidence": "step05: \"pooled: boundary 20/80 = 0.250 ; outside 4D hull 80/80\" then \"one-sided binomial p (fewer boundary than chance): 3.42e-13\"; step03 separately: \"pooled boundary 19 of 75 unused nodes\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "mean distance to the virginica centroid is 1.30x larger for unused than used nodes (2.512 vs 1.936) ... Mean distance to nearest used node is 0.919 for unused nodes",
+    "problem": "Both numbers come from step06, which trained only ONE map (seed 0); they are presented inside parts framed as 'over seeds 0-14' without noting they are single-seed. Also the accompanying printed line 'mean dist to nearest used node: unused 0.919 used 0.000' has a degenerate 'used' value (used nodes are members of Su, so their min distance to Su is 0).",
+    "evidence": "step06: W,_ = som_lab.train_som(Xz, rows=rows, cols=cols, seed=0) ... \"dist to virginica centroid: unused 2.512 used 1.936 ratio 1.30\"; \"mean dist to nearest used node: unused 0.919 used 0.000\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "Boundary nodes that ARE used own mostly setosa/versicolor samples (e.g. seed 0: 'setosa:7/versicolor:0/virginica:0', 'setosa:5/...', 'versicolor:4/virginica:0'), so they are not all-virginica.",
+    "problem": "The seed-0 boundary-used composition is roughly split: 7 nodes are pure virginica and one more is virginica-dominant (virginica:3 with versicolor:1), so 'mostly setosa/versicolor' overstates the setosa/versicolor share; only the weaker statement 'not all virginica' is directly supported. The cited examples cherry-pick the setosa-only entries.",
+    "evidence": "step06 boundary-used 21: ['setosa:0/versicolor:0/virginica:3', 'setosa:0/versicolor:0/virginica:6', 'setosa:0/versicolor:0/virginica:5', ..., 'setosa:7/versicolor:0/virginica:0']",
+    "severity": "minor"
+   },
+   {
+    "claim": "I read the hypothesis as three testable parts over seeds 0-14 at baseline settings (8x5, 10k steps, alpha 0.5->0.01, sigma 3.0->0.5, init=\"data\")",
+    "problem": "These training hyperparameters appear in no printed output; the scripts only call som_lab.train_som(Xz, rows=8, cols=5, seed=s) with library defaults that are never echoed, so the specific values (10k steps, 0.5->0.01, 3.0->0.5, init='data') are unverified in the provided evidence.",
+    "evidence": "step03: \"W,_=som_lab.train_som(Xz,rows=rows,cols=cols,seed=s)\"; step01 output prints only {'qe':..., 'te':..., 'nodes_used': 35, 'purity':...}",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 12,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 6,
+  "scripts_timed_out": 0,
+  "script_seconds": 10.1,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 4,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 14872,
+  "reviewer_tokens": 9346,
+  "last_prompt_tokens": 24195,
+  "max_context_used": 26256,
+  "hit_context_budget": false,
+  "seconds_total": 175.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:09:32",
+ "finished": "2026-12-20T20:12:27",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+sigma_end=0.5: QE 0.3720  TE 0.0165  purity_all 0.9613  purity_vv(full-maj) 0.9424  purity_vv(restricted) 0.9424  acc_versicolor 0.9600  acc_virginica 0.9248
+sigma_end=1.5: QE 0.5674  TE 0.0003  purity_all 0.9480  purity_vv(full-maj) 0.9220  purity_vv(restricted) 0.9220  acc_versicolor 0.9640  acc_virginica 0.8800
+dQE mean +0.1954 sd 0.0073; dpurity_vv(full-maj) mean -0.0204 sd 0.0231; dpurity_vv(restricted) mean -0.0204 sd 0.0231
+seeds with dpb>=0.02: 2/25 ; dpr>=0.02: 2/25 ; dQE>=0.10: 25/25
+dTE mean -0.0163
+
+--- stderr ---

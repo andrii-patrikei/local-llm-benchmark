@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+A setosa changed: total 445, disp mean over seeds 1.55 (range 1.00-2.93), frac disp<=1 mean 0.55 (range 0.02-1.00)
+B setosa changed: total 545, disp mean over seeds 1.11 (range 1.02-1.25), frac disp<=1 mean 0.72 (range 0.40-0.95)
+
+--- stderr ---

@@ -1,0 +1,123 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "What decides whether a finished map gives up a removed class's nodes is the total pull over the whole period without it (pull x number of steps), not the pull per step.",
+  "prediction": "Train baseline maps (8x5, default settings) for seeds 100-109. From each finished map, continue training on the 100 non-setosa flowers only, with alpha and sigma held constant and sigma = 1.0. Here pull = alpha * exp(-1 / (2 * sigma^2)), so alpha = pull / exp(-0.5). Measure the share of setosa's own nodes (nodes that win setosa flowers and no other flower, judged on all 150 flowers) that still belong only to setosa afterwards. Pull 0.008 for 2,000 steps (alpha 0.01319) and pull 0.004 for 4,000 steps (alpha 0.006595) keep shares within 0.15 of each other, while pull 0.004 for 2,000 steps keeps at least 0.15 more than pull 0.008 for 2,000 steps. Wrong if the equal-total pair differs by more than 0.15."
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "Baseline seed 42 reproduces exactly (QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667). Over seeds 100-109, the equal-total pair (pull 0.008 x 2000 vs pull 0.004 x 4000, both total pull 16) gives identical setosa-node shares on every seed (mean 0.5045 vs 0.5045, max per-seed |diff| 0.0000; identical kept counts [5,5,5,5,5,5,5,6,5,5]), well within 0.15; pull 0.004 x 2000 (total 8) keeps mean 0.7718, i.e. +0.2673 more than pull 0.008 x 2000, with per-seed minimum +0.2000 and 10/10 seeds >= 0.15. Results also hold with continuation seeds shifted by +1000 (max |A-B| 0.0000, min C-A 0.2000).",
+  "reading": "\"Setosa's own nodes\" = nodes on the finished baseline map that win >=1 setosa flower and no versicolor/virginica flower when judged on all 150 flowers (denominator 10-11 per seed); \"still belong only to setosa\" = after continuation on the 100 non-setosa flowers (constant alpha, sigma=1.0, same seed), the node still wins >=1 setosa and no other flower. Pull = alpha*exp(-0.5), so alpha 0.013190 (pull 0.008) and 0.006595 (pull 0.004), matching the hypothesis's stated values. \"Within 0.15\" checked both per seed and on the 10-seed mean; both readings pass.",
+  "parts": [
+   {
+    "part": "Equal-total pair (pull 0.008 x 2000 vs pull 0.004 x 4000) keeps shares within 0.15 of each other",
+    "holds": "yes",
+    "evidence": "Shares identical on all 10 seeds: means 0.5045 vs 0.5045, max per-seed |diff| 0.0000; raw kept counts [5,5,5,5,5,5,5,6,5,5] for both; same with continuation seeds +1000."
+   },
+   {
+    "part": "Pull 0.004 x 2000 keeps at least 0.15 more than pull 0.008 x 2000",
+    "holds": "yes",
+    "evidence": "Mean 0.7718 vs 0.5045 (+0.2673); per-seed minimum gap +0.2000; 10/10 seeds >= 0.15 (also 10/10 with shifted continuation seeds)."
+   },
+   {
+    "part": "Mechanism: total pull (pull x steps), not pull per step, decides node loss",
+    "holds": "yes",
+    "evidence": "Sweep at pull 0.004 over 1000/2000/4000/8000 steps (totals 4/8/16/32) gives mean shares 0.920/0.780/0.500/0.300 over 5 seeds — share tracks total pull; meanwhile pairs with the same total but 2x different per-step pull agree exactly, and equal per-step pull with different totals diverges."
+   }
+  ],
+  "not_tested": "Other sigma values, other grid sizes, other step counts beyond the sweep, continuation seeds beyond a +1000 shift, and datasets other than iris. Shares are quantized (denominator 10-11 nodes), so the 0.15 threshold is coarse relative to one node (0.09-0.10); the exact A=B agreement is stronger than the threshold requires.",
+  "figure_notes": "No plots made (not permitted); all results were numeric tables printed by the scripts.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "alphaA": 0.01319,
+   "alphaB": 0.006595,
+   "mean_share_A": 0.5045,
+   "mean_share_B": 0.5045,
+   "mean_share_C": 0.7718,
+   "max_abs_A_minus_B": 0.0,
+   "mean_C_minus_A": 0.2673,
+   "min_per_seed_C_minus_A": 0.2,
+   "seeds_total": 10,
+   "seeds_AB_within_0.15": 10,
+   "seeds_C_minus_A_ge_0.15": 10,
+   "shifted_seed_meanA": 0.5045,
+   "shifted_seed_meanB": 0.5045,
+   "shifted_seed_meanC": 0.7518,
+   "sweep_totals_4_8_16_32": [
+    0.92,
+    0.78,
+    0.5,
+    0.3
+   ],
+   "side_metrics": {
+    "A": {
+     "qe": 0.4993,
+     "te": 0.0027,
+     "nodes_used": 34.1,
+     "purity": 0.9587
+    },
+    "B": {
+     "qe": 0.5013,
+     "te": 0.0013,
+     "nodes_used": 34.3,
+     "purity": 0.9593
+    },
+    "C": {
+     "qe": 0.4457,
+     "te": 0.0033,
+     "nodes_used": 35.4,
+     "purity": 0.9613
+    }
+   }
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 8,
+  "tool_calls": 7,
+  "scripts_run": 7,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 7.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 15453,
+  "reviewer_tokens": 7101,
+  "last_prompt_tokens": 20986,
+  "max_context_used": 22924,
+  "hit_context_budget": false,
+  "seconds_total": 158.4
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5bf125e",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T15:26:40",
+ "finished": "2026-12-21T15:29:18",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

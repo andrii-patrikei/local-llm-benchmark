@@ -1,0 +1,31 @@
+exit code: 0
+--- stdout ---
+pooled (20 seeds) diff in units of correct-sample SD, and bootstrap 95% CI of diff
+  EU_z        versicolor n_mis= 37 n_cor= 963 mis=0.7765 cor=0.9204 diff=-0.1439 (-0.32 corSD) CI[-0.206,-0.080]
+  EU_z        virginica  n_mis= 86 n_cor= 914 mis=1.5271 cor=0.9763 diff=+0.5508 (+1.10 corSD) CI[+0.390,+0.708]
+  EU_raw      versicolor n_mis= 37 n_cor= 963 mis=0.8487 cor=0.7014 diff=+0.1472 (+0.43 corSD) CI[+0.105,+0.190]
+  EU_raw      virginica  n_mis= 86 n_cor= 914 mis=1.1827 cor=0.7851 diff=+0.3976 (+0.95 corSD) CI[+0.277,+0.525]
+  Maha_pool   versicolor n_mis= 37 n_cor= 963 mis=2.3899 cor=1.7438 diff=+0.6461 (+1.06 corSD) CI[+0.476,+0.810]
+  Maha_pool   virginica  n_mis= 86 n_cor= 914 mis=2.6660 cor=2.1732 diff=+0.4928 (+0.61 corSD) CI[+0.331,+0.657]
+  Maha_ownspec versicolor n_mis= 37 n_cor= 963 mis=2.4593 cor=1.8462 diff=+0.6130 (+0.94 corSD) CI[+0.471,+0.758]
+  Maha_ownspec virginica  n_mis= 86 n_cor= 914 mis=2.2398 cor=1.8316 diff=+0.4081 (+0.62 corSD) CI[+0.278,+0.536]
+  |f3|        versicolor n_mis= 37 n_cor= 963 mis=0.6752 cor=0.3271 diff=+0.3481 (+1.94 corSD) CI[+0.312,+0.380]
+  |f3|        virginica  n_mis= 86 n_cor= 914 mis=0.7046 cor=1.0493 diff=-0.3447 (-1.14 corSD) CI[-0.398,-0.295]
+
+per-seed: seeds with diff >= +0.4 * (that seed's cor SD), and seeds with diff>0
+  EU_z        versicolor mean diff +nan sd nan | >0: 2/20 | >=0.4SD: 0/20
+  EU_z        virginica  mean diff +0.7387 sd 0.3983 | >0: 20/20 | >=0.4SD: 20/20
+  EU_raw      versicolor mean diff +nan sd nan | >0: 16/20 | >=0.4SD: 11/20
+  EU_raw      virginica  mean diff +0.5172 sd 0.2520 | >0: 20/20 | >=0.4SD: 20/20
+  Maha_pool   versicolor mean diff +nan sd nan | >0: 16/20 | >=0.4SD: 16/20
+  Maha_pool   virginica  mean diff +0.6486 sd 0.3550 | >0: 20/20 | >=0.4SD: 15/20
+  Maha_ownspec versicolor mean diff +nan sd nan | >0: 16/20 | >=0.4SD: 16/20
+  Maha_ownspec virginica  mean diff +0.5411 sd 0.2990 | >0: 20/20 | >=0.4SD: 14/20
+  |f3|        versicolor mean diff +nan sd nan | >0: 16/20 | >=0.4SD: 16/20
+  |f3|        virginica  mean diff -0.3651 sd 0.0763 | >0: 0/20 | >=0.4SD: 0/20
+
+--- stderr ---
+~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-155808_agent_versicolor-flowers-that-fall-in-virginic/scripts/step05.py:41: RuntimeWarning: Mean of empty slice
+  per_seed[name][s].append((arr[m][mm].mean(), arr[m][~mm].mean(), arr[m][~mm].std(ddof=1)))
+~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)

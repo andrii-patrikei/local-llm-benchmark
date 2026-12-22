@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+24 seeds: mean TE 0.5 = 0.0161  0.7 = 0.0203
+mean diff = 0.0042  std of diff = 0.0155  higher/equal/lower = 7 14 3
+6-seed windows (start, base mean, 0.7 mean, 0.7>0.0267):
+(1, np.float64(0.0111), np.float64(0.0122), np.False_)
+(2, np.float64(0.0144), np.float64(0.0156), np.False_)
+(3, np.float64(0.02), np.float64(0.0178), np.False_)
+(4, np.float64(0.0133), np.float64(0.0078), np.False_)
+(5, np.float64(0.0122), np.float64(0.0111), np.False_)
+(6, np.float64(0.0122), np.float64(0.0111), np.False_)
+(7, np.float64(0.0111), np.float64(0.01), np.False_)
+(8, np.float64(0.01), np.float64(0.0122), np.False_)
+(9, np.float64(0.0078), np.float64(0.0167), np.False_)
+(10, np.float64(0.0122), np.float64(0.0211), np.False_)
+any window 0.7>0.0267: True  any window base>0.0267: False
+max 6-seed mean TE, 0.7: 0.0344  base: 0.0244
+
+--- stderr ---

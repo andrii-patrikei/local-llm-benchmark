@@ -1,0 +1,25 @@
+exit code: 0
+--- stdout ---
+step 500: max|Wd-Wn| = 0.000e+00
+step 1000: max|Wd-Wn| = 0.000e+00
+step 1500: max|Wd-Wn| = 0.000e+00
+step 2000: max|Wd-Wn| = 0.000e+00
+step 2500: max|Wd-Wn| = 0.000e+00
+step 3000: max|Wd-Wn| = 0.000e+00
+step 3500: max|Wd-Wn| = 0.000e+00
+step 4000: max|Wd-Wn| = 0.000e+00
+step 4500: max|Wd-Wn| = 0.000e+00
+step 5000: max|Wd-Wn| = 0.000e+00
+step 5500: max|Wd-Wn| = 0.000e+00
+step 6000: max|Wd-Wn| = 0.000e+00
+step 6500: max|Wd-Wn| = 0.000e+00
+step 7000: max|Wd-Wn| = 0.000e+00
+step 7500: max|Wd-Wn| = 0.000e+00
+step 8000: max|Wd-Wn| = 0.000e+00
+step 8500: max|Wd-Wn| = 0.000e+00
+step 9000: max|Wd-Wn| = 0.000e+00
+step 9500: max|Wd-Wn| = 0.000e+00
+step 10000: max|Wd-Wn| = 0.000e+00
+final equal: True
+
+--- stderr ---

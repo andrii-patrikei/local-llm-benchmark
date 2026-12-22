@@ -1,0 +1,31 @@
+{
+  "name": "som_iris_v1_20261221-103137_v63_withfindings",
+  "started": "20261221-103137",
+  "repeats": 1,
+  "extra": [],
+  "task": "som_iris",
+  "findings_shown": true,
+  "set": "hypotheses_v1.json",
+  "items": [
+    "init_uniform",
+    "init_pca_same",
+    "grid44_purity",
+    "steps_20k",
+    "te_20k_above_01",
+    "sigma_end_tradeoff",
+    "alpha_01",
+    "grid1010_used",
+    "te_most_seeds",
+    "setosa_connected",
+    "setosa_never_mixed",
+    "setosa_corner",
+    "untestable_season"
+  ],
+  "jobs": 4,
+  "coder_prompt": "coder_agent_v6.3.md",
+  "code_version": {
+    "commit": "817a7e9",
+    "uncommitted_changes": false
+  },
+  "minutes": 10.3
+}

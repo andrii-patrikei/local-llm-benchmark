@@ -1,0 +1,20 @@
+exit code: 0
+--- stdout ---
+seeds 10-19:
+  10: 8x5 0.0000  10x5 0.0067  diff +0.0067
+  11: 8x5 0.0000  10x5 0.0067  diff +0.0067
+  12: 8x5 0.0000  10x5 0.0133  diff +0.0133
+  13: 8x5 0.0133  10x5 0.0067  diff -0.0067
+  14: 8x5 0.0333  10x5 0.0067  diff -0.0267
+  15: 8x5 0.0267  10x5 0.0067  diff -0.0200
+  16: 8x5 0.0333  10x5 0.0067  diff -0.0267
+  17: 8x5 0.0267  10x5 0.0067  diff -0.0200
+  18: 8x5 0.0133  10x5 0.0067  diff -0.0067
+  19: 8x5 0.0067  10x5 0.0000  diff -0.0067
+mean 8x5 0.0153  mean 10x5 0.0067  mean diff -0.0087  spread of diffs [-0.0267,+0.0133]
+wins 10x5: 7, ties: 0, losses: 3
+20 seeds: mean 8x5 0.0157, mean 10x5 0.0120, mean diff -0.0037
+wins 10x5: 10, ties: 1, losses: 9
+10x5 mean TE over seeds 0-9 = 0.0173 vs seed-42 baseline 0.0267
+
+--- stderr ---

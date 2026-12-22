@@ -1,0 +1,92 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A slightly slower initial learning rate (alpha=0.3) compared to the baseline (alpha=0.5) will maintain high purity while slightly decreasing the quantization error.",
+  "prediction": "Mean purity across seeds 0-9 will be $\\ge 0.96$, and mean QE across seeds 0-9 will be $< 0.3706$, when comparing to the baseline seed 42."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "With alpha=(0.3,0.01) vs baseline alpha=(0.5,0.01): mean purity over seeds 0-9 is 0.9660 (>=0.96, holds) and over 30 seeds 0.9658 vs 0.9618, but mean QE is 0.3727 (seeds 0-9) and 0.3740 (30 seeds) — not < 0.3706 and slightly above the same-seed baseline mean 0.3711/0.3717 (paired diff +0.0023, QE lower on only 6/30 seeds). Baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267).",
+  "reading": "The hypothesis has two parts: (1) purity stays high (>=0.96) and (2) QE slightly decreases relative to baseline alpha=0.5 / the seed-42 value 0.3706. I compared the two settings on identical seeds (0-9 and 0-29) as the task notes require, and also checked the literal thresholds. Purity part holds; the QE-decrease part fails in both readings — alpha=0.3 gives slightly higher, not lower, QE.",
+  "parts": [
+   {
+    "part": "Mean purity across seeds 0-9 >= 0.96 (purity maintained)",
+    "holds": "yes",
+    "evidence": "alpha=0.3 mean purity 0.9660 on seeds 0-9 (sd 0.0091) and 0.9658 on 30 seeds; slightly above baseline alpha=0.5 (0.9613 on seeds 0-9, 0.9618 on 30 seeds; higher on 12/30 seeds, paired mean +0.0040, within seed spread)."
+   },
+   {
+    "part": "Mean QE across seeds 0-9 < 0.3706 (QE slightly decreased)",
+    "holds": "no",
+    "evidence": "alpha=0.3 mean QE 0.3727 on seeds 0-9 (not < 0.3706); same-seed baseline alpha=0.5 mean 0.3711, so alpha=0.3 is 0.0015 higher (paired sd 0.0034, lower on 2/10 seeds). 30 seeds: 0.3740 vs 0.3717, paired diff +0.0023, lower on 6/30."
+   }
+  ],
+  "numbers": {
+   "baseline_seed42_QE": 0.3706,
+   "baseline_seed42_TE": 0.0267,
+   "alpha0.3_meanQE_seeds0_9": 0.3727,
+   "alpha0.5_meanQE_seeds0_9": 0.3711,
+   "alpha0.3_meanQE_30seeds": 0.374,
+   "alpha0.5_meanQE_30seeds": 0.3717,
+   "alpha0.3_meanpurity_seeds0_9": 0.966,
+   "alpha0.5_meanpurity_seeds0_9": 0.9613,
+   "alpha0.3_meanpurity_30seeds": 0.9658,
+   "alpha0.5_meanpurity_30seeds": 0.9618,
+   "paired_QE_diff_30seeds": 0.0023,
+   "QE_lower_seeds_a03": 6,
+   "n_seeds": 30
+  },
+  "not_tested": "Intermediate alphas (e.g. 0.4), other grids/steps, sigma settings; only the 8x5 default grid with 10,000 steps. TE was recorded as a side metric (0.0182 vs 0.0162 over 30 seeds, slightly worse for alpha=0.3).",
+  "figure_notes": "No plots made; all results from printed per-seed arrays and summary statistics."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "not_tested: \"only the 8x5 default grid with 10,000 steps\"",
+    "problem": "The 8x5 grid is supported (evaluate(Xz, W, y, 8, 5)), but no script or output line states the training step count; train_som is called without a steps argument and no output prints it, so \"10,000 steps\" is a configuration number with no supporting output.",
+    "evidence": "step01.py: `W, info = som_lab.train_som(Xz, seed=42)` and `W, _ = som_lab.train_som(Xz, alpha=alpha, seed=seed)`; stdout shows only `nodes=35/40` with no step count.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 3,
+  "tool_calls": 3,
+  "scripts_run": 2,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.8,
+  "searches": 1,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 1,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 5258,
+  "reviewer_tokens": 4505,
+  "last_prompt_tokens": 8515,
+  "max_context_used": 10630,
+  "hit_context_budget": false,
+  "seconds_total": 69.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:50:57",
+ "finished": "2026-12-20T17:52:06",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+./iris.csv 4026
+./transcript.md 9319
+./som_lab.py 8072
+./scripts/step01_output.txt 4050
+./scripts/step02.py 74
+./scripts/step02_output.txt 4117
+./scripts/step01.py 90
+./scripts/step03.py 176
+
+--- stderr ---

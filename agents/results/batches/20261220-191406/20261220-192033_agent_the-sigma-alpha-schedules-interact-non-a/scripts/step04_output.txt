@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+(c) QE mean 0.4639  TE mean 0.0048  TE min 0.0000 max 0.0200
+(d) QE mean 0.4194  TE mean 0.0096  TE min 0.0000 max 0.0333
+(e) QE mean 0.3374  TE mean 0.0277  TE min 0.0067 max 0.0600
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-191406/20261220-192033_agent_the-sigma-alpha-schedules-interact-non-a/scripts/step04.py", line 21, in <module>
+    np.save("tmp/q%s.npy"%nm, eval("q"+nm)); np.save("tmp/t%s.npy"%nm, eval("t"+nm))
+                              ~~~~^^^^^^^^
+  File "<string>", line 1, in <module>
+NameError: name 'qe' is not defined. Did you mean: 'qc'?

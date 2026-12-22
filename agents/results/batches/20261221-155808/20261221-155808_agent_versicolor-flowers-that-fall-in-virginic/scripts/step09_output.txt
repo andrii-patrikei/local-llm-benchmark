@@ -1,0 +1,17 @@
+exit code: 1
+--- stdout ---
+
+versicolor: n_mis=72 n_cor=1928
+  petal_len (col 2) z: mis +0.6799 sd 0.0925 | cor +0.2706 sd 0.2573 | diff +0.4093 = +1.59 corSD | per-seed mean +0.4217 sd 0.0461 pos 34/34
+  petal_wid (col 3) z: mis +0.4963 sd 0.1048 | cor +0.1544 sd 0.2536 | diff +0.3419 = +1.35 corSD | per-seed mean +0.3463 sd 0.0604 pos 34/34
+
+--- stderr ---
+~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-155808_agent_versicolor-flowers-that-fall-in-virginic/scripts/step09.py:21: RuntimeWarning: Mean of empty slice
+  sq[s]['m']+=list(((Xz[m][mm]-cz[s])**2).mean(0)); sq[s]['c']+=list(((Xz[m][~mm]-cz[s])**2).mean(0))
+~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-155808_agent_versicolor-flowers-that-fall-in-virginic/scripts/step09.py", line 31, in <module>
+    print("  mean squared deviation per feature:", dict(zip(names,np.round(SM,3))))
+                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'numpy.float64' object is not iterable

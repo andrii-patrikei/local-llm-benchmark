@@ -1,0 +1,114 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Increasing the grid dimensions to 10x5 (50 nodes) will lead to better separation between versicolor and virginica than the 8x5 grid, evidenced by a lower topographic error.",
+  "prediction": "Mean TE across seeds 0-9 for 10x5 will be $< 0.0267$, when comparing to the baseline seed 42."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 30 seeds the paired TE difference (10x5 − 8x5) is −0.0042 with seed spread 0.0166 (15 wins / 2 ties / 13 losses), and on the prediction's own seeds 0–9 the 10x5 mean TE (0.0173) is actually higher than 8x5 (0.0160). The literal threshold 0.0173 < 0.0267 holds only because seed 42's 8x5 TE is above average, not because 10x5 is better. QE did improve (0.3717 → 0.3431, 30/30 seeds), but TE — the hypothesized metric — shows no reliable gain.",
+  "reading": "The hypothesis claims the larger 10x5 grid gives better versicolor/virginica separation, evidenced by lower topographic error, and the prediction sets the bar at the seed-42 baseline TE 0.0267. I tested both grids on identical seeds (0–9 as specified, plus 0–29 for robustness) and judged the same-seed comparison, since 0.0267 is a single above-average seed-42 value. \"Lower TE\" was read as a consistent paired reduction across seeds; \"better versicolor/virginica separation\" was additionally checked with TE restricted to the 100 versicolor+virginica samples.",
+  "parts": [
+   {
+    "part": "10x5 (50 nodes) trained and compared to 8x5 (40 nodes)",
+    "holds": "yes",
+    "evidence": "Both trained with som_lab defaults (10,000 steps, alpha 0.5→0.01, sigma 3.0→0.5, init='data') for seeds 0–29; baseline seed 42 reproduced exactly (QE 0.3706, TE 0.0267)."
+   },
+   {
+    "part": "10x5 gives lower topographic error than 8x5",
+    "holds": "no",
+    "evidence": "30-seed paired diff mean −0.0042, std 0.0166, 15 lower / 2 ties / 13 higher; seeds 0–9: 10x5 mean 0.0173 vs 8x5 0.0160 (10x5 slightly higher)."
+   },
+   {
+    "part": "Better separation between versicolor and virginica (via TE)",
+    "holds": "no",
+    "evidence": "TE restricted to versicolor/virginica samples: 10x5 mean 0.0170 vs 8x5 0.0243 over 30 seeds, but paired wins 16 / ties 2 / higher 12 — within seed-to-seed spread, not a reliable effect."
+   },
+   {
+    "part": "Literal prediction: mean TE seeds 0–9 for 10x5 < 0.0267",
+    "holds": "partly",
+    "evidence": "Numerically true (0.0173 < 0.0267), but only because seed 42's 8x5 TE (0.0267) exceeds the 8x5 mean (0.0160); on the same seeds 10x5 is not lower than the baseline grid, so this does not support the claim."
+   }
+  ],
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267
+   },
+   "seeds0_9_TE_mean": {
+    "8x5": 0.016,
+    "10x5": 0.0173
+   },
+   "seeds0_29_TE_mean": {
+    "8x5": 0.0162,
+    "10x5": 0.012
+   },
+   "seeds0_29_paired_TE_diff": {
+    "mean": -0.0042,
+    "std": 0.0166,
+    "wins_10x5": 15,
+    "ties": 2,
+    "losses": 13
+   },
+   "vv_only_TE_mean_30seeds": {
+    "8x5": 0.0243,
+    "10x5": 0.017,
+    "wins_10x5": 16,
+    "ties": 2,
+    "losses": 12
+   },
+   "QE_mean_30seeds": {
+    "8x5": 0.3717,
+    "10x5": 0.3431,
+    "10x5_lower_in": "30/30"
+   }
+  },
+  "not_tested": "Other grid shapes (10x6, 5x10), modified alpha/sigma schedules, purity differences per seed, and a confusion-matrix view of versicolor/virginica node assignments beyond the TE-restriction check.",
+  "figure_notes": "No plots were made (forbidden without view_image); all checks were numeric summaries printed by the scripts."
+ },
+ "first_verdict": null,
+ "review": {
+  "claim": "\"Both trained with som_lab defaults (10,000 steps, alpha 0.5→0.01, sigma 3.0→0.5, init='data')\"",
+  "problem": "None of these configuration numbers appear in any script or output; the scripts only call train_som(Xz, rows=..., cols=..., seed=...) and print TE/QE/purity. The training configuration is asserted without any supporting output.",
+  "evidence": "step01: `W, _ = train_som(Xz, seed=42)` / `W, _ = train_som(Xz, rows=rows, cols=cols, seed=sd)`; stdout contains only qe/te/nodes_used/purity lines, no step counts or schedule values",
+  "severity": "major"
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 5,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 8.8,
+  "searches": 1,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 6819,
+  "reviewer_tokens": 7484,
+  "last_prompt_tokens": 11777,
+  "max_context_used": 14305,
+  "hit_context_budget": false,
+  "seconds_total": 100.4
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:43:43",
+ "finished": "2026-12-20T17:45:23",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

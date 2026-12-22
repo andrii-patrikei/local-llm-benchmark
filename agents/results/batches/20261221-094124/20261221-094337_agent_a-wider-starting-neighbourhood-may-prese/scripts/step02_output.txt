@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+non-setosa samples: 100
+sigma=(3.0, 0.5): meanTE=0.0157 meanQE=0.3721 meanVV=0.9385 meanVValt=0.9587 meanPur=0.9603 meanNodes=35.05
+sigma=(5.0, 0.5): meanTE=0.0150 meanQE=0.3832 meanVV=0.9450 meanVValt=0.9633 meanPur=0.9640 meanNodes=35.10
+dTE mean -0.0007  sd 0.0126  min -0.0267 max 0.0267
+dVV mean 0.0065  sd 0.0258  min -0.0300 max 0.0600  n<=-0.02: 2
+dVValt mean 0.0047 sd 0.0168 min -0.0200 max 0.0400 n<=-0.02: 1
+dQE mean 0.0111 sd 0.0057
+per-seed dVV: [ 0.    0.   -0.02 -0.01 -0.03  0.    0.05 -0.01 -0.01  0.06  0.02  0.01
+  0.04  0.01 -0.03  0.   -0.01  0.01  0.    0.05]
+per-seed dTE: [-0.0067  0.     -0.0067  0.      0.02    0.      0.0067 -0.02   -0.0267
+  0.0067  0.0067  0.      0.0067  0.      0.     -0.0067  0.0067 -0.02
+ -0.0067  0.0267]
+
+--- stderr ---

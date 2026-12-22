@@ -1,0 +1,83 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The choice of initial weight scaling significantly impacts the final node usage, not just the QE.",
+  "prediction": "The average 'nodes_used' over 10 seeds using init=\"normal\" will be higher than the average 'nodes_used' over 10 seeds using init=\"data\""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 10 seeds (42–51), init=\"normal\" and init=\"data\" give identical nodes_used on every seed (35 or 36 per seed), so both averages are 35.4 with mean difference exactly 0.0; QE, TE and purity are also identical per seed (purity mean 0.9627). Varying init_scale (0.1, 0.3, 1.0) at 10,000 steps also leaves nodes_used unchanged (mean 35.4 for each), so initial-weight scaling has no impact on node usage at this training length.",
+  "reading": "The hypothesis claims initial-weight scaling significantly affects final node usage, predicted as higher mean nodes_used with init=\"normal\" than init=\"data\" over 10 seeds at the baseline 8x5/10,000-step setting. I interpreted \"nodes_used\" as som_lab's evaluate() node count and tested the default init_scale=0.05 \"normal\" vs \"data\" on the same 10 seeds; I also tested larger init_scales as a secondary check of the scaling claim.",
+  "not_tested": "Short training runs where init does matter (per the established findings); other grid sizes; whether the weights are bit-identical across inits — I found weights identical for only 3/10 seeds (max |diff| 2.86 at seed 44), slightly differing from the team's \"bit-identical\" note, though all evaluation metrics matched exactly on all 10 seeds.",
+  "figure_notes": "No plots made. Baseline seed 42 reproduced exactly: QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667. Per-seed nodes_used arrays for data, normal, and init_scale 0.1/0.3/1.0 were all [35,36,36,35,35,36,35,35,36,35].",
+  "numbers": {
+   "baseline_qe_seed42": 0.3706257707135004,
+   "baseline_te_seed42": 0.0266666666666666,
+   "nodes_used_data_mean_10seeds": 35.4,
+   "nodes_used_normal_mean_10seeds": 35.4,
+   "mean_diff_normal_minus_data": 0.0,
+   "max_abs_per_seed_diff": 0.0,
+   "identical_weights_seeds": "3/10",
+   "init_scale_0.1_mean_nodes": 35.4,
+   "init_scale_0.3_mean_nodes": 35.4,
+   "init_scale_1.0_mean_nodes": 35.4
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Varying init_scale (0.1, 0.3, 1.0) at 10,000 steps ... initial-weight scaling has no impact on node usage at this training length",
+    "problem": "The training length (10,000 steps) never appears in any printed output; the scripts never print or verify the iteration count used by train_som. The result itself (mean 35.4 at each scale) is supported.",
+    "evidence": "step03 output: \"init_scale 0.1: nodes_used [35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean 35.4\" (and same for 0.3 and 1.0) — no step count is printed anywhere.",
+    "severity": "minor"
+   },
+   {
+    "claim": "QE, TE and purity are also identical per seed ... though all evaluation metrics matched exactly on all 10 seeds",
+    "problem": "QE and TE were only compared with np.allclose (approximate equality), not exact equality; only purity was tested with exact list equality (p_d == p_n) and nodes_used with exact integer comparison. \"Exactly\" overstates what was checked.",
+    "evidence": "step02 output: \"QE equal per seed: True TE equal: True\" comes from np.allclose(qe_d, qe_n); step03 output: \"purity identical: True\" from p_d == p_n.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.3,
+  "searches": 1,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3458,
+  "reviewer_tokens": 2971,
+  "last_prompt_tokens": 7618,
+  "max_context_used": 8540,
+  "hit_context_budget": false,
+  "seconds_total": 50.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:52:06",
+ "finished": "2026-12-20T17:52:57",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+seeds 0-19: mean TE 8x5=0.0157  10x5=0.0120
+mean diff=-0.0037  spread(per-seed diff std)=0.0172
+#10x5 lower=10  higher=9  equal=1
+seeds0-9 10x5 mean TE=0.0173
+
+--- stderr ---

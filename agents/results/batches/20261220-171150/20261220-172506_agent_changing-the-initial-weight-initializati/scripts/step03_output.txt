@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+seed 0: W0 equal? False
+   W0 norm data=2.250  normal=0.159
+   sample_idx equal? True
+   final W equal? False  max|dW|=2.757114
+   TE data=0.0267 normal=0.0267
+seed 42: W0 equal? False
+   W0 norm data=2.434  normal=0.129
+   sample_idx equal? True
+   final W equal? True  max|dW|=0.000000
+   TE data=0.0267 normal=0.0267
+
+--- stderr ---

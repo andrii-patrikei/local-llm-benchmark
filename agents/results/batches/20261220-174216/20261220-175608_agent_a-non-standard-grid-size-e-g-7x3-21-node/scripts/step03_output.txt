@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+8x5 seeds0-9 purity mean: 0.9613333333333334 min: 0.9466666666666667
+7x3 purity mean (prev run): 0.9326666666666666
+
+--- stderr ---

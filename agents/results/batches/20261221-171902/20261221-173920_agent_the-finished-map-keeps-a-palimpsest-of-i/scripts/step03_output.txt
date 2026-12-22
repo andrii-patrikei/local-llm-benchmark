@@ -1,0 +1,57 @@
+exit code: 0
+--- stdout ---
+array_equal final: True
+A two-runs
+ setosa change: mean 0.445 range 0.12-0.88  seeds<5%: 0/20
+ vv   change: mean 0.535 range 0.18-0.88  seeds>=20%: 18/20
+ share of changes on vv: mean 0.719 range 0.56-0.88  seeds>=60%: 19/20
+ setosa>=vv per seed: 4  total changes: mean 75.7
+ per-seed (set,vv,share,tot):
+  seed  0: 0.16 0.18 0.69  26
+  seed  1: 0.70 0.75 0.68 110
+  seed  2: 0.14 0.28 0.80  35
+  seed  3: 0.80 0.84 0.68 124
+  seed  4: 0.36 0.65 0.78  83
+  seed  5: 0.14 0.51 0.88  58
+  seed  6: 0.48 0.52 0.68  76
+  seed  7: 0.36 0.23 0.56  41
+  seed  8: 0.28 0.39 0.74  53
+  seed  9: 0.48 0.46 0.66  70
+  seed 10: 0.24 0.33 0.73  45
+  seed 11: 0.82 0.83 0.67 124
+  seed 12: 0.12 0.18 0.75  24
+  seed 13: 0.18 0.57 0.86  66
+  seed 14: 0.88 0.83 0.65 127
+  seed 15: 0.46 0.61 0.73  84
+  seed 16: 0.82 0.81 0.66 122
+  seed 17: 0.14 0.27 0.79  34
+  seed 18: 0.48 0.57 0.70  81
+  seed 19: 0.86 0.88 0.67 131
+B within-run
+ setosa change: mean 0.545 range 0.32-0.84  seeds<5%: 0/20
+ vv   change: mean 0.448 range 0.33-0.60  seeds>=20%: 20/20
+ share of changes on vv: mean 0.623 range 0.49-0.73  seeds>=60%: 15/20
+ setosa>=vv per seed: 17  total changes: mean 72.0
+ per-seed (set,vv,share,tot):
+  seed  0: 0.44 0.43 0.66  65
+  seed  1: 0.84 0.41 0.49  83
+  seed  2: 0.44 0.43 0.66  65
+  seed  3: 0.56 0.50 0.64  78
+  seed  4: 0.82 0.53 0.56  94
+  seed  5: 0.46 0.36 0.61  59
+  seed  6: 0.54 0.41 0.60  68
+  seed  7: 0.50 0.42 0.63  67
+  seed  8: 0.66 0.51 0.61  84
+  seed  9: 0.58 0.44 0.60  73
+  seed 10: 0.66 0.56 0.63  89
+  seed 11: 0.58 0.39 0.57  68
+  seed 12: 0.48 0.58 0.71  82
+  seed 13: 0.32 0.43 0.73  59
+  seed 14: 0.48 0.36 0.60  60
+  seed 15: 0.48 0.47 0.66  71
+  seed 16: 0.40 0.36 0.64  56
+  seed 17: 0.54 0.33 0.55  60
+  seed 18: 0.62 0.44 0.59  75
+  seed 19: 0.50 0.60 0.71  85
+
+--- stderr ---

@@ -1,0 +1,93 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Increasing the initial learning rate (alpha start) from 0.5 to 0.7 will increase the mean Topographic Error (TE) across all seeds compared to the baseline.",
+  "prediction": "The mean TE over 6 seeds with alpha=(0.7, 0.01) will be greater than 0.0267, compared to the baseline mean over 6 seeds."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "On 6 seeds (0–5) the mean TE with alpha=(0.7,0.01) is 0.0156, far below the predicted 0.0267 threshold and only +0.0011 above the same-seed baseline mean of 0.0144 (diff sd 0.0107; 1 seed higher, 1 lower, 4 identical). A second seed set (100–105) gives 0.0178 vs 0.0111 (+0.0067, sd 0.0133), and over 30 seeds the mean paired difference is +0.0042 (SE 0.0028, t=1.53; 9 higher, 4 lower, 17 identical) — the direction is slightly positive but within seed-to-seed spread. QE is unchanged (0.3717 → 0.3705 over 30 seeds).",
+  "reading": "The hypothesis says raising alpha start from 0.5 to 0.7 increases mean TE across all seeds; the prediction states the 6-seed mean TE with alpha 0.7 exceeds 0.0267 versus the 6-seed baseline mean. I tested both readings: same-seed paired comparison (per the task rules, not against seed 42 alone) and the literal 0.0267 threshold. Both settings compared on identical seeds.",
+  "not_tested": "Other step counts, grid sizes, or alpha end values; sigma interaction; whether the slight positive direction over 30 seeds would become significant with more seeds (t=1.53 is not significant at 30 seeds).",
+  "figure_notes": "No plots; all results are numeric summaries printed from runs.",
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267
+   },
+   "six_seeds_0_5": {
+    "TE_baseline_mean": 0.0144,
+    "TE_alpha07_mean": 0.0156,
+    "mean_diff": 0.0011,
+    "diff_sd": 0.0107,
+    "higher": 1,
+    "lower": 1,
+    "equal": 4,
+    "above_0.0267": false
+   },
+   "six_seeds_100_105": {
+    "TE_baseline_mean": 0.0111,
+    "TE_alpha07_mean": 0.0178,
+    "mean_diff": 0.0067,
+    "higher": 2,
+    "lower": 1,
+    "equal": 3
+   },
+   "thirty_seeds": {
+    "mean_diff": 0.0042,
+    "diff_sd": 0.0151,
+    "SE": 0.0028,
+    "t": 1.53,
+    "higher": 9,
+    "lower": 4,
+    "equal": 17,
+    "QE_baseline": 0.3717,
+    "QE_alpha07": 0.3705
+   }
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 10.4,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4433,
+  "reviewer_tokens": 3848,
+  "last_prompt_tokens": 8461,
+  "max_context_used": 9574,
+  "hit_context_budget": false,
+  "seconds_total": 63.6
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:02:41",
+ "finished": "2026-12-20T18:03:45",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

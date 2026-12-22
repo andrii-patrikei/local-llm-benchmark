@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+seeds 1-20  data: nodes_used [35, 36, 35, 35, 34, 35, 35, 34, 34, 35, 36, 35, 36, 35, 35, 35, 35, 35, 36, 35] mean 35.05 | QE mean 0.3719 | TE mean 0.0157
+seeds 1-20  normal: nodes_used [35, 36, 35, 35, 34, 35, 35, 34, 34, 35, 36, 35, 36, 35, 35, 35, 35, 35, 36, 35] mean 35.05 | QE mean 0.3719 | TE mean 0.0157
+   paired diff mean 0.00, nonzero diffs: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+seeds 100-109  data: nodes_used [36, 35, 35, 35, 34, 36, 35, 35, 35, 35] mean 35.10 | QE mean 0.3683 | TE mean 0.0167
+seeds 100-109  normal: nodes_used [36, 35, 35, 35, 34, 36, 35, 35, 35, 35] mean 35.10 | QE mean 0.3683 | TE mean 0.0167
+   paired diff mean 0.00, nonzero diffs: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+--- stderr ---

@@ -1,0 +1,36 @@
+exit code: 0
+--- stdout ---
+W0d[0]: [-1.87  -0.132 -1.511 -1.447] W0n[0]: [-0.019  0.052  0.023  0.006]
+step 1: a=0.5000 s=3.000 max|dW|=1.728e+00
+step 2: a=0.4998 s=2.999 max|dW|=1.745e+00
+step 3: a=0.4996 s=2.999 max|dW|=1.071e+00
+step 4: a=0.4994 s=2.998 max|dW|=1.241e+00
+step 5: a=0.4992 s=2.998 max|dW|=8.432e-01
+step 6: a=0.4990 s=2.997 max|dW|=7.945e-01
+step 7: a=0.4988 s=2.997 max|dW|=6.846e-01
+step 8: a=0.4986 s=2.996 max|dW|=6.604e-01
+step 9: a=0.4984 s=2.996 max|dW|=6.508e-01
+step 10: a=0.4982 s=2.995 max|dW|=6.141e-01
+step 11: a=0.4980 s=2.995 max|dW|=6.020e-01
+step 12: a=0.4979 s=2.994 max|dW|=4.206e-01
+step 13: a=0.4977 s=2.994 max|dW|=3.715e-01
+step 14: a=0.4975 s=2.993 max|dW|=2.976e-01
+step 15: a=0.4973 s=2.992 max|dW|=2.817e-01
+step 16: a=0.4971 s=2.992 max|dW|=1.697e-01
+step 17: a=0.4969 s=2.991 max|dW|=1.530e-01
+step 18: a=0.4967 s=2.991 max|dW|=1.166e-01
+step 19: a=0.4965 s=2.990 max|dW|=1.128e-01
+step 20: a=0.4963 s=2.990 max|dW|=1.092e-01
+step 21: a=0.4961 s=2.989 max|dW|=7.646e-02
+step 22: a=0.4959 s=2.989 max|dW|=7.451e-02
+step 23: a=0.4957 s=2.988 max|dW|=6.901e-02
+step 24: a=0.4955 s=2.988 max|dW|=6.681e-02
+step 25: a=0.4953 s=2.987 max|dW|=9.283e-02
+step 26: a=0.4951 s=2.987 max|dW|=4.793e-02
+step 27: a=0.4949 s=2.986 max|dW|=4.702e-02
+step 28: a=0.4947 s=2.986 max|dW|=3.805e-02
+step 29: a=0.4946 s=2.985 max|dW|=2.026e-02
+step 30: a=0.4944 s=2.984 max|dW|=1.661e-02
+first step with identical weights: None
+
+--- stderr ---

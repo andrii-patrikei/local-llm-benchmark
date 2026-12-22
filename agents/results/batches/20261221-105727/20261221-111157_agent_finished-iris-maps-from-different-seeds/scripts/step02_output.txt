@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+best-transform counts: Counter({'flip_rows': 51, 'flip_cols': 48, 'flip_both': 48, 'id': 43})
+pairs=190
+median RMS aligned (per-entry)  = 0.2098   target <0.15
+median RMS unaligned            = 1.5153   target >0.35
+frac aligned <0.25              = 0.900  target >=0.80
+frac aligned >0.25              = 0.100  wrong if >0.20
+reduction of median             = 0.862  wrong if <0.30
+[per-node reading] median aligned 0.4196, unaligned 3.0306, frac<0.5 0.900, frac>0.5 0.100, reduction 0.862
+aligned range: [0.0299, 0.2976], mean 0.1663
+unaligned range: [0.0299, 1.6930], mean 1.0569
+worst: 0 1 flip_cols 0.2976 id: 0.7532
+worst: 1 13 flip_cols 0.2923 id: 0.7749
+worst: 1 2 flip_rows 0.2918 id: 1.514
+worst: 1 16 flip_both 0.2905 id: 1.6744
+worst: 1 14 id 0.2886 id: 0.2886
+
+--- stderr ---

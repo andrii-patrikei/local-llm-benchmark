@@ -1,0 +1,110 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Two-stage training (train normally for 5,000 steps, then freeze sigma at 0.5 and drop alpha to 0.001 for 5,000 more steps) reduces TE below baseline without raising QE above baseline — a 'cooling schedule' that lets the map refine fine structure without further territory loss, analogous to critical-period closure in barrel cortex [W2153065561].",
+  "prediction": "Over 20 seeds, two-stage training (steps=5000 alpha=(0.5,0.05) sigma=(3.0,0.5), then init=W with steps=5000 alpha=(0.001,0.001) sigma=(0.5,0.5)) gives mean TE ≤ 0.012 AND mean QE ≤ 0.39, simultaneously beating the QE/TE tradeoff that all single-schedule runs failed to achieve. Wrong if: Two-stage training gives mean TE > 0.015 or mean QE > 0.42, meaning the cooling phase either doesn't refine topology or costs too much quantisation accuracy."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 20 seeds (0-19), two-stage cooling gave mean TE 0.0223 vs 0.0157 for the baseline on the same seeds (TE better in only 4/20), so it does not reduce TE below baseline; mean QE 0.3469 vs 0.3721 (lower in 20/20). A second batch (seeds 100-119) agrees: TE 0.0173 vs 0.0187 (better in 7/20), QE 0.3472 vs 0.3704 (lower in 20/20). The prediction's TE threshold fails (mean TE > 0.012 in both batches, and > 0.015 triggering the hypothesis's own \"wrong if\" condition); the QE part holds (0.347 <= 0.39, purity 0.9683, nodes used ~35.2, no side-effect degradation).",
+  "reading": "The hypothesis is a conjunction: two-stage training must both reduce TE below baseline and not raise QE. I read \"over 20 seeds\" as seeds 0-19 (confirmed on a second batch 100-119), comparing two-stage against the baseline single schedule on the same seeds, not against seed 42 alone. Stage 2 with init=W and the same seed was verified to reuse the identical sample order (np.array_equal on sample_idx True), so the only change is the schedule.",
+  "parts": [
+   {
+    "part": "Two-stage training reduces TE below baseline",
+    "holds": "no",
+    "evidence": "Seeds 0-19: mean TE 0.0223 vs baseline 0.0157, paired diff +0.0067, better in only 4/20 seeds; batch 100-119: 0.0173 vs 0.0187, better in 7/20."
+   },
+   {
+    "part": "Without raising QE above baseline",
+    "holds": "yes",
+    "evidence": "QE 0.3469 vs 0.3721 (seeds 0-19), lower in 20/20; batch 100-119: 0.3472 vs 0.3704, lower in 20/20. Purity 0.9683, nodes used 35.2 — no side-effect cost."
+   },
+   {
+    "part": "Prediction: mean TE <= 0.012 AND mean QE <= 0.39 simultaneously",
+    "holds": "no",
+    "evidence": "QE part holds (0.3469 / 0.3472 <= 0.39), TE part fails badly (0.0223 / 0.0173 > 0.012); only 3/20 (batch 1) and 4/20 (batch 2) seeds meet both thresholds."
+   },
+   {
+    "part": "Wrong-if condition: mean TE > 0.015 or mean QE > 0.42",
+    "holds": "yes",
+    "evidence": "Mean TE > 0.015 in both batches (0.0223, 0.0173), so the hypothesis's own failure criterion is met; QE stayed below 0.42."
+   }
+  ],
+  "numbers": {
+   "baseline_seed42_qe": 0.3706,
+   "baseline_seed42_te": 0.0267,
+   "two_stage_mean_te_seeds0_19": 0.0223,
+   "baseline_mean_te_seeds0_19": 0.0157,
+   "two_stage_mean_qe_seeds0_19": 0.3469,
+   "baseline_mean_qe_seeds0_19": 0.3721,
+   "te_better_count_0_19": "4/20",
+   "qe_lower_count_0_19": "20/20",
+   "batch2_te_two_stage": 0.0173,
+   "batch2_te_baseline": 0.0187,
+   "batch2_qe_two_stage": 0.3472,
+   "batch2_qe_baseline": 0.3704,
+   "batch2_seeds_meeting_both": "4/20",
+   "two_stage_purity": 0.9683,
+   "two_stage_nodes_used_mean": 35.2
+  },
+  "figure_notes": "No plots; all results are numeric summaries printed from the runs.",
+  "not_tested": "Other grid sizes, step counts, or cooling-phase variants (e.g., different alpha floors or longer cooling); only the exact two-stage schedule in the prediction was tested. The barrel-cortex analogy was not tested (not testable here)."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "A second batch (seeds 100-119) agrees: TE 0.0173 vs 0.0187 (better in 7/20)",
+    "problem": "Batch 2 does not agree on the mean TE direction: two-stage mean TE (0.0173) is LOWER than baseline (0.0187), i.e. the mean comparison favours the hypothesis, opposite to batch 1 (0.0223 vs 0.0157). Only the per-seed win count (7/20) and the QE results agree. Saying the batch 'agrees' overstates the corroboration for the failing TE part.",
+    "evidence": "step05: \"batch2 (seeds 100-119): two-stage mean TE 0.0173, mean QE 0.3472\" / \"batch2 baseline: mean TE 0.0187, mean QE 0.3704\" / \"two-stage TE better in 7/20, QE lower in 20/20\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "Purity 0.9683, nodes used 35.2 — no side-effect cost",
+    "problem": "Baseline purity and nodes_used were never printed for the same seeds (0-19 or 100-119); the only baseline purity/nodes values are for seed 42 (purity 0.9667, 35 nodes). The claim that there is 'no side-effect cost' relative to the baseline is therefore a comparative statement with no supporting per-seed baseline output (the QE part itself is supported).",
+    "evidence": "step04: \"two-stage purity mean 0.9683, nodes_used mean 35.2\"; step03: \"baseline seed42: {... 'nodes_used': 35, ... 'purity': 0.9667}\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 6.1,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 5751,
+  "reviewer_tokens": 5168,
+  "last_prompt_tokens": 11874,
+  "max_context_used": 13859,
+  "hit_context_budget": false,
+  "seconds_total": 80.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "dac46e2",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T16:10:28",
+ "finished": "2026-12-21T16:11:48",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

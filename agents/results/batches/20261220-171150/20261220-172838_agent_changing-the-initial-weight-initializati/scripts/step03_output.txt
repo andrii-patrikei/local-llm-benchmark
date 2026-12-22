@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+init=data: TE per seed [np.float64(0.0267), np.float64(0.0), np.float64(0.0133), np.float64(0.04), np.float64(0.0067), np.float64(0.0), np.float64(0.0067), np.float64(0.02), np.float64(0.0467), np.float64(0.0)]
+  mean TE 0.0160  sd 0.0170  min 0.0000 max 0.0467
+  mean QE 0.3711  sd 0.0049  min 0.3645 max 0.3784
+  nodes_used [35, 35, 36, 35, 35, 34, 35, 35, 34, 34], purity mean 0.9613
+init=normal: TE per seed [np.float64(0.0267), np.float64(0.0), np.float64(0.0133), np.float64(0.04), np.float64(0.0067), np.float64(0.0), np.float64(0.0067), np.float64(0.02), np.float64(0.0467), np.float64(0.0)]
+  mean TE 0.0160  sd 0.0170  min 0.0000 max 0.0467
+  mean QE 0.3711  sd 0.0049  min 0.3645 max 0.3784
+  nodes_used [35, 35, 36, 35, 35, 34, 35, 35, 34, 34], purity mean 0.9613
+paired TE diff (normal-data): [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+mean paired diff 0.0 sd 0.0
+
+--- stderr ---

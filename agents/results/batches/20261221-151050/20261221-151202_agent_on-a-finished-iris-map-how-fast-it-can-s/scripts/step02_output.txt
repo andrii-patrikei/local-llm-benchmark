@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+seed100 sigma=0.7 alpha=0.036443: QE=0.4014 TE=0.0000 share=0.700 (base nodes 10)
+seed100 sigma=1.0 alpha=0.012500: QE=0.4952 TE=0.0000 share=0.500 (base nodes 10)
+seed100 sigma=1.5 alpha=0.003704: QE=0.6082 TE=0.0000 share=0.500 (base nodes 10)
+
+n setosa-only nodes per seed: [10, 10, 10, 10, 10, 10, 10, 11, 10, 10]
+sigma=0.7: shares per seed [0.7, 0.6, 0.5, 0.5, 0.6, 0.6, 0.7, 0.727, 0.6, 0.6] mean=0.6127 std=0.0739
+sigma=1.0: shares per seed [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.545, 0.5, 0.5] mean=0.5045 std=0.0136
+sigma=1.5: shares per seed [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.545, 0.5, 0.5] mean=0.5045 std=0.0136
+pairwise |diff| of means: [np.float64(0.1082), np.float64(0.1082), np.float64(0.0)]
+max pairwise diff: 0.1082 -> <0.15? True
+all means in [0.3,0.7]? True
+
+--- stderr ---

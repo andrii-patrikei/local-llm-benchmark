@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+30 seeds: TE 8x5 mean 0.0162 (std 0.0140), 10x5 mean 0.0120 (std 0.0071)
+paired TE diff mean -0.0042 std 0.0166; 10x5 lower 15, ties 2, higher 13
+vv-only TE: 8x5 0.0243, 10x5 0.0170; paired diff mean -0.0073; 10x5 lower 16, ties 2, higher 12
+QE: 8x5 0.3717, 10x5 0.3431; 10x5 lower in 30/30
+seeds 0-9: TE 8x5 0.0160, 10x5 0.0173 (baseline seed42 TE 0.0267)
+
+--- stderr ---

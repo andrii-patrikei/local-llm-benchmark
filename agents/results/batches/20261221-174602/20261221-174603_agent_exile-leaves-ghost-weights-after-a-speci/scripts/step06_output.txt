@@ -1,0 +1,8 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-174602/20261221-174603_agent_exile-leaves-ghost-weights-after-a-speci/scripts/step06.py", line 48
+    rowsout.append((name, len(vo), len(surv), float(np.mean([cv[k] for k in surv])) if surv else np.nan,
+                  ^
+SyntaxError: '(' was never closed

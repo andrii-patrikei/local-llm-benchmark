@@ -1,0 +1,25 @@
+exit code: 0
+--- stdout ---
+seed 44 weights DIFFER, max diff 2.86e+00
+seed 45 weights DIFFER, max diff 3.10e+00
+seed 46 weights DIFFER, max diff 3.42e+00
+seed 47 weights DIFFER, max diff 3.03e+00
+seed 48 weights DIFFER, max diff 3.01e+00
+seed 50 weights DIFFER, max diff 2.69e+00
+seed 51 weights DIFFER, max diff 1.97e+00
+seed 53 weights DIFFER, max diff 2.63e+00
+seed 54 weights DIFFER, max diff 3.55e+00
+seed 55 weights DIFFER, max diff 3.08e+00
+seed 56 weights DIFFER, max diff 2.47e+00
+seed 57 weights DIFFER, max diff 3.04e+00
+seed 58 weights DIFFER, max diff 2.73e+00
+seed 59 weights DIFFER, max diff 3.32e+00
+seed 60 weights DIFFER, max diff 2.76e+00
+seed 61 weights DIFFER, max diff 2.41e+00
+20 seeds: nodes_used diffs all zero? True max|dQE|=0.00e+00 max|dTE|=0.00e+00
+steps=300 normal scale=0.05 nodes_used=[33, 34, 32, 30, 32, 30, 28, 32, 33, 32] mean=31.6 QE=0.5497
+steps=300 normal scale=1.00 nodes_used=[30, 30, 31, 32, 32, 34, 33, 32, 31, 30] mean=31.5 QE=0.5493
+steps=300 normal scale=3.00 nodes_used=[31, 31, 32, 32, 32, 33, 33, 32, 33, 33] mean=32.2 QE=0.5521
+steps=300 data       nodes_used=[32, 34, 32, 32, 33, 29, 33, 31, 31, 34] mean=32.1 QE=0.5524
+
+--- stderr ---

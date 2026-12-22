@@ -1,0 +1,29 @@
+exit code: 0
+--- stdout ---
+hand check periphery: [ True  True False  True False  True]
+seed  0 used=35 peri=35 base=1.000 top10_peri=0.90 top10_used=9 rand_mean=1.000 rand_sd=0.000
+seed  1 used=35 peri=35 base=1.000 top10_peri=1.00 top10_used=10 rand_mean=1.000 rand_sd=0.000
+seed  2 used=36 peri=36 base=1.000 top10_peri=1.00 top10_used=10 rand_mean=1.000 rand_sd=0.000
+seed  3 used=35 peri=35 base=1.000 top10_peri=0.90 top10_used=9 rand_mean=1.000 rand_sd=0.000
+seed  4 used=35 peri=35 base=1.000 top10_peri=0.90 top10_used=9 rand_mean=1.000 rand_sd=0.000
+seed  5 used=34 peri=34 base=1.000 top10_peri=0.90 top10_used=9 rand_mean=1.000 rand_sd=0.000
+seed  6 used=35 peri=35 base=1.000 top10_peri=0.80 top10_used=8 rand_mean=1.000 rand_sd=0.000
+seed  7 used=35 peri=35 base=1.000 top10_peri=1.00 top10_used=10 rand_mean=1.000 rand_sd=0.000
+seed  8 used=34 peri=34 base=1.000 top10_peri=0.90 top10_used=9 rand_mean=1.000 rand_sd=0.000
+seed  9 used=34 peri=34 base=1.000 top10_peri=1.00 top10_used=10 rand_mean=1.000 rand_sd=0.000
+seed 10 used=35 peri=35 base=1.000 top10_peri=0.70 top10_used=7 rand_mean=1.000 rand_sd=0.000
+seed 11 used=36 peri=36 base=1.000 top10_peri=1.00 top10_used=10 rand_mean=1.000 rand_sd=0.000
+seed 12 used=35 peri=35 base=1.000 top10_peri=1.00 top10_used=10 rand_mean=1.000 rand_sd=0.000
+seed 13 used=36 peri=36 base=1.000 top10_peri=1.00 top10_used=10 rand_mean=1.000 rand_sd=0.000
+seed 14 used=35 peri=35 base=1.000 top10_peri=0.90 top10_used=9 rand_mean=1.000 rand_sd=0.000
+seed 15 used=35 peri=35 base=1.000 top10_peri=0.90 top10_used=9 rand_mean=1.000 rand_sd=0.000
+seed 16 used=35 peri=35 base=1.000 top10_peri=0.90 top10_used=9 rand_mean=1.000 rand_sd=0.000
+seed 17 used=35 peri=35 base=1.000 top10_peri=0.90 top10_used=9 rand_mean=1.000 rand_sd=0.000
+seed 18 used=35 peri=35 base=1.000 top10_peri=1.00 top10_used=10 rand_mean=1.000 rand_sd=0.000
+seed 19 used=36 peri=36 base=1.000 top10_peri=1.00 top10_used=10 rand_mean=1.000 rand_sd=0.000
+mean top10 periphery share: 0.93 sd: 0.07810249675906654
+mean base rate: 1.0 sd: 0.0
+seeds with share>0.50: 20 /20; >0.40: 20 ; <0.40: 0
+seeds where top10 share exceeds its random-baseline mean: 0 /20
+
+--- stderr ---

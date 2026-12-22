@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+train_som default steps = 10000
+--- steps=10000, seeds 0-9 ---
+TE mean data=0.0160 normal=0.0160 max|diff|=0.00e+00 ; seeds TE equal: 10/10
+max weight difference (data vs normal), per seed: [2.757114, 3.291599, 2.713495, 2.791337, 0.0, 0.0, 3.084078, 3.443096, 0.0, 2.405183]
+QE mean data=0.3711 normal=0.3711
+--- steps=300, seeds 0-4 ---
+seed 0: TE data=0.0133 normal=0.0067 | QE data=0.5673 normal=0.5520 | W equal=False
+seed 1: TE data=0.0067 normal=0.0000 | QE data=0.5735 normal=0.5620 | W equal=False
+seed 2: TE data=0.0333 normal=0.0133 | QE data=0.5546 normal=0.5541 | W equal=False
+seed 3: TE data=0.0067 normal=0.0000 | QE data=0.5343 normal=0.5301 | W equal=False
+seed 4: TE data=0.0067 normal=0.0067 | QE data=0.5220 normal=0.5377 | W equal=False
+
+--- stderr ---

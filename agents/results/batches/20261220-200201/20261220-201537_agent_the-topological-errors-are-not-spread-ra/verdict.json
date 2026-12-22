@@ -1,0 +1,188 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The topological errors are not spread randomly across samples: the samples that get wrong 1st/2nd BMU rankings are overwhelmingly versicolor and virginica points sitting in the overlapping region, and the map's versicolor/virginica boundary is locally tangled (2-3 alternating nodes) while the setosa cluster is cleanly ordered.",
+  "prediction": "Run 20 seeds at baseline; for each seed compute TE separately restricted to setosa samples vs to versicolor+virginica samples using the same d2 matrix. Mean TE on setosa samples will be <= 0.005 while mean TE on versicolor+virginica samples will be >= 0.03, i.e. a ratio of at least 5x. Additionally, count adjacent-node pairs whose majority species differ in the versicolor/virginica region and show >= 2 such pairs in at least 15 of 20 seeds."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Over 20 baseline seeds, setosa TE = 0.0000 in all 20 seeds and all 47 topographic errors were versicolor/virginica samples (47/47, zero setosa errors). But mean versicolor+virginica TE was 0.0235, below the predicted 0.03 (only 8/20 seeds >= 0.03). In the true petal-length overlap band [4.5, 5.1] mm (intersection of versicolor 3.00-5.10 and virginica 4.50-6.90), 26 of 47 vv errors (55.3%) lie inside vs 714 of 1953 vv non-errors (36.6%): enriched but not overwhelmingly. Boundary-tangling held: >= 2 adjacent majority-species-differing pairs in 20/20 seeds (mean 13.75 with the library's 8-neighbour adjacency, mean 6.20 with 4-neighbour).",
+  "reading": "Hypothesis read literally: (a) TE errors are overwhelmingly versicolor/virginica points in the overlap region, (b) mean TE on setosa <= 0.005 and on versicolor+virginica >= 0.03 with ratio >= 5x, (c) >= 2 adjacent node pairs with differing majority species in the vv region in >= 15 of 20 seeds. \"Adjacent\" uses the library's own 8-neighbour rule (verified from source and by exact TE reproduction on 8 seeds incl. 42). Overlap region = intersection of the versicolor and virginica petal-length ranges, [4.5, 5.1] mm, as a 1-D proxy. The ratio part is degenerate (setosa mean TE exactly 0), so it cannot serve as the meaningful \"5x\" the thresholds intended.",
+  "parts": [
+   {
+    "part": "TE errors are overwhelmingly versicolor/virginica samples",
+    "holds": "yes",
+    "evidence": "47 of 47 TE errors across 20 seeds are vv samples (0 setosa errors); mean te_set = 0.0000."
+   },
+   {
+    "part": "Those errors sit in the overlapping region",
+    "holds": "partly",
+    "evidence": "26 of 47 vv errors (55.3%) lie in the petal-length overlap band [4.5, 5.1] mm vs 36.6% of vv non-errors (714/1953) and 37/100 of all vv samples; enriched but not overwhelmingly, and the band is a 1-D proxy for the 4-D overlap."
+   },
+   {
+    "part": "Mean TE on setosa samples <= 0.005",
+    "holds": "yes",
+    "evidence": "te_set = 0.0000 in all 20 seeds (20/20 <= 0.005)."
+   },
+   {
+    "part": "Mean TE on versicolor+virginica samples >= 0.03",
+    "holds": "no",
+    "evidence": "Mean te_vv = 0.0235 over 20 seeds; only 8/20 seeds have te_vv >= 0.03 (range 0.0000-0.0700)."
+   },
+   {
+    "part": "Ratio setosa:vv >= 5x",
+    "holds": "partly",
+    "evidence": "Setosa mean TE is exactly 0, so the ratio is infinite/undefined (14/20 seeds have vv errors with zero setosa errors); degenerate rather than a genuine 5x, and the accompanying 0.03 threshold fails."
+   },
+   {
+    "part": ">= 2 adjacent majority-species-differing node pairs in the vv region in >= 15 of 20 seeds",
+    "holds": "yes",
+    "evidence": "20/20 seeds, mean 13.75 pairs (8-neighbour, both majorities vv, max 21); 4-neighbour robustness: 20/20 seeds, mean 6.20, min 5, max 9. Library adjacency rule verified from source: (|dr|<=1)&(|dc|<=1); my indicator matched library TE exactly on 8 seeds incl 42 (0 mismatches)."
+   },
+   {
+    "part": "Setosa cluster cleanly ordered",
+    "holds": "yes",
+    "evidence": "Zero setosa topographic errors in all 20 seeds."
+   }
+  ],
+  "numbers": {
+   "seeds": 20,
+   "baseline_seed42_qe": 0.3706,
+   "baseline_seed42_te": 0.0267,
+   "mean_te_setosa": 0.0,
+   "mean_te_vv": 0.0235,
+   "mean_te_all": 0.0157,
+   "seeds_te_vv_ge_0.03": 8,
+   "total_te_errors": 47,
+   "te_errors_on_vv": 47,
+   "vv_errors_in_overlap_band": 26,
+   "vv_error_fraction_in_overlap": 0.553,
+   "vv_nonerror_fraction_in_overlap": 0.366,
+   "vv_samples_in_overlap_band": 37,
+   "seeds_with_ge2_vv_pairs_8adj": 20,
+   "mean_pairs_8adj": 13.75,
+   "max_pairs_8adj": 21,
+   "seeds_with_ge2_vv_pairs_4adj": 20,
+   "mean_pairs_4adj": 6.2,
+   "te_reproduction_mismatches_on_8_seeds": 0
+  },
+  "not_tested": "Other grid sizes, step counts or decay settings; overlap defined only via the 1-D petal-length intersection (a 4-D overlap-region definition was not tested); \"2-3 alternating nodes\" assessed via the prediction's pair-count operationalization, not by tracing literal alternating chains.",
+  "figure_notes": "No plots; per-seed tables and summary statistics printed. Corrections applied: overlap band changed from the union [3.0, 6.9] to the true intersection [4.5, 5.1] mm; library adjacency rule printed from source and my indicator verified to match som_lab's TE on 8 seeds including 42 (0 mismatches)."
+ },
+ "first_verdict": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Over 20 baseline seeds, setosa TE = 0.0000 in all 20 seeds and all 47 topographic errors were versicolor/virginica samples (47/47), every one with petal length in the 3.0-6.9 mm overlap band; but mean versicolor+virginica TE was 0.0235, below the predicted 0.03 (only 8/20 seeds reached >= 0.03). The boundary-tangling count held: >= 2 adjacent majority-species-differing pairs in 20/20 seeds (mean 13.75 with 8-neighbour adjacency, mean 6.20 with 4-neighbour, min 5).",
+  "reading": "Hypothesis read literally: (a) TE errors are overwhelmingly versicolor/virginica points in the overlap region, (b) mean TE on setosa <= 0.005 and on versicolor+virginica >= 0.03 with ratio >= 5x, (c) >= 2 adjacent node pairs with differing majority species in the vv region in >= 15 of 20 seeds. \"Adjacent\" taken as the same 8-neighbour definition the lab's TE uses; a 4-neighbour check was run as robustness. The ratio is judged under the literal mean comparison; since setosa mean TE is exactly 0, the ratio is degenerate (infinite when vv errors exist), so it cannot serve as the meaningful \"5x\" the thresholds intended.",
+  "parts": [
+   {
+    "part": "TE errors are overwhelmingly versicolor/virginica samples in the overlap region",
+    "holds": "yes",
+    "evidence": "47 of 47 TE errors across 20 seeds are vv samples (0 setosa errors); mean fraction of vv error samples with petal length in the 3.0-6.9 mm versicolor/virginica overlap band = 1.000 (14 seeds with errors); 0 of 50 setosa samples in that band."
+   },
+   {
+    "part": "Mean TE on setosa samples <= 0.005",
+    "holds": "yes",
+    "evidence": "te_set = 0.0000 in all 20 seeds (20/20 seeds <= 0.005)."
+   },
+   {
+    "part": "Mean TE on versicolor+virginica samples >= 0.03",
+    "holds": "no",
+    "evidence": "Mean te_vv = 0.0235 over 20 seeds; only 8/20 seeds have te_vv >= 0.03 (range 0.0000 to 0.0700)."
+   },
+   {
+    "part": "Ratio setosa:vv >= 5x",
+    "holds": "partly",
+    "evidence": "Setosa mean TE is exactly 0, so the ratio is infinite/undefined (14/20 seeds have vv errors with zero setosa errors); the comparison is degenerate rather than a genuine 5x, and the accompanying 0.03 threshold fails."
+   },
+   {
+    "part": ">= 2 adjacent majority-species-differing node pairs in the vv region in >= 15 of 20 seeds",
+    "holds": "yes",
+    "evidence": "20/20 seeds, mean 13.75 pairs (8-neighbour, both majorities vv, max 21); 4-neighbour robustness: 20/20 seeds, mean 6.20, min 5, max 9."
+   },
+   {
+    "part": "Setosa cluster cleanly ordered",
+    "holds": "yes",
+    "evidence": "Zero setosa topographic errors in all 20 seeds (TE restricted to setosa = 0.0000 everywhere)."
+   }
+  ],
+  "numbers": {
+   "seeds": 20,
+   "baseline_seed42_qe": 0.3706,
+   "baseline_seed42_te": 0.0267,
+   "mean_te_setosa": 0.0,
+   "mean_te_vv": 0.0235,
+   "mean_te_all": 0.0157,
+   "seeds_te_vv_ge_0.03": 8,
+   "total_te_errors": 47,
+   "te_errors_on_vv": 47,
+   "vv_overlap_fraction_of_errors": 1.0,
+   "seeds_with_ge2_vv_pairs_8adj": 20,
+   "mean_pairs_8adj": 13.75,
+   "max_pairs_8adj": 21,
+   "seeds_with_ge2_vv_pairs_4adj": 20,
+   "mean_pairs_4adj": 6.2
+  },
+  "not_tested": "Other grid sizes, step counts or decay settings; whether the vv error samples sit specifically between the two species' node clusters on the map (only feature-space overlap band was checked); \"2-3 alternating nodes\" was assessed via the prediction's pair-count operationalization, not by tracing literal alternating chains.",
+  "figure_notes": "No plots; all results printed as per-seed tables and summary statistics."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "every one with petal length in the 3.0-6.9 mm overlap band / part \"TE errors are overwhelmingly versicolor/virginica samples in the overlap region\" marked \"yes\"",
+    "problem": "The band [3.0, 6.9] is the UNION of the versicolor (3.00-5.10) and virginica (4.50-6.90) petal-length ranges, not their overlapping region (4.5-5.1). By construction every versicolor and virginica sample lies in it, so the fraction 1.000 is guaranteed for any set of vv errors and does not test the hypothesis's \"sitting in the overlapping region\". The 47/47 vv count is fine, but the \"in the overlap region\" half is effectively untested and should not be marked \"yes\".",
+    "evidence": "step03: \"petal length ranges: setosa 1.00-1.90, versicolor 3.00-5.10, virginica 4.50-6.90\"; code: \"overlap = (pl >= 3.0) & (pl <= 6.9)\"; output \"fraction of vv error samples with petal length in versicolor/virginica overlap band: mean 1.000\"",
+    "severity": "major"
+   },
+   {
+    "claim": "\"Adjacent\" taken as the same 8-neighbour definition the lab's TE uses",
+    "problem": "No output shows how som_lab.evaluate defines topographic error adjacency; step01's seed-42 TE (0.0267) cannot be cross-checked because step02 only runs seeds 0-19. The assertion about the library's own TE definition is unsupported (it does not change the verdict).",
+    "evidence": "step01 output: {'te': 0.02666666666666667} for seed=42; step02 loop: \"for seed in range(20)\"; no script prints som_lab's adjacency rule",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.1,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "OK",
+  "coder_tokens": 10935,
+  "reviewer_tokens": 15574,
+  "last_prompt_tokens": 16956,
+  "max_context_used": 19319,
+  "hit_context_budget": false,
+  "seconds_total": 176.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:15:37",
+ "finished": "2026-12-20T20:18:33",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

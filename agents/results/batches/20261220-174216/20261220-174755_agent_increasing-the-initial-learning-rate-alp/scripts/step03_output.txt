@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+seeds 13-24: mean TE 0.5: 0.0211  0.7: 0.0294
+diffs: [ 0.02    0.0067  0.      0.      0.      0.0067  0.0533 -0.0067  0.
+  0.      0.      0.02  ]  higher/equal/lower: 5 6 1
+seeds 0-5 mean TE baseline: 0.0144  a=0.7: 0.0156
+seeds 42-47 mean TE baseline: 0.0144  a=0.7: 0.0167
+
+--- stderr ---

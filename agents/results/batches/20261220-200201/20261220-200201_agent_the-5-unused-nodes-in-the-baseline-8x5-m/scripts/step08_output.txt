@@ -1,0 +1,38 @@
+exit code: 0
+--- stdout ---
+check inside: 0.0 outside: 1.4142135623730951
+4D combo: 5.811974659518597e-07 far: 4.394735760110939
+seed  0 used 35 unused 5 hullA 25 | A: un 0.20 us 0.66 | B: un 0.20 us 0.71
+seed  1 used 35 unused 5 hullA 24 | A: un 0.20 us 0.63 | B: un 0.20 us 0.69
+seed  2 used 36 unused 4 hullA 26 | A: un 0.25 us 0.67 | B: un 0.25 us 0.69
+seed  3 used 35 unused 5 hullA 25 | A: un 0.20 us 0.69 | B: un 0.20 us 0.71
+seed  4 used 35 unused 5 hullA 25 | A: un 0.00 us 0.66 | B: un 0.20 us 0.69
+seed  5 used 34 unused 6 hullA 24 | A: un 0.17 us 0.68 | B: un 0.33 us 0.68
+seed  6 used 35 unused 5 hullA 25 | A: un 0.20 us 0.66 | B: un 0.20 us 0.71
+seed  7 used 35 unused 5 hullA 25 | A: un 0.20 us 0.60 | B: un 0.20 us 0.69
+seed  8 used 34 unused 6 hullA 24 | A: un 0.17 us 0.62 | B: un 0.33 us 0.68
+seed  9 used 34 unused 6 hullA 24 | A: un 0.00 us 0.68 | B: un 0.33 us 0.71
+seed 10 used 35 unused 5 hullA 25 | A: un 0.00 us 0.69 | B: un 0.20 us 0.69
+seed 11 used 36 unused 4 hullA 26 | A: un 0.00 us 0.69 | B: un 0.00 us 0.69
+seed 12 used 35 unused 5 hullA 25 | A: un 0.20 us 0.63 | B: un 0.20 us 0.71
+seed 13 used 36 unused 4 hullA 26 | A: un 0.25 us 0.67 | B: un 0.25 us 0.69
+seed 14 used 35 unused 5 hullA 25 | A: un 0.20 us 0.66 | B: un 0.20 us 0.71
+seed 15 used 35 unused 5 hullA 25 | A: un 0.20 us 0.54 | B: un 0.20 us 0.71
+seed 16 used 35 unused 5 hullA 25 | A: un 0.20 us 0.60 | B: un 0.20 us 0.71
+seed 17 used 35 unused 5 hullA 25 | A: un 0.00 us 0.63 | B: un 0.20 us 0.71
+seed 18 used 35 unused 5 hullA 25 | A: un 0.20 us 0.69 | B: un 0.20 us 0.71
+seed 19 used 36 unused 4 hullA 26 | A: un 0.00 us 0.64 | B: un 0.00 us 0.69
+seed 20 used 35 unused 5 hullA 25 | A: un 0.20 us 0.69 | B: un 0.20 us 0.71
+seed 21 used 36 unused 4 hullA 26 | A: un 0.00 us 0.67 | B: un 0.00 us 0.72
+seed 22 used 35 unused 5 hullA 25 | A: un 0.00 us 0.63 | B: un 0.20 us 0.69
+seed 23 used 35 unused 5 hullA 25 | A: un 0.20 us 0.63 | B: un 0.20 us 0.69
+seed 24 used 35 unused 5 hullA 25 | A: un 0.20 us 0.71 | B: un 0.20 us 0.69
+A diff: mean -0.514 std 0.107 min -0.694 max -0.343 | >=0.15: 0/25
+B diff: mean -0.504 std 0.089 min -0.722 max -0.343 | >=0.15: 0/25
+mean unused inside: A 0.137 B 0.196 | mean used inside: A 0.651 B 0.700
+fuA>0.5 & usedA<0.35: 0 | fuB>0.5 & usedB<0.35: 0
+A dists: frac<1e-5 0.551 frac[1e-5,1e-3) 0.037 frac>=1e-3 0.412
+A smallest nonzero: [1.02705826e-05 1.04437863e-05 1.05865444e-05 1.06123852e-05
+ 1.19455004e-05]
+
+--- stderr ---

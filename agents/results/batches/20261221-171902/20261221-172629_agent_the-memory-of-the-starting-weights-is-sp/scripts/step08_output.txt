@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-171902/20261221-172629_agent_the-memory-of-the-starting-weights-is-sp/scripts/step08.py", line 44, in <module>
+    acc["clust"].append(adj_pairs(tu))
+                        ~~~~~~~~~^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-171902/20261221-172629_agent_the-memory-of-the-starting-weights-is-sp/scripts/step08.py", line 36, in adj_pairs
+    nodes = set(nodes.tolist())
+                ^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'tolist'

@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+seed 1 used nodes 35/35, sorted weight values max diff 0.00e+00
+   unused-node weight max diff 1.284
+seed 2 used nodes 36/36, sorted weight values max diff 0.00e+00
+   unused-node weight max diff 1.897
+seed 3 used nodes 35/35, sorted weight values max diff 0.00e+00
+   unused-node weight max diff 1.971
+
+--- stderr ---

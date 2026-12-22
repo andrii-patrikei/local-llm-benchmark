@@ -1,0 +1,21 @@
+exit code: 0
+--- stdout ---
+W0 diff max = 2.410e+00 ; final W diff max = 0.000e+00
+final W identical: True
+sample order identical: True
+eval data: {'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+eval normal: {'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+steps=  500 data    scale=0.05 nodes_used=[32, 32, 33, 33, 32] mean=32.4
+steps=  500 normal  scale=0.05 nodes_used=[32, 32, 33, 33, 32] mean=32.4
+steps=  500 normal  scale=1.00 nodes_used=[32, 34, 32, 33, 32] mean=32.6
+steps=  500 uniform scale=1.00 nodes_used=[32, 32, 34, 33, 32] mean=32.6
+steps= 2000 data    scale=0.05 nodes_used=[35, 35, 33, 34, 36] mean=34.6
+steps= 2000 normal  scale=0.05 nodes_used=[35, 35, 33, 34, 36] mean=34.6
+steps= 2000 normal  scale=1.00 nodes_used=[35, 35, 33, 34, 36] mean=34.6
+steps= 2000 uniform scale=1.00 nodes_used=[35, 35, 33, 34, 36] mean=34.6
+steps=10000 data    scale=0.05 nodes_used=[35, 34, 36, 34, 35] mean=34.8
+steps=10000 normal  scale=0.05 nodes_used=[35, 34, 36, 34, 35] mean=34.8
+steps=10000 normal  scale=1.00 nodes_used=[35, 34, 36, 34, 35] mean=34.8
+steps=10000 uniform scale=1.00 nodes_used=[35, 34, 36, 34, 35] mean=34.8
+
+--- stderr ---

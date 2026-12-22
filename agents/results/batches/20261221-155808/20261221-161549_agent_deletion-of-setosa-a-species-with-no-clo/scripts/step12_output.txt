@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+T=9000: setosa=0.995 versicolor=0.893 virginica=0.870
+  paired setosa-versicolor: mean=+0.102 sd=0.063 seeds with setosa>versicolor: 17/20
+T=10000: setosa=1.000 versicolor=0.934 virginica=0.966
+  paired setosa-versicolor: mean=+0.066 sd=0.062 seeds with setosa>versicolor: 12/20
+
+--- stderr ---

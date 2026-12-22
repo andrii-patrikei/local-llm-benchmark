@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+data nodes_used per seed: [35, 36, 35, 35, 34, 35, 35, 34, 34, 35] | mean 34.80  std 0.63
+   QE mean 0.3707  TE mean 0.0133  purity mean 0.9607
+normal nodes_used per seed: [35, 36, 35, 35, 34, 35, 35, 34, 34, 35] | mean 34.80  std 0.63
+   QE mean 0.3707  TE mean 0.0133  purity mean 0.9607
+paired diff (normal-data) per seed: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] mean 0.00
+seeds where normal > data: 0  equal: 10  less: 0
+
+--- stderr ---

@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+A.008x2000 {'s_setosa_on_setosa_nodes': 0.997, 's_nodes_setosa_majority': 0.1225, 's_nodes_excl_setosa': 0.1225, 's_nodes_used_by_setosa': 0.1263, 's_all_on_setosa_nodes': 0.3323}
+B.004x4000 {'s_setosa_on_setosa_nodes': 0.997, 's_nodes_setosa_majority': 0.1275, 's_nodes_excl_setosa': 0.1275, 's_nodes_used_by_setosa': 0.1313, 's_all_on_setosa_nodes': 0.3323}
+C.004x2000 {'s_setosa_on_setosa_nodes': 0.994, 's_nodes_setosa_majority': 0.1263, 's_nodes_excl_setosa': 0.1263, 's_nodes_used_by_setosa': 0.1337, 's_all_on_setosa_nodes': 0.3313}
+s_setosa_on_setosa_nodes: |A-B| mean 0.0020 max 0.0200 | C-A mean -0.0030 min -0.0200 max +0.0200 | n(C-A>=0.15)=0/20
+s_nodes_setosa_majority: |A-B| mean 0.0100 max 0.0500 | C-A mean +0.0037 min -0.1000 max +0.0500 | n(C-A>=0.15)=0/20
+s_nodes_excl_setosa: |A-B| mean 0.0100 max 0.0500 | C-A mean +0.0037 min -0.1000 max +0.0500 | n(C-A>=0.15)=0/20
+s_nodes_used_by_setosa: |A-B| mean 0.0075 max 0.0250 | C-A mean +0.0075 min -0.0750 max +0.0500 | n(C-A>=0.15)=0/20
+s_all_on_setosa_nodes: |A-B| mean 0.0007 max 0.0067 | C-A mean -0.0010 min -0.0067 max +0.0067 | n(C-A>=0.15)=0/20
+
+--- stderr ---

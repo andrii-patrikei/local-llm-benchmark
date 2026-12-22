@@ -1,0 +1,110 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "What decides whether a finished map gives up a removed class's nodes is the total pull over the whole period without it (pull x number of steps), not the pull per step.",
+  "prediction": "Same procedure as above on 8x5 iris maps, seeds 100-109, sigma = 1.0. Pull 0.008 for 2,000 steps and pull 0.004 for 4,000 steps (same total) keep shares of setosa's own nodes within 0.15 of each other, while pull 0.004 for 2,000 steps keeps at least 0.15 more than pull 0.008 for 2,000 steps. Wrong if the equal-total pair differs by more than 0.15."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "With pull interpreted as the per-step learning rate alpha (sigma=1.0, 8x5 iris, seeds 100-119), the equal-total pair (0.008x2000 vs 0.004x4000) keeps setosa-node shares within 0.15 (per-seed diff <=0.05 across 5 readings; sample-level share mean |diff| 0.002, max 0.02), but pull 0.004x2000 does NOT keep at least 0.15 more than pull 0.008x2000: C-A mean is -0.003 to +0.008, max +0.05, and 0/20 seeds reach +0.15 (setosa shares are ~0.99 in all conditions). C's TE is clearly worse (0.586 vs 0.317).",
+  "reading": "'som_lab' has no 'pull' option and no class/node-removal mechanism, so I read 'pull' as the constant learning rate alpha (the per-step pull of weights toward the sampled point; total pull = alpha x steps), with sigma=(1.0,1.0), 8x5 grid, seeds 100-119 (includes the stated 100-109). 'Share of setosa's own nodes' was tested in 5 ways: fraction of setosa samples on setosa-majority nodes, fraction of the 40 nodes that are setosa-majority, fraction exclusively setosa, nodes used by setosa, and all-sample share on setosa nodes. The hypothesis's causal framing ('total pull decides, not pull per step') is only weakly supported: the equal-total pair matches, but the discriminating prediction that half-pull/half-total (C) keeps >=0.15 more than A fails, and neither total nor per-step pull moves setosa shares by 0.15 in this regime.",
+  "not_tested": "A literal 'removed class / period without it' procedure (som_lab offers no option to drop a class or prune nodes, so it cannot be run with the lab module); other sigma values; decaying-alpha schedules; seeds outside 100-119.",
+  "figure_notes": "No plots were made (none needed); all evidence is from printed summaries.",
+  "numbers": {
+   "baseline_seed42": {
+    "QE": 0.3706,
+    "TE": 0.0267
+   },
+   "condition_means_10seeds": {
+    "A_0.008x2000": {
+     "QE": 0.5844,
+     "TE": 0.3167,
+     "purity": 0.9493
+    },
+    "B_0.004x4000": {
+     "QE": 0.5865,
+     "TE": 0.316,
+     "purity": 0.9533
+    },
+    "C_0.004x2000": {
+     "QE": 0.5891,
+     "TE": 0.586,
+     "purity": 0.9533
+    }
+   },
+   "20seed_readings": {
+    "s_setosa_on_setosa_nodes": {
+     "A": 0.997,
+     "B": 0.997,
+     "C": 0.994,
+     "AB_absdiff_mean": 0.002,
+     "AB_absdiff_max": 0.02,
+     "C_minus_A_mean": -0.003,
+     "C_minus_A_max": 0.02,
+     "seeds_C_ge_+0.15": "0/20"
+    },
+    "s_nodes_setosa_majority": {
+     "A": 0.1225,
+     "B": 0.1275,
+     "C": 0.1263,
+     "AB_absdiff_mean": 0.01,
+     "AB_absdiff_max": 0.05,
+     "C_minus_A_mean": 0.0037,
+     "C_minus_A_max": 0.05,
+     "seeds_C_ge_+0.15": "0/20"
+    },
+    "s_nodes_used_by_setosa": {
+     "AB_absdiff_mean": 0.0075,
+     "AB_absdiff_max": 0.025,
+     "C_minus_A_mean": 0.0075,
+     "C_minus_A_max": 0.05,
+     "seeds_C_ge_+0.15": "0/20"
+    }
+   }
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 7,
+  "tool_calls": 7,
+  "scripts_run": 6,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 2.1,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 15270,
+  "reviewer_tokens": 2550,
+  "last_prompt_tokens": 20383,
+  "max_context_used": 25193,
+  "hit_context_budget": false,
+  "seconds_total": 126.7
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "3fd1555",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T15:18:11",
+ "finished": "2026-12-21T15:20:17",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Changing the initial weight initialization to 'normal' (N(0, 0.05)) will produce a more stable, lower Topographic Error across seeds than the baseline 'data' initialization.",
+  "prediction": "Mean TE for init='normal' across seeds 0-9 will be less than 0.0267, comparing to baseline seed 42."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Baseline reproduced (seed 42, defaults): QE 0.3706, TE 0.0267. With init='normal' (N(0,0.05)), seeds 0-9 give mean TE 0.0160 < 0.0267 (8 of 10 seeds below 0.0267), so the literal prediction holds. However, init='data' yields per-seed IDENTICAL QE, TE, purity and nodes_used on every seed tested, 0-19 (step07 for seeds 0-9; step11 confirms all four metrics equal for each of seeds 10-19), with mean TE 0.0160 and sd 0.0170 for both inits over seeds 0-9. Seed 42's TE (0.0267) is above the 20-seed mean (0.0157) but lies within the observed range (max 0.0467 for seeds 0-9, 0.0333 for seeds 10-19), so the margin over 0.0267 reflects the seed choice, not the initialization: 'normal' is neither lower nor more stable than 'data'.",
+  "reading": "Hypothesis read as: (a) init='normal' yields lower TE across seeds than init='data', and (b) smaller seed-to-seed spread than 'data'; prediction operationalized as mean TE over seeds 0-9 for 'normal' < 0.0267 (the baseline seed-42 value). The prediction's numeric claim holds, but the comparative claim versus the 'data' init fails: the two inits produce identical QE, TE, purity and nodes_used on every seed 0-19.",
+  "not_tested": "Other init_scale values, grid sizes, step counts, or decay settings. For seeds where final weights differ (max|dW| up to 3.4), why all four metrics stay identical is not directly diagnosed (my guess: the differing nodes are never used as BMUs).",
+  "figure_notes": "No figures. Seed-42 weight-difference trace (step10): max|W_data - W_normal| shrinks geometrically (1.66e-2 at step 30, 4.58e-8 at step 100, 1.89e-15 at step 200); at step 219 the pre-update difference is 1.11e-16 (about half the ULP 2.22e-16 of the largest weight) and the update deltas differ by 5.55e-17 but are not bit-equal, yet the additions W+delta round to the same float, giving exact equality after step 219 (12 BMU mismatches occurred before that). This directly tests and supports the rounding-collapse mechanism.",
+  "numbers": {
+   "baseline_seed42_QE": 0.3706,
+   "baseline_seed42_TE": 0.0267,
+   "normal_seeds0-9_TE_mean": 0.016,
+   "normal_seeds0-9_TE_sd": 0.017,
+   "data_seeds0-9_TE_mean": 0.016,
+   "data_seeds0-9_TE_sd": 0.017,
+   "seeds0-19_all_four_metrics_identical": true,
+   "normal_seeds0-9_below_0.0267": "8 of 10",
+   "data_seeds0-19_TE_mean": 0.0157,
+   "seed42_first_identical_weights_step": 219,
+   "seed42_pre_update_diff_at_219": 1.11e-16,
+   "ULP_of_largest_weight": 2.22e-16
+  },
+  "parts": [
+   {
+    "part": "Mean TE for init='normal' across seeds 0-9 is less than 0.0267 (prediction)",
+    "holds": "yes",
+    "evidence": "mean TE = 0.0160 over seeds 0-9; 8 of 10 seeds below 0.0267; per-seed TE [0.0267, 0, 0.0133, 0.04, 0.0067, 0, 0.0067, 0.02, 0.0467, 0]"
+   },
+   {
+    "part": "init='normal' gives LOWER TE across seeds than init='data'",
+    "holds": "no",
+    "evidence": "per-seed TE identical for all 20 seeds (0-19); data mean over seeds 0-9 also 0.0160"
+   },
+   {
+    "part": "init='normal' is MORE STABLE across seeds than init='data'",
+    "holds": "no",
+    "evidence": "identical spread: sd 0.0170 (seeds 0-9) for both inits; per-seed difference exactly zero on every seed; QE, purity and nodes_used also identical for seeds 0-19"
+   }
+  ]
+ },
+ "first_verdict": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Baseline reproduced (seed 42, defaults): QE 0.3706, TE 0.0267. With init='normal' (N(0,0.05)), seeds 0-9 give mean TE 0.0160 < 0.0267 (8 of 10 seeds below 0.0267), so the literal prediction holds. However, init='data' gives per-seed IDENTICAL TE for every seed tested (seeds 0-19 all match: mean 0.0160, sd 0.0170 for seeds 0-9; mean 0.0157, sd 0.0150 for seeds 0-19), so 'normal' is neither lower nor more stable than the 'data' initialization — the margin over 0.0267 comes only from seed 42 being an unusually bad seed, not from the init change. QE (mean 0.3711) and purity (mean 0.9613) are likewise identical between inits.",
+  "reading": "Hypothesis read as: (a) init='normal' yields lower TE across seeds than init='data', and (b) smaller seed-to-seed spread than 'data'; prediction operationalized as mean TE over seeds 0-9 for 'normal' < 0.0267 (the baseline seed-42 value). The prediction's numeric claim holds, but the comparative claim versus the 'data' init fails: the two inits produce identical TE, QE, purity and nodes_used on every seed.",
+  "not_tested": "Other init_scale values, grid sizes, step counts, or decay settings; the reason final weights sometimes differ (max|dW| up to 3.4) while all metrics stay identical — my guess is the differing nodes are never used as BMUs, which I did not verify directly.",
+  "figure_notes": "No figures. Traced step-by-step weight differences for seed 42: max|W_data - W_normal| decays from 1.73 at step 1 and reaches bit-identical weights by step 500 (floating-point rounding collapses the difference); for other seeds some weights remain different but metrics are unchanged.",
+  "numbers": {
+   "baseline_seed42_QE": 0.3706,
+   "baseline_seed42_TE": 0.0267,
+   "normal_seeds0-9_TE_mean": 0.016,
+   "normal_seeds0-9_TE_sd": 0.017,
+   "data_seeds0-9_TE_mean": 0.016,
+   "data_seeds0-9_TE_sd": 0.017,
+   "seeds0-19_identical_TE": true,
+   "normal_seeds0-9_below_0.0267": "8 of 10",
+   "QE_mean_seeds0-9_both_inits": 0.3711,
+   "purity_mean_seeds0-9_both_inits": 0.9613
+  },
+  "parts": [
+   {
+    "part": "Mean TE for init='normal' across seeds 0-9 is less than 0.0267 (prediction)",
+    "holds": "yes",
+    "evidence": "mean TE = 0.0160 over seeds 0-9; 8 of 10 seeds below 0.0267; per-seed TE [0.0267, 0, 0.0133, 0.04, 0.0067, 0, 0.0067, 0.02, 0.0467, 0]"
+   },
+   {
+    "part": "init='normal' gives LOWER TE across seeds than init='data'",
+    "holds": "no",
+    "evidence": "per-seed TE identical for all 20 seeds tested (seeds 0-19); data mean over seeds 0-9 also 0.0160"
+   },
+   {
+    "part": "init='normal' is MORE STABLE across seeds than init='data'",
+    "holds": "no",
+    "evidence": "identical spread: sd 0.0170 (seeds 0-9) and 0.0150 (seeds 0-19) for both inits; difference is exactly zero on every seed"
+   }
+  ]
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Traced step-by-step weight differences for seed 42: max|W_data - W_normal| ... reaches bit-identical weights by step 500 (floating-point rounding collapses the difference)",
+    "problem": "The observation (exact equality by step 500) is supported, but the stated mechanism — 'floating-point rounding collapses the difference' — is not tested by any script. step06 only shows the diff shrinking within the first 30 steps and never hitting zero in 200 steps; nothing diagnoses why it becomes exactly 0.",
+    "evidence": "step06: 'step 30: a=0.4944 s=2.984 max|dW|=1.661e-02' and 'first step with identical weights: None'; step05: 'step 500: max|Wd-Wn| = 0.000e+00'. No script probes the underflow/rounding mechanism.",
+    "severity": "major"
+   },
+   {
+    "claim": "the two inits produce identical TE, QE, purity and nodes_used on every seed",
+    "problem": "QE, purity and nodes_used were only compared for seeds 0-9 (step07); for seeds 10-19 only TE was compared. 'On every seed' overstates what was checked for those three metrics.",
+    "evidence": "step08 prints only TE for the second range: 'seeds 10-19 TE data: [...]' / 'seeds 10-19 TE normal: [...]'; step07 (QE/purity/nodes_used) loops only 'for seed in range(10)'.",
+    "severity": "minor"
+   },
+   {
+    "claim": "the margin over 0.0267 comes only from seed 42 being an unusually bad seed",
+    "problem": "That seed 42 (TE 0.0267) is above the 20-seed mean (0.0157) is supported, but calling it 'unusually bad' is not tested: 0.0267 lies well inside the observed range (max 0.0467 for seeds 0-9, 0.0333 for seeds 10-19), and no script characterises seed 42 as an outlier.",
+    "evidence": "step01: 'baseline seed42: ... TE=0.0267'; step08: 'seeds 0-19: data mean=0.0157', step01 max=0.0467.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "summary": {
+  "turns": 13,
+  "tool_calls": 11,
+  "scripts_run": 11,
+  "scripts_failed": 2,
+  "scripts_timed_out": 0,
+  "script_seconds": 8.6,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "OK",
+  "coder_tokens": 17455,
+  "reviewer_tokens": 12774,
+  "last_prompt_tokens": 25832,
+  "max_context_used": 27426,
+  "hit_context_budget": false,
+  "seconds_total": 212.2
+ },
+ "coder_prompt": "coder_agent_v6.2.md",
+ "coder_prompt_sha": "23855089077f",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "313214d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T17:25:06",
+ "finished": "2026-12-20T17:28:38",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

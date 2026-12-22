@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+schedule const check: 0.0125 0.0125 1.0 1.0
+tiny example setosa-only nodes: [0, 1]
+seeds200-209 sigma=0.7: mean=0.5736 std=0.0802
+seeds200-209 sigma=1.0: mean=0.5045 std=0.0136
+seeds200-209 sigma=1.5: mean=0.5045 std=0.0136
+max pairwise diff: 0.0691 all in [0.3,0.7]: True
+
+--- stderr ---

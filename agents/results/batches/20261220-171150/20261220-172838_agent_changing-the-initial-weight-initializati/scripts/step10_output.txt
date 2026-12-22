@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+same assignment: False
+nodes differing: [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+ 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39]
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-171150/20261220-172838_agent_changing-the-initial-weight-initializati/scripts/step10.py", line 12, in <module>
+    print("max diff on used nodes:", diff[used].max(), " on unused nodes:", diff[~np.isin(np.arange(40), used)].max())
+                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/_methods.py", line 41, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation maximum which has no identity

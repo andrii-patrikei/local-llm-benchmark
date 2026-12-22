@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+seed44 max |Wd-Wn| = 2.8600901296828964
+purity identical: True mean 0.9626666666666666
+init_scale 0.1: nodes_used [35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean 35.4
+init_scale 0.3: nodes_used [35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean 35.4
+init_scale 1.0: nodes_used [35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean 35.4
+
+--- stderr ---

@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+seeds 100-105: TE baseline [0.     0.0067 0.0267 0.0267 0.     0.0067] alpha0.7 [0.02   0.0067 0.0267 0.02   0.     0.0333]
+means: 0.0111 0.0178 diff: 0.0067 sd: 0.0133
+#higher: 2 #lower: 1 #equal: 3
+alpha0.7 mean > 0.0267? False
+30 seeds: mean diff 0.0042 SE 0.0028 t 1.53
+mean QE baseline 0.3717 alpha0.7 0.3705
+
+--- stderr ---

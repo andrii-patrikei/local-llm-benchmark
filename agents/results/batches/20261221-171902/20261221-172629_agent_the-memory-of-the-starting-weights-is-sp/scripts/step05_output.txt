@@ -1,0 +1,15 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-171902/20261221-172629_agent_the-memory-of-the-starting-weights-is-sp/scripts/step05.py", line 30, in <module>
+    a,b,i = masks(u)
+            ~~~~~^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-171902/20261221-172629_agent_the-memory-of-the-starting-weights-is-sp/scripts/step05.py", line 19, in masks
+    has_unused = any(not used[n] for n in nb)
+                 ^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-171902/20261221-172629_agent_the-memory-of-the-starting-weights-is-sp/scripts/step05.py", line 19, in <genexpr>
+    has_unused = any(not used[n] for n in nb)
+                         ~~~~^^^
+IndexError: index 6 is out of bounds for axis 0 with size 6

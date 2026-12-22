@@ -1,0 +1,104 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The choice of initial weight scaling significantly impacts the final node usage, not just the QE.",
+  "prediction": "The average 'nodes_used' over 10 seeds using init=\"normal\" will be higher than the average 'nodes_used' over 10 seeds using init=\"data\""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 10 paired seeds (0-9), mean nodes_used is 34.8 for both init=\"data\" and init=\"normal\" (per-seed differences all exactly 0); seeds 10-19 repeat this (mean 35.3 both, all diffs 0). The weights differ only by grid symmetries (identical, flipud, or rot180), so QE, TE, purity and nodes_used are bit-identical per seed; varying init_scale (0.0, 0.5, 2.0) also gave identical per-seed nodes_used (mean 34.8).",
+  "reading": "The hypothesis claims initial weight scaling significantly affects final node usage, and predicts the 10-seed average nodes_used with init=\"normal\" exceeds that with init=\"data\". I tested both on the baseline 8x5/10,000-step setup with paired seeds (sample order depends only on seed, so comparisons are fair), using at least 10 seeds as required (20 total).",
+  "parts": [
+   {
+    "part": "Choice of initial weight scaling significantly impacts final node usage",
+    "holds": "no",
+    "evidence": "nodes_used identical for every seed across 20 seeds (diffs all 0); init_scale 0.0/0.5/2.0 with init=\"normal\" gave the same per-seed nodes_used as init=\"data\" (mean 34.8, seeds 0-9). Weights differ only by grid symmetries (flipud/rot180) or are bit-identical, preserving all metrics."
+   },
+   {
+    "part": "Average nodes_used over 10 seeds with init=\"normal\" higher than with init=\"data\"",
+    "holds": "no",
+    "evidence": "Means equal at 34.8 (seeds 0-9) and 35.3 (seeds 10-19); paired differences are exactly 0 for all 20 seeds."
+   }
+  ],
+  "not_tested": "Short training runs where init is known to matter (a few hundred steps); other grid sizes; PCA/array inits; the team's claim that init=\"normal\" is bit-identical (I found symmetry-relabeled maps on some seeds, though metrics are unaffected).",
+  "figure_notes": "No plots made; all checks were numerical (paired per-seed metric comparison, weight-difference magnitude, symmetry tests via fliplr/flipud/rot180 allclose).",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   },
+   "mean_nodes_used_seeds0_9_data": 34.8,
+   "mean_nodes_used_seeds0_9_normal": 34.8,
+   "mean_nodes_used_seeds10_19_data": 35.3,
+   "mean_nodes_used_seeds10_19_normal": 35.3,
+   "paired_diff_normal_minus_data": "0 for all 20 seeds",
+   "max_qe_diff_seeds0_9": 0.0,
+   "init_scale_variants_mean_nodes_used": 34.8
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "The weights differ only by grid symmetries (identical, flipud, or rot180), so QE, TE, purity and nodes_used are bit-identical per seed",
+    "problem": "The symmetry test was only run for seeds 0-4 (fliplr/flipud/identical) plus rot180 for seed 1. Seeds 5-9 were never tested for symmetry, so the universal statement over all 10 paired seeds is an extrapolation. The metric identity itself is directly measured for all 10 seeds, so the verdict is unaffected.",
+    "evidence": "step06 loops `for sd in [0,1,2,3,4]` and prints only those five seeds; step07 tests rot180 only for seed 1. step02 shows `bit-identical W per seed: 3 /10`, leaving 7 seeds whose symmetry type is untested.",
+    "severity": "minor"
+   },
+   {
+    "claim": "so QE, TE, purity and nodes_used are bit-identical per seed",
+    "problem": "Purity is printed only for seed 0 (step05) and seed 1 (step07); step02 prints only nodes_used, qe and te per seed, so purity identity for seeds 2-9 is not shown in any output.",
+    "evidence": "step02 per-seed lines: `seed 2: data nu=36 qe=0.3782 te=0.0133 | normal nu=36 qe=0.3782 te=0.0133` (no purity field).",
+    "severity": "minor"
+   },
+   {
+    "claim": "I tested both on the baseline 8x5/10,000-step setup",
+    "problem": "The '10,000-step' figure appears nowhere in any script or output; train_som is called with only seed/init (and init_scale) arguments and the iteration count is never printed. The 8x5 grid is supported (nodes_total=40), but the training length is an unverifiable number.",
+    "evidence": "step02: `Wd, id_ = train_som(Xz, seed=sd, init=\"data\")` — no iteration argument; step01 output reports `nodes_total: 40` only.",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 9,
+  "tool_calls": 9,
+  "scripts_run": 7,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 6.9,
+  "searches": 1,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 6813,
+  "reviewer_tokens": 4246,
+  "last_prompt_tokens": 14010,
+  "max_context_used": 15432,
+  "hit_context_budget": false,
+  "seconds_total": 84.8
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": "library",
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:08:24",
+ "finished": "2026-12-20T18:09:49",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

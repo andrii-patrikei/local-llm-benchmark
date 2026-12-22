@@ -1,0 +1,23 @@
+exit code: 0
+--- stdout ---
+baseline seed42: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+seed 0: data QE=0.3732 TE=0.0267 nu=35 | normal QE=0.3732 TE=0.0267 nu=35 | W identical=False order identical=True
+seed 1: data QE=0.3645 TE=0.0000 nu=35 | normal QE=0.3645 TE=0.0000 nu=35 | W identical=False order identical=True
+seed 2: data QE=0.3782 TE=0.0133 nu=36 | normal QE=0.3782 TE=0.0133 nu=36 | W identical=False order identical=True
+seed 3: data QE=0.3784 TE=0.0400 nu=35 | normal QE=0.3784 TE=0.0400 nu=35 | W identical=False order identical=True
+seed 4: data QE=0.3665 TE=0.0067 nu=35 | normal QE=0.3665 TE=0.0067 nu=35 | W identical=True order identical=True
+seed 5: data QE=0.3705 TE=0.0000 nu=34 | normal QE=0.3705 TE=0.0000 nu=34 | W identical=True order identical=True
+seed 6: data QE=0.3722 TE=0.0067 nu=35 | normal QE=0.3722 TE=0.0067 nu=35 | W identical=False order identical=True
+seed 7: data QE=0.3686 TE=0.0200 nu=35 | normal QE=0.3686 TE=0.0200 nu=35 | W identical=False order identical=True
+seed 8: data QE=0.3657 TE=0.0467 nu=34 | normal QE=0.3657 TE=0.0467 nu=34 | W identical=True order identical=True
+seed 9: data QE=0.3732 TE=0.0000 nu=34 | normal QE=0.3732 TE=0.0000 nu=34 | W identical=False order identical=True
+
+--- summary over seeds 0-9 ---
+TE data: mean 0.0160, std 0.0161, min 0.0000, max 0.0467
+TE normal: mean 0.0160, std 0.0161, min 0.0000, max 0.0467
+QE data mean 0.3711 ; QE normal mean 0.3711
+all W identical per seed: False | all sample order identical: True
+normal mean TE < 0.0267 ? True | data mean TE < 0.0267 ? True
+baseline seed42 TE (from run above): 0.0267
+
+--- stderr ---

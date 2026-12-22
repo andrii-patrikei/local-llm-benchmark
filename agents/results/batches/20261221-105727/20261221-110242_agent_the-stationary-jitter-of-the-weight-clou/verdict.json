@@ -1,0 +1,235 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The stationary jitter of the weight cloud is governed by the ratio of final alpha to the squared effective neighborhood area, and once sigma is small enough relative to alpha, the map enters a diffusive regime where node displacement per step grows as a random walk rather than settling.",
+  "prediction": "Using constant alpha and sigma over the final 2000 steps (by retraining from a finished baseline map), scan alpha/sigma^2 across at least 6 values. If the ratio is the control variable, mean squared displacement over the last 1000 steps should follow a power law in alpha/sigma^2 with exponent near 1.0, measured over 10 seeds per setting. Wrong if: Mean squared displacement over the final 1000 steps changes by less than 20% across the alpha/sigma^2 scan, or its best-fit exponent is below 0.5 or above 1.5."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Across 9 constant-phase settings (alpha/sigma^2 from 0.08 to 3.2, 10 seeds each, MSD over the last 1000 of 2000 constant steps), settings with the SAME ratio give wildly different MSD: r=1.0 gives 0.0059 (alpha=0.25, sigma=0.5) vs 0.507 (alpha=1.0, sigma=1.0), 86x apart; r=0.4 gives 0.0031 vs 0.132, 42x apart. A two-parameter log-log fit gives MSD ~ alpha^1.26 * sigma^1.25, i.e. growth with BOTH alpha and sigma, not with alpha/sigma^2, and the power-law fit on the ratio alone has exponent 0.83 but R^2=0.22 (no power law). Displacement per 500-step chunk decays overall in every setting tested (e.g. alpha=0.5, sigma=0.5: 0.1105 -> 0.0320 -> 0.0271 -> 0.0121; alpha=1.0, sigma=1.0: 0.7208 -> 0.4266, with one non-monotonic rise 0.5868 -> 0.5992), so the map settles rather than diffusing.",
+  "reading": "The hypothesis says (1) weight-cloud jitter is governed by the ratio alpha/sigma^2, (2) beyond a threshold the map enters a diffusive regime where displacement per step grows as a random walk rather than settling, and (3) MSD over the last 1000 steps follows a power law in alpha/sigma^2 with exponent near 1.0 over 10 seeds per setting. I implemented the prediction as: baseline 10,000-step map per seed (seeds 0-9; train_som default steps=10000 confirmed via inspect.signature, and the cached seed-0 baseline is np.array_equal to an explicit steps=10000 run), then 2,000 constant-alpha/constant-sigma steps split into two 1,000-step chunks (schedule identical since constant; sample order restarts per chunk), MSD = mean over 40 nodes of ||W_end - W_mid||^2. The literal 'wrong if' rules did not trigger (MSD varies 280x across the scan, and the nominal exponent 0.83-0.90 lies in [0.5,1.5]), but the positive claims fail: the ratio is not the control variable and there is no diffusive regime.",
+  "parts": [
+   {
+    "part": "Jitter governed by the ratio alpha/sigma^2 (ratio is the control variable)",
+    "holds": "no",
+    "evidence": "Same-ratio pairs differ 86x (r=1.0: 0.0059 vs 0.507) and 42x (r=0.4: 0.0031 vs 0.1323); fit log MSD = 1.26*log(alpha) + 1.25*log(sigma) — depends on alpha and sigma separately, both positive exponents."
+   },
+   {
+    "part": "Diffusive regime: displacement per step grows as a random walk rather than settling",
+    "holds": "no",
+    "evidence": "Displacement per 500-step chunk decays overall in all 3 settings tested (10 seeds): (1.0,1.0) 0.7208->0.4266 (one rise 0.5868->0.5992, not monotonic); (0.5,0.5) 0.1105->0.0121; (0.1,0.5) 0.0229->0.0003. The map settles, not diffuses."
+   },
+   {
+    "part": "MSD follows a power law in alpha/sigma^2 with exponent near 1.0",
+    "holds": "partly",
+    "evidence": "Nominal exponents 0.833 (MSD last chunk) and 0.902 (first chunk) are near 1.0 and within [0.5,1.5], but R^2 is only 0.215/0.422 and same-ratio settings scatter 42-86x, so no power law in the ratio is actually followed."
+   },
+   {
+    "part": "Wrong-if rule: MSD changes <20% across scan",
+    "holds": "no",
+    "evidence": "MSD ranges 0.0018 to 0.507 (~280x) across the 9 settings, so this rule does not trigger; the claim fails on the positive content instead."
+   }
+  ],
+  "numbers": {
+   "seeds": "0-9 (10 per setting)",
+   "settings": 9,
+   "r_range": [
+    0.08,
+    3.2
+   ],
+   "MSD2_range": [
+    0.0018,
+    0.507
+   ],
+   "same_r_pairs": {
+    "r=1.0": [
+     0.0059,
+     0.507
+    ],
+    "r=0.4": [
+     0.0031,
+     0.1323
+    ]
+   },
+   "fit_exponent_MSD2_vs_r": 0.833,
+   "fit_R2": 0.215,
+   "two_param_exponents": {
+    "alpha": 1.262,
+    "sigma": 1.25
+   },
+   "chunk_decay_0.5_0.5": [
+    0.1105,
+    0.032,
+    0.0271,
+    0.0121
+   ],
+   "chunk_decay_1.0_1.0": [
+    0.7208,
+    0.5868,
+    0.5992,
+    0.4266
+   ],
+   "baseline_steps_default": 10000,
+   "final_metrics_worst_setting_a1_s1": {
+    "qe": 0.5454,
+    "te": 0.0733
+   },
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267
+   }
+  },
+  "not_tested": "Other step counts for the constant phase, sigma values below 0.25 or above 1.0, seeds beyond 0-9, and the exact 'effective neighborhood area' definition (I used sigma^2; any constant-factor variant would not rescue the same-ratio pairs). Side effect noted: the high-alpha/high-sigma settings that show the largest displacement also degrade quality (QE 0.545, TE 0.073 at alpha=sigma=1.0; TE 0.116 at alpha=0.2, sigma=0.25) versus baseline ~0.37/0.016.",
+  "figure_notes": "No plots generated (numeric summaries only). Key observations from the printed tables: MSD decreases overall with chunk index in all settings (with one non-monotonic rise in the alpha=1.0, sigma=1.0 run), and the two same-ratio settings separate by orders of magnitude with per-seed means 0.0059 vs 0.507 and 0.0031 vs 0.132."
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Across 9 constant-phase settings (alpha/sigma^2 from 0.08 to 3.2, 10 seeds each, MSD over the last 1000 of 2000 constant steps), settings with the SAME ratio give wildly different MSD: r=1.0 gives 0.0059 (alpha=0.25, sigma=0.5) vs 0.507 (alpha=1.0, sigma=1.0), 86x apart; r=0.4 gives 0.0031 vs 0.132, 42x apart. A two-parameter log-log fit gives MSD ~ alpha^1.26 * sigma^1.25, i.e. growth with BOTH alpha and sigma, not with alpha/sigma^2, and the power-law fit on the ratio alone has exponent 0.83 but R^2=0.22 (no power law). Sub-chunk displacements DECAY over time in every setting (e.g. alpha=0.5, sigma=0.5: 0.1105 -> 0.0320 -> 0.0271 -> 0.0121 per 500 steps), so the map settles rather than diffusing.",
+  "reading": "The hypothesis says (1) weight-cloud jitter is governed by the ratio alpha/sigma^2, (2) beyond a threshold the map enters a diffusive regime where displacement per step grows as a random walk rather than settling, and (3) MSD over the last 1000 steps follows a power law in alpha/sigma^2 with exponent near 1.0 over 10 seeds per setting. I implemented the prediction as: baseline 10,000-step map per seed (seeds 0-9), then 2,000 constant-alpha/constant-sigma steps split into two 1,000-step chunks (schedule identical since constant; sample order restarts per chunk), MSD = mean over 40 nodes of ||W_end - W_mid||^2. The literal 'wrong if' rules did not trigger (MSD varies 280x across the scan, and the nominal exponent 0.83-0.90 lies in [0.5,1.5]), but the positive claims fail: the ratio is not the control variable and there is no diffusive regime.",
+  "parts": [
+   {
+    "part": "Jitter governed by the ratio alpha/sigma^2 (ratio is the control variable)",
+    "holds": "no",
+    "evidence": "Same-ratio pairs differ 86x (r=1.0: 0.0059 vs 0.507) and 42x (r=0.4: 0.0031 vs 0.132); fit log MSD = 1.26*log(alpha) + 1.25*log(sigma) — depends on alpha and sigma separately, both positive exponents."
+   },
+   {
+    "part": "Diffusive regime: displacement per step grows as a random walk rather than settling",
+    "holds": "no",
+    "evidence": "Displacement per 500-step chunk decays monotonically in all 3 settings tested (10 seeds): (1.0,1.0) 0.7208->0.4266; (0.5,0.5) 0.1105->0.0121; (0.1,0.5) 0.0229->0.0003. The map settles, not diffuses."
+   },
+   {
+    "part": "MSD follows a power law in alpha/sigma^2 with exponent near 1.0",
+    "holds": "partly",
+    "evidence": "Nominal exponents 0.833 (MSD last chunk) and 0.902 (first chunk) are near 1.0 and within [0.5,1.5], but R^2 is only 0.215/0.422 and same-ratio settings scatter 42-86x, so no power law in the ratio is actually followed."
+   },
+   {
+    "part": "Wrong-if rule: MSD changes <20% across scan",
+    "holds": "no",
+    "evidence": "MSD ranges 0.0018 to 0.507 (~280x) across the 9 settings, so this rule does not trigger; the claim fails on the positive content instead."
+   }
+  ],
+  "numbers": {
+   "seeds": "0-9 (10 per setting)",
+   "settings": 9,
+   "r_range": [
+    0.08,
+    3.2
+   ],
+   "MSD2_range": [
+    0.0018,
+    0.507
+   ],
+   "same_r_pairs": {
+    "r=1.0": [
+     0.0059,
+     0.507
+    ],
+    "r=0.4": [
+     0.0031,
+     0.1323
+    ]
+   },
+   "fit_exponent_MSD2_vs_r": 0.833,
+   "fit_R2": 0.215,
+   "two_param_exponents": {
+    "alpha": 1.262,
+    "sigma": 1.25
+   },
+   "chunk_decay_0.5_0.5": [
+    0.1105,
+    0.032,
+    0.0271,
+    0.0121
+   ],
+   "final_metrics_worst_setting_a1_s1": {
+    "qe": 0.5454,
+    "te": 0.0733
+   },
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267
+   }
+  },
+  "not_tested": "Other step counts for the constant phase, sigma values below 0.25 or above 1.0, seeds beyond 0-9, and the exact 'effective neighborhood area' definition (I used sigma^2; any constant-factor variant would not rescue the same-ratio pairs). Side effect noted: the high-alpha/high-sigma settings that show the largest displacement also degrade quality (QE 0.545, TE 0.073 at alpha=sigma=1.0; TE 0.116 at alpha=0.2, sigma=0.25) versus baseline ~0.37/0.016.",
+  "figure_notes": "No plots generated (numeric summaries only). Key observations from the printed tables: MSD decreases monotonically with chunk index in all settings, and the two same-ratio settings separate by orders of magnitude with per-seed means 0.0059 vs 0.507 and 0.0031 vs 0.132."
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Displacement per 500-step chunk decays monotonically in all 3 settings tested / figure_notes: \"MSD decreases monotonically with chunk index in all settings\"",
+    "problem": "The (alpha=1.0, sigma=1.0) chunks are not monotonic: the second-to-third chunk value rises (0.5868 -> 0.5992). The overall decay (0.7208 -> 0.4266) is supported, but 'monotonically in all settings' is contradicted by the printed line.",
+    "evidence": "step04 stdout: \"a=1.0 s=1.0: MSD per 500-step chunk = 0.7208 0.5868 0.5992 0.4266\"",
+    "severity": "major"
+   },
+   {
+    "claim": "reading: \"baseline 10,000-step map per seed (seeds 0-9)\"",
+    "problem": "The step count 10000 appears nowhere in any output; the scripts call som_lab.train_som(Xz, seed=s) with no steps argument, so the baseline length is an unverified assumption about the library default (it does not affect the reported numbers).",
+    "evidence": "step02.py: \"W, info = som_lab.train_som(Xz, seed=s)\" — no steps argument printed anywhere in stdout",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "numbers.final_metrics_worst_setting_a1_s1 = {qe: 0.5454, te: 0.0733} (labelled the worst setting)",
+    "problem": "alpha=sigma=1.0 is the worst setting only in QE (0.5454); its TE (0.0733) is not the worst in the scan — the worst TE is 0.1160 at alpha=0.2, sigma=0.25, which the verdict itself cites elsewhere. The key name overstates what the number shows.",
+    "evidence": "step03: \"a= 1.0 s= 1.0 r= 1.000 | MSD1=  0.8193 MSD2=  0.5070 QE=0.5454 TE=0.0733\" and \"a= 0.2 s=0.25 r= 3.200 | MSD1=  0.1509 MSD2=  0.0150 QE=0.2826 TE=0.1160\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "not_tested: \"the high-alpha/high-sigma settings that show the largest displacement also degrade quality (... TE 0.116 at alpha=0.2, sigma=0.25)\"",
+    "problem": "alpha=0.2, sigma=0.25 are not high-alpha/high-sigma in absolute terms (alpha=0.2 is the second lowest tested, sigma=0.25 the lowest); only their ratio alpha/sigma^2=3.2 is high. The grouping is loose wording.",
+    "evidence": "step03 settings list: \"a= 0.2 s=0.25 r= 3.200\" vs \"a= 1.0 s= 1.0 r= 1.000\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "Part 2 \"Diffusive regime ... holds: no\" and \"The map settles, not diffuses\"",
+    "problem": "The hypothesis's antecedent — 'once sigma is small enough relative to alpha' (alpha > sigma) — is satisfied in none of the 9 tested settings (all have sigma >= alpha: (0.5,0.5), (1.0,1.0) equal, the rest sigma > alpha), and the chunk-decay test covered only 3 settings (r=2.0, 1.0, 0.4), not the largest ratio (0.2,0.25 at r=3.2). The settling result is supported for the tested settings, but the specific predicted regime was not probed and not_tested does not mention this gap.",
+    "evidence": "step03 settings: \"a= 0.5 s= 0.5\", \"a= 0.25 s= 0.5\", \"a= 1.0 s= 1.0\", \"a= 0.5 s= 1.0\", \"a= 0.1 s= 0.5\", \"a= 0.4 s= 1.0\", \"a=0.05 s= 0.5\", \"a=0.02 s= 0.5\", \"a= 0.2 s=0.25\"; step04 chunk test only for (1.0,1.0),(0.5,0.5),(0.1,0.5)",
+    "severity": "minor"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 8,
+  "tool_calls": 7,
+  "scripts_run": 6,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 3.0,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 2,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 16909,
+  "reviewer_tokens": 22782,
+  "last_prompt_tokens": 23887,
+  "max_context_used": 25675,
+  "hit_context_budget": false,
+  "seconds_total": 254.6
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "a943123",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T11:02:42",
+ "finished": "2026-12-21T11:06:57",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

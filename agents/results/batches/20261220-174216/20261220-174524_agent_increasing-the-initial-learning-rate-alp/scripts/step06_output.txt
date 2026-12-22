@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+alpha0=0.5: per-seed TE [0.0267, 0.0, 0.0133, 0.04, 0.0067, 0.0267] mean=0.0189
+alpha0=0.7: per-seed TE [0.0267, 0.0, 0.0, 0.06, 0.0067, 0.0467] mean=0.0233
+window {0,1,2,3,4,42}: meanTE@0.5=0.0189 meanTE@0.7=0.0233 d=+0.0044 sd=0.0131 higher=2
+meanTE@0.7 > 0.0267 ? False
+alpha0=0.5 seeds[42, 1, 2, 3, 4, 5]: meanTE=0.0144
+alpha0=0.7 seeds[42, 1, 2, 3, 4, 5]: meanTE=0.0189
+
+--- stderr ---

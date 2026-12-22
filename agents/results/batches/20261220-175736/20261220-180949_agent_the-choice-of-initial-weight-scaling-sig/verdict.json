@@ -1,0 +1,123 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The choice of initial weight scaling significantly impacts the final node usage, not just the QE.",
+  "prediction": "The average 'nodes_used' over 10 seeds using init=\"normal\" will be higher than the average 'nodes_used' over 10 seeds using init=\"data\""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over 10 seeds (0-9) at the baseline setting (8x5, 10,000 steps) mean nodes_used is 34.8 for init=\"normal\" and 34.8 for init=\"data\" (diff 0.0, per-seed identical 10/10); extending to 20 seeds both give 35.05 (identical 20/20) and seeds 100-109 both give 35.10 (identical 10/10), with mean QE identical to 1e-8 (0.372112 both over 20 seeds). Varying the starting scale itself (init=\"normal\" with init_scale 0.05 / 0.5 / 2.0) also leaves nodes_used identical per seed (35.05 mean in all three).",
+  "reading": "I read the hypothesis as: at the baseline configuration (8x5 grid, 10,000 steps, z-scored iris), the initial-weight choice/scale changes the final count of used map nodes, and specifically init=\"normal\" yields a higher average than init=\"data\" over 10 seeds. nodes_used = number of distinct BMU nodes among the 150 samples (from evaluate). Prediction requires normal's mean to exceed data's; it is exactly equal.",
+  "parts": [
+   {
+    "part": "Initial weight scaling significantly impacts the final node usage",
+    "holds": "no",
+    "evidence": "init='normal' vs 'data' at 10,000 steps: nodes_used identical for every one of 30 seeds (20 seeds 0-19 + 10 seeds 100-109), mean 35.05 both over seeds 0-19; changing init_scale (0.05, 0.5, 2.0) also gave identical per-seed nodes_used (mean 35.05 each). The raw weight vectors are not bit-identical (max |diff| up to 3.44), so this is a genuine convergence of the map, not a shared-code shortcut, but the BMU partitions matched in only 3/10 seeds while the used-node counts still matched 10/10."
+   },
+   {
+    "part": "Average nodes_used over 10 seeds with init='normal' is higher than with init='data'",
+    "holds": "no",
+    "evidence": "seeds 0-9: data 35,35,36,35,35,34,35,35,34,34 (mean 34.8); normal identical list (mean 34.8); per-seed differences all exactly 0, spread 0."
+   },
+   {
+    "part": "QE is affected by the init (the 'not just the QE' premise)",
+    "holds": "no",
+    "evidence": "mean QE over 20 seeds 0.372112 for both inits, max per-seed absolute difference 0.00e+00; TE mean 0.0157 for both."
+   }
+  ],
+  "numbers": {
+   "baseline_seed42_qe": 0.3706257707135004,
+   "baseline_seed42_te": 0.0266666666666666,
+   "baseline_seed42_nodes_used": 35,
+   "baseline_seed42_purity": 0.9666666666666667,
+   "mean_nodes_used_10seeds_data": 34.8,
+   "mean_nodes_used_10seeds_normal": 34.8,
+   "seeds_equal_10": 10,
+   "mean_nodes_used_20seeds_data": 35.05,
+   "mean_nodes_used_20seeds_normal": 35.05,
+   "seeds_equal_20": 20,
+   "mean_nodes_used_seeds100_109_both": 35.1,
+   "mean_qe_20seeds_both": 0.372112,
+   "mean_te_20seeds_both": 0.0157,
+   "init_scale_0.05_0.5_2.0_mean_nodes": 35.05,
+   "steps100_mean_nodes_data_vs_normal": [
+    28.1,
+    28.5
+   ],
+   "steps300_mean_nodes_data_vs_normal": [
+    31.65,
+    31.4
+   ],
+   "steps1000_mean_nodes_data_vs_normal": [
+    34.15,
+    34.05
+   ],
+   "identical_BMU_partition_10seeds": 3
+  },
+  "not_tested": "Other grid shapes (e.g. 10x4), sigma/alpha decay variants, purity as the \"usage\" metric beyond the identical runs already printed, and init=\"uniform\"/\"pca\" beyond the team's established finding; the short-training regime (100-1000 steps) was checked only for nodes_used/QE, not for a significance test.",
+  "figure_notes": "No figures produced (no plots allowed). Key numeric findings above."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "Over 10 seeds (0-9) at the baseline setting (8x5, 10,000 steps)",
+    "problem": "The number of training steps is never established by any script output: step01 printed only the sources of evaluate and initial_weights, not train_som, so the default step count (10,000) is asserted without evidence. The 8x5 grid is supported (evaluate called with 8, 5).",
+    "evidence": "step01 stdout contains only `def evaluate(...)` and `def initial_weights(...)`; no print of train_som's signature/default steps anywhere.",
+    "severity": "minor"
+   },
+   {
+    "claim": "with mean QE identical to 1e-8 (0.372112 both over 20 seeds)",
+    "problem": "The 20-seed QE comparison is only printed to 6 decimals ('QE mean data 0.372112 normal 0.372112'), so agreement to 1e-8 is not supported for the 20-seed run; the exact 0.00e+00 maximum difference was computed over the 10 seeds 0-9 in step03.",
+    "evidence": "step04: \"QE mean data 0.372112 normal 0.372112\"; step03: \"mean QE: data 0.371114 normal 0.371114, max abs diff 0.00e+00\" (10 seeds only).",
+    "severity": "minor"
+   },
+   {
+    "claim": "QE is affected by the init ... \"mean QE over 20 seeds 0.372112 for both inits, max per-seed absolute difference 0.00e+00\"",
+    "problem": "The max per-seed absolute difference 0.00e+00 comes from the 10-seed run (step03), not from the 20-seed run cited in the same sentence; step04 printed no per-seed difference statistic for the 20 seeds.",
+    "evidence": "step03 (seeds 0-9): \"max abs diff 0.00e+00\"; step04 prints only \"QE mean data 0.372112 normal 0.372112\".",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 12.0,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4516,
+  "reviewer_tokens": 5879,
+  "last_prompt_tokens": 8139,
+  "max_context_used": 9756,
+  "hit_context_budget": false,
+  "seconds_total": 80.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:09:49",
+ "finished": "2026-12-20T18:11:09",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

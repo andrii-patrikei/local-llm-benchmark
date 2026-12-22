@@ -1,0 +1,113 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "With sigma fixed at 0.5 and alpha constant at any value in [0.001, 0.5], the map never truly freezes: RMS weight displacement per 1000 steps grows as a power law in alpha with exponent ~0.5 (consistent with the team's alpha^0.5 finding on a finished map), but the constant of proportionality depends on whether sigma is large enough to couple distant nodes. Specifically, at sigma=0.5 vs sigma=0.2 (both constant), the exponent stays near 0.5 but the prefactor is roughly 2x larger at sigma=0.5 because more nodes are in each neighbourhood. Prediction: Train with constant alpha in {0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0} and constant sigma=0.5, measure RMS weight displacement over the last 2000 steps (take W_final minus W_at_step_8000). Fit log(RMS) vs log(alpha); the exponent is in [0.35, 0.65]. Then repeat with sigma=0.2 constant; the exponent is in [0.35, 0.65] (same range) but the RMS values are smaller by a factor of 1.5-3x. 10 seeds per setting.",
+  "prediction": "log-log slope of RMS displacement vs alpha is 0.4-0.6 for sigma=0.5 and 0.35-0.6 for sigma=0.2 (similar exponent), but RMS at each alpha is 1.5-3x smaller at sigma=0.2. 10 seeds. Wrong if: The fitted exponent differs by more than 0.2 between sigma=0.5 and sigma=0.2, or the RMS ratio between the two sigmas is less than 1.1 or greater than 5."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "10 seeds (0-9) per setting, constant alpha/sigma, RMS of W(10000)-W(8000): log-log slope is 0.367 (range 0.314-0.409) at sigma=0.5 vs 0.576 (0.524-0.617) at sigma=0.2, a mean difference of 0.209 (>0.2, 9/10 seeds above 0.2), triggering the hypothesis's first wrong-if. The RMS ratio sigma=0.5/sigma=0.2 per alpha is 3.84, 4.79, 4.43, 3.04, 1.92, 2.03, 0.99 for alpha 0.001...1.0: at alpha=1.0 the ratio 0.99 < 1.1 (6/10 seeds below 1.1, second wrong-if triggered) and at alpha<=0.03 it exceeds the predicted 3x; only alpha 0.1 and 0.3 fall in [1.5,3]. A second 10 seeds (10-19) reproduced the same mean-RMS pattern (e.g. alpha=1.0: 0.489 vs 0.535, ratio 0.91; alpha=0.001 ratio 3.56), but its slopes were not re-fitted correctly.",
+  "reading": "The hypothesis claims: (a) with constant sigma the map never freezes and RMS displacement grows as a power law in alpha with exponent ~0.5 at both sigma=0.5 and sigma=0.2, (b) exponents differ by <=0.2, (c) sigma=0.5 displacement is 1.5-3x larger (prefactor ~2x) across the alpha range. I trained 10,000 steps with alpha=(a,a), sigma=(s,s) (verified schedule() returns constants) and used a steps=8000 run as W at step 8000 (verified identical to a replicated loop and sample order matches). The qualitative growth direction holds, but the specific quantitative predictions fail.",
+  "parts": [
+   {
+    "part": "Map never freezes; RMS displacement grows with alpha",
+    "holds": "yes",
+    "evidence": "All RMS values > 0; sigma=0.5 means rise 0.0261 -> 0.5215 from alpha 0.001 to 1.0; sigma=0.2 rises 0.0068 -> 0.5255."
+   },
+   {
+    "part": "Exponent ~0.5 at sigma=0.5, predicted 0.4-0.6 (broad band [0.35,0.65])",
+    "holds": "partly",
+    "evidence": "Per-seed slopes mean 0.367, range 0.314-0.409: inside the broad [0.35,0.65] band on average but below the predicted 0.4, and 3/10 seeds below 0.35."
+   },
+   {
+    "part": "Exponent at sigma=0.2 in same range [0.35,0.65]",
+    "holds": "yes",
+    "evidence": "Mean slope 0.576, per-seed range 0.524-0.617 (one seed slightly above 0.6)."
+   },
+   {
+    "part": "Exponents differ by <=0.2 between sigmas",
+    "holds": "no",
+    "evidence": "Mean |difference| 0.209 > 0.2; 9/10 seeds have |diff| > 0.2 (max 0.264, min 0.147)."
+   },
+   {
+    "part": "RMS at sigma=0.2 is 1.5-3x smaller (prefactor ~2x larger at sigma=0.5)",
+    "holds": "no",
+    "evidence": "Per-alpha ratios 3.84, 4.79, 4.43, 3.04, 1.92, 2.03, 0.99: only alpha 0.1 and 0.3 are in [1.5,3]; alpha=1.0 gives 0.99 < 1.1 (wrong-if triggered), alpha<=0.03 gives 3.0-4.8 (>3). 73% of the 70 per-seed ratios fall outside [1.5,3]."
+   }
+  ],
+  "numbers": {
+   "slopes_sigma0.5_mean": 0.367,
+   "slopes_sigma0.5_range": [
+    0.314,
+    0.409
+   ],
+   "slopes_sigma0.2_mean": 0.576,
+   "slopes_sigma0.2_range": [
+    0.524,
+    0.617
+   ],
+   "slope_diff_mean": 0.209,
+   "seeds_diff_gt_0.2": "9/10",
+   "rms_ratio_per_alpha": [
+    3.84,
+    4.79,
+    4.43,
+    3.04,
+    1.92,
+    2.03,
+    0.99
+   ],
+   "ratio_alpha1_seeds_below_1.1": "6/10",
+   "frac_ratios_outside_1.5_3": 0.73,
+   "baseline_qe": 0.3706,
+   "baseline_te": 0.0267
+  },
+  "not_tested": "Slopes for the extra seeds 10-19 (saved arrays loaded, but my combined reshape was buggy so only their per-alpha mean RMS values are reported, which match the pattern); other grid sizes; other displacement windows; whether the sigma=0.5 plateau between alpha 0.01 and 0.03 (0.0821 -> 0.0830) is a real saturation — not explained, no mechanism tested. Side metrics: at constant sigma both settings give very high TE (sigma=0.5: 0.77 at alpha=0.001 down to 0.13 at alpha=1.0; sigma=0.2: 0.80-0.84), so these maps are far from converged — QE/TE not improved by either sigma.",
+  "figure_notes": "No figures produced; all results are numeric summaries printed by the runs."
+ },
+ "first_verdict": null,
+ "review": {
+  "claim": "so these maps are far from converged — QE/TE not improved by either sigma",
+  "problem": "TE is indeed much worse than baseline (0.0267), but QE at sigma=0.2 is improved: its means (0.2703-0.3396) are all below the baseline QE 0.3706, so 'QE/TE not improved by either sigma' is false for QE at sigma=0.2.",
+  "evidence": "step02 \"baseline: {'qe': 0.3706, 'te': 0.0267, ...}\"; step06 \"a=0.1: ... QE mean=0.2703\"; step05 \"a=0.01: ... QE mean=0.2965\"",
+  "severity": "minor"
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 8,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 35.8,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 17806,
+  "reviewer_tokens": 14315,
+  "last_prompt_tokens": 24841,
+  "max_context_used": 29119,
+  "hit_context_budget": false,
+  "seconds_total": 240.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "dac46e2",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T16:11:49",
+ "finished": "2026-12-21T16:15:49",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

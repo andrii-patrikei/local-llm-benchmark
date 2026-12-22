@@ -1,0 +1,30 @@
+exit code: 0
+--- stdout ---
+hand check: 0.4 expect 0.714286
+seed  0 rho_all=+0.973 rho_used=+0.961 |v|=2.61
+seed  1 rho_all=+0.985 rho_used=+0.981 |v|=2.20
+seed  2 rho_all=+0.986 rho_used=+0.988 |v|=2.54
+seed  3 rho_all=+0.968 rho_used=+0.956 |v|=2.60
+seed  4 rho_all=+0.987 rho_used=+0.983 |v|=2.49
+seed  5 rho_all=+0.985 rho_used=+0.985 |v|=2.36
+seed  6 rho_all=+0.986 rho_used=+0.988 |v|=2.33
+seed  7 rho_all=+0.986 rho_used=+0.985 |v|=2.52
+seed  8 rho_all=+0.986 rho_used=+0.985 |v|=2.41
+seed  9 rho_all=+0.984 rho_used=+0.983 |v|=2.39
+seed 10 rho_all=+0.981 rho_used=+0.983 |v|=2.47
+seed 11 rho_all=+0.980 rho_used=+0.985 |v|=2.48
+seed 12 rho_all=+0.986 rho_used=+0.989 |v|=2.40
+seed 13 rho_all=+0.980 rho_used=+0.979 |v|=2.52
+seed 14 rho_all=+0.966 rho_used=+0.955 |v|=2.56
+seed 15 rho_all=+0.988 rho_used=+0.987 |v|=2.52
+seed 16 rho_all=+0.966 rho_used=+0.955 |v|=2.58
+seed 17 rho_all=+0.984 rho_used=+0.984 |v|=2.54
+seed 18 rho_all=+0.969 rho_used=+0.958 |v|=2.56
+seed 19 rho_all=+0.985 rho_used=+0.988 |v|=2.40
+median |rho| all nodes: 0.9845 used nodes: 0.9835
+mean |rho| all: 0.9804 min/max: 0.966 0.988
+seeds |rho|>0.60: all nodes 20 used nodes 20 of 20
+all signed rhos: [0.973 0.985 0.986 0.968 0.987 0.985 0.986 0.986 0.986 0.984 0.981 0.98
+ 0.986 0.98  0.966 0.988 0.966 0.984 0.969 0.985]
+
+--- stderr ---

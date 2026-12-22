@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+init='pca' (identical start for all seeds), seeds 0-9:
+sigma | meanPairRMS  minRMS | modalPermCount
+0.200 | 0.3580  0.2419 | 1
+0.511 | 0.3402  0.1838 | 1
+0.822 | 0.3384  0.1739 | 1
+1.133 | 0.2741  0.0768 | 1
+1.444 | 0.1635  0.0390 | 3
+1.756 | 0.1965  0.0468 | 2
+2.067 | 0.2490  0.0814 | 1
+2.378 | 0.2320  0.0420 | 4
+2.689 | 0.2541  0.0414 | 2
+3.000 | 0.2346  0.1045 | 1
+s=0.200: mean over seeds of max|pca-data| = 1.82
+s=0.822: mean over seeds of max|pca-data| = 1.23
+s=1.444: mean over seeds of max|pca-data| = 1.00
+
+--- stderr ---

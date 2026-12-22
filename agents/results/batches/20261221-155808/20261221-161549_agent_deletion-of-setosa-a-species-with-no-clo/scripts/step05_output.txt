@@ -1,0 +1,15 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-161549_agent_deletion-of-setosa-a-species-with-no-clo/scripts/step05.py", line 62, in <module>
+    run_check(6000, 30, "lesion@6000 (expect mean ~0.13):")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-161549_agent_deletion-of-setosa-a-species-with-no-clo/scripts/step05.py", line 56, in run_check
+    shares[sp].append(retention(Wpre, Wpost)[sp][0])
+                      ~~~~~~~~~^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-155808/20261221-161549_agent_deletion-of-setosa-a-species-with-no-clo/scripts/step05.py", line 22, in retention
+    out[sp] = (kept / len(nodes), len(nodes), kept)
+               ~~~~~^~~~~~~~~~~~
+ZeroDivisionError: division by zero

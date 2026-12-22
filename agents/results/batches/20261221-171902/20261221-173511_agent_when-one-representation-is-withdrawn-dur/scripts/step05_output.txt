@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261221-171902/20261221-173511_agent_when-one-representation-is-withdrawn-dur/scripts/step05.py", line 68, in <module>
+    rat_end.append(c[8000] / Nb_any)
+                   ~^^^^^^
+KeyError: 8000

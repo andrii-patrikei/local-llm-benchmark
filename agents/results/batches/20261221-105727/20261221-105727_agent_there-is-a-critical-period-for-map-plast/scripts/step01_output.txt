@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+species: (array(['setosa', 'versicolor', 'virginica'], dtype='<U10'), array([50, 50, 50]))
+baseline seed42: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+seed 42: array_equal=True
+seed 0: array_equal=True
+seed 1: array_equal=True
+seed 7: array_equal=True
+lesion@1000 skip: updates used = 7070
+lesion@1000 resample: updates used = 10000
+
+--- stderr ---

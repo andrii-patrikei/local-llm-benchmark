@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+paired TE diff (10x5 - 8x5), seeds0-9: [-0.0133, 0.0267, 0.0067, -0.0333, 0.0133, 0.0067, 0.0133, 0.0, -0.0267, 0.02]
+mean diff 0.0013, sd 0.0188, #10x5 better: 3/10
+10x5 TE mean 0.0173, 8x5 TE mean 0.0160
+vv misassignment fraction: 8x5 0.0570, 10x5 0.0550
+purity: 8x5 0.9613, 10x5 0.9633
+seed42: 8x5 TE 0.0267, 10x5 TE 0.0067
+
+--- stderr ---

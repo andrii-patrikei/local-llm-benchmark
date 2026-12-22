@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+replica == train_som: True
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-171150/20261220-172506_agent_changing-the-initial-weight-initializati/scripts/step04.py", line 43, in <module>
+    dr = r - bmu // cols; dc = c - bmu % cols
+         ^
+NameError: name 'r' is not defined. Did you mean: 'Wr'?

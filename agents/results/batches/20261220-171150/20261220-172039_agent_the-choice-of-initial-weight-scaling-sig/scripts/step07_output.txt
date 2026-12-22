@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+data        scale= 0.05 nodes_used=[35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean=35.40 sd=0.52 | QE=0.3703 TE=0.0140 purity=0.9627
+normal      scale= 0.05 nodes_used=[35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean=35.40 sd=0.52 | QE=0.3703 TE=0.0140 purity=0.9627
+normal      scale= 1.00 nodes_used=[35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean=35.40 sd=0.52 | QE=0.3703 TE=0.0140 purity=0.9627
+normal      scale=10.00 nodes_used=[35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean=35.40 sd=0.52 | QE=0.3703 TE=0.0140 purity=0.9627
+uniform     scale= 1.00 nodes_used=[35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean=35.40 sd=0.52 | QE=0.3703 TE=0.0140 purity=0.9627
+pca         scale= 0.05 nodes_used=[35, 36, 36, 35, 35, 36, 35, 35, 36, 35] mean=35.40 sd=0.52 | QE=0.3703 TE=0.0140 purity=0.9627
+data0.05 vs data: nodes_used diffs [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] mean=0.00 max|dQE|=0.00e+00
+normal0.05 vs data: nodes_used diffs [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] mean=0.00 max|dQE|=0.00e+00
+normal1.0 vs data: nodes_used diffs [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] mean=0.00 max|dQE|=0.00e+00
+normal10.0 vs data: nodes_used diffs [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] mean=0.00 max|dQE|=0.00e+00
+uniform1.0 vs data: nodes_used diffs [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] mean=0.00 max|dQE|=0.00e+00
+pca0.05 vs data: nodes_used diffs [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] mean=0.00 max|dQE|=0.00e+00
+
+--- stderr ---

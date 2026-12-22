@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+seeds where weight multisets match: 30/30
+seeds with unique node bijection: 30/30
+symmetry breakdown over the 30: {'identity': 10, 'rowflip': 7, 'colflip': 6, 'rot180': 7, 'other_perm': 0}
+
+--- stderr ---

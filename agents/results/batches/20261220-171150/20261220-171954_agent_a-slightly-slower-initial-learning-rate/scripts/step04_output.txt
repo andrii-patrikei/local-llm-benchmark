@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+20 seeds 0-19
+alpha=0.5: mean QE=0.3721, mean purity=0.9603, mean TE=0.0157
+alpha=0.3: mean QE=0.3743, mean purity=0.9660, mean TE=0.0157
+QE<0.3706 at alpha=0.3: 4/20; seeds 0-9: 4/10
+paired QE diff mean=0.00220, std=0.00328, seeds with 0.3 lower: 4/20
+purity>=0.96 per seed (alpha=0.3): 18/20; min=0.9467
+alpha=(0.3,0.006) seeds 0-9: mean QE=0.3885, mean purity=0.9620
+
+--- stderr ---

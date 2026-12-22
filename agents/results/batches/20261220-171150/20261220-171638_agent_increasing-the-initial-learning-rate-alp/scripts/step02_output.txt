@@ -1,0 +1,20 @@
+exit code: 0
+--- stdout ---
+seed  1  TE 0.0000 -> 0.0000   QE 0.3645 -> 0.3632
+seed  2  TE 0.0133 -> 0.0000   QE 0.3782 -> 0.3762
+seed  3  TE 0.0400 -> 0.0600   QE 0.3784 -> 0.3776
+seed  4  TE 0.0067 -> 0.0067   QE 0.3665 -> 0.3676
+seed  5  TE 0.0000 -> 0.0000   QE 0.3705 -> 0.3694
+seed  6  TE 0.0067 -> 0.0067   QE 0.3722 -> 0.3716
+seed  7  TE 0.0200 -> 0.0200   QE 0.3686 -> 0.3586
+seed  8  TE 0.0467 -> 0.0133   QE 0.3657 -> 0.3658
+seed  9  TE 0.0000 -> 0.0000   QE 0.3732 -> 0.3714
+seed 10  TE 0.0000 -> 0.0267   QE 0.3693 -> 0.3660
+mean TE: alpha0.5 = 0.0133  alpha0.7 = 0.0133  diff = +0.0000
+sd across seeds: 0.0172 / 0.0189
+seeds where TE increased: 2/10, decreased: 2/10, tied: 6/10
+mean QE: 0.3707 -> 0.3687
+first 6 seeds mean TE: 0.0111 -> 0.0122
+seed42 alpha0.7: TE=0.0467 QE=0.3670
+
+--- stderr ---

@@ -1,0 +1,85 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The sheet boundary remains mechanically softer than its interior, so edge nodes retain larger late-training displacements even after the bulk map has locked.",
+  "prediction": "Over seeds 0-19, train baseline maps and a sigma=(3.0,1.0) map, and compare W after 9,000 versus 10,000 steps. Define boundary nodes as the outer two rows or columns and all others as interior; at sigma end=1.0 the boundary/interior ratio of mean RMS node displacement will be at least 1.5, whereas at sigma end=0.5 it will be below 1.2. Wrong if: The boundary-to-interior displacement ratio is below 1.5 at sigma end=1.0, or exceeds 1.2 at sigma end=0.5."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-19 (10,000 steps, 8x5 grid, W compared between step 9,000 and 10,000), the boundary/interior mean displacement ratio was 1.272 (sd 0.392, only 4/20 seeds >=1.5, median 1.172) at sigma end=1.0 and 1.473 (sd 0.572, 13/20 seeds >=1.2) at sigma end=0.5 — i.e. the ratio is LOWER, not higher, with the wider final sigma, so both stated thresholds fail in the opposite direction. Baseline reproduction: seed 42 with lab defaults gives QE 0.3706, TE 0.0267, 35/40 nodes, purity 0.9667; my snapshot loop is bit-identical to som_lab (np.array_equal True for seeds 42, 7 and for sigma=(3.0,1.0)).",
+  "reading": "Boundary = nodes in the outer two rows or outer two columns (36 of 40 nodes); interior = the 4 nodes of the middle column at rows 2-5 (indices 12, 17, 22, 27). Displacement per node = L2 distance between W at step 9,000 and W at step 10,000 (RMS over the 4 z-scored features, same ratio); ratio = mean over boundary nodes / mean over interior nodes, averaged over seeds 0-19. The claim is judged as written: >=1.5 at sigma end 1.0 and <1.2 at sigma end 0.5.",
+  "not_tested": "Other grid sizes, other step windows (e.g. 9,500 vs 10,000), path-length instead of endpoint displacement, and per-node/per-species breakdowns. The interior group is only 4 nodes, so per-seed ratios are noisy (sd ~0.4-0.6); I did not test a mechanism for the boundary softness.",
+  "numbers": {
+   "seeds": "0-19 (20), also 20-39 as a check",
+   "boundary_nodes": 36,
+   "interior_nodes": 4,
+   "ratio_sigma_end_1.0_mean": 1.2718,
+   "ratio_sigma_end_1.0_sd": 0.3918,
+   "ratio_sigma_end_1.0_seeds_ge_1.5": "4/20",
+   "ratio_sigma_end_1.0_median": 1.1718,
+   "ratio_sigma_end_0.5_mean": 1.4726,
+   "ratio_sigma_end_0.5_sd": 0.5721,
+   "ratio_sigma_end_0.5_seeds_ge_1.2": "13/20",
+   "ratio_sigma_end_0.5_seeds_lt_1.2": "7/20",
+   "boundary_mean_disp_1.0": 0.07491,
+   "boundary_mean_disp_0.5": 0.04555,
+   "interior_mean_disp_1.0": 0.06494,
+   "interior_mean_disp_0.5": 0.03524,
+   "seeds20-39_ratio_1.0": 1.3218,
+   "seeds20-39_ratio_0.5": 1.5206,
+   "alt_1ring_def_ratio_1.0_seeds0-19": 1.1021,
+   "alt_1ring_def_ratio_0.5_seeds0-19": 1.5125,
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "nodes_used": 35,
+    "purity": 0.9667
+   }
+  },
+  "figure_notes": "No plots. Printed per-seed ratio lists and group means; the sigma_end=1.0 distribution is centred near 1.2 while sigma_end=0.5 is centred near 1.47, and the same ordering holds for seeds 20-39 (1.322 vs 1.521) and for a one-ring boundary definition (1.102 vs 1.513). Side metrics at sigma end=1.0 (seed 0): QE 0.4756, TE 0.0, purity 0.9733 vs sigma end=0.5 seed 0: QE 0.3732, TE 0.0267, purity 0.9667 — the known QE-up/TE-down trade-off, unchanged by this test."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 8,
+  "tool_calls": 7,
+  "scripts_run": 7,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 12.1,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 8058,
+  "reviewer_tokens": 5301,
+  "last_prompt_tokens": 15582,
+  "max_context_used": 17152,
+  "hit_context_budget": false,
+  "seconds_total": 103.7
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7e7b51c",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T17:30:58",
+ "finished": "2026-12-21T17:32:41",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

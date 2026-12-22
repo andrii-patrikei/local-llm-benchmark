@@ -1,0 +1,10 @@
+import som_lab, inspect, numpy as np
+print(inspect.getsource(som_lab.train_som))
+X, Xz, y = som_lab.load_iris()
+Wd, _ = som_lab.train_som(Xz, seed=1, init="data")
+Wn, _ = som_lab.train_som(Xz, seed=1, init="normal")
+print("W equal?", np.array_equal(Wd, Wn), "max|diff| %.4f" % np.abs(Wd-Wn).max())
+evd = som_lab.evaluate(Xz, Wd, y, 8, 5); evn = som_lab.evaluate(Xz, Wn, y, 8, 5)
+print("qe %.6f vs %.6f" % (evd['qe'], evn['qe']))
+bd = som_lab.node_species(Xz, Wd, y); bn = som_lab.node_species(Xz, Wn, y)
+print("BMU assignment equal?", np.array_equal(bd, bn))

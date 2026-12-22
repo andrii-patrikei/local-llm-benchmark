@@ -1,0 +1,98 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The remaining classification errors are mostly a single versicolor/virginica boundary problem rather than errors spread across all species pairs.",
+  "prediction": "Over seeds 0-19, using node_species and the sample distances, at least 80% of seeds will have all majority-purist mismatches confined to versicolor or virginica samples, with virginica contributing at least half of those mismatches; setosa will contribute no more than 10% overall."
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "Over seeds 0-19, 19/20 seeds (95%) have all majority-purity mismatches confined to versicolor/virginica (threshold 80%), virginica contributes >=half of mismatches in 19/20 seeds (overall share 65.5%), and setosa contributes 1/119 = 0.84% overall (threshold 10%). An independent seed range 20-39 gives the same picture: 20/20 setosa-free seeds, virginica share 67.5%, 0% setosa. All 233 mismatches across 40 seeds are versicolor<->virginica pairs plus one setosa->versicolor outlier (sample 41, seed 4).",
+  "reading": "A \"majority-purity mismatch\" is a sample whose species differs from its BMU node's majority species (consistent with evaluate's purity: purity = 1 - mismatches/150, verified on seed 0). \"Virginica contributing at least half\" was tested both per-seed (19/20 and 16/20 seeds) and overall (65.5%, 67.5%) — both readings pass. The hypothesis also claims errors concentrate at one boundary rather than spreading across species pairs: mismatch pairs confirm this (only versicolor/virginica, plus a single setosa case).",
+  "parts": [
+   {
+    "part": "At least 80% of seeds (0-19) have all majority-purity mismatches confined to versicolor or virginica samples",
+    "holds": "yes",
+    "evidence": "19/20 seeds = 95%; only seed 4 had one setosa mismatch. Seeds 20-39: 20/20."
+   },
+   {
+    "part": "Virginica contributes at least half of those mismatches",
+    "holds": "yes",
+    "evidence": "Per-seed: 19/20 seeds (0-19) and 16/20 seeds (20-39); overall shares 65.5% (0-19) and 67.5% (20-39)."
+   },
+   {
+    "part": "Setosa contributes no more than 10% overall",
+    "holds": "yes",
+    "evidence": "1/119 = 0.84% over seeds 0-19; 0/114 = 0% over seeds 20-39."
+   },
+   {
+    "part": "Errors are a single versicolor/virginica boundary problem, not spread across all species pairs",
+    "holds": "yes",
+    "evidence": "Across 40 seeds all mismatch pairs are versicolor->virginica (77) and virginica->versicolor (155), plus one setosa->versicolor outlier sample."
+   }
+  ],
+  "numbers": {
+   "baseline_qe_seed42": 0.3706257707135004,
+   "baseline_te_seed42": 0.0266666666666666,
+   "baseline_purity_seed42": 0.9666666666666667,
+   "seeds_0_19_setosa_free": "19/20",
+   "seeds_0_19_virginica_half": "19/20",
+   "seeds_0_19_total_mismatches": 119,
+   "seeds_0_19_setosa_share": 0.0084033613445378,
+   "seeds_0_19_virginica_share": 0.6554621848739496,
+   "seeds_20_39_setosa_free": "20/20",
+   "seeds_20_39_virginica_half": "16/20",
+   "seeds_20_39_virginica_share": 0.675438596491228,
+   "mismatch_pairs_40seeds": {
+    "versicolor->virginica": 77,
+    "virginica->versicolor": 155,
+    "setosa->versicolor": 1
+   }
+  },
+  "figure_notes": "No figures made (no plotting); all results are numeric summaries printed by the runs.",
+  "not_tested": "Did not test other grid sizes, step counts, decay settings, or init schemes; the claim was checked only with baseline defaults and BMU/majority-purity mismatches (no alternative mismatch definitions, e.g. second-best-node analysis)."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 3.3,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4862,
+  "reviewer_tokens": 5941,
+  "last_prompt_tokens": 8420,
+  "max_context_used": 10098,
+  "hit_context_budget": false,
+  "seconds_total": 73.2
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "e31aabb",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T09:47:14",
+ "finished": "2026-12-21T09:48:27",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

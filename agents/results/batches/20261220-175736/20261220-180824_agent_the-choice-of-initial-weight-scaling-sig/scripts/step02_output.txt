@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+seed 0: data nu=35 qe=0.3732 te=0.0267 | normal nu=35 qe=0.3732 te=0.0267
+seed 1: data nu=35 qe=0.3645 te=0.0000 | normal nu=35 qe=0.3645 te=0.0000
+seed 2: data nu=36 qe=0.3782 te=0.0133 | normal nu=36 qe=0.3782 te=0.0133
+seed 3: data nu=35 qe=0.3784 te=0.0400 | normal nu=35 qe=0.3784 te=0.0400
+seed 4: data nu=35 qe=0.3665 te=0.0067 | normal nu=35 qe=0.3665 te=0.0067
+seed 5: data nu=34 qe=0.3705 te=0.0000 | normal nu=34 qe=0.3705 te=0.0000
+seed 6: data nu=35 qe=0.3722 te=0.0067 | normal nu=35 qe=0.3722 te=0.0067
+seed 7: data nu=35 qe=0.3686 te=0.0200 | normal nu=35 qe=0.3686 te=0.0200
+seed 8: data nu=34 qe=0.3657 te=0.0467 | normal nu=34 qe=0.3657 te=0.0467
+seed 9: data nu=34 qe=0.3732 te=0.0000 | normal nu=34 qe=0.3732 te=0.0000
+bit-identical W per seed: 3 /10
+mean nodes_used data: 34.8 normal: 34.8
+paired diff (normal-data): [0 0 0 0 0 0 0 0 0 0] mean: 0.0
+max |QE diff|: 0.0
+
+--- stderr ---

@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+W0 equal? True max|dW0|=0.0000
+final W equal? True max|dW|=0.000e+00
+W0 normal std=0.8762 (init_scale=0.05)
+scale 0.05  nodes_used [35, 36, 36, 36, 35] mean=35.6  QE=0.3736  TE=0.0187
+scale 0.20  nodes_used [35, 36, 36, 36, 35] mean=35.6  QE=0.3736  TE=0.0187
+scale 0.50  nodes_used [35, 36, 36, 36, 35] mean=35.6  QE=0.3736  TE=0.0187
+scale 1.00  nodes_used [35, 36, 36, 36, 35] mean=35.6  QE=0.3736  TE=0.0187
+scale 2.00  nodes_used [35, 36, 36, 36, 35] mean=35.6  QE=0.3736  TE=0.0187
+
+--- stderr ---

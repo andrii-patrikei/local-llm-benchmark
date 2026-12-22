@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+seed 1 W0 data vs normal equal? False | W equal? False | max |Wd-Wn| 3.2916
+   nodes_used data %d normal %d; node counts data: [3, 6, 1, 5, 5, 6, 4, 4, 3, 4, 6, 3, 6, 0, 4, 1, 3, 5, 4, 6, 4, 3, 7, 3, 4, 0, 0, 0, 0, 1, 3, 1, 8, 2, 10, 4, 6, 7, 3, 5]
+   node counts normal: [5, 3, 7, 6, 4, 10, 2, 8, 1, 3, 1, 0, 0, 0, 0, 4, 3, 7, 3, 4, 6, 4, 5, 3, 1, 4, 0, 6, 3, 6, 4, 3, 4, 4, 6, 5, 5, 1, 6, 3]
+seed 2 W0 data vs normal equal? False | W equal? False | max |Wd-Wn| 2.7135
+   nodes_used data %d normal %d; node counts data: [7, 3, 4, 6, 5, 5, 8, 6, 5, 1, 0, 0, 0, 1, 4, 2, 5, 4, 6, 6, 4, 3, 4, 0, 4, 3, 4, 2, 4, 4, 8, 3, 4, 4, 4, 2, 3, 7, 2, 3]
+   node counts normal: [2, 3, 7, 2, 3, 8, 3, 4, 4, 4, 3, 4, 2, 4, 4, 4, 3, 4, 0, 4, 2, 5, 4, 6, 6, 0, 0, 0, 1, 4, 5, 8, 6, 5, 1, 7, 3, 4, 6, 5]
+
+--- stderr ---

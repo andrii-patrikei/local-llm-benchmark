@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+triangle: inside(1,1)=1.41e+00 outside(2,2)=2.8284 vertex(0,0)=1.41e+00
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200932_agent_the-5-unused-nodes-are-not-scattered-but/scripts/step11.py", line 33, in <module>
+    outs=[hull_resid(W[k],Su,8000) for k in unused]
+          ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-200201/20261220-200932_agent_the-5-unused-nodes-are-not-scattered-but/scripts/step11.py", line 16, in hull_resid
+    g=-2.0*S.T@(S@lam-p); lam=proj_simplex(lam-g/L)
+                ~~~~~^~
+ValueError: operands could not be broadcast together with shapes (35,) (4,) 

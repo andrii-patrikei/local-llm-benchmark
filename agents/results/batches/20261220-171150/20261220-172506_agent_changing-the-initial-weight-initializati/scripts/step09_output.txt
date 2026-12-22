@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/runs/batch/20261220-171150/20261220-172506_agent_changing-the-initial-weight-initializati/scripts/step09.py", line 24, in <module>
+    assert bd == bn
+           ^^^^^^^^
+AssertionError

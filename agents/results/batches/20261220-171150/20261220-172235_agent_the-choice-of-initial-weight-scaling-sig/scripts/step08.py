@@ -1,0 +1,10 @@
+import som_lab, inspect, numpy as np
+print(inspect.getsource(som_lab.distances))
+print(inspect.getsource(som_lab.quantisation_error))
+X, Xz, y = som_lab.load_iris()
+Wd, _ = som_lab.train_som(Xz, seed=1, init="data")
+Wn, _ = som_lab.train_som(Xz, seed=1, init="normal")
+dd = som_lab.distances(Xz, Wd); dn = som_lab.distances(Xz, Wn)
+print("min-d2 data mean %.10f  normal mean %.10f" % (dd.min(axis=1).mean(), dn.min(axis=1).mean()))
+print("qe data %.10f  normal %.10f" % (som_lab.quantisation_error(dd), som_lab.quantisation_error(dn)))
+print("max |Wd-Wn| %.4f" % np.abs(Wd-Wn).max())

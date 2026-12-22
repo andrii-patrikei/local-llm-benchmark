@@ -1,0 +1,81 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A slightly slower initial learning rate (alpha=0.3) compared to the baseline (alpha=0.5) will maintain high purity while slightly decreasing the quantization error.",
+  "prediction": "Mean purity across seeds 0-9 will be $\\ge 0.96$, and mean QE across seeds 0-9 will be $< 0.3706$, when comparing to the baseline seed 42."
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Baseline reproduced exactly (seed 42: QE 0.3706, TE 0.0267). Over seeds 0-9, alpha=0.3 keeps mean purity at 0.9660 (>= 0.96, +0.0047 vs same-seed baseline 0.9613), but mean QE is 0.3727, not below 0.3706 and not below the same-seed baseline mean 0.3711 (per-seed diff +0.0015, lower on only 2/10 seeds; pooled 20 seeds: 0.3743 vs 0.3721, lower on 4/20). A proportional-decay variant (0.3->0.006) raises QE further (0.3901 on seeds 10-19).",
+  "reading": "\"alpha=0.3\" read as the start of the exponential decay, end kept at 0.01, all else default; seeds 0-9 as stated, extended to 20 for the small effect. The hypothesis is a compound claim: purity maintained (holds on average) and QE slightly decreased (fails - QE is, if anything, marginally higher; the differences are within seed-to-seed spread, so no decrease at all).",
+  "not_tested": "Other grids, step counts, sigma settings; purity per individual seed (seeds 5 and 10 dip to 0.9467/0.9533, though the baseline also dips); alpha between 0.3 and 0.5.",
+  "numbers": {
+   "baseline_seed42_QE": 0.3706,
+   "baseline_seed42_TE": 0.0267,
+   "baseline_seed42_purity": 0.9667,
+   "slow03_QE_mean_seeds0_9": 0.3727,
+   "base05_QE_mean_seeds0_9": 0.3711,
+   "QE_mean_diff_03_minus_05": 0.0015,
+   "QE_lower_seeds_0_9": "2/10",
+   "QE_lower_seeds_pooled20": "4/20",
+   "pooled20_QE": [
+    0.3721,
+    0.3743
+   ],
+   "slow03_purity_mean_seeds0_9": 0.966,
+   "pooled20_purity": [
+    0.9603,
+    0.966
+   ],
+   "purity_mean_diff": 0.00467,
+   "slow03_TE_mean_seeds0_9": 0.0153,
+   "base05_TE_mean_seeds0_9": 0.016,
+   "slow03_prop_QE_seeds10_19": 0.3901
+  },
+  "figure_notes": "No figures; all results printed as summaries from two runs (seeds 0-9 both settings, seeds 10-19 plus pooled 20-seed comparison and decay variant)."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "OK",
+  "verdict_ok": true,
+  "issues": []
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 3,
+  "tool_calls": 2,
+  "scripts_run": 2,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 6.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "OK",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4584,
+  "reviewer_tokens": 2512,
+  "last_prompt_tokens": 6725,
+  "max_context_used": 8701,
+  "hit_context_budget": false,
+  "seconds_total": 53.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7d9e17d",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T18:05:19",
+ "finished": "2026-12-20T18:06:12",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

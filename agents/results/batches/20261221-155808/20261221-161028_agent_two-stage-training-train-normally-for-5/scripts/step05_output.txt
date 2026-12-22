@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+sample order identical: True
+batch2 (seeds 100-119): two-stage mean TE 0.0173, mean QE 0.3472
+batch2 baseline: mean TE 0.0187, mean QE 0.3704
+two-stage TE better in 7/20, QE lower in 20/20
+batch2 seeds meeting TE<=0.012 & QE<=0.39: 4
+
+--- stderr ---

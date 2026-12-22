@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+8x5 a_over_exp  nodeA=0.509+-0.018  nodeB=0.509+-0.018  sampA=1.000+-0.000  (20 seeds)
+8x5 const       nodeA=0.668+-0.082  nodeB=0.613+-0.069  sampA=1.000+-0.000  (20 seeds)
+8x5 decay       nodeA=0.509+-0.018  nodeB=0.509+-0.018  sampA=1.000+-0.000  (20 seeds)
+16x10 a_over_exp  nodeA=0.938+-0.040  nodeB=0.938+-0.040  sampA=0.984+-0.015  (20 seeds)
+16x10 const       nodeA=0.974+-0.029  nodeB=0.974+-0.029  sampA=0.993+-0.010  (20 seeds)
+16x10 decay       nodeA=0.958+-0.029  nodeB=0.958+-0.029  sampA=0.989+-0.013  (20 seeds)
+a_over_exp  diff(8x5-16x10): nodeA=-0.429 nodeB=-0.429 sampA=+0.016
+const       diff(8x5-16x10): nodeA=-0.306 nodeB=-0.361 sampA=+0.007
+decay       diff(8x5-16x10): nodeA=-0.449 nodeB=-0.449 sampA=+0.011
+8x5 side: QE 0.3683->0.4993  TE 0.0027  purity 0.9587
+16x10 side: QE 0.2109->0.2351  TE 0.0073  purity 0.9887
+
+--- stderr ---

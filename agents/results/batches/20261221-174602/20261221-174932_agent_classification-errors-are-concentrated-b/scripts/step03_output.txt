@@ -1,0 +1,32 @@
+exit code: 0
+--- stdout ---
+tiny gaps: [ 3.          4.          9.         12.64911064] (expect [3,4,9,12])
+tiny ratio: 0.5384615384615384 (expect 3.5/6.5 = 0.538)
+seed  0: mismatched= 5 inc_edges=14 med_gap=0.558 wall_mean=0.565 ratio=1.012
+seed  1: mismatched= 4 inc_edges= 7 med_gap=0.614 wall_mean=0.622 ratio=1.012
+seed  2: mismatched= 6 inc_edges=16 med_gap=0.555 wall_mean=0.575 ratio=1.036
+seed  3: mismatched= 4 inc_edges=10 med_gap=0.556 wall_mean=0.567 ratio=1.020
+seed  4: mismatched= 5 inc_edges=13 med_gap=0.582 wall_mean=0.672 ratio=1.154
+seed  5: mismatched= 8 inc_edges=14 med_gap=0.584 wall_mean=0.550 ratio=0.943
+seed  6: mismatched= 8 inc_edges=14 med_gap=0.585 wall_mean=0.546 ratio=0.934
+seed  7: mismatched= 5 inc_edges=13 med_gap=0.557 wall_mean=0.594 ratio=1.066
+seed  8: mismatched= 5 inc_edges=14 med_gap=0.585 wall_mean=0.563 ratio=0.964
+seed  9: mismatched= 8 inc_edges=19 med_gap=0.586 wall_mean=0.532 ratio=0.909
+seed 10: mismatched= 6 inc_edges=15 med_gap=0.598 wall_mean=0.544 ratio=0.909
+seed 11: mismatched= 9 inc_edges=18 med_gap=0.600 wall_mean=0.538 ratio=0.897
+seed 12: mismatched= 7 inc_edges=14 med_gap=0.562 wall_mean=0.540 ratio=0.961
+seed 13: mismatched= 6 inc_edges=16 med_gap=0.542 wall_mean=0.577 ratio=1.064
+seed 14: mismatched= 4 inc_edges=10 med_gap=0.546 wall_mean=0.566 ratio=1.038
+seed 15: mismatched= 5 inc_edges=13 med_gap=0.543 wall_mean=0.596 ratio=1.097
+seed 16: mismatched= 5 inc_edges=14 med_gap=0.559 wall_mean=0.564 ratio=1.009
+seed 17: mismatched= 5 inc_edges=13 med_gap=0.564 wall_mean=0.592 ratio=1.049
+seed 18: mismatched= 5 inc_edges=13 med_gap=0.558 wall_mean=0.558 ratio=1.001
+seed 19: mismatched= 9 inc_edges=18 med_gap=0.593 wall_mean=0.533 ratio=0.899
+--- summary ---
+seeds with ratio>=1.5: 0 of 20; undefined: 0
+median ratio over all 20 seeds: 1.011
+mean ratio (defined): 0.999 min/max: 0.897 1.154
+QE mean: 0.3721  TE mean: 0.0157
+mismatched counts per seed: [5, 4, 6, 4, 5, 8, 8, 5, 5, 8, 6, 9, 7, 6, 4, 5, 5, 5, 5, 9]
+
+--- stderr ---

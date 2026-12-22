@@ -1,0 +1,148 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Training on raw (unz-scored) iris data makes sepal length dominate the SOM because its variance is much larger than the other features, so the map separates setosa from the others mainly on sepal length and the topological clustering of the two similar species (versicolor, virginica) degrades. Prediction: on raw data, TE is higher than on z-scored data by at least 0.02 on average across 20 seeds, while purity is unchanged or lower; compare 20 seeds each of train_som(Xz,...) and train_som(X,...) at baseline settings, measuring TE and purity via evaluate(). why: z-scoring is standard, so training on raw data is a cheap, untested perturbation that could reveal feature-scale artefacts in the map.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Baseline reproduced exactly (seed 42, z-scored: QE 0.3706, TE 0.0267, purity 0.9667, 35/40 nodes; identical 3x in a fresh process). Over seeds 1-20 at baseline settings, raw vs z-scored TE differed by only +0.0020 on average (TE z 0.0157 vs raw 0.0177; raw>z in 10/20, raw<z in 8, 2 ties), and over seeds 1-30 by +0.0031 (z 0.0162, raw 0.0193; raw>z 16, raw<z 12, 2 ties) with a seed-to-seed sd of 0.0178 - far below the predicted +0.02 and inside the seed spread. Purity went the other way: raw was HIGHER (z 0.9620 vs raw 0.9731, mean dP +0.0111, raw higher in 24/30 seeds, lower in only 1/30), and raw QE was lower (0.2939 vs 0.3719). The stated mechanism is also wrong: raw feature variances are 0.681 (sepal length), 0.189, 3.096 (petal length), 0.577, and the largest across-node weight spread in the raw map is petal length in 30/30 seeds (std 1.554 vs 0.709 for sepal length).",
+  "reading": "Read the hypothesis literally: (a) raw data makes sepal length dominate the map, (b) setosa is separated mainly on sepal length, (c) TE on raw exceeds TE on z-scored by >=0.02 on average over 20 seeds, (d) topological clustering of versicolor/virginica degrades, (e) purity unchanged or lower. Both maps were trained with som_lab.train_som at all baseline defaults (8x5, 10000 steps, alpha (0.5,0.01), sigma (3.0,0.5), init=\"data\"), differing only in X vs Xz, with TE/purity from evaluate(); seeds 1-20 (the specified 20) plus 1-30 as a robustness check.",
+  "parts": [
+   {
+    "part": "Raw data makes sepal length dominate the SOM (its variance much larger than the others)",
+    "holds": "no",
+    "evidence": "Raw variances: sepal length 0.681, petal length 3.096 - petal length is the dominant feature, not sepal length. Across-node weight std in raw maps averaged [0.709, 0.335, 1.554, 0.667], with petal length the largest in 30/30 seeds."
+   },
+   {
+    "part": "The map separates setosa from the others mainly on sepal length",
+    "holds": "no",
+    "evidence": "Per-feature gap between setosa-BMU and other-BMU node means, normalised by each feature's across-node spread, had its largest component for sepal width in 30/30 seeds for BOTH raw and z-scored maps (mean gaps: raw [-1.66, +1.70, -2.14, -2.07]; z [-1.78, +1.38, -2.14, -2.08]); setosa purity on raw is 1.0000 vs 0.9993 on z, so setosa is not degraded."
+   },
+   {
+    "part": "TE on raw is higher than on z-scored by >=0.02 on average across 20 seeds",
+    "holds": "no",
+    "evidence": "Seeds 1-20: mean dTE +0.0020 (TE z 0.0157, raw 0.0177; raw>z 10/20, raw<z 8, ties 2). Seeds 1-30: +0.0031 (z 0.0162, raw 0.0193; 16 vs 12 vs 2 ties), sd 0.0178 - the gap is smaller than the seed-to-seed spread and 6x below the threshold."
+   },
+   {
+    "part": "Topological clustering of versicolor/virginica degrades on raw data",
+    "holds": "partly",
+    "evidence": "A secondary topology measure does degrade: versicolor BMU nodes form one connected region in 30/30 seeds on z-scored data but only 20/30 on raw. However the specified metric TE is unchanged (+0.0031), virginica purity is HIGHER on raw (0.9673 vs 0.9247) and versicolor purity is slightly lower (0.9520 vs 0.9620)."
+   },
+   {
+    "part": "Purity is unchanged or lower on raw data",
+    "holds": "no",
+    "evidence": "Raw purity is higher: 0.9731 vs 0.9620 (mean dP +0.0111, sd 0.0110); raw higher in 24/30 seeds, tied in 5, lower in only 1. On seeds 1-20 raw purity was higher in 20/20 seeds (0.9730 vs 0.9607)."
+   }
+  ],
+  "numbers": {
+   "baseline_seed42_z_qe": 0.3706,
+   "baseline_seed42_z_te": 0.0267,
+   "baseline_seed42_z_purity": 0.9667,
+   "baseline_seed42_z_nodes": "35/40",
+   "seeds_used": "1-20 primary, 1-30 robustness",
+   "TE_mean_z_20seeds": 0.0157,
+   "TE_mean_raw_20seeds": 0.0177,
+   "dTE_mean_20seeds": 0.002,
+   "raw_gt_z_20seeds": "10/20 (8 lower, 2 ties)",
+   "TE_mean_z_30seeds": 0.0162,
+   "TE_mean_raw_30seeds": 0.0193,
+   "dTE_mean_30seeds": 0.0031,
+   "dTE_sd_30seeds": 0.0178,
+   "raw_gt_z_30seeds": "16/30 (12 lower, 2 ties)",
+   "purity_z_30seeds": 0.962,
+   "purity_raw_30seeds": 0.9731,
+   "dPurity_mean_30seeds": 0.0111,
+   "raw_purity_higher": "24/30, 1 lower, 5 ties",
+   "QE_z_30seeds": 0.3719,
+   "QE_raw_30seeds": 0.2939,
+   "dQE_mean": -0.0779,
+   "nodes_used_z_raw_30seeds": "35.1 vs 35.0",
+   "raw_variances": [
+    0.681,
+    0.189,
+    3.096,
+    0.577
+   ],
+   "raw_weight_std_mean": [
+    0.709,
+    0.335,
+    1.554,
+    0.667
+   ],
+   "largest_weight_feature_raw": "petal length in 30/30 seeds",
+   "per_species_purity_z_vs_raw": {
+    "setosa": "0.9993 vs 1.0000",
+    "versicolor": "0.9620 vs 0.9520",
+    "virginica": "0.9247 vs 0.9673"
+   },
+   "versicolor_connected_z": "30/30",
+   "versicolor_connected_raw": "20/30"
+  },
+  "figure_notes": "No plots were produced (no view_image in this run); all checks were numeric summaries printed from the runs.",
+  "not_tested": "I did not check other grid sizes, step counts, alphas or final sigmas on raw data (hypothesis specifies baseline settings), nor other data sets. The per-feature \"dominance\" measures are my own (across-node weight spread; normalised setosa-vs-others node gap), not lab-module metrics. Caveat: one printed line labelled \"seed42\" in the 30-seed script was actually the last loop seed because I reused the evaluate() variables after the loop; the baseline itself was re-verified separately (QE 0.3706, TE 0.0267, purity 0.9667, three identical repetitions), and all 20/30-seed statistics come from the per-seed rows, so they are unaffected."
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "mean gaps: ... z [-1.78, +1.38, -2.14, -2.08]",
+    "problem": "The printed z-scored mean gap for the first feature is -1.77, not -1.78 (the other three round correctly).",
+    "evidence": "step05: \"z  setosa-vs-others gap/feature-spread mean: [-1.77   1.376 -2.137 -2.077]\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "On seeds 1-20 raw purity was higher in 20/20 seeds (0.9730 vs 0.9607)",
+    "problem": "No output gives a count of seeds where raw purity was higher over seeds 1-20; step02 printed only the number of seeds where raw was lower (#lower: 0/20). Ties are not excluded by the printed output (in the 30-seed run there were 5 ties), so \"20/20\" is not supported, only \"never lower\".",
+    "evidence": "step02: \"mean dPurity 0.0123, #lower: 0/20; mean dQE -0.0776\" (no count of ties/higher)",
+    "severity": "minor"
+   },
+   {
+    "claim": "had its largest component for sepal width in 30/30 seeds for BOTH raw and z-scored maps",
+    "problem": "The reported argmax is taken over signed gaps, so it returns the most positive entry (+1.70 for sepal width), not the feature that separates setosa most in magnitude. By magnitude the largest gap is petal length (-2.142 raw, -2.137 z). The conclusion \"not sepal length\" holds under either reading, but the metric does not measure what the sentence implies.",
+    "evidence": "step05: \"raw  setosa-vs-others gap/feature-spread mean: [-1.66   1.699 -2.142 -2.07 ]  argmax share: [0. 1. 0. 0.]\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 12,
+  "scripts_failed": 7,
+  "scripts_timed_out": 0,
+  "script_seconds": 17.3,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 18484,
+  "reviewer_tokens": 7090,
+  "last_prompt_tokens": 23018,
+  "max_context_used": 26525,
+  "hit_context_budget": false,
+  "seconds_total": 190.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": null,
+ "rag_index": null,
+ "code_version": {
+  "commit": "5913be6",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-20T20:12:27",
+ "finished": "2026-12-20T20:15:37",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

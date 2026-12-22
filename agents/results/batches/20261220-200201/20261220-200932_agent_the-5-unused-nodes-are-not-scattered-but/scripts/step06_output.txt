@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+used nodes' own residual (should be 0 if method works): [3.91487 3.92662 3.99063 4.33767 4.75604 3.79937 3.62642 3.67874 4.03237
+ 4.25301]
+unused residuals: [3.15381 2.68429 2.54514 2.58415 2.68794]
+mean dist to nearest used node: unused 0.919 used 0.000
+boundary-used 21 ['setosa:0/versicolor:0/virginica:3', 'setosa:0/versicolor:0/virginica:3', 'setosa:0/versicolor:0/virginica:6', 'setosa:0/versicolor:0/virginica:5', 'setosa:0/versicolor:0/virginica:4', 'setosa:0/versicolor:0/virginica:3', 'setosa:0/versicolor:0/virginica:5', 'setosa:0/versicolor:1/virginica:3', 'setosa:0/versicolor:4/virginica:0', 'setosa:0/versicolor:3/virginica:1', 'setosa:0/versicolor:4/virginica:0', 'setosa:0/versicolor:4/virginica:1', 'setosa:0/versicolor:4/virginica:0', 'setosa:0/versicolor:4/virginica:0', 'setosa:1/versicolor:0/virginica:0', 'setosa:5/versicolor:0/virginica:0', 'setosa:5/versicolor:0/virginica:0', 'setosa:5/versicolor:0/virginica:0', 'setosa:4/versicolor:0/virginica:0', 'setosa:4/versicolor:0/virginica:0', 'setosa:7/versicolor:0/virginica:0']
+interior-used 14 ['setosa:0/versicolor:0/virginica:1', 'setosa:0/versicolor:0/virginica:3', 'setosa:0/versicolor:0/virginica:3', 'setosa:0/versicolor:1/virginica:5', 'setosa:0/versicolor:0/virginica:3', 'setosa:0/versicolor:1/virginica:1', 'setosa:0/versicolor:3/virginica:0', 'setosa:0/versicolor:4/virginica:0', 'setosa:0/versicolor:5/virginica:0', 'setosa:0/versicolor:6/virginica:0', 'setosa:0/versicolor:6/virginica:0', 'setosa:6/versicolor:0/virginica:0', 'setosa:7/versicolor:0/virginica:0', 'setosa:6/versicolor:0/virginica:0']
+dist to setosa centroid: unused 1.811 used 2.718 ratio 0.67
+dist to versicolor centroid: unused 1.368 used 1.668 ratio 0.82
+dist to virginica centroid: unused 2.512 used 1.936 ratio 1.30
+
+--- stderr ---

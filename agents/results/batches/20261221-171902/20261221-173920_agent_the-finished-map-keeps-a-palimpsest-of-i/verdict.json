@@ -1,0 +1,186 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The finished map keeps a palimpsest of its middle-aged layout: samples whose BMU changes between steps 5,000 and 10,000 will be concentrated at the versicolor/virginica border, while setosa assignments stay almost fixed.",
+  "prediction": "Over seeds 0-19, train paired maps at 5,000 and 10,000 steps and compare each sample's BMU node; at least 20% of versicolor or virginica samples will change BMU, but fewer than 5% of setosa samples will change, and at least 60% of all BMU changes will occur on versicolor or virginica samples. Wrong if: Fewer than 20% of versicolor/virginica samples change BMU, or setosa samples change BMU at least as often as the other two species."
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-19, versicolor/virginica samples do change BMU often (44.8-53.5% mean, >=20% in 18-20/20 seeds) and carry 62-72% of changes, but setosa changes 44.5% (paired-run reading) to 54.5% (within-run reading) — <5% in 0/20 seeds under either reading — and in the within-run reading setosa changed at least as often as v/v in 17/20 seeds, triggering the stated wrong-if clause. Setosa changes are real grid moves, not relabeling: across all 20 seeds, setosa displacement means 1.11 grid steps (within-run) and 1.55 (paired runs).",
+  "reading": "Tested both readings of \"compare each sample's BMU node\": (A) two paired runs at steps=5000 and 10000 with the same seed, and (B) within one 10,000-step run comparing W after 5,000 updates to the final W (matching the hypothesis's \"the finished map keeps a palimpsest of its middle-aged layout\"). \"At least 20% of versicolor or virginica\" read as pooled v/v change rate. Setosa \"almost fixed\" read as <5% per the prediction.",
+  "not_tested": "Other step pairs (e.g., 6,000 vs 10,000) or other grids; whether setosa samples stay within the same *species region* of the map (node identity is not stable, though most setosa changes move at most about one grid step).",
+  "figure_notes": "No figures (no plotting). Key diagnostics: baseline seed 42 QE 0.3706 / TE 0.0267 / 35 nodes / purity 0.9667; my training loop matched som_lab weights with np.array_equal. Setosa-specific displacement over all 20 seeds: within-run mean 1.11 grid steps (range 1.02-1.25), 72% of setosa changes within one grid step (seed range 0.40-0.95); paired-run mean 1.55 (range 1.00-2.93), 55% within one step. (An earlier figure_notes wrongly quoted 75-88% within-one-step as a setosa statistic; those numbers were computed over all changed samples and are corrected here.)",
+  "numbers": {
+   "baseline_qe_seed42": 0.3706,
+   "baseline_te_seed42": 0.0267,
+   "A_setosa_change_mean": 0.445,
+   "A_vv_change_mean": 0.535,
+   "A_vv_share_of_changes_mean": 0.719,
+   "A_seeds_setosa_lt_5pct": "0/20",
+   "A_seeds_vv_ge_20pct": "18/20",
+   "A_seeds_share_ge_60pct": "19/20",
+   "A_seeds_setosa_ge_vv": "4/20",
+   "A_setosa_displacement_mean": 1.55,
+   "A_setosa_frac_within_1_step_mean": 0.55,
+   "A_setosa_changes_total": 445,
+   "B_setosa_change_mean": 0.545,
+   "B_vv_change_mean": 0.448,
+   "B_vv_share_of_changes_mean": 0.623,
+   "B_seeds_setosa_lt_5pct": "0/20",
+   "B_seeds_vv_ge_20pct": "20/20",
+   "B_seeds_share_ge_60pct": "15/20",
+   "B_seeds_setosa_ge_vv": "17/20",
+   "B_setosa_displacement_mean": 1.11,
+   "B_setosa_frac_within_1_step_mean": 0.72,
+   "B_setosa_changes_total": 545
+  },
+  "parts": [
+   {
+    "part": "At least 20% of versicolor/virginica samples change BMU",
+    "holds": "yes",
+    "evidence": "Pooled v/v change mean 53.5% (reading A, >=20% in 18/20 seeds) and 44.8% (reading B, 20/20 seeds)."
+   },
+   {
+    "part": "Fewer than 5% of setosa samples change BMU",
+    "holds": "no",
+    "evidence": "Setosa change 44.5% (A) / 54.5% (B); below 5% in 0 of 20 seeds under either reading; setosa-specific displacement over 20 seeds averages 1.55 (A) / 1.11 (B) grid steps, so changes are real moves."
+   },
+   {
+    "part": "At least 60% of all BMU changes occur on versicolor/virginica samples",
+    "holds": "partly",
+    "evidence": "Mean share 71.9% in reading A (>=60% in 19/20 seeds) but 62.3% in reading B with >=60% in only 15/20 seeds."
+   },
+   {
+    "part": "Setosa assignments stay almost fixed (wrong-if: setosa changes as often as the other species)",
+    "holds": "no",
+    "evidence": "Wrong-if triggers in reading B: setosa changed at least as often as v/v in 17/20 seeds; in reading A setosa >= v/v in 4/20 seeds, and setosa change (44.5%) is far from 'almost fixed'."
+   }
+  ]
+ },
+ "first_verdict": {
+  "verdict": "REJECTED",
+  "evidence": "Over seeds 0-19, versicolor/virginica samples do change BMU often (44.8-53.5% mean, >=20% in 18-20/20 seeds) and carry 62-72% of changes, but setosa changes 44.5% (two-run reading) to 54.5% (within-run reading) of the time — <5% in 0/20 seeds — and in the within-run reading setosa changed at least as often as v/v in 17/20 seeds, triggering the stated wrong-if clause. Setosa changes are real moves (mean grid displacement ~1.0-1.1 nodes), not relabeling.",
+  "reading": "Tested both readings of \"compare each sample's BMU node\": (A) two paired runs at steps=5000 and 10000 with the same seed, and (B) within one 10,000-step run comparing W after 5,000 updates to the final W (matching the hypothesis's \"the finished map keeps a palimpsest of its middle-aged layout\"). \"At least 20% of versicolor or virginica\" read as pooled v/v change rate. Setosa \"almost fixed\" read as <5% per the prediction.",
+  "not_tested": "Other step pairs (e.g., 6,000 vs 10,000), other grids, or whether setosa samples stay within the same *region* of the map (they mostly move at most one grid step, but node identity is not stable); the reflection-symmetry diagnostic printed a buggy value and was not used.",
+  "figure_notes": "No figures (no plotting). Key diagnostics: baseline seed 42 QE 0.3706 / TE 0.0267 / 35 nodes / purity 0.9667; my training loop matched som_lab weights with np.array_equal; changed-setosa nodes have mean grid displacement 1.02-1.10 with 75-88% of changes within one grid step.",
+  "numbers": {
+   "baseline_qe_seed42": 0.3706,
+   "baseline_te_seed42": 0.0267,
+   "A_setosa_change_mean": 0.445,
+   "A_vv_change_mean": 0.535,
+   "A_vv_share_of_changes_mean": 0.719,
+   "A_seeds_setosa_lt_5pct": "0/20",
+   "A_seeds_vv_ge_20pct": "18/20",
+   "A_seeds_share_ge_60pct": "19/20",
+   "A_seeds_setosa_ge_vv": "4/20",
+   "B_setosa_change_mean": 0.545,
+   "B_vv_change_mean": 0.448,
+   "B_vv_share_of_changes_mean": 0.623,
+   "B_seeds_setosa_lt_5pct": "0/20",
+   "B_seeds_vv_ge_20pct": "20/20",
+   "B_seeds_share_ge_60pct": "15/20",
+   "B_seeds_setosa_ge_vv": "17/20"
+  },
+  "parts": [
+   {
+    "part": "At least 20% of versicolor/virginica samples change BMU",
+    "holds": "yes",
+    "evidence": "Pooled v/v change mean 53.5% (reading A, >=20% in 18/20 seeds) and 44.8% (reading B, 20/20 seeds)."
+   },
+   {
+    "part": "Fewer than 5% of setosa samples change BMU",
+    "holds": "no",
+    "evidence": "Setosa change 44.5% (A) / 54.5% (B); below 5% in 0 of 20 seeds under either reading; changes are genuine displacements (~1 grid step)."
+   },
+   {
+    "part": "At least 60% of all BMU changes occur on versicolor/virginica samples",
+    "holds": "partly",
+    "evidence": "Mean share 71.9% in reading A (>=60% in 19/20 seeds) but 62.3% in reading B with >=60% in only 15/20 seeds."
+   },
+   {
+    "part": "Setosa assignments stay almost fixed (wrong-if: setosa changes as often as the other species)",
+    "holds": "no",
+    "evidence": "Wrong-if triggers in reading B: setosa changed at least as often as v/v in 17/20 seeds; in reading A setosa >= v/v in 4/20 seeds, and setosa change (44.5%) is far from 'almost fixed'."
+   }
+  ]
+ },
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "figure_notes: \"changed-setosa nodes have mean grid displacement 1.02-1.10 with 75-88% of changes within one grid step\"",
+    "problem": "The 75-88% figure is not a setosa statistic. step04 computes it over all changed samples: `disp=np.sqrt(dr**2+dc**2)[ch]` then `100*(disp<=1).mean()` — i.e. the share of ALL changed samples within one grid step, not of changed setosa samples. No output reports this quantity restricted to setosa.",
+    "evidence": "step04.py: `disp=np.sqrt(dr**2+dc**2)[ch]` ... `disp<=1: %.0f%%\" % (seed, ch.sum(), disp[is_set[ch]].mean(), disp[is_vv[ch]].mean(), 100*(disp<=1).mean())`; output \"disp<=1: 88%\", \"80%\", \"75%\"",
+    "severity": "major"
+   },
+   {
+    "claim": "not_tested: \"whether setosa samples stay within the same *region* of the map (they mostly move at most one grid step, but node identity is not stable)\"",
+    "problem": "Same misattribution: the only \"within one grid step\" numbers printed are for all changed samples, not for setosa. The setosa-specific figures printed are the mean displacements (1.04, 1.02, 1.10 within-run; 2.73 in reading A seed14), and nothing in the outputs says most setosa changes are within one grid step.",
+    "evidence": "step04 output: \"seed  0: changed=65 ... disp<=1: 88%\" (disp computed over all changed samples); \"reading A seed14: setosa disp mean 2.73, vv 3.10\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "evidence: \"Setosa changes are real moves (mean grid displacement ~1.0-1.1 nodes), not relabeling\"",
+    "problem": "The ~1.0-1.1 values come only from three seeds (0, 1, 14) of the within-run reading; the paired-run reading gives a much larger setosa displacement (2.73 for seed 14). The quoted range is accurate for what it is but is presented as the general setosa displacement and omits the reading-A value.",
+    "evidence": "step04: \"seed  0: displacement setosa mean 1.04\", \"seed  1: ... 1.02\", \"seed  14: ... 1.10\", but \"reading A seed14: setosa disp mean 2.73, vv 3.10\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "\"most setosa changes move at most about one grid step\" (in not_tested)",
+    "problem": "Only true on average across seeds, and only weakly in reading A. The per-seed fraction of setosa changes within one grid step under reading A ranges from 0.02 to 1.00 (mean 0.55), so for some seeds most setosa moves are larger than one grid step.",
+    "evidence": "step05: \"A setosa changed: total 445, disp mean over seeds 1.55 (range 1.00-2.93), frac disp<=1 mean 0.55 (range 0.02-1.00)\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "part \"At least 20% of versicolor/virginica samples change BMU\" marked \"yes\" on the basis of \"Pooled v/v change mean 53.5% ... and 44.8%\"",
+    "problem": "The prediction wording \"at least 20% of versicolor or virginica samples\" can be read per-species (each of versicolor, virginica), but only the pooled versicolor+virginica rate was computed; no script reports per-species change rates. The reading is disclosed in \"reading\", and the REJECTED verdict does not depend on it, so this is wording only.",
+    "evidence": "step03 prints only ch[is_vv].mean() (pooled) and ch[is_set].mean(); no versicolor-only or virginica-only rates anywhere in the outputs",
+    "severity": "minor"
+   }
+  ]
+ },
+ "summary": {
+  "turns": 7,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 6.4,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 1,
+  "corrected": true,
+  "review_after_fix_status": "CORRECTIONS",
+  "coder_tokens": 14637,
+  "reviewer_tokens": 10323,
+  "last_prompt_tokens": 21258,
+  "max_context_used": 23021,
+  "hit_context_budget": false,
+  "seconds_total": 170.2
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "d7bb6f63893a",
+ "findings_shown": true,
+ "rag_index": null,
+ "code_version": {
+  "commit": "7e7b51c",
+  "uncommitted_changes": false
+ },
+ "started": "2026-12-21T17:39:20",
+ "finished": "2026-12-21T17:42:10",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}
