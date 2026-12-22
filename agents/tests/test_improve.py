@@ -129,3 +129,15 @@ def test_the_dice_play_by_the_same_rules_and_need_no_server(tmp_path, monkeypatc
     assert [(x["by"], x["accepted"]) for x in h] == [("dice", True), ("dice", True)]
     text = (next((tmp_path / "runs").iterdir()) / "summary.md").read_text()
     assert "| dice (random settings) | 2 | 2 | 2 | 2 |" in text and "| the models | 0 |" in text
+
+
+def test_idea_writers_learn_why_an_idea_failed():
+    """Idea 19 of Dec 21: the agent saw that its idea was worse and stopped before calling score."""
+    old = {"title": "Rank transform", "change": "Replace values by ranks.", "by": "coder", "search": None, "search_best": 0.89, "accepted": False}
+    dropped = {**old, "looks": 0, "summary": "Built it. Worse on three folds. Most likely reason: ranks destroy the size of the outliers."}
+    text = s10.tried_text([dropped, {**old, "looks": 2, "summary": ""}, {**old, "looks": 0, "summary": "run failed: timeout"},
+                           {**old, "running": True}, {"title": "Next", "change": "Wait."}, {**old, "looks": 1, "search": 0.88, "summary": "No."}])
+    lines = text.splitlines()
+    assert "dropped by the agent after its own tests" in lines[0] and lines[1] == "  The builder says: Most likely reason: ranks destroy the size of the outliers."
+    assert "[crashed]" in lines[2] and "[run failed]" in lines[3] and "[being built]" in lines[4] and "[waiting]" in lines[5]
+    assert "[-0.0100 on the search seeds]" in lines[6] and lines[7].endswith("No.")

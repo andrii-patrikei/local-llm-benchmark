@@ -190,13 +190,30 @@ def compare(new, old):
 
 
 # ideas --------------------------------------------------------------------------------
+def outcome(h):
+    """What happened to an idea, in a few words."""
+    if h.get("search") is not None:
+        return f"{h['search'] - h['search_best']:+.4f}"
+    if h.get("running"):
+        return "being built"
+    if h.get("looks"):
+        return "crashed"
+    return "run failed" if h.get("summary", "").startswith("run failed") else "dropped by the agent after its own tests"
+
+
 def tried_text(history, limit=40):
+    """The list the idea writers see. The reason an idea failed is worth more than its score."""
     lines = []
     for h in history[-limit:]:
-        r = "crashed" if h.get("search") is None else f"{h['search'] - h['search_best']:+.4f} on the search seeds"
+        r = outcome(h) if "looks" in h or h.get("running") else "waiting"
+        r += " on the search seeds" if h.get("search") is not None else ""
         if h.get("fresh"):
             r += f", {h['fresh']['diff']:+.4f} on fresh seeds"
-        lines.append(f"- {h['title']}: {h['change'][:220]} [{r}{', KEPT' if h.get('accepted') else ''}]")
+        lines.append(f"- {h['title']}: {h['change'][:180]} [{r}{', KEPT' if h.get('accepted') else ''}]")
+        why = " ".join(h.get("summary", "").split())
+        if why and not why.startswith("run failed"):
+            k = next((i for i in map(why.lower().find, ("most likely reason", "likely reason", "because")) if i >= 0), -1)
+            lines.append(f"  The builder says: {why[k:k + 220] if k >= 0 else why[-220:]}")
     return "\n".join(lines) or "- nothing yet"
 
 
@@ -362,8 +379,7 @@ def summary(folder, rows, start, best, info):
          *control(everything), "## Ideas", "",
          "| # | Idea | By | Looks | Search seeds | Fresh seeds (standard error) | Children better / worse | Kept |", "|---|---|---|---|---|---|---|---|"]
     for h in rows:
-        s = "crashed" if h["search"] is None else f"{h['search'] - h['search_best']:+.4f}"
-        f = h.get("fresh")
+        s, f = outcome(h), h.get("fresh")
         L.append(f"| {h['id']} | {(h['change'] if h['by'] == 'dice' else h['title'])[:90]} | {h['by']} | {h['looks']} | {s} | " + (f"{f['diff']:+.4f} ({f['se']:.4f}) | {f['better']} / {f['worse']}" if f else "not run | ")
                  + f" | {'**yes**' if h['accepted'] else 'no'} |")
     L += ["", "Fresh seeds are only run for ideas that beat the best on the search seeds. Of the dice, only those are listed.", ""]
@@ -469,7 +485,7 @@ def improve(args):
             info["minutes"] = round((time.time() - t0) / 60, 1)
             summary(folder, sorted(rows, key=lambda r: r["id"]), first, best, info)
         if who != "dice" or h["fresh"]:
-            print(f"[{who}] idea {number}: search {h['search']} (best {h['search_best']}), "
+            print(f"[{who}] idea {number}: search {h['search'] or outcome(h)} (best {h['search_best']}), "
                   f"fresh {h['fresh']['diff'] if h['fresh'] else '-'}, {'KEPT' if h['accepted'] else 'not kept'}, {h['minutes']} min", flush=True)
 
     def worker(w):
