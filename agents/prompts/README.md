@@ -8,8 +8,10 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 | Coder | `coder_agent_v6.3.md` | step 5, evals |
 | Reviewer | `reviewer_v3.md` | step 5, evals |
 | Expert roles for ideas | `roles/*.md` | step 6 |
-| Idea writer for a real method | `ideas_v1.md` | step 10 |
+| Idea writer for a real method | `ideas_v1.md`; with expert roles `ideas_v2.md` | step 10 |
+| Expert roles for a real method | `experts/*.md` | step 10 `--roles`, step 11 |
 | Builder of one idea | `improver_v1.md` | step 10 |
+| Two quick tests of the roles | `twins_v1.md`, `rate_v1.md` | step 11 |
 
 ## What changed in the coder prompt, and why
 
@@ -21,3 +23,33 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 | v6.1 | One library search before the main experiment; print the side effects of a change | A wider final sigma cut TE from 0.016 to 0.002 but raised QE from 0.37 to 0.48, and the verdict did not say so |
 | v6.2 | Definitions of measures come from the lab's code, not from the library; never retype numbers into a script | Searches for "topographic error" returned the update rule; one run copied 20 values by hand |
 | **v6.3** | If a claim compares two settings, the comparison on the same seeds decides | Two runs saw identical results and gave different verdicts |
+
+## The expert roles in `experts/`
+
+21 experts from five fields, at least three per field, and `general`, the control without a field.
+`python roles.py` lists them. What is different from the older `roles/` of step 6:
+
+- **Principles, no questions.** The older files held questions about iris maps, and many ideas simply
+  followed them. Now a role says in five or six points how its field sees the world. What that
+  means for the method, the model has to find out.
+- **The same length for everybody**, so that nobody wins by a longer text, and a variant with only the
+  name of the role (`bio:name`) to see whether the text matters at all.
+- **Always against the control.** Studies found that a role does not make a model know more. What it
+  can do is make the ideas more different from each other.
+
+Five of the seven biologists follow topics of Robert Sapolsky's course *Human Behavioral Biology*
+(Stanford 2010, free on YouTube; lectures 10 to 12 were given by others). We used the topics, not
+the text: the wording and the details are ours, from general textbook knowledge.
+
+| Expert | Lectures | Used from them |
+|---|---|---|
+| Evolutionary biologist | 2, 3, 8 | selection, kinship, founders, slow and sudden change, how relatives are recognised |
+| Ethologist | 1, 8, 9 | how categories deceive, fixed patterns, key signs, taking a sign away or exaggerating it |
+| Neuroscientist | 10, 11, 13, 14 | connections that grow with use, inhibition, getting used to a signal, fast and slow memory |
+| Endocrinologist | 12, 13 | feedback, set point, receivers that adapt, signals that work together |
+| Biologist of complex systems | 21, 22 | local rules, swarms, variation that is not noise, small differences at the start |
+
+Left out: genes and behaviour (4 to 7), because that field has changed a lot since 2010 (the best
+known "depression genes" were [not confirmed](https://doi.org/10.1176/appi.ajp.2018.18070881) in
+samples of up to 443,000 people); and sex, aggression, language, schizophrenia and individual
+differences (15 to 20, 23 to 25), because they say nothing about how to sort recordings.

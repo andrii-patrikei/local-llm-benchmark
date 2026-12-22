@@ -3,9 +3,9 @@
 Until now the agents tested claims about a toy map. Here they work on the problem of the
 paper (tasks/movement): a better cluster() function for children nobody has seen.
 
-  ideas    a model proposes changes, one mechanism each. It sees the best method so far and
-           everything that was tried, with results. The laptop model writes the next ideas
-           while the PC works on the current ones, so neither machine waits.
+  ideas    a model proposes changes, one mechanism each. It sees the code of the best method so
+           far and what was tried, with results. The laptop model writes the next ideas while
+           the PC works on the current ones, so neither machine waits.
   build    --agents Qwen agents work side by side, each on its own idea, in its own folder
            and sandbox. Tools: run_python, read_file, score (--scores looks per idea), finish.
   judge    code, no model: runs cluster() in the sandbox on features WITHOUT labels and
@@ -15,6 +15,9 @@ paper (tasks/movement): a better cluster() function for children nobody has seen
            groups, and a file full of fitted numbers is refused.
   keep     an idea becomes the new best only if it wins again on fresh seeds (new folds, new
            starts), child by child, by more than --z standard errors.
+  roles    --roles all: experts from five fields and a general writer take turns (roles.py,
+           prompts/experts/). The builder is not told who had the idea, and the summary counts
+           what each field brought. Without --roles all ideas come from the general prompt.
   dice     the control. One worker without a model tries the 320 settings of the voting maps
            (number, size, training, limit for outliers) in random order, by the same rules,
            on CPU cores that would be idle. If the models find nothing better than the dice,
@@ -25,6 +28,7 @@ paper (tasks/movement): a better cluster() function for children nobody has seen
   python step10_improve.py --ideas 2                      # short test, about 15 minutes
   python step10_improve.py --hours 8 --agents 3           # a night
   python step10_improve.py --hours 1 --agents 0           # only the dice, needs no server
+  python step10_improve.py --roles all --hours 8          # a night with expert roles
   python step10_improve.py --final                        # the honest number, use it rarely
 
 Output: runs/improve/<time>/summary.md (rewritten after every idea) and one folder per idea.
@@ -35,10 +39,12 @@ import argparse
 import ast
 import datetime as dt
 import hashlib
+import inspect
 import itertools
 import json
 import os
 import queue
+import re
 import shutil
 import sys
 import threading
@@ -49,6 +55,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import movement_lab as lab  # noqa: E402
+import roles  # noqa: E402
 import sandbox  # noqa: E402
 from step5_agent import Toolbox, code_version, cut  # noqa: E402
 
@@ -217,22 +224,41 @@ def tried_text(history, limit=40):
     return "\n".join(lines) or "- nothing yet"
 
 
-def propose(model, n, task, best_code, best_mean, history, max_tokens=3500):
-    """n new ideas from a model (fewer if some repeat earlier ones)."""
+def method_text(code):
+    """A method as the idea writers see it: its code and the code of the lab functions behind it.
+    With the name alone ("vote_links") they would have to guess what there is to change."""
+    known = {n: inspect.getsource(f) for n, f in vars(lab).items() if inspect.isfunction(f) and f.__module__ == lab.__name__}
+    used, todo = [], [n for n in known if re.search(rf"\b{n}\b", code)]
+    while todo:
+        n = todo.pop(0)
+        if n not in used:
+            used.append(n)
+            todo += [m for m in known if m != n and re.search(rf"\b{m}\(", known[n])]
+    return f"```python\n{code}\n```" + (f"\nThe lab functions it uses:\n```python\n{chr(10).join(known[n] for n in used)}```" if used else "")
+
+
+def propose(model, n, task, best_code, best_mean, history, max_tokens=3500, role=None):
+    """Asks a model for n ideas. Returns (new ideas, ideas that repeat earlier ones, the view of the role)."""
     from rag.notebook import similarity
     from step7_lead_rag import extract_json
-    with open(os.path.join(HERE, "prompts", "ideas_v1.md"), encoding="utf-8") as f:
+    with open(os.path.join(HERE, "prompts", "ideas_v2.md" if role else "ideas_v1.md"), encoding="utf-8") as f:
         system = f.read().replace("{n}", str(n))
-    user = (f"{task.full_context}\n{task.api}\n\nCurrent best method, mean accuracy {best_mean:.4f}:\n```python\n{best_code}\n```\n\n"
-            f"Already tried (difference to the best at that time):\n{tried_text(history)}\n\nPropose exactly {n} new ideas.")
-    r = model.chat(system, user, max_tokens=max_tokens)
-    parsed, out = extract_json(r["answer"]), []
-    for i in (parsed or {}).get("ideas", []) if isinstance(parsed, dict) else []:
-        idea = {k: str(i.get(k, "")).strip() for k in ("title", "change", "why")} if isinstance(i, dict) else {}
-        if idea.get("title") and idea.get("change") and all(
-                similarity(idea["change"], h["change"]) < 0.6 for h in history + out):
-            out.append(idea)
-    return out
+    user = (f"{task.full_context}\n{task.api}\n\nCurrent best method, mean accuracy {best_mean:.4f}:\n{method_text(best_code)}\n\n"
+            f"Already tried (difference to the best at that time):\n{tried_text(history)}\n\n")
+    if role:                                        # last, so that the server reads the shared part only once
+        user += f"{roles.field_text(role)}\n\n"
+    r = model.chat(system, user + f"Propose exactly {n} new ideas.", max_tokens=max_tokens)
+    parsed, new, old = extract_json(r["answer"]), [], []
+    parsed = parsed if isinstance(parsed, dict) else {}
+    for i in parsed.get("ideas") or []:
+        idea = {k: str(i.get(k) or "").strip() for k in ("title", "change", "why")} if isinstance(i, dict) else {}
+        if not (idea.get("title") and idea.get("change")):
+            continue
+        if role:
+            idea.update(principle=str(i.get("principle", "")).strip(), part=next((p for p in roles.PARTS if p in str(i.get("part", "")).lower()), "other"))
+        near = max((similarity(idea["change"], h["change"]) for h in history + new), default=0)
+        (new if near < 0.6 else old).append(idea)
+    return new, old, str(parsed.get("view", ""))
 
 
 def dice(done):
@@ -371,21 +397,35 @@ def control(rows):
     return L + [""]
 
 
-def summary(folder, rows, start, best, info):
+def summary(folder, rows, start, best, info, proposals=()):
     everything, rows = rows, [h for h in rows if h["by"] != "dice" or h["accepted"] or h.get("fresh")]
+    who = roles.table(everything, proposals)
+    if who:
+        who = ["## Who had the good ideas?", "", *who, "", roles.NOTE, "", *roles.table(everything, proposals, "role"), "",
+               *roles.table(everything, proposals, "part"), ""]
     L = [f"# Improvement run {os.path.basename(folder)}", "",
          f"{len(everything)} ideas in {info['minutes']} minutes, {info['agents']} agents, ideas by {info['ideas_from']}. "
          f"Start {start['mean']:.4f}, best now {best['mean']:.4f} (search seeds; this number is optimistic, --final is the honest one).", "",
-         *control(everything), "## Ideas", "",
+         *control(everything), *who, "## Ideas", "",
          "| # | Idea | By | Looks | Search seeds | Fresh seeds (standard error) | Children better / worse | Kept |", "|---|---|---|---|---|---|---|---|"]
     for h in rows:
         s, f = outcome(h), h.get("fresh")
-        L.append(f"| {h['id']} | {(h['change'] if h['by'] == 'dice' else h['title'])[:90]} | {h['by']} | {h['looks']} | {s} | " + (f"{f['diff']:+.4f} ({f['se']:.4f}) | {f['better']} / {f['worse']}" if f else "not run | ")
+        L.append(f"| {h['id']} | {(h['change'] if h['by'] == 'dice' else h['title'])[:90]} | {h.get('role') or h['by']} | {h['looks']} | {s} | " + (f"{f['diff']:+.4f} ({f['se']:.4f}) | {f['better']} / {f['worse']}" if f else "not run | ")
                  + f" | {'**yes**' if h['accepted'] else 'no'} |")
     L += ["", "Fresh seeds are only run for ideas that beat the best on the search seeds. Of the dice, only those are listed.", ""]
     L += [f"- **{h['title']}**: {h['summary'][:400]}" for h in rows if h["summary"]]
     with open(os.path.join(folder, "summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
+
+
+def log_proposals(folder, proposals, lock, tag, new, old, view):
+    """Every idea that was written, also the repeats: runs/improve/<time>/proposals.jsonl"""
+    rows = [{**tag, "status": s, **i} for s, ideas in (("new", new), ("repeat", old)) for i in ideas]
+    with lock:
+        proposals += rows
+        with open(os.path.join(folder, "proposals.jsonl"), "a", encoding="utf-8") as f:
+            for r in rows:
+                f.write(json.dumps({**r, "view": view}, ensure_ascii=False) + "\n")
 
 
 def improve(args):
@@ -418,6 +458,8 @@ def improve(args):
     best["mean"] = first["mean"]
     print(f"[start] {best['mean']:.4f} on the search seeds, {first['seconds']} s per look")
     t0, todo, stop, rows, given = time.time(), queue.Queue(), threading.Event(), [], [0]
+    turns = roles.Turns(roles.teams(args.roles), seed=len(history)) if args.roles else None
+    batch, proposals = args.batch or (2 if turns else 4), []
     info = {"agents": args.agents, "ideas_from": ", ".join([n for n, _ in writers] + (["dice"] if args.dice else []))}
 
     def time_left():
@@ -425,22 +467,25 @@ def improve(args):
 
     def writer(k, name, model):
         fails = 0
-        while not stop.is_set() and fails < 3:
+        while not stop.is_set() and fails < 15:             # nothing new 15 times: out of ideas, or the server is gone
             if todo.qsize() >= args.agents:
                 stop.wait(1)
                 continue
             with lock:
                 code, mean = best["code"], best["mean"]
                 seen = [h for h in history if h["by"] != "dice" or h.get("accepted")] + list(todo.queue)
+                team, role = turns.next() if turns else ("", None)
+            tag = {"by": name, "team": team, "role": role["name"]} if role else {"by": name}
             try:
-                ideas = propose(model, args.batch, task, code, mean, seen, args.idea_tokens)
+                ideas, repeats, view = propose(model, batch, task, code, mean, seen, args.idea_tokens, role)
             except Exception as e:
-                ideas = []
+                ideas, repeats, view = [], [], ""
                 print(f"[ideas] {name}: {str(e)[:150]}")
             fails = 0 if ideas else fails + 1
+            log_proposals(folder, proposals, lock, tag, ideas, repeats, view)
             for i in ideas:
-                todo.put({**i, "by": name})
-            print(f"[ideas] {name}: {len(ideas)} new", flush=True)
+                todo.put({**i, **tag})
+            print(f"[ideas] {name}{' as ' + role['name'] if role else ''}: {len(ideas)} new, {len(repeats)} repeats", flush=True)
 
     def register(idea):
         """Returns the best method at this moment and the idea's entry in the history."""
@@ -483,7 +528,7 @@ def improve(args):
             with open(os.path.join(KEEP, "history.jsonl"), "a", encoding="utf-8") as f:
                 f.write(json.dumps(h, ensure_ascii=False) + "\n")
             info["minutes"] = round((time.time() - t0) / 60, 1)
-            summary(folder, sorted(rows, key=lambda r: r["id"]), first, best, info)
+            summary(folder, sorted(rows, key=lambda r: r["id"]), first, best, info, proposals)
         if who != "dice" or h["fresh"]:
             print(f"[{who}] idea {number}: search {h['search'] or outcome(h)} (best {h['search_best']}), "
                   f"fresh {h['fresh']['diff'] if h['fresh'] else '-'}, {'KEPT' if h['accepted'] else 'not kept'}, {h['minutes']} min", flush=True)
@@ -574,7 +619,8 @@ def main():
     ap.add_argument("--agents", type=int, default=3, help="ideas built at the same time (Qwen has 4 slots); 0: only the dice")
     ap.add_argument("--no-dice", dest="dice", action="store_false", help="without the control worker")
     ap.add_argument("--ideas-from", default="nemochonk,coder", help="config sections that write ideas")
-    ap.add_argument("--batch", type=int, default=4, help="ideas asked for at a time")
+    ap.add_argument("--roles", default="", help="experts take turns with the general writer: all, bio, bio:each, math_graphs, bio:name ... (see roles.py)")
+    ap.add_argument("--batch", type=int, default=0, help="ideas asked for at a time (default 4, with roles 2)")
     ap.add_argument("--idea-tokens", type=int, default=3500)
     ap.add_argument("--max-steps", type=int, default=14, help="tool calls per idea")
     ap.add_argument("--scores", type=int, default=3, help="looks at the search seeds per idea")

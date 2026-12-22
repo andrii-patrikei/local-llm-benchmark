@@ -16,6 +16,7 @@ python -m pytest            # about 2 minutes, no GPU, no models
 | `test_som_core.py` | the compiled loops give the same maps as NumPy, bit for bit |
 | `test_movement_lab.py` | same 648 predictions as the R code of movement_classification_v2026 on every feature set; no child on both sides; the scorer's rules |
 | `test_improve.py` | step 10: the judge gives no labels and closes the shortcuts (row order, other test rows, dice, fitted numbers); a full run with a fake model; the control without a model |
+| `test_roles.py` | expert roles: at least three per field and of the same length, fair turns, the comparison with the general writer, both quick tests of step 11, a run of step 10 in which the builder is not told who had the idea |
 | `test_evals_v2.py`, `test_evals_movement.py` | the harder claim sets; their answers are recomputed on other seeds |
 | `test_batch.py`, `test_ideas.py`, `test_compare*.py`, `test_checker_test.py`, `test_scout.py` | steps 5b, 6, 9 and 8, comparing idea runs and eval runs |
 | `test_rag_hybrid.py`, `test_zim_search.py`, `test_openalex.py`, `test_notebook.py`, `test_lead_rag.py` | library search and step 7 |

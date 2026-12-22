@@ -1,0 +1,313 @@
+"""Step 11: do expert roles help? Two quick tests before a night is spent on them.
+
+  write   Who has more different ideas: the general writer, or 21 experts who take turns? And
+          does the text of a role matter, or is its name enough? Every side gets the same
+          number of turns and sees its own list of earlier ideas, as in step 10. Nothing is
+          built. Then the model looks at every idea again, without knowing the side, and marks
+          those that are an earlier idea in other words.
+  rate    Who can tell good ideas from bad ones? The ideas of the past nights are built and
+          measured. Every expert guesses their effect without seeing the results, and the
+          general writer does the same just as often. The spread of its guesses shows what is
+          only luck. If the experts together are good at it, they can choose what gets built.
+  report  What the experts brought in the nights with step10_improve.py --roles (roles.py).
+
+  python step11_roles.py write            # about 15 minutes, needs only Qwen on the PC
+  python step11_roles.py rate             # about 15 minutes, after a night of step 10
+  python step11_roles.py report
+
+Output: runs/roles/<time>_<test>/ with summary.md and every idea or guess.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import random
+import re
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+import roles
+import step10_improve as s10
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SIDES = {"general": "general writer", "names": "experts, only the name", "experts": "experts, full role"}
+
+
+def prompt(name):
+    with open(os.path.join(HERE, "prompts", name), encoding="utf-8") as f:
+        return f.read()
+
+
+def model_ideas():
+    """Ideas of the models from the past nights, and the settings of the dice that were kept."""
+    return [h for h in s10.read_history() if h["by"] != "dice" or h.get("accepted")]
+
+
+def start(args):
+    from llm import load_config
+    from step6_ideas import make_model
+    from tasks import load_task
+    model = make_model(load_config(), "coder", False)
+    if "error" in model.server_info():
+        raise SystemExit("Cannot reach the coder server (Qwen on the PC, port 8081). Is it running?")
+    folder = os.path.join(args.out, f"{dt.datetime.now():%Y%m%d-%H%M%S}_{args.test}")
+    os.makedirs(folder)
+    return model, load_task("movement"), folder
+
+
+def save(folder, name, text):
+    with open(os.path.join(folder, name), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def jsonl(rows):
+    return "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+
+
+# write --------------------------------------------------------------------------------
+def one_side(model, task, side, k, args, best, history):
+    """One list of ideas. The experts have one turn each; the general writer gets as many."""
+    everybody, own, out = roles.load(), [], []
+    experts = [r for r in everybody.values() if r["group"] != roles.CONTROL]
+    order = [everybody[roles.CONTROL]] * len(experts) if side == "general" else random.Random(k).sample(experts, len(experts))
+    if side == "names":
+        order = [{**r, "text": ""} for r in order]
+    for turn, role in enumerate(order):
+        try:
+            new, old, view = s10.propose(model, args.batch, task, best["code"], best["mean"], history + own, 3500, role)
+        except Exception as e:                              # one lost turn must not end the test
+            print(f"[{side} {k}] {role['name']}: {str(e)[:150]}")
+            continue
+        for status, ideas in (("new", new), ("repeat", old)):
+            out += [{"side": side, "round": k, "turn": turn, "role": role["name"], "group": role["group"], "status": status, **i, "view": view} for i in ideas]
+        own += new
+    print(f"[{side} {k}] {len(out)} ideas", flush=True)
+    return out
+
+
+def mark_twins(model, rows, history, jobs, near=3):
+    """status 'twin' for an idea that is an earlier one in other words. The model does not see the side."""
+    from rag.notebook import similarity
+    from step7_lead_rag import extract_json
+    system = prompt("twins_v1.md")
+
+    def look(i):
+        r = rows[i]
+        earlier = history + [q for q in rows[:i] if (q["side"], q["round"]) == (r["side"], r["round"]) and q["status"] != "repeat"]
+        close = sorted(earlier, key=lambda h: -similarity(r["change"], h["change"]))[:near]
+        if r["status"] != "new" or not close:
+            return None
+        text = "Earlier proposals:\n" + "\n".join(f"{c}: {h['title']}. {h['change']}" for c, h in zip("ABC", close))
+        try:
+            a = extract_json(model.chat(system, f"{text}\n\nNew proposal: {r['title']}. {r['change']}", max_tokens=200)["answer"])
+            k = "ABC".find(str((a or {}).get("same_as", "")).strip().upper()[:1] or "-")
+            return close[k]["title"] if 0 <= k < len(close) else None
+        except Exception as e:
+            print(f"[twins] {str(e)[:150]}")
+    with ThreadPoolExecutor(jobs) as pool:
+        for r, twin in zip(rows, pool.map(look, range(len(rows)))):
+            if twin:
+                r.update(status="twin", twin_of=twin)
+    return rows
+
+
+def write_summary(rows, rounds):
+    def line(name, sel):
+        n = max(1, len(sel))
+        k = {s: sum(r["status"] == s for r in sel) for s in ("new", "repeat", "twin")}
+        return f"| {name} | {len(sel)} | {k['repeat']} | {k['twin']} | **{k['new']}** ({k['new'] / n:.0%}) |"
+    L = ["| Who | Ideas | Word for word again | Same in other words | Really different |", "|---|---|---|---|---|"]
+    for side, title in SIDES.items():
+        sel = [r for r in rows if r["side"] == side]
+        L.append(line(title, sel))
+        if rounds > 1:
+            L += [line(f"... list {k + 1}", [r for r in sel if r["round"] == k]) for k in range(rounds)]
+    L += ["", "The lists of one side were written independently. If they differ as much as two sides do, the difference between these sides means nothing.", "",
+          "| Part of the method | " + " | ".join(SIDES.values()) + " |", "|---|" + "---|" * len(SIDES)]
+    for p in (*roles.PARTS, "other"):
+        c = [sum(r.get("part") == p and r["side"] == s and r["status"] == "new" for r in rows) for s in SIDES]
+        L += [f"| {p} | " + " | ".join(map(str, c)) + " |"] if p != "other" or any(c) else []
+    L += ["", "| Expert | Ideas | Really different | Parts |", "|---|---|---|---|"]
+    for name in sorted({r["role"] for r in rows if r["side"] == "experts"}):
+        sel = [r for r in rows if r["role"] == name and r["side"] == "experts"]
+        new = [r for r in sel if r["status"] == "new"]
+        L.append(f"| {name} | {len(sel)} | {len(new)} | {', '.join(sorted({r.get('part', '') for r in new}))} |")
+    return L
+
+
+def write(args):
+    model, task, folder = start(args)
+    history = model_ideas()
+    best = {**s10.read_best(), "mean": next((h["search"] for h in reversed(history) if h.get("accepted")), 0.8831)}     # 0.8831: vote_links
+    jobs = [(side, k) for k in range(args.rounds) for side in SIDES]
+    with ThreadPoolExecutor(args.jobs) as pool:
+        rows = sum(pool.map(lambda j: one_side(model, task, *j, args, best, history), jobs), [])
+    if not rows:
+        raise SystemExit("No ideas came back.")
+    mark_twins(model, rows, history, args.jobs)
+    save(folder, "ideas.jsonl", jsonl(rows))
+    L = ["# All ideas of the experts", ""]
+    for r in sorted((r for r in rows if r["side"] == "experts"), key=lambda r: (r["role"], r["round"])):
+        L += [f"**{r['role']}: {r['title']}** ({r.get('part')}{', ' + r['status'] if r['status'] != 'new' else ''}). {r['change']} *{r['why']}*", ""]
+    save(folder, "ideas.md", "\n".join(L))
+    text = [f"# Who has more different ideas? {os.path.basename(folder)}", "", f"{len(rows)} ideas, nothing was built. {len(history)} ideas had been tried before.", "",
+            *write_summary(rows, args.rounds)]
+    save(folder, "summary.md", "\n".join(text) + "\n")
+    print("\n" + "\n".join(text) + f"\n\nThe ideas: {os.path.join(folder, 'ideas.md')}")
+
+
+# rate ---------------------------------------------------------------------------------
+def effect(h):
+    """(lowest, highest) possible effect of a built idea in points, or None. An idea that the
+    agent dropped after its own tests was worse, but nobody knows by how much."""
+    if h.get("search") is not None:
+        return (100 * (h["search"] - h["search_best"]),) * 2
+    return (-100, 0) if s10.outcome(h).startswith("dropped") else None
+
+
+def method_at(bar, history):
+    """The code of the method that was the best when an idea had to beat `bar`."""
+    near = [h for h in history if h.get("accepted") and abs(h["search"] - bar) < 0.0015]
+    path = os.path.join(s10.KEEP, "accepted", f"idea_{near[-1]['id']:03d}.py") if near else ""
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    return s10.START
+
+
+def pairs(ideas, margin=0.5):
+    """W[i, j] = 1 if idea i was surely better than idea j: same method to beat, at least half a point apart."""
+    e, bar = np.array([effect(h) for h in ideas], float), np.array([h["search_best"] for h in ideas])
+    return ((e[:, None, 0] - e[None, :, 1] >= margin) & (bar[:, None] == bar[None])).astype(float)
+
+
+def right_order(W, guess):
+    """Share of the pairs that a list of guesses puts in the right order. 0.5 is guessing."""
+    d = guess[:, None] - guess[None]
+    return float((W * ((d > 1e-9) + 0.5 * (abs(d) <= 1e-9))).sum() / W.sum())
+
+
+def interval(W, guess, tries=1000, seed=0):
+    """90% interval: the same with ideas drawn again and again from the list."""
+    rng, out = np.random.default_rng(seed), []
+    for _ in range(tries):
+        k = rng.integers(0, len(guess), len(guess))
+        if W[np.ix_(k, k)].sum():
+            out.append(right_order(W[np.ix_(k, k)], guess[k]))
+    return np.quantile(out, [0.05, 0.95])
+
+
+def together(G):
+    """The common guess of several raters: every rater on the same scale, then the mean."""
+    G = np.where(np.isnan(G), np.nanmean(G, axis=1, keepdims=True), G)
+    return np.mean((G - G.mean(1, keepdims=True)) / (G.std(1, keepdims=True) + 1e-9), axis=0)
+
+
+def rate_summary(raters, G, ideas):
+    """raters: list of roles, G: their guesses (raters x ideas), nan where one is missing."""
+    W, full = pairs(ideas), np.where(np.isnan(G), np.nanmean(G, axis=1, keepdims=True), G)
+    alone = np.array([right_order(W, g) for g in full])
+    control = np.array([r["group"] == roles.CONTROL for r in raters])
+    hits = np.array([roles.is_hit(h) for h in ideas])
+
+    def line(name, sel):
+        g = together(G[sel])
+        lo, hi = interval(W, g)
+        top = np.argsort(-g, kind="stable")[:max(1, len(ideas) // 3)]
+        return (f"| {name} | {sel.sum()} | {alone[sel].mean():.0%} ({alone[sel].min():.0%} to {alone[sel].max():.0%}) | **{right_order(W, g):.0%}** ({lo:.0%} to {hi:.0%}) | "
+                f"{hits[top].sum()} of {hits.sum()} |")
+    L = ["| Who | Raters | Each alone, mean (lowest to highest) | All together (90% interval) | Hits in the best third |", "|---|---|---|---|---|",
+         line("general writer, again and again", control), line("experts", ~control)]
+    for g, title in roles.FIELDS.items():
+        sel = np.array([r["group"] == g for r in raters])
+        L += [line(title, sel)] if sel.any() else []
+    L += ["", f"Pairs in the right order: 50% is guessing, 100% is perfect. {int(W.sum())} pairs of {len(ideas)} ideas that differ by at least half a point. By luck a "
+          "third of the hits are in the best third.", "",
+          "| Expert | Pairs in the right order |", "|---|---|"]
+    L += [f"| {raters[i]['name']} | {alone[i]:.0%} |" for i in np.argsort(-alone, kind="stable") if not control[i]]
+    best = alone[~control].max(), alone[control].max()
+    return L + ["", f"The best of the {(~control).sum()} experts: {best[0]:.0%}. The best of {control.sum()} guesses of the general writer, who is always the same: {best[1]:.0%}. "
+                "Only a clear distance between these two speaks for a special talent."]
+
+
+def ask(model, task, role, bar, code, batch):
+    """{idea id: guessed points} for one batch of ideas."""
+    from step7_lead_rag import extract_json
+    text = "\n".join(f"{i}. {h['title']}: {h['change']} Reason given: {h['why']}" for i, h in enumerate(batch, 1))
+    user = (f"{task.full_context}\n\nThe best method when these ideas were built, mean accuracy {bar:.4f}:\n{s10.method_text(code)}\n\n"
+            f"The ideas:\n{text}\n\n{roles.field_text(role)}\n\nGuess the effect of all {len(batch)} ideas.")
+    a, out = extract_json(model.chat(prompt("rate_v1.md"), user, max_tokens=2500)["answer"]), {}
+    for r in (a or {}).get("ratings") or []:
+        try:
+            points = float(re.search(r"[-+]?\d*\.?\d+", str(r["points"])).group())           # also "+0.5 points"
+            out[batch[int(r["id"]) - 1]["id"]] = float(np.clip(points, -30, 10))
+        except (AttributeError, ValueError, TypeError, KeyError, IndexError):
+            pass
+    return out
+
+
+def rate(args):
+    history = model_ideas()
+    ideas = [h for h in history if h["by"] != "dice" and effect(h)]
+    ideas = random.Random(0).sample(ideas, min(args.ideas, len(ideas)))
+    if len(ideas) < 20 or pairs(ideas).sum() < 50:
+        raise SystemExit(f"Only {len(ideas)} built ideas in results/improve/history.jsonl. Run a night of step 10 first.")
+    model, task, folder = start(args)
+    bars, batches = {}, []
+    for h in ideas:
+        bars.setdefault(h["search_best"], []).append(h)
+    for bar, group in bars.items():
+        code = method_at(bar, history)
+        batches += [(bar, code, group[i:i + 12]) for i in range(0, len(group), 12)]
+    everybody = roles.load()
+    experts = [r for r in everybody.values() if r["group"] != roles.CONTROL]
+    raters = experts + [everybody[roles.CONTROL]] * len(experts)
+    print(f"{len(ideas)} ideas in {len(batches)} batches, {len(raters)} raters ...", flush=True)
+
+    def work(job):
+        k, (bar, code, batch) = job
+        try:
+            return k, ask(model, task, raters[k], bar, code, batch)
+        except Exception as e:
+            print(f"[rate] {raters[k]['name']}: {str(e)[:150]}")
+            return k, {}
+    # the same batch for all raters one after the other: the server reads its long part only once
+    G, where = np.full((len(raters), len(ideas)), np.nan), {h["id"]: i for i, h in enumerate(ideas)}
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for n, (k, got) in enumerate(pool.map(work, [(k, b) for b in batches for k in range(len(raters))]), 1):
+            for i, v in got.items():
+                G[k, where[i]] = v
+            if n % 50 == 0:
+                print(f"  {n} of {len(batches) * len(raters)} requests", flush=True)
+    keep = np.isfinite(G).mean(1) > 0.5
+    if not keep.any():
+        raise SystemExit("The model gave no usable guesses.")
+    raters, G = [r for r, ok in zip(raters, keep) if ok], G[keep]
+    save(folder, "ratings.jsonl", jsonl({"rater": r["name"], "guess": {str(h["id"]): None if np.isnan(v) else v for h, v in zip(ideas, g)}} for r, g in zip(raters, G)))
+    text = [f"# Who can tell good ideas from bad ones? {os.path.basename(folder)}", "",
+            f"{len(ideas)} built ideas, {len(raters)} raters, {np.isfinite(G).mean():.0%} of the guesses usable.", "", *rate_summary(raters, G, ideas)]
+    save(folder, "summary.md", "\n".join(text) + "\n")
+    print("\n" + "\n".join(text) + f"\n\nSaved in {folder}")
+
+
+def report(args):
+    rows = s10.read_history()
+    lines = [x for key in ("team", "role", "part") for x in roles.table(rows, key=key) + [""]]
+    print("\n".join(lines + [roles.NOTE]) if any(lines) else "No ideas with roles yet. First: python step10_improve.py --roles all --hours 8")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("test", choices=["write", "rate", "report"])
+    ap.add_argument("--rounds", type=int, default=2, help="write: independent lists per side")
+    ap.add_argument("--batch", type=int, default=2, help="write: ideas per turn")
+    ap.add_argument("--ideas", type=int, default=120, help="rate: at most so many ideas, drawn at random")
+    ap.add_argument("--jobs", type=int, default=4, help="requests at the same time (Qwen has 4 slots)")
+    ap.add_argument("--out", default=os.path.join(HERE, "runs", "roles"))
+    args = ap.parse_args()
+    {"write": write, "rate": rate, "report": report}[args.test](args)
+
+
+if __name__ == "__main__":
+    main()

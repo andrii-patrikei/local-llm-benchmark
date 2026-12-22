@@ -43,5 +43,17 @@ def test_export(tmp_path):
     assert "0 new or changed files" in subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
 
 
+def test_export_of_the_role_tests_keeps_data_files_whole(tmp_path):
+    line = json.dumps({"rater": "bio_cells", "note": "/home/someone/x"}) + "\n"
+    make(tmp_path, "roles/20261222-1_rate/ratings.jsonl", line * 3000)
+    make(tmp_path, "roles/20261222-1_rate/summary.md", "ok")
+    make(tmp_path, "improve/20261222-2/proposals.jsonl", line * 3000)
+    got = ex.plan(str(tmp_path))
+    assert set(got) == {"roles/20261222-1_rate/ratings.jsonl", "roles/20261222-1_rate/summary.md", "improve_runs/20261222-2/proposals.jsonl"}
+    for name in ("roles/20261222-1_rate/ratings.jsonl", "improve_runs/20261222-2/proposals.jsonl"):
+        rows = [json.loads(x) for x in got[name].splitlines()]
+        assert len(rows) == 3000 and rows[0]["note"] == "~/x"
+
+
 def test_clean_leaves_ordinary_text_alone():
     assert ex.clean("QE 100.70 -> 0.37; D:\\LLMs\\x") == "QE 100.70 -> 0.37; D:\\LLMs\\x"

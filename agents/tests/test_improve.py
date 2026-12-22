@@ -131,6 +131,14 @@ def test_the_dice_play_by_the_same_rules_and_need_no_server(tmp_path, monkeypatc
     assert "| dice (random settings) | 2 | 2 | 2 | 2 |" in text and "| the models | 0 |" in text
 
 
+def test_idea_writers_see_the_code_of_the_method():
+    text = s10.method_text(s10.START)
+    for name in ("vote_links", "train_map", "links", "top_vectors", "kmeans", "dist"):
+        assert text.count(f"def {name}(") == 1
+    assert "def score(" not in text and "def load(" not in text and len(text) < 8000
+    assert s10.method_text("def cluster(Ztr, Zte, seed):\n    return 0") == "```python\ndef cluster(Ztr, Zte, seed):\n    return 0\n```"
+
+
 def test_idea_writers_learn_why_an_idea_failed():
     """Idea 19 of Dec 21: the agent saw that its idea was worse and stopped before calling score."""
     old = {"title": "Rank transform", "change": "Replace values by ranks.", "by": "coder", "search": None, "search_best": 0.89, "accepted": False}

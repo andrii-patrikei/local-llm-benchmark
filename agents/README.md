@@ -74,15 +74,38 @@ A search that runs all night finds every hole in its scorer, so the holes are cl
 python step10_improve.py --agents 0 --hours 1  # only the dice, needs no model
 python step10_improve.py --ideas 2             # a short test with the models, about 15 minutes
 bash night.sh                                  # evals, then 8 hours of step 10, then save the evidence
+bash night.sh 8 --roles all                    # only step 10, with expert roles (see step 11)
 python step10_improve.py --final               # the honest number, use it rarely
 ```
+
+## Step 11: who should have the ideas?
+
+21 experts from five fields can take turns with a general writer: seven biologists, five
+mathematicians, three physicists, three architects and three readers of literature
+([prompts](prompts/README.md#the-expert-roles-in-experts), `python roles.py` lists them). Studies
+found that an expert role does [not make answers more correct](https://arxiv.org/abs/2512.05858),
+but that many different roles together with thinking step by step make ideas
+[more different from each other](https://arxiv.org/abs/2602.20408). So the question is not which
+expert is right, but whether experts find improvements that a general writer misses.
+
+| Test | Question | Time |
+|---|---|---|
+| `step11_roles.py write` | Who has more really different ideas? And is the name of a role enough, or does its text matter? Nothing is built | about 15 minutes |
+| `step11_roles.py rate` | Who can tell good ideas from bad ones, without seeing the results of the past nights? | about 15 minutes |
+| `step10_improve.py --roles all --hours 8` | Whose ideas improve the method? | nights |
+
+The general writer always plays along as the control, the agent that builds an idea is not told
+who had it, and what counts as a hit was written down before the first run ([roles.py](roles.py)).
+`python roles.py --plan 300` shows what a night can prove. With 300 built ideas and a general
+writer who hits 10%, all experts together must hit 25% to be noticed almost surely (88%); one single
+field would need 40%. **Not run yet.**
 
 ## The other steps
 
 | Program | What it does |
 |---|---|
 | `step5_agent.py --hypothesis "..."` | One claim, one agent: writes and runs scripts, gives a verdict, a reviewer checks it |
-| `step6_ideas.py`, `step6_compare.py` | Expert roles propose ideas ([prompts/roles](prompts/roles)); compare which model brings new angles |
+| `step6_ideas.py`, `step6_compare.py` | The first five expert roles propose claims about iris maps ([prompts/roles](prompts/roles)); compare which model brings new angles |
 | `step5b_batch.py --modes nolib --jobs 4` | Tests a queue of ideas, 4 at a time |
 | `step8_scout.py --match "..."` | Is this finding already known? Searches the paper library; quotes are checked by code |
 | `step9_checker_test.py` | Can a model foresee results? (No.) |

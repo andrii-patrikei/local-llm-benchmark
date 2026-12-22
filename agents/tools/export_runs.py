@@ -10,8 +10,9 @@ script copies the parts a reader needs to check a claim, and leaves out the bulk
   runs/ideas/<name>/        -> results/ideas/<name>/     summary.md, ideas.csv, queue.json
   runs/scout/<name>/        -> results/scout/<name>/     report.md
   runs/checker_test/<name>/ -> results/checker_test/     summary.md, predictions.jsonl
-  runs/improve/<time>/      -> results/improve_runs/     summary.md, and per idea the
-                               transcript and the versions that were scored
+  runs/improve/<time>/      -> results/improve_runs/     summary.md, proposals.jsonl, and per
+                               idea the transcript and the versions that were scored
+  runs/roles/<time>_<test>/ -> results/roles/            summary.md and every idea or guess
 
 Private addresses (100.64.0.0/10, Tailscale) and home folders are replaced. Passages of
 papers and books are never copied: ideas.jsonl and scout.json stay where they are.
@@ -32,10 +33,10 @@ CLEAN = [(re.compile(r"\b100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}
          (re.compile(r"/home/[A-Za-z0-9_.-]+"), "~"), (re.compile(r"[A-Z]:\\{1,2}Users\\{1,2}[^\\\s\"']+"), "~")]
 
 
-def clean(text):
+def clean(text, whole=False):
     for pat, new in CLEAN:
         text = pat.sub(new, text)
-    if len(text) > MAX_FILE:
+    if len(text) > MAX_FILE and not whole:
         text = text[:MAX_FILE // 2] + f"\n... [{len(text) - MAX_FILE} characters cut by export_runs.py] ...\n" + text[-MAX_FILE // 2:]
     return text
 
@@ -61,7 +62,7 @@ def plan(runs):
 
     def take(src, dst, how=read):
         if os.path.exists(src):
-            out[dst] = clean(how(src))
+            out[dst] = clean(how(src), whole=dst.endswith(".jsonl"))      # half a data file is of no use
     for d in sorted(glob.glob(os.path.join(runs, "batch", "*", ""))):
         name = "batches/" + os.path.basename(d.rstrip(os.sep))
         for f in ("summary.md", "results.csv"):
@@ -73,7 +74,7 @@ def plan(runs):
             for f in sorted(glob.glob(os.path.join(run, "scripts", "step*"))):
                 take(f, f"{t}/scripts/{os.path.basename(f)}")
     for kind, files in (("ideas", ("summary.md", "ideas.csv", "queue.json")), ("scout", ("report.md",)),
-                        ("checker_test", ("summary.md", "predictions.jsonl"))):
+                        ("checker_test", ("summary.md", "predictions.jsonl")), ("roles", ("summary.md", "ideas.md", "ideas.jsonl", "ratings.jsonl"))):
         for d in sorted(glob.glob(os.path.join(runs, kind, "*", ""))):
             for f in files:
                 take(d + f, f"{kind}/{os.path.basename(d.rstrip(os.sep))}/{f}")
@@ -81,7 +82,8 @@ def plan(runs):
             take(f, f"{kind}/{os.path.basename(f)}")
     for d in sorted(glob.glob(os.path.join(runs, "improve", "2*", ""))):
         name = "improve_runs/" + os.path.basename(d.rstrip(os.sep))
-        take(d + "summary.md", f"{name}/summary.md")
+        for f in ("summary.md", "proposals.jsonl"):
+            take(d + f, f"{name}/{f}")
         for f in sorted(glob.glob(d + "idea_*/transcript.md") + glob.glob(d + "idea_*/cluster_*.py")):
             take(f, f"{name}/{os.path.relpath(f, d).replace(os.sep, '/')}")
     return out
