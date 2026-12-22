@@ -4,41 +4,224 @@
   "guess_vs_run": {
     "source": "runs/lead_rag, 18 to 19 Dec 2026, 13 SOM claims with known answers, 1 run each",
     "rows": [
-      ["Always answer \"rejected\"", 7, "baseline"],
-      ["Small model (4B) guesses", 7, "guess"],
-      ["Qwen guesses", 9, "guess"],
-      ["Qwen guesses, reads papers and forums", 8, "guess"],
-      ["Qwen guesses, reads our own past results", 8, "guess"],
-      ["Qwen writes and runs an experiment", 13, "run"]
+      [
+        "Always answer \"rejected\"",
+        7,
+        "baseline"
+      ],
+      [
+        "Small model (4B) guesses",
+        7,
+        "guess"
+      ],
+      [
+        "Qwen guesses",
+        9,
+        "guess"
+      ],
+      [
+        "Qwen guesses, reads papers and forums",
+        8,
+        "guess"
+      ],
+      [
+        "Qwen guesses, reads our own past results",
+        8,
+        "guess"
+      ],
+      [
+        "Qwen writes and runs an experiment",
+        13,
+        "run"
+      ]
     ]
   },
   "researchers": {
     "source": "runs/ideas, 20 to 21 Dec 2026, 5 general roles x 3 ideas, one run per model, scored by Qwen",
     "rows": [
-      ["Qwen4-35B-A3B", "PC", 14, 15, "23 s"],
-      ["NemoChonk 95B-A7B", "laptop", 12, 15, "10.8 min"],
-      ["Nemotron Bolt 74B-A9B", "laptop", 11, 13, "20.5 min"],
-      ["Nemotron Bolt E4B x5", "laptop", 11, 15, "42 s"]
+      [
+        "Qwen4-35B-A3B",
+        "PC",
+        14,
+        15,
+        "23 s"
+      ],
+      [
+        "NemoChonk 95B-A7B",
+        "laptop",
+        12,
+        15,
+        "10.8 min"
+      ],
+      [
+        "Nemotron Bolt 74B-A9B",
+        "laptop",
+        11,
+        13,
+        "20.5 min"
+      ],
+      [
+        "Nemotron Bolt E4B x5",
+        "laptop",
+        11,
+        15,
+        "42 s"
+      ]
     ]
   },
   "reading": {
     "source": "runs/ideas read3_qwen and noread3_qwen, 21 Dec 2026",
-    "with": [15, 19], "without": [13, 15], "overlap": 89
+    "with": [
+      15,
+      19
+    ],
+    "without": [
+      13,
+      15
+    ],
+    "overlap": 89
   },
   "checker": {
-    "source": "runs/batch, 20 to 21 Dec 2026",
-    "rows": [["Qwen's own ideas", 4, 4], ["Expert roles", 5, 7], ["Bolt 74B", 3, 5], ["NemoChonk, general roles", 1, 4]]
+    "source": "runs/checker_test, 21 Dec 2026, 36 ideas with real verdicts, findings hidden from both models",
+    "n": 36,
+    "rows": [
+      [
+        "Always answer \"rejected\"",
+        23,
+        "baseline"
+      ],
+      [
+        "Qwen4-35B-A3B",
+        11,
+        "guess"
+      ],
+      [
+        "NemoChonk 95B-A7B",
+        9,
+        "guess"
+      ]
+    ]
   },
   "evals_extra": [
-    {"name": "som_iris_v1_20261221-100702_v63_nofindings", "prompt": "v6.3", "correct": "13/13", "best": "12/13", "tokens": 3634, "seconds": 136.5, "jobs": 4},
-    {"name": "fractals_v1_20261221-102201_v63", "prompt": "v6.3", "correct": "13/13", "best": "13/13", "tokens": 3845, "seconds": 159.0, "jobs": 4}
+    {
+      "name": "som_iris_v1_20261221-100702_v63_nofindings",
+      "prompt": "v6.3",
+      "correct": "13/13",
+      "best": "12/13",
+      "tokens": 3634,
+      "seconds": 136.5,
+      "jobs": 4
+    },
+    {
+      "name": "fractals_v1_20261221-102201_v63",
+      "prompt": "v6.3",
+      "correct": "13/13",
+      "best": "13/13",
+      "tokens": 3845,
+      "seconds": 159.0,
+      "jobs": 4
+    }
   ],
   "findings": [
-    ["The map has a critical period", "Late in training a species keeps its nodes even if it is never shown again. See the charts above.", "30 seeds"],
-    ["More exposure, more space", "Show setosa four times as often and it wins about twice as many nodes (10 to 21).", "10 seeds"],
-    ["A finished map never sits still", "At a constant learning rate it keeps moving. Four times the rate moves it about 2.3 times as far: a square-root law.", "20 seeds"],
-    ["Different seeds, mirrored maps", "Most maps are flipped copies of each other. After the best flip the typical difference drops from 1.5 to 0.21.", "2 x 20 seeds"],
-    ["Accuracy and order trade off", "Ending with a larger neighbourhood gives a tidier map but a less exact one. No tested setting escaped the trade-off.", "20 to 30 seeds"],
-    ["Mistakes sit at one border", "232 of 233 misplaced flowers are versicolor and virginica confused with each other.", "40 seeds"]
-  ]
+    [
+      "Ghosts in empty nodes",
+      "After a species is removed, nodes that nobody uses still resemble it in about 8 of 10 cases. Nodes taken over by others forget it.",
+      "40 seeds"
+    ],
+    [
+      "Empty nodes form a wall",
+      "Unused nodes sit inside the map, never in a corner. More than half lie in the gap between setosa and the other two species.",
+      "40 to 60 seeds"
+    ],
+    [
+      "A petal gradient",
+      "Petal length rises steadily along the long side of the grid (correlation 0.96), not across the short side (0.12).",
+      "40 seeds"
+    ],
+    [
+      "Different seeds, mirrored maps",
+      "Most maps are flipped copies of each other. After the best flip the typical difference drops from 1.5 to 0.21.",
+      "2 x 20 seeds"
+    ],
+    [
+      "More exposure, more space",
+      "Show setosa four times as often and it wins about twice as many nodes (10 to 21).",
+      "10 seeds"
+    ],
+    [
+      "Odd flowers cause the mistakes",
+      "232 of 233 misplaced flowers are versicolor and virginica confused with each other. The misplaced virginicas are unusual ones; the versicolors are typical.",
+      "20 to 40 seeds"
+    ],
+    [
+      "A finished map never sits still",
+      "At a constant learning rate it keeps moving. For small rates, four times the rate moves it about 2.3 times as far.",
+      "20 seeds"
+    ],
+    [
+      "Accuracy and order trade off",
+      "Ending with a larger neighbourhood gives a tidier map but a less exact one. No tested setting escaped the trade-off.",
+      "20 to 30 seeds"
+    ]
+  ],
+  "panel": {
+    "source": "runs/batch 20261221-171902 and 20261221-174602, ideas by Qwen and NemoChonk; what counts as a finding was judged by Claude",
+    "rows": [
+      [
+        "Architect",
+        "Which districts does the grid have, and where are the walls?",
+        4,
+        3
+      ],
+      [
+        "Physicist",
+        "Is training a slow cooling with a phase transition?",
+        5,
+        1
+      ],
+      [
+        "Literature reframer",
+        "Which metaphor fits, and can it be measured?",
+        3,
+        1
+      ],
+      [
+        "Biologist",
+        "Does the map behave like a brain area?",
+        1,
+        0
+      ],
+      [
+        "Mathematician",
+        "Where does the noisy dynamics settle?",
+        0,
+        0
+      ]
+    ]
+  },
+  "replication": {
+    "source": "experiments/pull_rule and runs/batch 20261221-151050, 20261221-152640",
+    "rows": [
+      [
+        "Only the pull on a neighbouring node matters (first formula)",
+        "Rejected",
+        "Rejected"
+      ],
+      [
+        "Only learning rate x sigma cubed matters (second formula)",
+        "Holds, 8x5 grid",
+        "Partly supported"
+      ],
+      [
+        "The size of the grid does not matter",
+        "Rejected",
+        "Rejected"
+      ],
+      [
+        "Half the pull for twice as long gives the same result",
+        "Roughly true",
+        "Supported"
+      ]
+    ]
+  }
 }

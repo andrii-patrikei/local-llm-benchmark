@@ -10,10 +10,13 @@ def test_page_builds_and_needs_no_other_files(tmp_path):
     out = tmp_path / "index.html"
     data = b.build(str(out))
     page = out.read_text(encoding="utf-8")
-    assert "/*DATA*/null" not in page and not re.search(r'(src|href)="(?!https://github\.com/)', page)
+    assert "/*DATA*/null" not in page and not re.search(r'(src|href)="(?!https://(github\.com|psyc\.bbk\.ac\.uk)/)', page)
     assert not re.search(r"\b100\.\d+\.\d+\.\d+", page)            # no private addresses
     assert "\u2014" not in page and "\u2013" not in page
     assert {e["task"] for e in data["evals"]} == {"SOM", "Fractals"}
+    assert [s["name"] for s in data["sets"]] == ["Iris", "Wine", "Breast cancer", "Digits"]
+    assert data["rule"][0][1] - data["rule"][-1][1] > 0.5          # the first formula fails
+    assert sum(r[2] for r in data["panel"]["rows"]) == 13 and sum(r[3] for r in data["panel"]["rows"]) == 5
     json.dumps(data)
 
 

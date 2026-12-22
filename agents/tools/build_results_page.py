@@ -62,12 +62,34 @@ def critical_period(path):
     return out
 
 
+def datasets():
+    """Share of nodes kept on every data set, normal schedule."""
+    out = []
+    for name, folder in (("Iris", "critical_period"), ("Wine", "critical_period_wine"),
+                         ("Breast cancer", "critical_period_breast_cancer"), ("Digits", "critical_period_digits")):
+        cp = critical_period(os.path.join(AGENTS, "experiments", folder, "results.csv"))
+        out.append({"name": name, "pts": [{"step": p["step"], "v": p["lesion"]} for p in cp["normal"]]})
+    return out
+
+
+def rule_test(path, pull=0.008):
+    """First formula: same pull, different sigma, share of nodes kept on iris."""
+    from experiments.pull_rule import seed_means
+    rows = [{**r, "seed": int(r["seed"]), "kept": float(r["kept"]), "pull": float(r["pull"]),
+             "sigma": float(r["sigma"])} for r in csv.DictReader(open(path, encoding="utf-8"))
+            if r["test"] == "A" and r["data"] == "iris"]
+    m = seed_means([r for r in rows if abs(r["pull"] - pull) < 1e-4], ["sigma"])
+    return [[k[0], round(m[k][0], 3)] for k in sorted(m)]
+
+
 def build(out=os.path.join(AGENTS, "..", "docs", "results", "index.html")):
     data = json.load(open(os.path.join(AGENTS, "results", "page_data.json"), encoding="utf-8"))
     data["evals"] = eval_rows(os.path.join(AGENTS, "results", "evals"), data.pop("evals_extra"))
     data["cp"] = critical_period(os.path.join(AGENTS, "experiments", "critical_period", "results.csv"))
     data["maps"] = json.load(open(os.path.join(AGENTS, "experiments", "critical_period",
                                                "example_maps.json"), encoding="utf-8"))
+    data["sets"] = datasets()
+    data["rule"] = rule_test(os.path.join(AGENTS, "experiments", "pull_rule", "results.csv"))
     page = open(os.path.join(HERE, "results_page.html"), encoding="utf-8").read()
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     assert page.count("/*DATA*/null") == 1
