@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+baseline: {'rqa': 0.3888888888888889, 'autocorr': 0.8240740740740741, 'spectr': 0.9814814814814815, 'mix': 0.9236111111111112, 'tsfresh': 0.9050925925925926, 'mean': 0.8046296296296298}
+shape (432, 27) children 54 y counts [  0  54 108  54  54  54  54  54]
+y values [1 2 3 4 5 6 7] TASKS {1: 'shuttle run', 2: 'crawling', 3: 'cone shuffle run', 4: 'ring collection run', 5: 'position change drill', 6: 'hoops passing', 7: 'bench jumping'}
+fold sizes [48, 48, 48, 48, 48, 48, 48, 48, 48] crawl per fold [12, 12, 12, 12, 12, 12, 12, 12, 12]
+
+--- stderr ---

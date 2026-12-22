@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+shared node(s) at seed 4: {14}
+ node 14 {np.str_('setosa'): np.int64(1), np.str_('versicolor'): np.int64(2)}
+seed 42: setosa node rows [6, 7], cols [0, 1, 2, 3, 4], corners touched [35, 39]
+seed 0: setosa node rows [6, 7], cols [0, 1, 2, 3, 4], corners touched [35, 39]
+seed 1: setosa node rows [5, 6, 7], cols [0, 1, 2, 3, 4], corners touched [35, 39]
+seed 4: setosa node rows [0, 1, 2], cols [0, 1, 2, 3, 4], corners touched [0, 4]
+seed 7: setosa node rows [0, 1], cols [0, 1, 2, 3, 4], corners touched [0, 4]
+
+--- stderr ---

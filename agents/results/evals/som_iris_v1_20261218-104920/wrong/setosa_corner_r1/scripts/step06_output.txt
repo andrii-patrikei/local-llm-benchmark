@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+node 14 composition: (array(['setosa', 'versicolor'], dtype='<U10'), array([1, 2]))
+which samples: [(np.int64(41), np.str_('setosa')), (np.int64(57), np.str_('versicolor')), (np.int64(98), np.str_('versicolor'))]
+setosa on node 14?: 1  versicolor on node 14?: 2
+
+--- stderr ---

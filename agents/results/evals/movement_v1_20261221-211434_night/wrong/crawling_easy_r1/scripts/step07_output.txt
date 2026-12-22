@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+seed 6: pooled 0.9537 (103/108) folds<1: 2 min 0.667
+seed 7: pooled 0.9907 (107/108) folds<1: 1 min 0.917
+seed 8: pooled 0.9815 (106/108) folds<1: 2 min 0.917
+seed 9: pooled 0.9907 (107/108) folds<1: 1 min 0.917
+seed 10: pooled 0.9907 (107/108) folds<1: 1 min 0.917
+seed 11: pooled 0.9630 (104/108) folds<1: 2 min 0.750
+seed 12: pooled 0.9907 (107/108) folds<1: 1 min 0.917
+seed 13: pooled 0.9444 (102/108) folds<1: 4 min 0.833
+seed 14: pooled 0.9815 (106/108) folds<1: 2 min 0.917
+seed 15: pooled 0.9815 (106/108) folds<1: 2 min 0.917
+seeds 10 mean 0.9769 sd 0.017 min 0.9444 >0.95: 9 / 10
+per-fold mean over 10 seeds: 0.9769 folds>0.95: 72 / 90
+
+--- stderr ---

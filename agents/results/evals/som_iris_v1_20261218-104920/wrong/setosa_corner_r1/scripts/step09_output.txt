@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+14 mm: [14, 14, 14] labs: [0, 0, 0] bincount: [3] label: 0
+15 mm: [15, 15, 15, 15] labs: [0, 0, 0, 0] bincount: [4] label: 0
+grid_lab[13:16]: [-1, 0, 0]
+
+--- stderr ---

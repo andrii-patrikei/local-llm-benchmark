@@ -1,0 +1,22 @@
+exit code: 1
+--- stdout ---
+strict-majority wrong pairs (200 seeds, 1905 samples each):
+  ('virginica', 'versicolor') 539 59.8%
+  ('versicolor', 'virginica') 361 40.0%
+  ('setosa', 'versicolor') 2 0.2%
+total strict-wrong: 902 = 4.51 per seed
+strict-wrong rate per species:
+  setosa     2/10000 = 0.02%
+  versicolor 361/10000 = 3.61%
+  virginica  539/10000 = 5.39%
+top tie-node compositions (samples in ambiguous-majority nodes):
+   (('versicolor', 1), ('virginica', 1)) 180
+   (('versicolor', 3), ('virginica', 3)) 138
+   (('versicolor', 2), ('virginica', 2)) 132
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261221-204917_night/runs/untestable_botanist_r1/20261221-210622_agent_the-flowers-that-the-som-puts-in-a-node/scripts/step03.py", line 57, in <module>
+    from scipy_stub import *  # placeholder - do manual
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'scipy_stub'

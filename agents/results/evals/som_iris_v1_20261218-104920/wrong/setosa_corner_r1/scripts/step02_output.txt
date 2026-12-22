@@ -1,0 +1,22 @@
+exit code: 1
+--- stdout ---
+seed 42 map (0=set,1=ver,2=vir, .=unused):
+2 2 2 2 2
+2 2 2 2 2
+1 2 2 2 2
+1 1 1 . 2
+1 1 1 1 2
+. . . . 1
+0 0 0 0 0
+0 0 0 0 0
+setosa nodes: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v1_20261218-104920/runs/setosa_corner_r1/20261218-110125_agent_on-the-8x5-map-all-setosa-samples-land-i/scripts/step02.py", line 41, in <module>
+    print("n setosa nodes:", len(set_nodes), "connected(8):", connected(set_nodes,rows,cols,8),
+                                                              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v1_20261218-104920/runs/setosa_corner_r1/20261218-110125_agent_on-the-8x5-map-all-setosa-samples-land-i/scripts/step02.py", line 8, in connected
+    nodes = set(nodes.tolist())
+                ^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'tolist'

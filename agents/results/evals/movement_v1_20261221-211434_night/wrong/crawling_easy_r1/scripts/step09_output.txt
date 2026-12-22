@@ -1,0 +1,8 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261221-211434_night/runs/crawling_easy_r1/20261221-212052_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step09.py", line 13
+    nm=ml.name_groups(gtr,ytr=ytr:=y[tr])
+                                 ^^
+SyntaxError: invalid syntax

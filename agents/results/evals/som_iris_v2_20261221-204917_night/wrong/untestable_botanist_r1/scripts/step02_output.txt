@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+[np.str_('setosa'), np.str_('versicolor'), np.str_('virginica')]
+seed42 wrong: 8 Counter({('versicolor', 'virginica'): 3, ('virginica', 'tie'): 2, ('virginica', 'versicolor'): 2, ('setosa', 'tie'): 1})
+mean wrong per seed: 9.525  sd 2.738  min 5 max 18
+ties (node majority ambiguous) total: 934
+total mismatched sample-seed assignments: 1905
+('virginica', 'versicolor') 608 31.9%
+('virginica', 'tie') 378 19.8%
+('versicolor', 'virginica') 361 19.0%
+('versicolor', 'tie') 333 17.5%
+('setosa', 'tie') 223 11.7%
+('setosa', 'versicolor') 2 0.1%
+
+--- stderr ---

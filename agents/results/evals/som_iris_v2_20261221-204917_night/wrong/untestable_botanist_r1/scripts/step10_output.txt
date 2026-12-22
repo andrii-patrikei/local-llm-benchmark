@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+non-vv tie nodes at 2000 steps: {('setosa', 'versicolor'): 3}
+
+--- stderr ---

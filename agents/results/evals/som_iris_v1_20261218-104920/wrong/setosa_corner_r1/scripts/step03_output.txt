@@ -1,0 +1,27 @@
+exit code: 0
+--- stdout ---
+seed  42: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed   0: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed   1: setosa nodes=11 conn8=11 conn4=11 corner=True  overlap_vervir=0 stray_setosa=0
+seed   2: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed   3: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed   4: setosa nodes=11 conn8=11 conn4=11 corner=True  overlap_vervir=1 stray_setosa=0
+seed   5: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed   6: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed   7: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed   8: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed   9: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed 100: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed 101: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed 102: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed 103: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+seed 104: setosa nodes=10 conn8=10 conn4=10 corner=True  overlap_vervir=0 stray_setosa=0
+
+16 seeds: all setosa 8-connected: 16/16
+all setosa 4-connected: 16/16
+region contains a corner node: 16/16
+zero overlap with versicolor+virginica nodes: 15/16
+zero setosa samples on non-setosa-majority nodes: 16/16
+setosa node count range: 10.0 - 11.0
+
+--- stderr ---

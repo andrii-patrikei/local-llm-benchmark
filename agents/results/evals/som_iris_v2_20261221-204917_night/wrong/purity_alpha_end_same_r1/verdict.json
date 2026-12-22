@@ -1,0 +1,103 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Raising the final learning rate from 0.01 to 0.1 does not change the mean purity.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "On 500 identical seeds, mean purity rose from 0.9627 (alpha end 0.01) to 0.9663 (alpha end 0.1): mean paired difference +0.00359 with SE 0.00054 (t=6.7; 236 seeds up, 137 down, 127 tied) — a shift smaller than the seed-to-seed spread (sd 0.0096 / 0.0076) and below one purity quantum (1/150=0.0067), yet statistically consistent. The same tiny upward shift appears at steps=3000 (+0.00093, t=1.06), steps=20000 (+0.00303, t=3.85) and a 10x8 grid (+0.00273, t=4.03).",
+  "reading": "\"Does not change the mean purity\" was read strictly as: the paired mean difference on identical seeds is zero. It is not zero — it is a small, reproducible upward shift (+0.0036), but so small that it is less than half of one purity quantum (1/150) and smaller than the seed-to-seed spread, i.e. practically no change in purity. So the null holds under a \"practically negligible\" reading and fails under a strict \"exactly unchanged\" reading.",
+  "not_tested": "Other decay shapes (only the alpha end value was changed, alpha start 0.5 and sigma (3.0,0.5) kept), other init settings, other grids beyond 8x5 and 10x8, and no confidence interval beyond the paired SE; purity is a coarse discrete metric so sub-quantum shifts cannot be resolved per seed.",
+  "figure_notes": "No plots (none available in these runs); results are numeric summaries only.",
+  "numbers": {
+   "baseline_seed42": {
+    "qe": 0.3706,
+    "te": 0.0267,
+    "purity": 0.9667,
+    "nodes_used": 35
+   },
+   "n_seeds": 500,
+   "purity_mean_base": 0.9627,
+   "purity_mean_alpha_end_0.1": 0.9663,
+   "purity_mean_diff": 0.00359,
+   "purity_diff_se": 0.00054,
+   "purity_t": 6.68,
+   "seeds_up": 236,
+   "seeds_down": 137,
+   "seeds_tie": 127,
+   "purity_sd_base": 0.0096,
+   "purity_sd_hi": 0.0076,
+   "qe_mean_diff": -0.04046,
+   "qe_diff_se": 0.00032,
+   "te_mean_diff": 0.01632,
+   "te_diff_se": 0.00095,
+   "robust_steps3000_diff": 0.00093,
+   "robust_steps20000_diff": 0.00303,
+   "robust_10x8_diff": 0.00273
+  }
+ },
+ "first_verdict": null,
+ "review": {
+  "status": "CORRECTIONS",
+  "verdict_ok": true,
+  "issues": [
+   {
+    "claim": "It is not zero ... but so small that it is less than half of one purity quantum (1/150)",
+    "problem": "0.00359 is not less than half of 1/150 = 0.00667; half a quantum is 0.00333, so the shift is about 54% of a quantum, not below half. It is below one quantum, which is what the rest of the argument relies on.",
+    "evidence": "step06: \"diff 0.00359\" and \"purity quantiles base [0.9333 0.9533 0.9667 0.9733 0.98]\" (1/150 = 0.00667; 0.00359/0.00667 = 0.54)",
+    "severity": "minor"
+   },
+   {
+    "claim": "a shift smaller than the seed-to-seed spread (sd 0.0096 / 0.0076)",
+    "problem": "These sds come from the 200-seed run in step03, not the 500-seed run the sentence is describing (step06 printed quantiles, not sds). The numbers exist and come from identical settings, but they are quoted as if from the 500-seed sample.",
+    "evidence": "step03: \"purity spread base sd 0.0096 hi sd 0.0076\" (seeds = list(range(200))) vs step06: \"n=500 purity base 0.9627 hi 0.9663 diff 0.00359 se 0.00054 t=6.68\"",
+    "severity": "minor"
+   },
+   {
+    "claim": "The same tiny upward shift appears at steps=3000 (+0.00093, t=1.06)",
+    "problem": "At steps=3000 the difference is not statistically distinguishable from zero (t=1.06), so describing it as 'the same' reproducible upward shift overstates the evidence for that configuration.",
+    "evidence": "step06: \"steps=3000 8x5 purity base 0.9645 hi 0.9654 diff 0.00093 se 0.00088 t=1.06\"",
+    "severity": "minor"
+   }
+  ]
+ },
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 6,
+  "scripts_run": 6,
+  "scripts_failed": 2,
+  "scripts_timed_out": 0,
+  "script_seconds": 2.9,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "CORRECTIONS",
+  "review_issues": 3,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 5639,
+  "reviewer_tokens": 3210,
+  "last_prompt_tokens": 7428,
+  "max_context_used": 10170,
+  "hit_context_budget": false,
+  "seconds_total": 176.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "0a30401",
+  "uncommitted_changes": true
+ },
+ "started": "2026-12-21T20:50:45",
+ "finished": "2026-12-21T20:53:41",
+ "model": {
+  "file": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+  "build": "b13146-963971fd8",
+  "context": 262144
+ }
+}

@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+purity mean base 0.9624  hi 0.9663  mean diff 0.00383  se 0.00083
+purity spread base sd 0.0096 hi sd 0.0076 ; hi<base 55, hi>base 102, equal 43
+qe mean base 0.3713 hi 0.3311 diff -0.04027 se 0.00049
+te mean base 0.0165 hi 0.0329 diff 0.01633 se 0.00148
+nodes_used mean base 35.1700 hi 35.5300 diff 0.36000 se 0.06911
+
+--- stderr ---

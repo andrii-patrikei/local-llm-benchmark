@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261221-211434_night/runs/crawling_easy_r1/20261221-212052_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step04.py", line 11, in <module>
+    h = ml.hits(gtr, gte[te[cm]], y[tr], y[te[cm]])
+                     ~~~^^^^^^^^
+IndexError: index 161 is out of bounds for axis 0 with size 48

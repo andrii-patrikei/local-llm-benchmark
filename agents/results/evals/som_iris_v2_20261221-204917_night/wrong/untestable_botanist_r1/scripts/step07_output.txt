@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+1NN agreement setosa     100.0%
+1NN agreement versicolor 94.0%
+1NN agreement virginica  94.0%
+1NN confusion rows=true cols=pred:
+[[50  0  0]
+ [ 0 47  3]
+ [ 0  3 47]]
+
+--- stderr ---

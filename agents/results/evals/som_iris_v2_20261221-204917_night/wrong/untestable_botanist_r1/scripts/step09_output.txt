@@ -1,0 +1,20 @@
+exit code: 0
+--- stdout ---
+baseline 8x5/10k, 500 seeds: strict-wrong/seed 4.49, versicolor-virginica share 2237/2243 = 99.7%, setosa-involved 6, tie nodes vv-only True, purity-based wrong/seed 5.60
+   setosa     wrong 6/25000 = 0.02%
+   versicolor wrong 897/25000 = 3.59%
+   virginica  wrong 1340/25000 = 5.36%
+10x10/10k, 200 seeds: strict-wrong/seed 1.40, versicolor-virginica share 280/280 = 100.0%, setosa-involved 0, tie nodes vv-only True, purity-based wrong/seed 2.73
+   setosa     wrong 0/10000 = 0.00%
+   versicolor wrong 84/10000 = 0.84%
+   virginica  wrong 196/10000 = 1.96%
+8x5/2k steps, 200 seeds: strict-wrong/seed 4.51, versicolor-virginica share 901/902 = 99.9%, setosa-involved 1, tie nodes vv-only False, purity-based wrong/seed 5.61
+   setosa     wrong 1/10000 = 0.01%
+   versicolor wrong 319/10000 = 3.19%
+   virginica  wrong 582/10000 = 5.82%
+8x5/10k, init=uniform, 200 seeds: strict-wrong/seed 4.51, versicolor-virginica share 900/902 = 99.8%, setosa-involved 2, tie nodes vv-only True, purity-based wrong/seed 5.63
+   setosa     wrong 2/10000 = 0.02%
+   versicolor wrong 361/10000 = 3.61%
+   virginica  wrong 539/10000 = 5.39%
+
+--- stderr ---

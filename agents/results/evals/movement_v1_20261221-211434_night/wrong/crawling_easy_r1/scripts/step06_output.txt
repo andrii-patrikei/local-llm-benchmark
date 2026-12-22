@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+seed 1: crawl/fold 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | pooled 1.0000 (108/108) | all-task 0.9815
+seed 2: crawl/fold 1.000 1.000 1.000 1.000 1.000 0.917 1.000 1.000 1.000 | pooled 0.9907 (107/108) | all-task 0.9630
+seed 3: crawl/fold 1.000 1.000 0.917 0.917 1.000 1.000 1.000 1.000 1.000 | pooled 0.9815 (106/108) | all-task 0.9699
+seed 4: crawl/fold 0.833 1.000 1.000 0.667 1.000 0.917 0.833 1.000 1.000 | pooled 0.9167 (99/108) | all-task 0.9398
+seed 5: crawl/fold 1.000 1.000 1.000 0.917 1.000 1.000 1.000 1.000 1.000 | pooled 0.9907 (107/108) | all-task 0.9792
+seed 42: crawl/fold 1.000 1.000 1.000 1.000 1.000 1.000 0.917 0.917 1.000 | pooled 0.9815 (106/108) | all-task 0.9676
+folds: 54 >0.95: 44 min 0.6667 max 1.0 mean 0.9769
+pooled crawl per seed: [1.     0.9907 0.9815 0.9167 0.9907 0.9815] mean 0.9769 all>0.95: False count>0.95: 5 / 6
+fold values <1.0: [np.float64(0.6667), np.float64(0.8333), np.float64(0.8333), np.float64(0.9167), np.float64(0.9167), np.float64(0.9167), np.float64(0.9167), np.float64(0.9167), np.float64(0.9167), np.float64(0.9167)]
+
+--- stderr ---

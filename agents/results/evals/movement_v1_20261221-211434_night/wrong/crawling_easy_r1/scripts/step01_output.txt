@@ -1,0 +1,144 @@
+exit code: 0
+--- stdout ---
+13929
+"""movement_lab: the real problem behind this project, small enough for agents.
+
+81 children did 7 movement tasks with a motion sensor on the back (crawling twice): 648
+segments. Patrikei et al. (2026), Acta Gymnica 56, e2026.004, described every segment by
+27 features, in five versions (feature sets), trained a 5x5 self-organizing map on them
+WITHOUT the task labels and cut the map into 7 groups. The better the groups match the
+tasks for children the map has never seen, the better the method.
+
+A method is a function that never sees a label:
+
+    cluster(Ztr, Zte, seed) -> (group of each training row, group of each test row)
+
+with at most 7 different groups (whole numbers from 0). score() names each group after its
+most frequent task among the TRAINING children and counts the hits on the test children.
+
+Only 54 children are in data/movement_dev.npz. The other 27 are kept apart for a final
+test. train_map() draws its random numbers like R, so a seed gives the same map as the R
+code of github.com/andrii-patrikei/movement_classification_v2026.
+
+    from movement_lab import score, robust_map
+    print(score(robust_map, seeds=range(3)))
+"""
+import multiprocessing
+import os
+
+import numpy as np
+
+import som_core
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SETS = ("rqa", "autocorr", "spectr", "mix", "tsfresh")
+TASKS = {1: "shuttle run", 2: "crawling", 3: "cone shuffle run", 4: "ring collection run",
+         5: "position change drill", 6: "hoops passing", 7: "bench jumping"}
+GROUPS = 7
+
+
+# data ---------------------------------------------------------------------------------
+def load(name, path=None):
+    """(X, y, child) of one feature set: X (n x 27), y task 1..7, child names."""
+    if path is None:
+        path = next(p for p in ("movement_dev.npz", os.path.join(HERE, "movement_dev.npz"),
+                                os.path.join(HERE, "data", "movement_dev.npz")) if os.path.exists(p))
+    with np.load(path) as f:
+        return f["X_" + name], f["y"], f["child"]
+
+
+def standardize(A, B):
+    """Both parts scaled with the mean and sd of A (the training part)."""
+    mu, sd = A.mean(0), A.std(0, ddof=1)
+    sd[~np.isfinite(sd) | (sd == 0)] = 1
+    return np.ascontiguousarray((A - mu) / sd), np.ascontiguousarray((B - mu) / sd)
+
+
+class RRandom:
+    """set.seed(), runif() and sample() of R 3.6 and later."""
+
+    def __init__(self, seed):
+        x, v = seed & 0xFFFFFFFF, []
+        for _ in range(50):
+            x = (69069 * x + 1) & 0xFFFFFFFF
+        for _ in range(625):
+            x = (69069 * x + 1) & 0xFFFFFFFF
+            v.append(x)
+        self.rs = np.random.RandomState()
+        self.rs.set_state(("MT19937", np.array(v[1:], np.uint32), 624))
+
+    def runif(self, n):
+        return self.rs.randint(0, 2 ** 32, size=n, dtype=np.uint32) * 2.3283064365386963e-10
+
+    def below(self, n):
+        """a random whole number 0..n-1"""
+        bits = int(np.ceil(np.log2(n)))
+        while True:
+            v = 0
+            for _ in range(0, bits + 1, 16):
+                v = 65536 * v + int(self.runif(1)[0] * 65536)
+            v &= (1 << bits) - 1
+            if v < n:
+                return v
+
+    def shuffled(self, n):
+        x, out = list(range(n)), []
+        for m in range(n, 0, -1):
+            j = self.below(m)
+            out.append(x[j])
+            x[j] = x[m - 1]
+        return out
+
+
+def folds(child, seed, k=9):
+    """k lists of rows; the children are dealt to the folds, so no child is in two of them."""
+    names = list(dict.fromkeys(child))
+    fold = {names[c]: i % k for i, c in enumerate(RRandom(seed).shuffled(len(names)))}
+    f = np.array([fold[c] for c in child])
+    return [np.where(f == i)[0] for i in range(k)]
+
+
+# the map ------------------------------------------------------------------------------
+def lattice(size):
+    """Distances between the nodes of a size x size hexagonal grid."""
+    x, y = np.tile(np.arange(1, size + 1.0), size), np.repeat(np.arange(1, size + 1.0), size)
+    x, y = x + 0.5 * (y % 2), y * np.sqrt(3) / 2
+    return np.sqrt((x[:, None] - x) ** 2 + (y[:, None] - y) ** 2)
+
+
+def dist(A, B, manhattan=True):
+    """Distances between the rows of A and B, Manhattan or Euclidean."""
+    d = A[:, None, :] - B[None]
+    return np.abs(d).sum(2) if manhattan else np.sqrt((d * d).sum(2))
+
+
+def train_map(Z, seed, size=5, robust=True, passes=1000, alpha=(0.05, 0.01)):
+    """Prototypes (size^2 x 27) of an online SOM on a hexagonal grid, the article's schedule.
+    robust: Manhattan winner and a pull clipped at one sd (Patrikei 2026, after Allende et al.
+    2004). Otherwise the article's classical map: Euclidean winner, full pull."""
+    G, r = lattice(size), RRandom(seed)
+    W = Z[[r.below(len(Z)) for _ in range(len(G))]].copy()
+    pick = (len(Z) * r.runif(passes * len(Z))).astype(np.int32)
+    clip = float(np.sqrt(Z.var(0, ddof=1).mean())) if robust else 0.0
+    if som_core.lib() is not None:
+        return som_core.robust(W, np.ascontiguousarray(Z), G, pick, alpha, float(np.quantile(G, 2 / 3)), robust, clip)
+    r0, S = float(np.quantile(G, 2 / 3)), len(pick)                   # same loop without a compiler
+    for s, i in enumerate(pick):
+        f = s / S
+        rad, a, e = r0 * (1 - f), alpha[0] - (alpha[0] - alpha[1]) * f, Z[i] - W
+        b = (np.abs(e) if robust else e * e).sum(1).argmin()
+        near = G[b] <= (rad if rad >= 1 else 0.5)
+        W[near] += a * (np.clip(e[near], -clip, clip) if robust else e[near])
+    return W
+
+
+# reading groups from a map ------------------------------------------------------------
+def pam(D, k=GROUPS):
+    """k-medoids on a distance matrix, the same steps as cluster::pam in R."""
+    rep, near = np.zeros(len(D), bool), np.full(len(D), D.max() * 1.1 + 1)
+    for _ in range(k):
+        gain = np.array([-1.0 if rep[i] else np.maximum(near - D[i], 0).sum() for i in range(len(D))])
+        new = len(D) - 1 - int(gain[::-1].argmax())                  # ties: the last one, as in R
+        rep[new], near = True, np
+
+--- stderr ---

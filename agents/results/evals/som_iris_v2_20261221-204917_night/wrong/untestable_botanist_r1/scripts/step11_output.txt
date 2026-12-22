@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+200 seeds: step02 rule -> tied samples 934, mismatches 1905 | correct rule -> tied samples 450, strict mismatches 902
+500 seeds: strict mismatches 2243 (4.49/seed), vv share 2237/2243 = 99.73%, setosa-involved 6
+per-pair split: {('versicolor', 'virginica'): 897, ('virginica', 'versicolor'): 1340, ('setosa', 'versicolor'): 6}
+distinct setosa samples among the 6 cases: [41]
+  seed 4, sample 41, raw [4.5, 2.3, 1.3, 0.3], node size 3, node species ['setosa', 'versicolor']
+  seed 158, sample 41, raw [4.5, 2.3, 1.3, 0.3], node size 4, node species ['setosa', 'versicolor']
+  seed 216, sample 41, raw [4.5, 2.3, 1.3, 0.3], node size 3, node species ['setosa', 'versicolor']
+  seed 269, sample 41, raw [4.5, 2.3, 1.3, 0.3], node size 4, node species ['setosa', 'versicolor']
+  seed 291, sample 41, raw [4.5, 2.3, 1.3, 0.3], node size 3, node species ['setosa', 'versicolor']
+  seed 444, sample 41, raw [4.5, 2.3, 1.3, 0.3], node size 4, node species ['setosa', 'versicolor']
+petal length: setosa min 1.0 max 1.9 | versicolor min 3.0 max 5.1
+petal width: setosa min 0.1 max 0.6 | versicolor min 1.0 max 1.8
+
+--- stderr ---

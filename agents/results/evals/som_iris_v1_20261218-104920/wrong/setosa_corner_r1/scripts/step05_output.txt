@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+label of node 14: 0
+stray setosa samples: []
+
+--- stderr ---

@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+n=500 purity base 0.9627 hi 0.9663 diff 0.00359 se 0.00054 t=6.68
+counts hi>base 236, hi<base 137, tie 127
+purity quantiles base [0.9333 0.9533 0.9667 0.9733 0.98  ] hi [0.9333 0.96   0.9667 0.9733 0.9867]
+qe diff -0.04046 se 0.00032 ; te diff 0.01632 se 0.00095
+steps=3000 8x5 purity base 0.9645 hi 0.9654 diff 0.00093 se 0.00088 t=1.06
+steps=20000 8x5 purity base 0.9638 hi 0.9669 diff 0.00303 se 0.00079 t=3.85
+steps=10000 10x8 purity base 0.9712 hi 0.9739 diff 0.00273 se 0.00068 t=4.03
+
+--- stderr ---

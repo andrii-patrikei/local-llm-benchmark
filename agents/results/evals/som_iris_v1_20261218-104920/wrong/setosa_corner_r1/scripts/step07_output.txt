@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+y[m]: ['setosa' 'versicolor' 'versicolor'] -> labels: [0, 1, 1] bincount: [1 2] argmax: 1
+bmu[41]: 14 y[41]: setosa
+grid_lab[14]: 0
+setosa samples on non-setosa-majority nodes: 0
+
+--- stderr ---

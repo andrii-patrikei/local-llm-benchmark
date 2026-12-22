@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+rqa [0.4815 0.6759 0.5833] mean 0.5802
+autocorr [0.8333 0.7778 0.8241] mean 0.8117
+spectr [1.     0.9907 0.9815] mean 0.9907
+mix [0.9722 0.9537 0.9907] mean 0.9722
+tsfresh [0.9907 1.     1.    ] mean 0.9969
+
+--- stderr ---

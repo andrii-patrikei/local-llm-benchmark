@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+seed 4: stray setosa on non-setosa-majority nodes = 1
+seeds with zero stray setosa: 15 / 16
+stray counts: [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+--- stderr ---

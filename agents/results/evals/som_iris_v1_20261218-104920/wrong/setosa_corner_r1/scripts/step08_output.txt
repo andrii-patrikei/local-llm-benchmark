@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v1_20261218-104920/runs/setosa_corner_r1/20261218-110125_agent_on-the-8x5-map-all-setosa-samples-land-i/scripts/step08.py", line 9, in <module>
+    print(k, "mm:", mm, "y:", y[mm], "labs:", labs, "bincount:", np.bincount(labs), "argmax:", np.bincount(labs).argmax())
+                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~^^
+ValueError: attempt to get argmax of an empty sequence
