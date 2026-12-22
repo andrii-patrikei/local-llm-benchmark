@@ -14,9 +14,9 @@ this script scores the hypotheses themselves:
               testable with the lab code? new? specific (metric, threshold, seeds)?
               and predicts the verdict with a confidence
   4. report   per role: proposed, unique, testable, new, specific, "worth testing";
-              a queue of the best ideas for step 5, lowest checker confidence first
-              (an idea whose outcome even the checker cannot foresee is the most
-              informative one to run)
+              a queue of the best ideas for step 5, most interesting first. The
+              checker's guessed verdict is kept but not used for the order: no model
+              could predict our results (step 9 checker test)
 
 Usage (laptop: swarm on 8080 + embedder on 8083; PC: Qwen on 8081):
   python step6_ideas.py
@@ -338,7 +338,7 @@ def summarize(ideas, info, failed):
                   f"they were shown; {sum(len(i['bad_sources']) for i in ex)} invented ids "
                   "(checked by code; it does not prove the passage supports the idea)."]
     lines += ["", f"Swarm time: {info['swarm_seconds']} s; checker time: {info['checker_seconds']} s.",
-              "", "## Worth testing (lowest checker confidence first)", "",
+              "", "## Worth testing (most interesting first)", "",
               "| # | Role | Hypothesis | Checker predicts | Conf. | Interest |",
               "|---|---|---|---|---|---|"]
     for n, i in enumerate(queue(ideas), 1):
@@ -349,9 +349,13 @@ def summarize(ideas, info, failed):
 
 
 def queue(ideas):
+    """Most interesting and most precise ideas first. The checker's predicted verdict and
+    confidence are kept for the record but not used: in the checker test (step 9, Dec 21)
+    neither Qwen (11/36) nor NemoChonk (9/36) beat "always REJECTED" (23/36), and their
+    confidence did not separate right from wrong."""
     good = [i for i in ideas if worth_testing(i)]
-    return sorted(good, key=lambda i: (i["check"]["confidence"] if i["check"]["confidence"]
-                                       is not None else 1.0, -(i["check"]["interest"] or 0)))
+    return sorted(good, key=lambda i: (-(i["check"]["interest"] or 0),
+                                       -(i["check"]["specific"] or 0)))
 
 
 def make_model(cfg, role, thinking=None):

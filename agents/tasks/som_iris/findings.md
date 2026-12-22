@@ -52,10 +52,18 @@ propose them again):
   both a little adds up (alpha 0.05, sigma 0.7: 0.40).
 - A species shown 4x as often wins about twice as many nodes (setosa 10 -> 21, 10 seeds).
 - A finished map never settles at constant alpha: at sigma 0.5 the RMS distance it moves
-  grows like alpha^0.5 (4x alpha: about 2.3x), 20 seeds. The ratio alpha/sigma^2 does
+  grows like alpha^0.5 (4x alpha: about 2.3x), 20 seeds. This holds for small alpha (0.01 to
+  0.08); over alpha 0.001 to 1 the slope is flatter (about 0.37) and it is steeper at
+  sigma 0.2 (about 0.58), 10 seeds: the square root is a local rule, not a law. The ratio alpha/sigma^2 does
   not control it: movement grows with both alpha and sigma.
 - Maps from different seeds are mostly mirror images of one map: the best of 4
   reflections cuts the median RMS weight difference from about 1.5 to 0.21 (two sets
   of 20 seeds); a minority (10 to 27% of pairs) still differs by more than 0.25.
 - Nodes are denser where samples are denser (20 seeds, clearly above chance), but the
   power-law exponent depends on how density is estimated (0.25 to 0.73): do not claim one.
+- The empty nodes (about 5 of 40) sit together: in 17 of 20 seeds they form at most 2
+  patches of touching nodes, against about 3 to 8% if they were placed at random.
+- Misplaced flowers differ by species: a virginica in a non-virginica node is an unusual
+  virginica (1.4 SD farther from its species' centre than correctly placed ones, 20 of 20
+  seeds), but a misplaced versicolor is a typical versicolor (slightly closer, 12 of 17
+  seeds). So the errors at the versicolor/virginica border are odd virginicas.
