@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Degree-weighted test placement with local consensus",
+  "change": "After computing T (test-to-node affinity) and V (test in 7-d embedding), before the final argmin to centres, do one round of local consensus: (1) Build a 432x432 row-similarity kernel on test rows only: K = exp(-dist(Zte, Zte) / median(dist(Zte, Zte))). (2) Compute a provisional group for each test row as now: g = ((V[:, None] - centres[None]) ** 2).sum(2).argmin(1). (3) For each test row r, compute a consensus score for each group k as: score[r,k] = (K[r] * (g == k)).sum() / K[r].sum(). (4) Final assignment: combine the original distance-based score and the consensus: d2 = ((V[:, None] - centres[None]) ** 2).sum(2); final = d2 - 0.3 * (score - score.mean(1, keepdims=True)) * d2.mean(); take argmin over axis 2.",
+  "why": "Test rows near each other should tend to share a group (neighbour influence in a swarm). The crawling pair that got split creates two nearby centres; a row between them gets pulled toward whichever group its local neighbourhood already supports, correcting boundary errors without overriding clear cases.",
+  "principle": "Similar patterns come back at several scales; most parts have few contacts, a few have very many",
+  "part": "placing",
+  "by": "coder",
+  "team": "bio",
+  "role": "bio_complexity"
+ },
+ {
+  "title": "Annealed label swaps on spectral cut",
+  "change": "After the current k-means produces lab on unit_rows(U), run 200 rounds of simulated annealing on the cut quality. Define the energy E = sum over all training rows of squared distance to its group centre in U-space (same as k-means cost). Each round: pick a random pair of groups (g1, g2), compute the energy change if all rows of g1 are swapped with all rows of g2 (cluster flip), and accept the swap with probability min(1, exp(-dE/T)). Start at T = 0.3 * initial_cost/n_nodes, cool linearly to T=0 over 200 rounds. Return the best lab found. This is a direct replacement for the kmeans call on unit_rows(U) — keep everything else identical.",
+  "why": "Simulated annealing lets the system escape local minima where crawling is artificially split. The crawling split creates a high-boundary-energy state that k-means cannot undo because it greedily assigns each node. Cluster-level swaps explore combinatorially different partitions that single-node moves cannot reach.",
+  "principle": "simulated annealing with cluster flips",
+  "part": "voting",
+  "by": "coder",
+  "team": "phys",
+  "role": "phys_statistical"
+ },
+ {
+  "title": "Softmax test assignment with temperature",
+  "change": "After computing V (test rows in 7-d embedding) and centres, instead of taking argmin of squared distance, assign each test row to the group with probability proportional to exp(-d^2/T), where d^2 is the squared Euclidean distance to the assigned centre and T is a temperature parameter. Set T = median of all d^2 values across all test rows. For each row, sample one group from this distribution. If sampling produces too few groups (fewer than 5 used), fall back to argmin for the bottom rows by confidence. This replaces only the final return line.",
+  "why": "At the critical temperature, borderline segments between shuttle-run and bench-jump (the other rqa confusion) get assigned to either group with roughly equal probability, which on average matches the true task distribution better than a hard boundary that amplifies noise. This is the physicist's observation that near a phase transition, fluctuations carry the correct information that the T=0 assignment destroys.",
+  "principle": "finite-temperature Boltzmann assignment",
+  "part": "placing",
+  "by": "coder",
+  "team": "phys",
+  "role": "phys_statistical"
+ }
+]
