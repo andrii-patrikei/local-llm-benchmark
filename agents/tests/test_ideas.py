@@ -119,10 +119,12 @@ def make_library(tmp_path, name, papers):
 def test_expert_files_are_complete():
     from rag.openalex import load_sets
     known = {s["name"] for s in load_sets()} | {"som", "books"}
-    for name in ("biologist", "mathematician"):
+    names = [os.path.basename(f)[:-3] for f in glob.glob(os.path.join(s6.HERE, "prompts", "roles", "*.md"))]
+    assert {"biologist", "mathematician", "physicist", "literature_reframer", "architect"} <= set(names)
+    for name in names:
         e = s6.load_expert(name)
-        assert e["queries"] and e["text"] and e["title"] != name
-        assert e["libraries"] and set(e["libraries"]) <= known
+        assert e["text"] and e["title"] != name and "test" in e["text"].lower()
+        assert set(e["libraries"]) <= known and bool(e["libraries"]) == bool(e["queries"])
     assert s6.load_expert("skeptic") is None
 
 
