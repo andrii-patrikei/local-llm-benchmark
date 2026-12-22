@@ -76,3 +76,10 @@ propose them again):
 - Different seeds agree more when the final sigma is larger: median difference after the
   best mirror flip 0.22 / 0.15 / 0.09 / 0.05 for final sigma 0.5 / 0.8 / 1.0 / 1.3
   (40 seeds). It falls smoothly, with no peak near the locking point.
+- A removed species leaves "ghosts" in the nodes nobody uses. 2,000 steps after versicolor
+  is removed from a finished map, its former nodes that win no remaining flower are still
+  nearest to the versicolor centre in 79 to 86% of cases (84% before); former nodes taken
+  over by the other species rarely are (12 to 32%). 40 seeds, three alpha/sigma settings.
+- Petal length also rises smoothly from the versicolor to the virginica district (median
+  rank correlation 0.97, above 0.6 in 40 of 40 seeds). There is no wall between them:
+  nodes with misplaced flowers have ordinary gaps to their neighbours (ratio 0.98).
