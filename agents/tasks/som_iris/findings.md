@@ -67,3 +67,12 @@ propose them again):
   virginica (1.4 SD farther from its species' centre than correctly placed ones, 20 of 20
   seeds), but a misplaced versicolor is a typical versicolor (slightly closer, 12 of 17
   seeds). So the errors at the versicolor/virginica border are odd virginicas.
+- Empty nodes sit inside the map, not at its edge: 24% are on the perimeter (55% expected
+  by chance: 22 of 40 nodes) and none was ever a corner (60 seeds, and 40 other seeds).
+  Over half (111 of 199) have a petal length in the gap between setosa and the other two
+  species, where no flower lies: many empty nodes are the wall between those districts.
+- Petal length rises steadily along the LONG side of the grid (|r| about 0.96 with the row,
+  only 0.12 with the column, 20 + 40 seeds). Which end is setosa depends on the seed.
+- Different seeds agree more when the final sigma is larger: median difference after the
+  best mirror flip 0.22 / 0.15 / 0.09 / 0.05 for final sigma 0.5 / 0.8 / 1.0 / 1.3
+  (40 seeds). It falls smoothly, with no peak near the locking point.
