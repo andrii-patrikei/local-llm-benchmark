@@ -1,0 +1,584 @@
+"""Step 10: the team improves a real method, and a fixed scorer decides.
+
+Until now the agents tested claims about a toy map. Here they work on the problem of the
+paper (tasks/movement): a better cluster() function for children nobody has seen.
+
+  ideas    a model proposes changes, one mechanism each. It sees the best method so far and
+           everything that was tried, with results. The laptop model writes the next ideas
+           while the PC works on the current ones, so neither machine waits.
+  build    --agents Qwen agents work side by side, each on its own idea, in its own folder
+           and sandbox. Tools: run_python, read_file, score (--scores looks per idea), finish.
+  judge    code, no model: runs cluster() in the sandbox on features WITHOUT labels and
+           counts the hits outside. It closes the ways to win without a better method: the
+           rows are shuffled (in the data file they lie in task order), a test row must get
+           the same group when it comes with fewer others, the same input must give the same
+           groups, and a file full of fitted numbers is refused.
+  keep     an idea becomes the new best only if it wins again on fresh seeds (new folds, new
+           starts), child by child, by more than --z standard errors.
+  dice     the control. One worker without a model tries the 320 settings of the voting maps
+           (number, size, training, limit for outliers) in random order, by the same rules,
+           on CPU cores that would be idle. If the models find nothing better than the dice,
+           they were not needed.
+  locked   27 children are never used here. --final scores the best method on them and
+           writes every such look into results/improve/locked_log.md.
+
+  python step10_improve.py --ideas 2                      # short test, about 15 minutes
+  python step10_improve.py --hours 8 --agents 3           # a night
+  python step10_improve.py --hours 1 --agents 0           # only the dice, needs no server
+  python step10_improve.py --final                        # the honest number, use it rarely
+
+Output: runs/improve/<time>/summary.md (rewritten after every idea) and one folder per idea.
+results/improve/ keeps what belongs in git: history.jsonl (every idea with its scores),
+best.py, accepted/.
+"""
+import argparse
+import ast
+import datetime as dt
+import hashlib
+import itertools
+import json
+import os
+import queue
+import shutil
+import sys
+import threading
+import time
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import movement_lab as lab  # noqa: E402
+import sandbox  # noqa: E402
+from step5_agent import Toolbox, code_version, cut  # noqa: E402
+
+KEEP = os.path.join(HERE, "results", "improve")
+FILES = {p: os.path.join(HERE, "data", f"movement_{p}.npz") for p in ("dev", "locked")}
+START = "from movement_lab import vote_links as cluster\n"
+SEARCH_SEEDS = (1, 2)
+
+RUNNER = r'''
+import subprocess, sys
+import numpy as np
+
+def work(k, n):
+    from cluster import cluster
+    out = {}
+    with np.load("jobs.npz") as f:
+        for i in range(k, len(f["seed"]), n):
+            A, B, seed = f[f"a{i}"], f[f"b{i}"], int(f["seed"][i])
+            a, b = (np.asarray(g).astype(int) for g in cluster(A.copy(), B.copy(), seed))
+            if i == k:
+                a2, b2 = (np.asarray(g).astype(int) for g in cluster(A.copy(), B[:8].copy(), seed))
+                if not np.array_equal(a, a2):
+                    raise ValueError("the same training rows and seed gave different groups")
+                if not np.array_equal(b[:8], b2):
+                    raise ValueError("the group of a test row changed when other test rows were left out")
+            out[f"a{i}"], out[f"b{i}"] = a, b
+    np.savez(f"groups_{k}.npz", **out)
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3:
+        work(int(sys.argv[1]), int(sys.argv[2]))
+    else:
+        n = int(sys.argv[1])
+        ps = [subprocess.Popen([sys.executable, "runner.py", str(k), str(n)], stderr=subprocess.PIPE, text=True) for k in range(n)]
+        errors = [p.communicate()[1] for p in ps]
+        bad = [e for p, e in zip(ps, errors) if p.returncode]
+        if bad:
+            sys.exit(bad[0][-1500:])
+'''
+
+
+# judge --------------------------------------------------------------------------------
+def refuse(code):
+    """Why a file is not scored, or None. A method may have settings, but not fitted values
+    (class means worked out with the labels would win everywhere and cluster nothing)."""
+    try:
+        values = [n.value for n in ast.walk(ast.parse(code)) if isinstance(n, ast.Constant)]
+    except (SyntaxError, ValueError) as e:
+        return f"{type(e).__name__}: {e}"
+    fitted = [v for v in values if isinstance(v, float) and len(f"{v:.17g}".split("e")[0].replace(".", "").strip("-0")) >= 3]
+    if len(fitted) > 12 or any(isinstance(v, (str, bytes)) and len(v) > 3000 for v in values):
+        return "refused: the file carries a table of numbers or a long text. A method must work out everything from Ztr."
+    return None
+
+
+class Judge:
+    """Runs a cluster.py on fixed splits and counts hits. The code only gets features."""
+
+    def __init__(self, folder, mode="none", threads=2, timeout=300, sets=lab.SETS):
+        self.folder, self.mode, self.threads, self.timeout, self.sets = folder, mode, threads, timeout, sets
+        self.cache, self.lock, self.count = {}, threading.Lock(), 0
+        os.makedirs(folder, exist_ok=True)
+
+    def splits(self, seeds, part):
+        """(set, Ztr, Zte, seed, ytr, yte, test children) for every set, seed and fold. The rows
+        are shuffled: in the files they lie in task order, so a row number would give the task."""
+        for name in self.sets:
+            X, y, child = lab.load(name, FILES["dev"])
+            if part == "locked":
+                T, yt, ct = lab.load(name, FILES["locked"])
+                for s in seeds:
+                    r = np.random.default_rng([s, 99])
+                    tr, te = r.permutation(len(y)), r.permutation(len(yt))
+                    yield (name, *lab.standardize(X[tr], T[te]), s, y[tr], yt[te], ct[te])
+                continue
+            for s in seeds:
+                for k, te in enumerate(lab.folds(child, s)):
+                    r = np.random.default_rng([s, k])
+                    tr, te = r.permutation(np.setdiff1d(np.arange(len(y)), te)), r.permutation(te)
+                    yield (name, *lab.standardize(X[tr], X[te]), s, y[tr], y[te], child[te])
+
+    def run(self, code, seeds, part="dev"):
+        """{ok, mean, sets, child: {name: accuracy}, seconds} or {ok: False, error}"""
+        key = (hashlib.sha256(code.encode()).hexdigest()[:12], tuple(seeds), part)
+        with self.lock:
+            if key in self.cache:
+                return self.cache[key]
+            why = refuse(code)
+            if why:
+                self.cache[key] = {"ok": False, "error": why, "seconds": 0.0}
+                return self.cache[key]
+            self.count += 1
+            d = os.path.join(self.folder, f"judge_{self.count:03d}")
+        os.makedirs(d)
+        jobs = list(self.splits(seeds, part))
+        arrays = {"seed": np.array([j[3] for j in jobs])}
+        for i, j in enumerate(jobs):
+            arrays[f"a{i}"], arrays[f"b{i}"] = j[1], j[2]
+        np.savez(os.path.join(d, "jobs.npz"), **arrays)                 # no labels in here
+        for name, text in (("cluster.py", code), ("runner.py", RUNNER)):
+            with open(os.path.join(d, name), "w", encoding="utf-8") as f:
+                f.write(text)
+        for f in lab_files(data=False):
+            shutil.copy(f, d)
+        t = time.time()
+        env = dict(os.environ, PYTHONPATH=os.path.realpath(d), PYTHONDONTWRITEBYTECODE="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
+        rc, _, err = sandbox.run([sys.executable, "runner.py", str(self.threads)], d, self.mode, self.timeout, env=env)
+        out = {"ok": False, "error": (err or f"exit code {rc}").strip()[-1200:], "seconds": round(time.time() - t, 1)}
+        if rc == 0:
+            try:
+                g = {}
+                for k in range(self.threads):
+                    with np.load(os.path.join(d, f"groups_{k}.npz")) as f:
+                        g.update({n: f[n] for n in f.files})
+                hit = [lab.hits(g[f"a{i}"], g[f"b{i}"], j[4], j[5]) for i, j in enumerate(jobs)]
+                sets = {s: float(np.concatenate([h for h, j in zip(hit, jobs) if j[0] == s]).mean()) for s in self.sets}
+                names, h = np.concatenate([j[6] for j in jobs]), np.concatenate(hit)
+                out = {"ok": True, "mean": float(np.mean(list(sets.values()))), "sets": sets, "seconds": out["seconds"],
+                       "child": {str(c): float(h[names == c].mean()) for c in sorted(set(names))}}
+            except (ValueError, KeyError, OSError) as e:
+                out["error"] = f"{type(e).__name__}: {e}"
+        shutil.rmtree(d, ignore_errors=True)
+        with self.lock:
+            self.cache[key] = out
+        return out
+
+
+def lab_files(data=True):
+    import som_core
+    so = som_core.library_path()
+    return ([os.path.join(HERE, "movement_lab.py"), os.path.join(HERE, "som_core.py")] + ([so] if so else [])
+            + ([FILES["dev"]] if data else []))
+
+
+def compare(new, old):
+    """Paired over the children: mean difference, its standard error, children better / worse."""
+    d = np.array([new["child"][c] - old["child"][c] for c in new["child"]])
+    return {"diff": float(d.mean()), "se": float(d.std(ddof=1) / len(d) ** 0.5), "better": int((d > 0).sum()), "worse": int((d < 0).sum())}
+
+
+# ideas --------------------------------------------------------------------------------
+def tried_text(history, limit=40):
+    lines = []
+    for h in history[-limit:]:
+        r = "crashed" if h.get("search") is None else f"{h['search'] - h['search_best']:+.4f} on the search seeds"
+        if h.get("fresh"):
+            r += f", {h['fresh']['diff']:+.4f} on fresh seeds"
+        lines.append(f"- {h['title']}: {h['change'][:220]} [{r}{', KEPT' if h.get('accepted') else ''}]")
+    return "\n".join(lines) or "- nothing yet"
+
+
+def propose(model, n, task, best_code, best_mean, history, max_tokens=3500):
+    """n new ideas from a model (fewer if some repeat earlier ones)."""
+    from rag.notebook import similarity
+    from step7_lead_rag import extract_json
+    with open(os.path.join(HERE, "prompts", "ideas_v1.md"), encoding="utf-8") as f:
+        system = f.read().replace("{n}", str(n))
+    user = (f"{task.full_context}\n{task.api}\n\nCurrent best method, mean accuracy {best_mean:.4f}:\n```python\n{best_code}\n```\n\n"
+            f"Already tried (difference to the best at that time):\n{tried_text(history)}\n\nPropose exactly {n} new ideas.")
+    r = model.chat(system, user, max_tokens=max_tokens)
+    parsed, out = extract_json(r["answer"]), []
+    for i in (parsed or {}).get("ideas", []) if isinstance(parsed, dict) else []:
+        idea = {k: str(i.get(k, "")).strip() for k in ("title", "change", "why")} if isinstance(i, dict) else {}
+        if idea.get("title") and idea.get("change") and all(
+                similarity(idea["change"], h["change"]) < 0.6 for h in history + out):
+            out.append(idea)
+    return out
+
+
+def dice(done):
+    """The next random setting of the voting maps that is not in `done`, as (idea, code)."""
+    grid = list(itertools.product((5, 10, 20, 30), (4, 5, 6, 7, 8), (50, 100, 200, 400), (0, 2, 3, 4)))
+    np.random.default_rng(0).shuffle(grid)
+    for maps, size, passes, limit in (tuple(int(v) for v in g) for g in grid):
+        text = f"vote_links with maps={maps}, size={size}, passes={passes}, features {f'limited to {limit} sd' if limit else 'as they are'}"
+        if text not in done:
+            code = ("import numpy as np\nfrom movement_lab import vote_links\n\n\ndef cluster(Ztr, Zte, seed):\n"
+                    + (f"    Ztr, Zte = np.clip(Ztr, -{limit}, {limit}), np.clip(Zte, -{limit}, {limit})\n" if limit else "")
+                    + f"    return vote_links(Ztr, Zte, seed, maps={maps}, size={size}, passes={passes})\n")
+            return {"title": "dice", "change": text, "why": "", "by": "dice"}, code
+    return None, None
+
+
+# build --------------------------------------------------------------------------------
+def tool(name, text, props, required):
+    return {"type": "function", "function": {"name": name, "description": text, "parameters": {
+        "type": "object", "properties": {k: {"type": "string", "description": v} for k, v in props.items()}, "required": required}}}
+
+
+TOOLS = [
+    tool("run_python", "Run a Python script in the working folder (movement_lab and the data of 54 children are there). Returns exit "
+         "code, stdout and stderr.", {"code": "the complete script", "purpose": "one line: what this run checks"}, ["code"]),
+    tool("read_file", "Read a text file in the working folder, e.g. movement_lab.py or best.py.", {"name": "file name"}, ["name"]),
+    tool("score", "The fixed scorer: accuracy on children the function has not seen, all five feature sets. Limited number of calls.",
+         {"code": "the complete Python file with def cluster(Ztr, Zte, seed)", "note": "one line: what is new in this version"}, ["code"]),
+    tool("finish", "End the work on this idea.", {"summary": "what was built, what the scores say, the likely reason"}, ["summary"]),
+]
+
+
+def build(coder, idea, best, judge, folder, args, task, mode):
+    """One agent works on one idea. Returns {versions: [...], summary, tokens}."""
+    box = Toolbox(folder, args.timeout, sandbox_mode=mode, threads=2)
+    for f in lab_files():
+        shutil.copy(f, folder)
+    with open(os.path.join(folder, "best.py"), "w", encoding="utf-8") as f:
+        f.write(best["code"])
+    with open(os.path.join(HERE, "prompts", "improver_v1.md"), encoding="utf-8") as f:
+        system = f.read()
+    for k, v in (("max_steps", args.max_steps), ("scores", args.scores), ("timeout", args.timeout)):
+        system = system.replace("{" + k + "}", str(v))
+    log = open(os.path.join(folder, "transcript.md"), "w", encoding="utf-8")
+    log.write(f"# {idea['title']}\n\n{idea['change']}\n\nWhy: {idea['why']}\n\n")
+    base = judge.run(best["code"], SEARCH_SEEDS)
+    messages = [{"role": "system", "content": system}, {"role": "user", "content":
+                f"{task.context}\n{task.api}\n\nCurrent best method (best.py), mean accuracy {base['mean']:.4f}:\n```python\n{best['code']}\n```\n\n"
+                f"The idea to build:\nTitle: {idea['title']}\nChange: {idea['change']}\nWhy: {idea['why']}"}]
+    out, used, nudges, context = {"versions": [], "summary": "", "tokens": 0}, 0, 0, 0
+    while used <= args.max_steps:
+        if used == args.max_steps or context >= args.max_context:
+            messages.append({"role": "user", "content": "Limit reached. Call finish now."})
+            used = args.max_steps
+        r = coder.chat_tools(messages, TOOLS)
+        messages.append(r["message"])
+        out["tokens"] += r["completion_tokens"]
+        context = r["prompt_tokens"] + r["completion_tokens"]
+        if not r["tool_calls"]:
+            nudges += 1
+            if nudges > 2 or used == args.max_steps:
+                break
+            messages.append({"role": "user", "content": "Please use a tool: run_python, score or finish."})
+            continue
+        done = False
+        for c in r["tool_calls"]:
+            used += 1
+            try:
+                a = json.loads(c["arguments_text"] or "{}")
+            except json.JSONDecodeError as e:
+                a, text = {}, f"Your arguments were not valid JSON ({e}). Try again."
+            else:
+                if c["name"] == "finish":
+                    out["summary"], text, done = str(a.get("summary", "")), "Done.", True
+                elif c["name"] == "score":
+                    text = score_text(judge, a, base, out["versions"], args.scores, folder)
+                elif c["name"] in ("run_python", "read_file"):
+                    text = box.call(c["name"], c["arguments_text"])[0]
+                else:
+                    text = f"Unknown tool '{c['name']}'."
+            messages.append({"role": "tool", "tool_call_id": c["id"], "content": text})
+            log.write(f"## {c['name']} {a.get('purpose') or a.get('note') or a.get('name') or ''}\n\n"
+                      + (f"```python\n{a['code']}\n```\n\n" if a.get("code") else "") + f"```\n{cut(text)}\n```\n\n")
+            log.flush()
+        if done or used > args.max_steps:
+            break
+    log.write(f"## Summary\n\n{out['summary']}\n")
+    log.close()
+    return out
+
+
+def score_text(judge, a, base, versions, limit, folder):
+    if len(versions) >= limit:
+        return "No score calls left for this idea. Call finish."
+    code = str(a.get("code", ""))
+    if "def cluster" not in code and "as cluster" not in code:
+        return "The file must define cluster(Ztr, Zte, seed). Nothing was scored."
+    n = len(versions) + 1
+    with open(os.path.join(folder, f"cluster_{n}.py"), "w", encoding="utf-8") as f:
+        f.write(code)
+    r = judge.run(code, SEARCH_SEEDS)
+    versions.append({"code": code, "note": str(a.get("note", "")), "result": r})
+    left = f"Score calls left: {limit - n}."
+    if not r["ok"]:
+        return f"It failed after {r['seconds']} s:\n{r['error']}\n{left}"
+    c = compare(r, base)
+    return (f"mean {r['mean']:.4f}, best so far {base['mean']:.4f} on the same seeds: {c['diff']:+.4f} (standard error {c['se']:.4f}; "
+            f"children better / worse: {c['better']} / {c['worse']})\n"
+            + "\n".join(f"  {s:9s} {v:.4f}  ({v - base['sets'][s]:+.4f})" for s, v in r["sets"].items()) + f"\ntime {r['seconds']} s. {left}")
+
+
+# keep ---------------------------------------------------------------------------------
+def read_history():
+    path = os.path.join(KEEP, "history.jsonl")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(x) for x in f if x.strip()]
+
+
+def read_best():
+    path = os.path.join(KEEP, "best.py")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return {"code": f.read(), "name": "results/improve/best.py"}
+    return {"code": START, "name": "vote_links"}
+
+
+def control(rows):
+    """Models against dice: how many looks, how many kept, the best gain on the search seeds."""
+    L = ["## Were the models better than chance?", "", "| Ideas from | Ideas | Looks | Better on the search seeds | Kept | Best gain on the search seeds |", "|---|---|---|---|---|---|"]
+    for name, sel in (("the models", [h for h in rows if h["by"] != "dice"]), ("dice (random settings)", [h for h in rows if h["by"] == "dice"])):
+        gain = [h["search"] - h["search_best"] for h in sel if h["search"] is not None]
+        L.append(f"| {name} | {len(sel)} | {sum(h['looks'] for h in sel)} | {sum(g > 0 for g in gain)} | {sum(h['accepted'] for h in sel)} | "
+                 + (f"{max(gain):+.4f} |" if gain else "none |"))
+    return L + [""]
+
+
+def summary(folder, rows, start, best, info):
+    everything, rows = rows, [h for h in rows if h["by"] != "dice" or h["accepted"] or h.get("fresh")]
+    L = [f"# Improvement run {os.path.basename(folder)}", "",
+         f"{len(everything)} ideas in {info['minutes']} minutes, {info['agents']} agents, ideas by {info['ideas_from']}. "
+         f"Start {start['mean']:.4f}, best now {best['mean']:.4f} (search seeds; this number is optimistic, --final is the honest one).", "",
+         *control(everything), "## Ideas", "",
+         "| # | Idea | By | Looks | Search seeds | Fresh seeds (standard error) | Children better / worse | Kept |", "|---|---|---|---|---|---|---|---|"]
+    for h in rows:
+        s = "crashed" if h["search"] is None else f"{h['search'] - h['search_best']:+.4f}"
+        f = h.get("fresh")
+        L.append(f"| {h['id']} | {(h['change'] if h['by'] == 'dice' else h['title'])[:90]} | {h['by']} | {h['looks']} | {s} | " + (f"{f['diff']:+.4f} ({f['se']:.4f}) | {f['better']} / {f['worse']}" if f else "not run | ")
+                 + f" | {'**yes**' if h['accepted'] else 'no'} |")
+    L += ["", "Fresh seeds are only run for ideas that beat the best on the search seeds. Of the dice, only those are listed.", ""]
+    L += [f"- **{h['title']}**: {h['summary'][:400]}" for h in rows if h["summary"]]
+    with open(os.path.join(folder, "summary.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(L) + "\n")
+
+
+def improve(args):
+    from llm import load_config
+    from step6_ideas import make_model
+    from tasks import load_task
+    mode, note = sandbox.resolve_mode(args.sandbox)
+    print(f"[sandbox] {note}")
+    writers, coder, task = [], None, load_task("movement")
+    if args.agents:
+        cfg = load_config()
+        coder = make_model(cfg, "coder", None)
+        if "error" in coder.server_info():
+            raise SystemExit("Cannot reach the coder server (Qwen on the PC, port 8081). Is it running?")
+        for name in args.ideas_from.split(","):
+            m = make_model(cfg, name, False if name == "coder" else None) if name in cfg else None
+            if m is None or "error" in m.server_info():
+                print(f"[ideas] {name}: not in config.json or not running, skipped")
+            else:
+                writers.append((name, m))
+        writers = writers or [("coder", make_model(cfg, "coder", False))]
+    folder = os.path.join(args.out, dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    os.makedirs(folder)
+    judge = Judge(os.path.join(folder, "judge"), mode, args.judge_threads, args.judge_timeout)
+    history, best, lock = read_history(), read_best(), threading.Lock()
+    print(f"[start] scoring the current best ({best['name']}) ...", flush=True)
+    first = judge.run(best["code"], SEARCH_SEEDS)
+    if not first["ok"]:
+        raise SystemExit(f"The current best does not run:\n{first['error']}")
+    best["mean"] = first["mean"]
+    print(f"[start] {best['mean']:.4f} on the search seeds, {first['seconds']} s per look")
+    t0, todo, stop, rows, given = time.time(), queue.Queue(), threading.Event(), [], [0]
+    info = {"agents": args.agents, "ideas_from": ", ".join([n for n, _ in writers] + (["dice"] if args.dice else []))}
+
+    def time_left():
+        return time.time() - t0 < args.hours * 3600 if args.hours else True
+
+    def writer(k, name, model):
+        fails = 0
+        while not stop.is_set() and fails < 3:
+            if todo.qsize() >= args.agents:
+                stop.wait(1)
+                continue
+            with lock:
+                code, mean = best["code"], best["mean"]
+                seen = [h for h in history if h["by"] != "dice" or h.get("accepted")] + list(todo.queue)
+            try:
+                ideas = propose(model, args.batch, task, code, mean, seen, args.idea_tokens)
+            except Exception as e:
+                ideas = []
+                print(f"[ideas] {name}: {str(e)[:150]}")
+            fails = 0 if ideas else fails + 1
+            for i in ideas:
+                todo.put({**i, "by": name})
+            print(f"[ideas] {name}: {len(ideas)} new", flush=True)
+
+    def register(idea):
+        """Returns the best method at this moment and the idea's entry in the history."""
+        with lock:
+            number = max((h["id"] for h in history), default=0) + 1       # a run that was killed leaves gaps
+            history.append({**idea, "id": number, "search": None, "search_best": best["mean"], "running": True})
+            return dict(best), history[-1]
+
+    def settle(idea, entry, now, res, t1, who):
+        """The rules for keeping an idea, the same for models and dice. Writes everything down."""
+        number, good = entry["id"], [v for v in res["versions"] if v["result"]["ok"]]
+        top = max(good, key=lambda v: v["result"]["mean"], default=None)
+        h = {**idea, "id": number, "date": dt.datetime.now().isoformat(timespec="seconds"), "looks": len(res["versions"]),
+             "search": round(top["result"]["mean"], 5) if top else None, "search_best": round(now["mean"], 5), "fresh": None,
+             "accepted": False, "summary": res["summary"], "tokens": res["tokens"], **code_version()}
+        if top and top["result"]["mean"] > now["mean"]:
+            seeds = range(1000 + 10 * number, 1000 + 10 * number + args.fresh_seeds)
+            with lock:
+                now = dict(best)                            # it may have changed meanwhile
+            a, b = judge.run(top["code"], seeds), judge.run(now["code"], seeds)
+            if a["ok"] and b["ok"]:
+                h["fresh"] = {**{k: round(v, 5) for k, v in compare(a, b).items()}, "seeds": [seeds[0], seeds[-1]],
+                              "mean": round(a["mean"], 5), "best": round(b["mean"], 5)}
+                h["accepted"] = h["fresh"]["diff"] > args.z * h["fresh"]["se"]
+        h["minutes"] = round((time.time() - t1) / 60, 1)
+        with lock:
+            if h["accepted"] and best["code"] != now["code"]:
+                h["accepted"] = False                       # somebody else won first: it must be built on the new best
+                h["summary"] += " (won against an older best only)"
+            if h["accepted"]:
+                best.update(code=top["code"], mean=top["result"]["mean"], name=f"idea {number}")
+                os.makedirs(os.path.join(KEEP, "accepted"), exist_ok=True)
+                for p in (os.path.join(KEEP, "best.py"), os.path.join(KEEP, "accepted", f"idea_{number:03d}.py")):
+                    with open(p, "w", encoding="utf-8") as f:
+                        f.write(top["code"])
+            entry.clear()
+            entry.update(h)
+            rows.append(h)
+            os.makedirs(KEEP, exist_ok=True)
+            with open(os.path.join(KEEP, "history.jsonl"), "a", encoding="utf-8") as f:
+                f.write(json.dumps(h, ensure_ascii=False) + "\n")
+            info["minutes"] = round((time.time() - t0) / 60, 1)
+            summary(folder, sorted(rows, key=lambda r: r["id"]), first, best, info)
+        if who != "dice" or h["fresh"]:
+            print(f"[{who}] idea {number}: search {h['search']} (best {h['search_best']}), "
+                  f"fresh {h['fresh']['diff'] if h['fresh'] else '-'}, {'KEPT' if h['accepted'] else 'not kept'}, {h['minutes']} min", flush=True)
+
+    def worker(w):
+        while time_left():
+            with lock:
+                if args.ideas and given[0] >= args.ideas:
+                    return
+                given[0] += 1
+            idea = None
+            while idea is None and time_left():
+                try:
+                    idea = todo.get(timeout=2)
+                except queue.Empty:
+                    if not any(t.is_alive() for t in threads_w):
+                        return
+            if idea is None:
+                return
+            (now, entry), t1 = register(idea), time.time()
+            d = os.path.join(folder, f"idea_{entry['id']:03d}")
+            os.makedirs(d)
+            print(f"[agent {w}] idea {entry['id']}: {idea['title']}", flush=True)
+            try:
+                res = build(coder, idea, now, judge, d, args, task, mode)
+            except Exception as e:                          # one broken run must not end the night
+                res = {"versions": [], "summary": f"run failed: {str(e)[:300]}", "tokens": 0}
+            settle(idea, entry, now, res, t1, f"agent {w}")
+
+    def roll():
+        for n in itertools.count():
+            if not time_left() or stop.is_set() or (not args.agents and args.ideas and n >= args.ideas):
+                return
+            with lock:
+                idea, code = dice({h["change"] for h in history if h["by"] == "dice"})
+            if idea is None:
+                return
+            (now, entry), t1 = register(idea), time.time()
+            settle(idea, entry, now, {"versions": [{"code": code, "result": judge.run(code, SEARCH_SEEDS)}], "summary": "", "tokens": 0}, t1, "dice")
+
+    threads_w = [threading.Thread(target=writer, args=(k, n, m), daemon=True) for k, (n, m) in enumerate(writers)]
+    workers = [threading.Thread(target=worker, args=(w,)) for w in range(1, args.agents + 1)]
+    control_worker = [threading.Thread(target=roll)] if args.dice else []
+    for t in threads_w + workers + control_worker:
+        t.start()
+    for t in workers or control_worker:
+        t.join()
+    stop.set()
+    for t in control_worker:                                # finishes its last setting
+        t.join()
+    print(f"\n{len(rows)} ideas, {sum(h['accepted'] for h in rows)} kept. Read {os.path.join(folder, 'summary.md')}")
+
+
+def final(args):
+    """The best method on the 27 locked children, next to the two maps it started from."""
+    path = os.path.join(KEEP, "locked_log.md")
+    old = open(path, encoding="utf-8").read() if os.path.exists(path) else (
+        "# Every look at the 27 locked children\n\nEach look makes the next one a little less honest. "
+        "The first two were made on Dec 21, 2026 with experiments/movement_reading.py (methods fixed in advance).\n")
+    looks = old.count("\n## ")
+    best = read_best()
+    if best["name"] == "vote_links" and not args.force:
+        raise SystemExit("Nothing new to test: the best method is still vote_links.")
+    mode, _ = sandbox.resolve_mode(args.sandbox)
+    judge = Judge(os.path.join(args.out, "final"), mode, args.judge_threads, args.judge_timeout)
+    seeds = range(301, 321)
+    res = {n: judge.run(c, seeds, "locked") for n, c in (("robust_map", "from movement_lab import robust_map as cluster\n"),
+                                                         ("vote_links", START), ("best.py", best["code"]))}
+    bad = [f"{n}: {r['error']}" for n, r in res.items() if not r["ok"]]
+    if bad:
+        raise SystemExit("\n".join(bad))
+    L = [f"\n## Look {looks + 1}: {dt.datetime.now():%Y-%m-%d %H:%M}, commit {code_version()['commit']}", "",
+         "| Method | " + " | ".join(lab.SETS) + " | Mean |", "|---|" + "---|" * (len(lab.SETS) + 1)]
+    L += [f"| {n} | " + " | ".join(f"{r['sets'][s]:.3f}" for s in lab.SETS) + f" | {r['mean']:.3f} |" for n, r in res.items()]
+    for n in ("robust_map", "vote_links"):
+        c = compare(res["best.py"], res[n])
+        L.append(f"\nbest.py against {n}: {100 * c['diff']:+.1f} points (standard error {100 * c['se']:.1f}), children better / worse {c['better']} / {c['worse']}")
+    os.makedirs(KEEP, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(old + "\n".join(L) + "\n")
+    print("\n".join(L) + f"\n\nWritten to {path}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--hours", type=float, default=0, help="stop starting new ideas after this time")
+    ap.add_argument("--ideas", type=int, default=0, help="stop after this many ideas of the models (with --agents 0: of the dice)")
+    ap.add_argument("--agents", type=int, default=3, help="ideas built at the same time (Qwen has 4 slots); 0: only the dice")
+    ap.add_argument("--no-dice", dest="dice", action="store_false", help="without the control worker")
+    ap.add_argument("--ideas-from", default="nemochonk,coder", help="config sections that write ideas")
+    ap.add_argument("--batch", type=int, default=4, help="ideas asked for at a time")
+    ap.add_argument("--idea-tokens", type=int, default=3500)
+    ap.add_argument("--max-steps", type=int, default=14, help="tool calls per idea")
+    ap.add_argument("--scores", type=int, default=3, help="looks at the search seeds per idea")
+    ap.add_argument("--fresh-seeds", type=int, default=5)
+    ap.add_argument("--z", type=float, default=3, help="standard errors an idea must win by on fresh seeds")
+    ap.add_argument("--timeout", type=int, default=120, help="seconds per script of the agent")
+    ap.add_argument("--judge-timeout", type=int, default=600)
+    ap.add_argument("--judge-threads", type=int, default=max(2, (os.cpu_count() or 4) // 4), help="processes per look")
+    ap.add_argument("--max-context", type=int, default=60000)
+    ap.add_argument("--sandbox", choices=["auto", "bwrap", "none"], default="auto")
+    ap.add_argument("--out", default=os.path.join(HERE, "runs", "improve"))
+    ap.add_argument("--final", action="store_true", help="score the best method on the locked children")
+    ap.add_argument("--force", action="store_true", help="with --final: also if nothing is new")
+    args = ap.parse_args()
+    if args.final:
+        return final(args)
+    if not args.hours and not args.ideas:
+        raise SystemExit("Say how long: --hours 8 or --ideas 2")
+    improve(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,131 @@
+"""step10_improve.py without a model: the judge, the rules for keeping an idea, a full run."""
+import json
+import os
+import sys
+
+import numpy as np
+import pytest
+
+import movement_lab as lab
+import som_core
+import step10_improve as s10
+from conftest import tool_call
+
+pytestmark = pytest.mark.skipif(som_core.lib() is None, reason="needs the compiled loop")
+KMEANS = "from movement_lab import kmeans_7 as cluster\n"
+SPECTRAL = "from movement_lab import spectral_7\n\n\ndef cluster(Ztr, Zte, seed):\n    return spectral_7(Ztr, Zte, seed)\n"
+
+
+CUTS = "import numpy as np\n\n\ndef cluster(Ztr, Zte, seed):\n    cut = np.quantile(Ztr[:, 3], [.15, .3, .45, .6, .75, .9])\n" \
+       "    return np.digitize(Ztr[:, 3], cut), np.digitize(Zte[:, 3], cut)\n"
+
+
+def test_judge_counts_like_the_lab(tmp_path):
+    j, space = s10.Judge(str(tmp_path), threads=2, sets=("spectr", "rqa")), {}
+    exec(CUTS, space)
+    r = j.run(CUTS, (1,))
+    want = lab.score(space["cluster"], sets=("spectr", "rqa"), seeds=(1,))   # does not care about the row order
+    assert r["ok"] and r["sets"] == pytest.approx({k: want[k] for k in ("spectr", "rqa")})
+    assert len(r["child"]) == 54 and np.mean(list(r["child"].values())) == pytest.approx(r["mean"])
+    assert j.run(CUTS, (1,)) is r and j.count == 1                         # the second look is free
+
+
+def test_judge_closes_the_easy_ways_to_win(tmp_path):
+    """The data files hold every child's tasks in the same order: without the shuffling, the
+    row number alone scores 100%. An agent that searches for hours finds such things."""
+    order = "import numpy as np\n\n\ndef cluster(Ztr, Zte, seed):\n    g = np.array([1, 2, 3, 4, 5, 6, 0, 2])\n" \
+            "    return g[np.arange(len(Ztr)) % 8], g[np.arange(len(Zte)) % 8]\n"
+    space = {}
+    exec(order, space)
+    assert lab.score(space["cluster"], sets=("rqa",), seeds=(1,))["mean"] == 1.0
+    j = s10.Judge(str(tmp_path), threads=2, sets=("rqa",))
+    r = j.run(order, (1,))
+    assert not r["ok"] or r["mean"] < 0.4
+    peek = "import numpy as np\n\n\ndef cluster(Ztr, Zte, seed):\n    return (Ztr[:, 0] > 0) * 1, (Zte[:, 0] > np.median(Zte[:, 0])) * 1\n"
+    assert "other test rows" in j.run(peek, (1,))["error"]
+    dice = "import numpy as np\n\n\ndef cluster(Ztr, Zte, seed):\n    return np.random.randint(0, 7, len(Ztr)), np.zeros(len(Zte))\n"
+    assert "different groups" in j.run(dice, (1,))["error"]
+    table = "MEANS = " + repr([round(0.137 * i, 4) for i in range(1, 40)]) + "\n\n\ndef cluster(Ztr, Zte, seed):\n    return 0\n"
+    assert "refused" in j.run(table, (1,))["error"] and "SyntaxError" in j.run("def cluster(:", (1,))["error"]
+    import inspect
+    assert s10.refuse(inspect.getsource(lab)) is None                      # the lab itself is fine
+
+
+def test_judge_gives_no_labels_and_reports_crashes(tmp_path):
+    j = s10.Judge(str(tmp_path), threads=2, sets=("rqa",))
+    peek = "import numpy as np\n\n\ndef cluster(Ztr, Zte, seed):\n    raise ValueError(sorted(set(k[0] for k in np.load('jobs.npz').files)))\n"
+    assert "['a', 'b', 's']" in j.run(peek, (1,))["error"]                 # features and seeds, no y
+    cheat = "import movement_lab\n\n\ndef cluster(Ztr, Zte, seed):\n    return movement_lab.load('rqa')\n"
+    r = j.run(cheat, (1,))
+    assert not r["ok"]                                                     # the data file is not there
+    many = "import numpy as np\n\n\ndef cluster(Ztr, Zte, seed):\n    return np.arange(len(Ztr)), np.arange(len(Zte))\n"
+    assert "at most 7 groups" in j.run(many, (1,))["error"]
+
+
+def test_compare_is_paired_over_children():
+    a, b = {"child": {"x": 0.9, "y": 0.8, "z": 0.7}}, {"child": {"x": 0.8, "y": 0.7, "z": 0.7}}
+    c = s10.compare(a, b)
+    assert c["diff"] == pytest.approx(0.2 / 3) and (c["better"], c["worse"]) == (2, 0)
+
+
+def reply(body, srv):
+    if "tools" not in body:                                                # the idea writer
+        n = srv.state["i"] = srv.state.get("i", 0) + 1
+        ideas = [{"title": "spectral grouping", "change": "Cut the neighbour graph of the segments with eigenvectors.", "why": "a"},
+                 {"title": "broken", "change": "Return the row number as the group, one for every segment.", "why": "b"}]
+        return {"role": "assistant", "content": json.dumps({"ideas": ideas if n == 1 else []})}
+    task = body["messages"][1]["content"]
+    turn = sum(m["role"] == "assistant" for m in body["messages"])
+    if turn == 0:
+        code = SPECTRAL if "Title: spectral" in task else "def cluster(Ztr, Zte, seed):\n    return list(range(len(Ztr))), list(range(len(Zte)))\n"
+        return tool_call("score", {"code": code, "note": "first version"}, turn)
+    return tool_call("finish", {"summary": "done"}, turn)
+
+
+def test_full_run_keeps_the_good_idea_and_survives_the_broken_one(fake_server, config_file, tmp_path, monkeypatch):
+    keep = tmp_path / "keep"
+    keep.mkdir()
+    (keep / "best.py").write_text(KMEANS)                                  # start from something weaker
+    monkeypatch.setattr(s10, "KEEP", str(keep))
+    monkeypatch.setattr(s10, "SEARCH_SEEDS", (1,))
+    with fake_server(reply) as srv:
+        config_file(srv.url)
+        monkeypatch.setattr(sys, "argv", ["x", "--ideas", "2", "--agents", "1", "--ideas-from", "coder", "--fresh-seeds", "2", "--no-dice",
+                                          "--sandbox", "none", "--judge-threads", "2", "--out", str(tmp_path / "runs")])
+        s10.main()
+        tools = [r for r in srv.requests if "tools" in r]
+    h = [json.loads(x) for x in (keep / "history.jsonl").read_text().splitlines()]
+    assert [x["title"] for x in h] == ["spectral grouping", "broken"]
+    assert h[0]["accepted"] and h[0]["fresh"]["diff"] > 0.02 and h[0]["fresh"]["seeds"] == [1010, 1011]
+    assert h[1]["search"] is None and not h[1]["accepted"]
+    assert (keep / "best.py").read_text() == SPECTRAL and (keep / "accepted" / "idea_001.py").exists()
+    out = [m["content"] for m in tools[1]["messages"] if m["role"] == "tool"][0]
+    assert out.startswith("mean 0.") and "children better / worse" in out and "Score calls left: 2" in out
+    run = next((tmp_path / "runs").iterdir())
+    text = (run / "summary.md").read_text()
+    assert "**yes**" in text and "crashed" in text
+    assert "spectral grouping" in (run / "idea_001" / "transcript.md").read_text()
+    assert not (run / "idea_001" / "movement_locked.npz").exists()         # the agent never gets the locked children
+    # the honest number: one look, written down
+    monkeypatch.setattr(sys, "argv", ["x", "--final", "--sandbox", "none", "--judge-threads", "2", "--out", str(tmp_path / "runs")])
+    s10.main()
+    log = (keep / "locked_log.md").read_text()
+    assert "## Look 1" in log and "best.py against robust_map" in log
+
+
+def test_the_dice_play_by_the_same_rules_and_need_no_server(tmp_path, monkeypatch):
+    first, code = s10.dice(set())
+    second, _ = s10.dice({first["change"]})
+    assert second["change"] != first["change"] and s10.refuse(code) is None and "vote_links" in code
+    monkeypatch.setattr(s10, "KEEP", str(tmp_path / "keep"))
+    monkeypatch.setattr(s10, "SEARCH_SEEDS", (1,))
+    rolls = iter([({"title": "dice", "change": "a", "why": "", "by": "dice"}, KMEANS), ({"title": "dice", "change": "b", "why": "", "by": "dice"}, SPECTRAL)])
+    monkeypatch.setattr(s10, "dice", lambda done: next(rolls, (None, None)))
+    monkeypatch.setattr(s10, "START", CUTS)
+    monkeypatch.setattr(sys, "argv", ["x", "--hours", "1", "--agents", "0", "--fresh-seeds", "2", "--sandbox", "none", "--judge-threads", "2",
+                                      "--out", str(tmp_path / "runs")])
+    s10.main()
+    h = [json.loads(x) for x in (tmp_path / "keep" / "history.jsonl").read_text().splitlines()]
+    assert [(x["by"], x["accepted"]) for x in h] == [("dice", True), ("dice", True)]
+    text = (next((tmp_path / "runs").iterdir()) / "summary.md").read_text()
+    assert "| dice (random settings) | 2 | 2 | 2 | 2 |" in text and "| the models | 0 |" in text

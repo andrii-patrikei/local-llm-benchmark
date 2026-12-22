@@ -13,5 +13,5 @@ Baseline results (seed 42):
 - nodes used: 35 of 40
 - purity (share of samples matching their node's majority species): 0.9667
 
-One training run takes about 0.3 seconds, so experiments with many seeds,
-step counts, grid sizes or decay settings are cheap.
+One training run takes a few milliseconds, so experiments with hundreds of seeds
+and many step counts, grid sizes or decay settings are cheap.

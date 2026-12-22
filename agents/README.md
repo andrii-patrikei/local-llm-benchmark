@@ -1,361 +1,161 @@
-# Agents: a two-machine research team on the SOM benchmark
+# Agents: a small research team on two home computers
 
-[Back to README](../README.md)
+[Back to the main README](../README.md) · [Results page with charts](https://andrii-patrikei.github.io/local-llm-benchmark/results/)
 
-The benchmark tested **one** model writing and checking code. This folder turns the
-same SOM task into a small **multi-agent system** across two machines:
+Local language models propose ideas, test them with real code, and review each other's work.
+Everything that can be checked for certain is checked by plain code, not by a model. The rule
+is the same as in the benchmark: **don't trust the model, trust the test.**
 
-| Role | Model | Machine | Job |
+The team works on self-organizing maps (SOM): first on the iris flowers, now on real data from
+my research, children's movement recordings
+([Patrikei et al. 2026](https://doi.org/10.5507/ag.2026.004)).
+
+## What came out
+
+| Result | Numbers | Check it |
+|---|---|---|
+| **A better way to read a trained map.** Same map, but the groups are read from the links between its nodes instead of from the nodes alone | 81.6% to 86.6% of the recordings of unseen children in the right group. On 27 children set aside first: +4.2 points, better for 26 of them | [movement_reading](experiments/movement_reading/report.md) |
+| **Ten small maps vote** | 88.1%. But clustering without any map is as good (87.1%), so the map is worth it as a picture, not for the accuracy | same report |
+| **A forecast of forgetting** with nothing to tune: how much of its place does a class keep when it is no longer shown? | 359 settings, R² 0.993. 60 of them were forecast before they were run: R² 0.996 | [meanfield](experiments/meanfield/report.md) |
+| **The team's own "no difference" findings were wrong**, 3 out of 3 | 30 to 40 random seeds were too few, 1,000 showed small but real effects | [findings_recheck](experiments/findings_recheck/report.md) |
+| **Running code beats guessing** | Qwen guessed 9 of 13 known results, and got 13 of 13 by experiment | [results/evals](results/evals) |
+| **No model could foresee results** | 11 and 9 of 36 ideas right, "always rejected" gets 23 | results page |
+
+**Who did what.** The local models wrote the ideas and the tests of the iris findings. Claude, a
+cloud model that is not part of the running system, wrote much of the code with me, and
+proposed and ran the first three experiments in the table. The next step is that the local team
+improves the movement result by itself (step 10 below).
+
+## Who is who
+
+| Job | Model | Where |
+|---|---|---|
+| Coder, reviewer, checker | Qwen4-35B-A3B, ISTA 3-bit, 4 chats at once | PC, RTX 4070 Ti SUPER 16 GB, port 8081 |
+| Ideas | NemoChonk 95B-A7B, 3-bit, about 16 tokens/s; Qwen as a second voice | Laptop, RTX 3070 8 GB + 63 GB RAM, port 8086 |
+| Library search | EmbeddingGemma 2 and Qwen3-Reranker-0.6B | Laptop, ports 8083 and 8085 |
+| Scoring, bookkeeping, sandbox | Python, no model | PC, 16 cores |
+
+The two machines talk over Tailscale. Start scripts: [servers/](servers). Measured speeds:
+[SPEED.md](SPEED.md). To try another model as the coder, start it on port 8081 instead of Qwen
+(`servers/pc/start_glimmer.sh` does this for Muse Glimmer 1.5 30B) and compare the evals.
+
+## Step 10: the team improves a real method
+
+```
+ idea      NemoChonk (laptop) and Qwen write ideas, one change each. They see the best method
+   |       so far and everything that was tried, with the scores.
+ build     3 Qwen agents work side by side. Tools: run_python, read_file, score (3 looks), finish.
+   |
+ judge     plain code runs the new method on children it has not seen and counts the hits
+   |
+ keep      only if it wins again on fresh seeds, child by child, by more than 3 standard errors
+
+ dice      the control: one more worker, without a model, tries random settings by the same rules
+```
+
+The dice answer the question that decides whether all this is worth it: **do the models find more
+than chance?** Every summary shows both side by side. The first 16 throws (Dec 21, no model yet)
+already found something: more and bigger maps, trained shorter, with outliers limited to 3 standard
+deviations, are 0.8 points better on fresh seeds (37 children better, 13 worse). That is the bar the
+models have to beat. It is not checked on the 27 locked children yet.
+
+A search that runs all night finds every hole in its scorer, so the holes are closed:
+
+- The method never gets a label, and the folder it runs in has no data files.
+- The rows are shuffled. In the data files they lie in task order: without this, the row number
+  alone would score 100%.
+- A recording must get the same group when it comes with fewer others, and the same input must
+  give the same result.
+- A file with a table of fitted numbers is refused.
+- 27 children are never used in the search. `--final` tests the best method on them and writes
+  every such look into `results/improve/locked_log.md`.
+
+```bash
+python step10_improve.py --agents 0 --hours 1  # only the dice, needs no model
+python step10_improve.py --ideas 2             # a short test with the models, about 15 minutes
+bash night.sh                                  # evals, then 8 hours of step 10, then save the evidence
+python step10_improve.py --final               # the honest number, use it rarely
+```
+
+## The other steps
+
+| Program | What it does |
+|---|---|
+| `step5_agent.py --hypothesis "..."` | One claim, one agent: writes and runs scripts, gives a verdict, a reviewer checks it |
+| `step6_ideas.py`, `step6_compare.py` | Expert roles propose ideas ([prompts/roles](prompts/roles)); compare which model brings new angles |
+| `step5b_batch.py --modes nolib --jobs 4` | Tests a queue of ideas, 4 at a time |
+| `step8_scout.py --match "..."` | Is this finding already known? Searches the paper library; quotes are checked by code |
+| `step9_checker_test.py` | Can a model foresee results? (No.) |
+| `tools/export_runs.py --write` | Copies the evidence of finished runs into `results/`, without private addresses |
+| `tools/build_results_page.py` | Rebuilds the results page from the files in this repository |
+| `step2_one_hypothesis.py`, `step7_lead_rag.py` | Earlier stages, kept because results refer to them |
+
+Every script explains itself: `python <script> --help`.
+
+## Tasks
+
+| Task | Data | Lab module | Known answers |
 |---|---|---|---|
-| Researcher | Gemma 4 E4B (UD-Q4_K_XL), 5 parallel slots | Laptop, RTX 3070 8 GB | Proposes testable hypotheses |
-| Coder / checker | Qwen4-35B-A3B (ISTA IQ3_XXS) | PC, RTX 4070 Ti SUPER 16 GB | Writes and runs a test for each hypothesis |
-| Orchestrator | Python (`openai` client) | Either | Sends tasks, runs code, logs everything |
+| `movement` | 54 of the 81 children of the article, 5 feature sets | `movement_lab.py`. Same maps as my R code, seed by seed | `evals/movement_v1.json`, 12 claims |
+| `som_iris` | 150 iris flowers | `som_lab.py`. Reproduces the benchmark run bit for bit; the training loop is compiled, 20 times faster with identical results | `evals/hypotheses_v2.json`, 24 claims (v1: 13) |
+| `fractals` | Mandelbrot and Julia sets | `fractal_lab.py` | `evals/fractals_v1.json`, 13 claims |
 
-The rule is the same as in the benchmark: **don't trust the model, trust the test.**
-A hypothesis only counts when code has checked it and printed the numbers.
+A task is a folder in `tasks/`: `context.md` (what everybody knows), `findings.md` (what the team
+found; hidden in evals, because it holds answers), `api.md`, `coder_notes.md` and `task.json`.
 
-## How it works (step 2: one hypothesis)
+## Evals: is a change really better?
 
-```
-Gemma: "A 10x10 grid uses under 70% of its nodes"   (hypothesis + measurable prediction)
-   |
-Qwen:  test.py using som_lab, several seeds, prints RESULT: {verdict, evidence, numbers}
-   |
-Runner: runs test.py in runs/<time>_<slug>/ with a time limit
-   |
-record.json: hypothesis, code, output, verdict, tokens, t/s, timings
+```bash
+python evals/run_eval.py --set evals/hypotheses_v2.json --jobs 4 --tag qwen
+python evals/compare.py results/evals/<first> results/evals/<second>     # item by item, with a sign test
+python evals/run_reviewer_eval.py                                        # 8 planted mistakes
 ```
 
-`som_lab.py` is the benchmark's reviewed SOM (`code/som_python_v5/som_iris.py`) made
-importable and parameterised (grid size, steps, decay, seed). With the defaults it
-reproduces the benchmark run **bit for bit** (QE 0.3706, TE 0.0267, 35/40 nodes,
-purity 0.9667). Check with `python som_lab.py`.
+- **v1 (13 iris claims) and fractals (13) are used up.** Since Dec 18 every version gets 13 of 13.
+- **v2 (24 iris claims) is built so that a quick look fails.** An agent that uses 5 seeds gets
+  about 4 of 20 claims wrong by bad luck alone, with 200 seeds fewer than 1. "Always rejected"
+  scores 10 of 24. Not run on a model yet.
+- **movement_v1 (12 claims)**, answers computed on the 54 children. Not run on a model yet.
+- **The reviewer has not earned its cost yet.** In the 120 eval runs of Dec 18 it changed no
+  verdict, right or wrong, and used as many tokens as the coder. It did improve the wording of
+  the evidence. v2 will show whether it helps on harder claims.
 
-## Folder layout
-
-`agents/` holds what is small and worth keeping in git. Everything big, downloaded or
-secret lives next to the repo in the `LLMs` folder (`~/LLMs` on the PC, `D:\LLMs` on the laptop):
-
-```
-LLMs/
-├── kiwix/                 ZIM files (not in git)
-├── indexes/               built search indexes (not in git)
-├── servers/               start scripts in use + llm_key.txt (not in git)
-└── local-llm-benchmark/   this repo
-    └── agents/
-        ├── config.*.example.json   templates; config.json is per machine, not in git
-        ├── llm.py, som_lab.py, fractal_lab.py, sandbox.py, step2_one_hypothesis.py, step5_agent.py
-        ├── tasks/         one folder per problem (som_iris, fractals)
-        ├── evals/         test sets with known answers + runners
-        ├── requirements.txt
-        ├── data/          small datasets (iris.csv)
-        ├── rag/           meaning-based search over the ZIMs
-        ├── prompts/       versioned instructions per role
-        ├── experiments/   one file per setup
-        ├── servers/pc/, servers/laptop/   server profiles (copy to LLMs/servers/)
-        ├── tests/         automatic checks
-        ├── runs/          one folder per run (the evidence)
-        └── results/       all_runs.csv, one row per run
-```
-
-Unsloth Studio and the models stay where Studio put them (`~/.unsloth` on the PC,
-`D:\SOM\Unsloth` on the laptop).
+`python -m pytest` runs all tests without a GPU, against a fake model. GitHub Actions does the
+same on every push.
 
 ## Setup
 
-Both machines use the **same folder layout**, so paths in the docs work on either one:
+```bash
+# once, on both machines
+pip install -r requirements.txt
+cp config.pc.example.json config.json        # laptop: config.laptop.example.json; fill in the addresses
+python som_core.py                           # builds the fast loops (needs gcc) and checks them
+sudo apt install bubblewrap                  # PC only: the sandbox
+```
 
 | | PC (Ubuntu) | Laptop (Windows) |
 |---|---|---|
-| Root | `~/LLMs/` | `D:\LLMs\` |
-| This repo | `~/LLMs/local-llm-benchmark/` | `D:\LLMs\local-llm-benchmark\` |
-| Kiwix ZIM files | `~/LLMs/kiwix/` | `D:\LLMs\kiwix\` |
-| Start scripts + API key | `~/LLMs/servers/` (`start_qwen.sh`, `llm_key.txt`) | `D:\LLMs\servers\` (`start_gemma.bat`, `start_embed.bat`, `llm_key.txt`) |
-| Config (not in git) | `agents/config.json` from `config.pc.example.json` | `agents\config.json` from `config.laptop.example.json` |
+| Root folder | `~/LLMs/` | `D:\LLMs\` |
+| This repository | `~/LLMs/local-llm-benchmark/` | `D:\LLMs\local-llm-benchmark\` |
+| Start scripts and API key | `~/LLMs/servers/` | `D:\LLMs\servers\` |
+| Archives, papers, indexes | `~/Kiwix`, `~/LLMs/papers` | `D:\LLMs\kiwix`, `D:\LLMs\indexes` |
 
-The start scripts live in the repo under `servers/pc/` and `servers/laptop/`; copy them
-to the machine's `LLMs/servers/` folder. Unsloth Studio and the models stay where
-Studio installed them (`~/.unsloth` on the PC, `D:\SOM\Unsloth` on the laptop). Both servers run `llama-server` with the same
-`--api-key`, connected over Tailscale.
+Copy the start scripts from `servers/` into `LLMs/servers/`. The same key must be in both
+`llm_key.txt` files. `config.json`, keys, archives, papers and `runs/` never go into git.
 
-```bash
-pip install -r requirements.txt
-cp config.pc.example.json config.json   # or config.laptop.example.json; then edit the 100.x addresses
-```
-
-The API key is read from `LLM_API_KEY`, or `api_key` in `config.json`, or the file in
-`api_key_file` (default `~/LLMs/servers/llm_key.txt`). The same key must be in both
-machines' `llm_key.txt`; restart the servers after changing it. `config.json`, ZIM files
-and built indexes are in `.gitignore`.
-
-## Run
-
-```bash
-python step2_one_hypothesis.py --dry-run          # no LLMs: checks the runner works
-python step2_one_hypothesis.py                    # real run
-python step2_one_hypothesis.py --role "skeptical statistician"
-```
-
-Settings that matter:
-- Gemma runs with **thinking off** (`enable_thinking: false` in `config.json`). In the
-  first connection test, thinking used up all 80 tokens and the answers came back empty.
-- Qwen keeps the server's reasoning on; its thinking is saved separately in `record.json`.
-
-## Step 3: meaning-based search (RAG) over the offline library
-
-`rag/` adds search by **meaning** over the Kiwix ZIM archives (Stack Exchange, DevDocs).
-Kiwix's own search matches keywords; this one finds "sensitive dependence on initial
-conditions" when you ask about "chaos".
-
-| Part | What it does |
-|---|---|
-| EmbeddingGemma 2 | Turns text into 768 numbers that capture its meaning. Laptop, `servers/laptop/start_embed.bat`, port 8083 |
-| `rag/zim_text.py` | Reads HTML articles out of ZIM files with `libzim` (no Kiwix app), strips menus and scripts |
-| `rag/build_index.py` | Picks articles by keyword, splits them into ~220-word chunks, embeds them, saves the index |
-| `rag/search.py` | Command-line search, to check an index finds sensible things |
-| `--rag` in the step 2 script | Researcher and coder each get the top passages in their prompt; `record.json` logs which ones |
-
-```bash
-pip install libzim
-python -m rag.build_index --zim /path/stats.stackexchange.com_en_all.zim \
-    --keywords-file rag/keywords_som.txt --scan-only           # count matches first
-python -m rag.build_index --zim /path/stats.stackexchange.com_en_all.zim \
-    --keywords-file rag/keywords_som.txt --max-articles 3000 --out ../../indexes/som_stats
-python -m rag.search ../../indexes/som_stats "why does quantization error go up"
-python step2_one_hypothesis.py --rag ../../indexes/som_stats
-```
-
-The index (`vectors.npy` + `chunks.jsonl` + `meta.json`) is self-contained: after building,
-the ZIM files are not needed for searching. A whole Stack Exchange site is millions of posts,
-so indexes start from a keyword-filtered subset.
+Without gcc (or with `SOM_CORE=off`) the labs use the slower NumPy loops with the same results.
 
 ## Safety
 
-`test.py` is written by a model and runs as your user, inside its own run folder.
-That is **not** a real sandbox. The coder prompt forbids files outside the folder,
-network and installs, and there is a time limit, but read `test.py` if in doubt.
-On Linux the agent's scripts run in a bubblewrap sandbox (see Step 5).
+Scripts written by a model run in a **bubblewrap** sandbox on the PC: the system is read-only,
+only the run folder can be written, `/home` is invisible (no keys, no personal files), there is no
+network, memory is capped at 3 GB per process and scripts run at low priority. Check it with
+`python sandbox.py ~/LLMs/servers/llm_key.txt`: no line may say "bad". Windows has no bubblewrap,
+so agents run on the PC only.
 
-## Step 5: Qwen as an agent with tools
+## Folders
 
-`step5_agent.py` turns the coder into an agent. Instead of writing one script, Qwen works
-in a loop and picks a tool each turn:
-
-| Tool | What it does |
-|---|---|
-| `run_python(code)` | runs a script in the run folder, returns output and errors |
-| `search_library(query)` | meaning-based search in the offline library (with `--rag`) |
-| `read_file(name)` | reads a file in the run folder (som_lab.py, earlier scripts) |
-| `submit_verdict(...)` | final answer, ends the loop |
-
-So it can reproduce the baseline, run a test, see an error, fix it and run again.
-
-Its system prompt is `prompts/coder_agent_v5.1.md`: the lessons from the benchmark's v5.1
-instructions (`docs/INSTRUCTIONS.md`), cut down to what applies here, plus one new rule from
-the first agent runs: if it writes its own training loop, it must first reproduce `som_lab`
-exactly (same weights), keeping the same random draws. Use `--coder-prompt builtin` for the
-short prompt, or any other file, to compare prompts. The prompt name and a hash go into
-`record.json`.
-
-`som_lab.train_som` has an `init` option (`"data"` = benchmark default, `"uniform"`,
-`"normal"`, `"pca"` or an array). The sample order depends only on the seed, so inits are
-compared fairly. First finding: with this schedule (sigma starts at 3.0), every start gives
-**the same final map up to a mirror flip** (10 of 10 seeds), so the start does not matter. A step
-limit (`--max-steps 10`) and a time limit per script (`--timeout 60`) keep it bounded.
-Each run folder gets `transcript.md` (easy to read), `record.json`, `messages.json` and
-every script it ran in `scripts/`.
-
-```bash
-python step5_agent.py --dry-run                     # no LLMs: scripted fake agent
-python step5_agent.py --role "physicist" --rag ../../indexes/som_stats
-python step5_agent.py --hypothesis "A 4x4 grid gives higher purity than 8x5"   # skip Gemma
-```
-
-### Reviewer and correction round
-
-After `submit_verdict`, a **reviewer** checks the verdict text sentence by sentence
-against every script and output (`prompts/reviewer_v1.md`): numbers with the right
-meaning (per seed vs total, nodes vs samples), method names that match the code, rows vs
-columns, explanations that were actually tested, and whether the verdict follows from the
-hypothesis's exact wording. It is the same Qwen server with different instructions and
-no tools. If it finds problems, Qwen gets one correction round (up to `--fix-steps 4`
-tool calls) and the new verdict is reviewed again. `record.json` keeps both verdicts and
-both reviews. `--no-review` turns it off.
-
-Why: in the first agent runs every measured number was right, but the explaining text had
-slips (a total over 21 seeds reported per seed, Manhattan called Chebyshev, rows called
-columns, an untested "because"). That is what the reviewer is for.
-
-With `--vision`, Qwen must describe every image it views (what it shows, whether it
-matches the numbers, what is wrong with the figure), fix and re-view it if needed, and
-report what it saw in `figure_notes`. Legends go outside, empty and mixed cells must be
-visible.
-
-### Tasks: more than one problem
-
-The pipeline is not tied to the SOM. Each problem is a folder in `tasks/`:
-
-| File | What |
-|---|---|
-| `task.json` | name, files copied into each run folder, the lab module, its eval set, library search angles |
-| `context.md` | what every agent knows (rules, baseline facts) |
-| `findings.md` | optional: what the team already found out; hidden during evals because it holds answers |
-| `api.md` | the lab module's functions, as the coder sees them |
-| `coder_notes.md` | rules for this problem (baseline check, timings, pitfalls), added to the generic coder prompt `coder_agent_v6.0.md` |
-| `vision_notes.md`, `review_notes.md` | optional plot rules and extra reviewer checks |
-
-| Task | Lab | Eval set |
-|---|---|---|
-| `som_iris` | `som_lab.py` (the benchmark SOM) | `evals/hypotheses_v1.json`, 13 items |
-| `fractals` | `fractal_lab.py` (Mandelbrot and Julia escape counts, float32/float64/decimal) | `evals/fractals_v1.json`, 13 items |
-
-```bash
-python step5_agent.py --task fractals --hypothesis "c = 0.26 stays bounded for 1,000 iterations"
-python evals/run_eval.py --set evals/fractals_v1.json
-```
-
-The fractal set has traps a careless agent falls into: the image is not *exactly*
-symmetric (2 of 160,801 pixels differ because `numpy.linspace` is not mirror-exact), float32
-already changes 12% of pixels at a width of 0.01, and c = -2 never escapes (|z| stays at
-exactly 2 and the rule is > 2). `tests/test_tasks.py` recomputes the whole answer key.
-
-### Code check: verdict vs parts
-
-Some mistakes code can catch with certainty, so code does it, not a model: if the
-verdict contradicts the agent's own parts list (SUPPORTED with a part marked "partly" or
-"no", REJECTED with every part "yes", ...), that is a major issue and triggers the
-correction round, even if the reviewer called it minor or `--no-review` is set. Found in
-the first eval: on `setosa_corner` Qwen answered SUPPORTED while marking one part
-"partly", and the reviewer flagged it only as minor. Prompts `coder_agent_v5.3.md` and
-`reviewer_v3.md` also ask for words in their normal, strong meaning ("a corner region"
-is not "touches a corner").
-
-### Several agents at once
-
-One Qwen server, several chats: `--parallel 4` gives 4 slots that share the loaded model
-and one 262K-token context pool. Each chat is its own agent (own conversation, tools, run
-folder, sandbox). Settings that keep this safe:
-
-- `--max-context 60000` (default): token budget per run; when it is reached the agent must
-  submit its verdict. 4 runs x 60K fit in the 262K pool.
-- Scripts run at low CPU priority (`nice 10`) with 2 threads each, because the server
-  itself uses the CPU for the MoE experts kept in RAM.
-- `python evals/run_eval.py --jobs 4` runs eval items 4 at a time.
-- `python evals/bench_server.py [--cpu-load 4]` measures speed with 1, 2 and 4 chats, short
-  and long histories, with and without busy scripts. It also works for any other server
-  (`--role researcher`, or `--url`).
-
-### Performance: measured on the PC (Dec 18)
-
-Setup: Qwen4-35B-A3B IQ3_XXS (MoE, experts in system RAM, the rest on an RTX 4070 Ti SUPER
-16 GB), llama-server with MTP drafting, `--parallel 4`, 262K shared context pool, Ryzen 9
-9950X. Each request writes exactly 400 tokens (`bench_server.py`, `ignore_eos`); every
-prompt is new, so nothing comes from the cache (the worst case).
-
-**Several chats at once (262K pool)**
-
-| Chats | History | Writing, each chat | Writing, all chats | Wall time |
-|---|---|---|---|---|
-| 1 | 2K | 168 t/s | 168 t/s | 4.0 s |
-| 2 | 2K | 105 t/s | 210 t/s | 6.1 s |
-| 4 | 2K | 70 t/s | **280 t/s (1.7x)** | 10.5 s |
-| 1 | 30K | 163 t/s | 163 t/s | 14.0 s |
-| 2 | 30K | 63 t/s | | 28.1 s |
-| 4 | 30K | 27 t/s | | 57.0 s (no gain) |
-
-- Short histories: 4 chats give 1.7x the output of one. Not 4x, because each chat's next
-  word needs different MoE experts, which sit in slow system RAM, so little is shared; and
-  the single-chat speed already includes the MTP speed-up, which helps less on a busy GPU.
-- Long new histories: no gain at all. Reading the history (about 2,600 t/s for one chat)
-  already fills the GPU, so four chats just read one after another.
-- Real agent turns are closer to the short case: the server reuses each chat's cached
-  history and reads only the new part (the last script and its output).
-
-**Busy scripts on the CPU:** with 4 low-priority scripts running (`--cpu-load 4`), writing
-speed was unchanged (162 / 108 / 70 t/s for 1 / 2 / 4 chats). The GPU sets the pace; the
-16-core CPU stayed mostly idle in the system monitor.
-
-**Full evals, 4 agents at once (`--jobs 4`)**
-
-| Task | One at a time | 4 at a time | Speed-up | Verdicts |
-|---|---|---|---|---|
-| SOM (13 items) | ~13 min | 9.0 min | **1.5x** | identical, 13/13 |
-| Fractals (13 items) | ~12.6 min | 10.6 min | **1.2x** | identical, 13/13 |
-
-No script timeouts; the largest context per run averaged about 8,500 tokens (budget 60K).
-Fractal runs gain less: their scripts print more, so each turn adds more new text to read,
-and the reviewer reads more (about 5,500 tokens per run vs 3,800 for SOM). Part of the gap
-is also the last batch: 13 runs in groups of 4 leave one slow run alone at the end.
-
-**Experiment: a bigger context pool (300K and 524K)**
-
-| | 262K | 300K | 524K |
-|---|---|---|---|
-| Writing, 1 chat | 168 t/s | 136 t/s (-19%) | 59 t/s (2.8x slower) |
-| Writing, 4 chats each | 70 t/s | 46 t/s (-34%) | 20 t/s (3.5x slower) |
-| Reading a 30K history | 2,623 t/s | 2,290 t/s (-13%) | 1,080 t/s (2.4x slower) |
-| 1 chat with 30K history | 14 s | 16.1 s | 36.5 s |
-
-The cost starts right away: 15% more context (300K) already costs 20 to 35% of the speed,
-most with 4 chats at once. At 262K the server keeps a 4.5 GB cache of frequently used MoE
-experts on the GPU (`moe cache auto: ... cache budget 4559 MiB`); a bigger context takes GPU
-memory from that cache first, so more words need the slow path through system RAM. At 524K
-the cache is gone completely and whole layers move off the GPU.
-
-The GPU stays full in every case (`--fit` leaves about 1 GB free), so the bigger context pool
-took the place of model parts: the server log reported that the dense layers no longer fit
-("not using a MoE cache") and moved a layer to the CPU, dropping the 4.5 GB expert cache.
-Every word then makes a detour through system RAM, short requests included. The agents never
-need it (peak about 25K tokens per run), so 262K is the right size for a 16 GB GPU: more
-context does not add capacity, it takes it away from the model.
-
-Memory note: with mmap, the expert weights show up as file cache (`free -h`: 9 GB used,
-20 GB cache, 19 GB "available"), not as used memory. Under memory pressure Linux can drop
-those pages and the server would re-read them from disk; `--load-mode none` (suggested in
-the server log) keeps them in normal memory. Not tested yet.
-
-### Measuring the pipeline (evals) and tests
-
-| What | Command | Measures |
-|---|---|---|
-| Hypothesis test set | `python evals/run_eval.py` | 13 hypotheses with answers computed by hand-checked code (`evals/hypotheses_v1.json`): correct verdicts before and after review, tokens, time |
-| Stability | `python evals/run_eval.py --repeats 3` | same, 3 runs per item |
-| Reviewer test | `python evals/run_reviewer_eval.py` | 8 cases with real scripts and outputs, each with a correct verdict and one with a planted mistake: catch rate and false alarms |
-| Unit tests | `python -m pytest` | everything above plus the sandbox and the loop, against a fake Qwen (no GPU); also on GitHub Actions |
-
-Results go to `results/evals/<name>_<time>/` (`summary.md`, `results.csv`). Prompt versions
-are files (`coder_agent_v5.1.md`, `v5.2`, `reviewer_v1.md`, `v2`), so a change is compared
-on the same test set: `python evals/run_eval.py --tag v51 -- --coder-prompt prompts/coder_agent_v5.1.md`.
-Each `record.json` stores the git commit and the server's model file and context size.
-
-### Sandbox (run the agent on the PC)
-
-On Linux, `sandbox.py` runs every script with **bubblewrap**, the same tool Unsloth Studio's
-"high" sandbox uses: the script sees the real system read-only (all installed packages work),
-can write only in its run folder, cannot see `/home` (no keys, no personal files), has no
-network and a 3 GB memory cap. Windows has no bubblewrap, so run the agent on the PC; Gemma
-is reached over Tailscale as before.
-
-```bash
-sudo apt install bubblewrap        # once (Unsloth may have installed it already)
-python sandbox.py ~/LLMs/servers/llm_key.txt   # self-test: every line should say blocked/allowed, none "bad"
-python step5_agent.py --role "physicist"       # --sandbox auto picks bubblewrap
-```
-
-`--vision` lets Qwen make matplotlib plots and look at them with a `view_image` tool (and use
-`llm_tools.check_figure` if installed). Qwen needs its vision file: `start_qwen.sh` adds
-`--mmproj` automatically if an `mmproj*.gguf` sits next to the model.
-
-## Roadmap
-
-1. Both servers reachable over Tailscale, 5 parallel Gemma slots (done: 5 requests in
-   1.7 s vs 8.2 s one by one, ~48 t/s each)
-2. One hypothesis, one test, one verdict (done; first real run: "20k steps lowers QE",
-   SUPPORTED on 5/5 seeds, and Qwen found a confound on its own)
-3. **EmbeddingGemma 2 meaning-based search over the offline library** (this step)
-4. FunctionGemma 270M as a router: picks which tool or agent handles a request
-5. **Qwen as a real agent with tool calling** (`step5_agent.py`): runs and fixes its own scripts, searches the library
-6. Five researcher roles in parallel, results table, status page
-7. Lead researcher (Gemma 4 26B A4B, mostly in laptop RAM) picks the follow-ups
-8. Medical specialist: MedGemma on public medical data (research only, not clinical use)
-9. Benchmark: Qwen alone vs 5x Gemma E4B vs 1x Gemma 26B A4B, and more
+`tasks/` problems · `prompts/` versioned instructions and expert roles · `evals/` claims with known
+answers · `experiments/` controlled experiments with reports · `results/` evidence in git · `runs/`
+everything of every run, not in git · `rag/` [library search](rag/README.md) · `servers/` start
+scripts · `tools/` helpers · `tests/`

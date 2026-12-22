@@ -2,7 +2,7 @@
 
 ```bash
 cd agents
-python -m pytest            # ~20 s, no GPU, no models
+python -m pytest            # about 2 minutes, no GPU, no models
 ```
 
 | File | What it checks |
@@ -13,6 +13,13 @@ python -m pytest            # ~20 s, no GPU, no models
 | `test_sandbox.py` | the bubblewrap command, no secrets in the sandbox, memory cap, timeout; on Linux with bubblewrap also the real self-test |
 | `test_agent.py` | full runs against a fake Qwen: review OK, a major issue triggers one correction round, minor issues do not, nudges, the step limit |
 | `test_evals.py` | the hypothesis set and reviewer cases are well formed; scoring counts correctly; dry runs |
+| `test_som_core.py` | the compiled loops give the same maps as NumPy, bit for bit |
+| `test_movement_lab.py` | same 648 predictions as the R code of movement_classification_v2026 on every feature set; no child on both sides; the scorer's rules |
+| `test_improve.py` | step 10: the judge gives no labels and closes the shortcuts (row order, other test rows, dice, fitted numbers); a full run with a fake model; the control without a model |
+| `test_evals_v2.py`, `test_evals_movement.py` | the harder claim sets; their answers are recomputed on other seeds |
+| `test_batch.py`, `test_ideas.py`, `test_compare*.py`, `test_checker_test.py`, `test_scout.py` | steps 5b, 6, 9 and 8, comparing idea runs and eval runs |
+| `test_rag_hybrid.py`, `test_zim_search.py`, `test_openalex.py`, `test_notebook.py`, `test_lead_rag.py` | library search and step 7 |
+| `test_results_page.py`, `test_export_runs.py` | the results page is complete and needs no other files; exported evidence has no private addresses |
 
 `conftest.py` has the fake server: a tiny OpenAI-compatible HTTP server whose answers come
 from a Python function, so every path of the agent can be tested without a model.

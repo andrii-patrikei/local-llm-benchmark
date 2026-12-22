@@ -1,0 +1,21 @@
+{
+  "name": "movement",
+  "title": "Grouping children's movement tasks with a self-organizing map",
+  "files": [
+    "../../movement_lab.py",
+    "../../som_core.py",
+    "../../data/movement_dev.npz"
+  ],
+  "lab_module": "movement_lab",
+  "evals": "../../evals/movement_v1.json",
+  "research_angles": [
+    "clustering a trained self-organizing map: how to group its units",
+    "connectivity between SOM prototypes from first and second best matching units",
+    "cluster ensembles and evidence accumulation from many partitions",
+    "spectral clustering of a nearest neighbour graph",
+    "robust distances and heavy-tailed features in clustering",
+    "clusters of unequal size and shape",
+    "choosing the size of a self-organizing map for a small data set",
+    "assigning new samples to existing clusters"
+  ]
+}

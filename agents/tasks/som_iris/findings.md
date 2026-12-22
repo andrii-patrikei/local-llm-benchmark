@@ -1,37 +1,41 @@
 Established findings (tested by the team over many seeds; build on them, do not
-propose them again):
-- With 10,000 steps the starting weights are forgotten: init="normal" gives a
-  bit-identical map to init="data", init="uniform" the same map mirrored, so QE,
-  TE, purity and nodes used are identical per seed. Init only matters for very
-  short training (a few hundred steps).
-- Seeds differ a lot: at baseline TE ranges from 0 to about 0.047 across seeds,
-  mean about 0.016. Seed 42 (TE 0.0267) is above average. Compare settings on
-  the same seeds, never against seed 42's numbers alone.
-- A final sigma of 1.0 instead of 0.5 lowers TE (about 0.016 -> 0.002, 30 seeds)
-  but raises QE (about 0.37 -> 0.48): a trade-off, not a free improvement.
-- A 10x4 grid instead of 8x5 (both 40 nodes): no consistent TE difference over
-  30 seeds.
-- Nodes used varies only 34 to 37 of 40 across seeds and is unrelated to TE
-  (r about 0 over 60 seeds).
+propose them again). Those marked [1,000] were rechecked with 1,000 seeds per setting
+on Dec 21. All three "no difference" findings from 30 to 40 seeds turned out to be
+wrong: seeing no effect in a few seeds is not a finding.
+- With 10,000 steps the starting weights are forgotten: init="normal" and "uniform"
+  end in the same map as init="data" up to a mirror flip, so QE, TE, purity and nodes
+  used are identical per seed [1,000]. Init only matters for very short training (a
+  few hundred steps).
+- Seeds differ a lot: at baseline TE ranges from 0 to 0.060 across seeds, mean 0.017,
+  and it is exactly 0 in 20% of them [1,000]. Seed 42 (TE 0.0267) is above average.
+  Compare settings on the same seeds, never against seed 42's numbers alone.
+- A final sigma of 1.0 instead of 0.5 lowers TE (0.017 -> 0.002) but raises QE
+  (0.37 -> 0.48): a trade-off, not a free improvement [1,000].
+- CORRECTED: a 10x4 grid instead of 8x5 (both 40 nodes) has a lower TE (0.0169 ->
+  0.0127) and a slightly higher QE (+0.003) [1,000].
+- Nodes used varies only 33 to 37 of 40 across seeds, is unrelated to TE (r 0.00) and
+  weakly related to purity (r 0.26) [1,000].
 - Unused nodes mostly lie outside the versicolor + virginica region (about 20%
   inside it vs 70% of used nodes, 25 seeds): they are not wasted at that boundary.
-- A wider starting sigma (5.0 instead of 3.0): versicolor still forms one
-  connected region in 20/20 seeds, TE unchanged, QE slightly higher (+0.011).
-- The QE/TE trade-off is robust: no tested mix of final sigma (0.75, 1.0, constant
-  1.0) and alpha schedules reached QE <= 0.39 with TE <= 0.008. With final sigma
-  1.0 nodes move MORE in the last 1,000 steps, so low TE is not from nodes freezing.
-- Final sigma 1.5: TE near 0, but QE +0.20 and versicolor + virginica purity
-  drops (0.942 -> 0.922, 25 seeds): wider is not better for separating them.
-- More steps give clear diminishing returns in QE (one full training per length,
-  20 seeds): 500 / 2,000 / 5,000 / 10,000 / 20,000 steps give about 0.51 / 0.43 /
-  0.40 / 0.37 / 0.35, while TE rises from about 0.005 to 0.026.
-- A final alpha of 0.1 instead of 0.01 lowers QE (about 0.372 -> 0.332, 40 seeds)
-  but doubles TE (about 0.017 -> 0.033); purity does not change reliably. Final
+- CORRECTED: a wider starting sigma (5.0 instead of 3.0) lowers TE a little (-0.003)
+  and raises purity a little (+0.003), at a higher QE (+0.012) [1,000]. Versicolor
+  forms one connected region in 99.7% of seeds (99.5% with sigma 3.0).
+- The QE/TE trade-off is robust: of 1,100 random mixes of start and final alpha and
+  sigma none reached QE <= 0.39 with TE <= 0.008. Two seemed to on 24 seeds and fell
+  back to TE 0.011 on 1,000 fresh ones: the best of many settings always looks too
+  good, so confirm it on new seeds. With final sigma 1.0 nodes move MORE in the last
+  1,000 steps, so low TE is not from nodes freezing.
+- Final sigma 1.5: TE near 0, but QE +0.19 and purity -0.014 [1,000]; versicolor +
+  virginica purity drops (0.942 -> 0.922, 25 seeds): wider is not better for them.
+- More steps give clear diminishing returns in QE (one full training per length):
+  500 / 2,000 / 5,000 / 10,000 / 20,000 steps give 0.506 / 0.433 / 0.395 / 0.372 /
+  0.354, while TE rises from 0.004 to 0.022 [1,000].
+- CORRECTED: a final alpha of 0.1 instead of 0.01 lowers QE (0.372 -> 0.331), doubles
+  TE (0.017 -> 0.033) and raises purity a little but reliably (+0.003) [1,000]. Final
   alpha is a second knob on the same QE/TE trade-off.
-- Classification errors are a versicolor/virginica boundary problem: 232 of 233
-  mismatches over 40 seeds, about two thirds of them virginica samples in
-  versicolor nodes. The one exception is setosa sample 41 (0-based).
-- Starting sigma 5.0 instead of 3.0 also has no hidden purity cost (40 seeds).
+- Classification errors are a versicolor/virginica boundary problem: 99.8% of 5,532
+  mismatches, 68% of them virginica samples in versicolor nodes. The one exception is
+  setosa sample 41 (0-based) [1,000].
 - Critical period: if one species is no longer shown, the others take over its nodes,
   but not late in training. Of the nodes a species had for itself, share it still has
   after 2,000 steps without it (mean of the 3 species, 30 seeds; alpha and sigma held
@@ -39,14 +43,14 @@ propose them again):
   0.92; 10,000: 0.98 (without a lesion 0.94 to 0.99). The step number is not the cause:
   if sigma falls faster the map locks at about step 5,000 to 6,000, if it stops at 1.0
   the map is still half open at the end (0.54).
-- What locks a finished map is alpha * sigma^3, not alpha or sigma alone (2,000 steps
-  without one class, 8x5 grid, 20 seeds): equal values give equal shares kept (it explains
-  97 to 99% of the variation on iris, wine and breast cancer); half locked near 0.0125 on
-  all three. An earlier guess, the pull on an adjacent node alpha * exp(-1/(2 sigma^2)),
-  failed: at the same pull a large sigma keeps far less (spread up to 0.88).
-  The threshold is NOT universal: it rises on bigger grids (iris 16x10 locks only at about
-  4x the pull of 8x5) and falls with a longer lesion (neither the pull per step nor the
-  total pull stays constant).
+- What a map forgets can be calculated, with no fitted number (experiments/meanfield.py):
+  while a class is missing, node k gets a total pull E_k = alpha * steps * (sum over nodes
+  b of b's share of the remaining samples times h(k,b)) and moves the fraction
+  1 - exp(-E_k) of the way to where the remaining samples pull it. For alpha up to 0.05
+  this predicts the share of nodes kept in 359 conditions (5 data sets, 9 grids, 300 to
+  20,000 steps) with R2 0.993; above that the jitter of single samples adds to it. The
+  earlier rules, alpha * exp(-1/(2 sigma^2)) (wrong) and alpha * sigma^3 (threshold moves
+  with grid size and duration), are special cases that fit only an 8x5 grid.
 - Both knobs lock the map, sigma is the stronger one: on a finished map (alpha 0.01,
   sigma 0.5: 0.98) doubling sigma gives 0.51, alpha needs about 20x (0.42). Raising
   both a little adds up (alpha 0.05, sigma 0.7: 0.40).
@@ -68,11 +72,12 @@ propose them again):
   seeds), but a misplaced versicolor is a typical versicolor (slightly closer, 12 of 17
   seeds). So the errors at the versicolor/virginica border are odd virginicas.
 - Empty nodes sit inside the map, not at its edge: 24% are on the perimeter (55% expected
-  by chance: 22 of 40 nodes) and none was ever a corner (60 seeds, and 40 other seeds).
+  by chance: 22 of 40 nodes) and none of 4,840 was a corner [1,000].
   Over half (111 of 199) have a petal length in the gap between setosa and the other two
   species, where no flower lies: many empty nodes are the wall between those districts.
 - Petal length rises steadily along the LONG side of the grid (|r| about 0.96 with the row,
-  only 0.12 with the column, 20 + 40 seeds). Which end is setosa depends on the seed.
+  only 0.06 with the column, stronger along the rows in every seed) [1,000]. Which end is
+  setosa depends on the seed.
 - Different seeds agree more when the final sigma is larger: median difference after the
   best mirror flip 0.22 / 0.15 / 0.09 / 0.05 for final sigma 0.5 / 0.8 / 1.0 / 1.3
   (40 seeds). It falls smoothly, with no peak near the locking point.
@@ -83,3 +88,8 @@ propose them again):
 - Petal length also rises smoothly from the versicolor to the virginica district (median
   rank correlation 0.97, above 0.6 in 40 of 40 seeds). There is no wall between them:
   nodes with misplaced flowers have ordinary gaps to their neighbours (ratio 0.98).
+- The default schedule stops too early for QE: 10,000 more steps at the final values
+  (alpha 0.01, sigma 0.5) bring QE from 0.372 to 0.328, more than one 20,000-step run
+  (0.354), at a higher TE (0.030) [1,000].
+- Training on raw centimetres instead of z-scored data gives a higher purity (0.973
+  against 0.963): z-scoring blows up the noisy sepal features [1,000; the reason is a guess].

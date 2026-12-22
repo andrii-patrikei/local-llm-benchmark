@@ -1,4 +1,19 @@
 # Experiments
 
-One JSON file per setup: models, server profiles, number of agents and roles, prompt versions, search index, seeds.
-Coming with run.py. Step 2's first run becomes e001.
+Controlled experiments that answer one question each. Each has a script, a folder with its data and
+a report. No language model is needed to repeat them.
+
+| Script | Question | Answer |
+|---|---|---|
+| `movement_reading.py` | Can the groups in a map of children's movements be read better? | Yes: +4 to +5 points with the same map, also on 27 children set aside. [Report](movement_reading/report.md) |
+| `meanfield.py` | Can forgetting be forecast without fitting anything? | Yes, up to a learning rate of 0.05: R² 0.993 over 359 settings. [Report](meanfield/report.md) |
+| `findings_recheck.py` | Do the team's findings hold with 1,000 random seeds? | The effects do. All three "no difference" findings were wrong. [Report](findings_recheck/report.md) |
+| `critical_period.py` | When does a map stop changing? (iris, wine, breast cancer, digits) | When the neighbourhood gets narrow. [Data](critical_period/results.csv), chart on the results page |
+| `pull_rule.py` | Does one number decide when it locks? | The first formula: no. Learning rate times sigma cubed: only for one grid size and duration. [Report](pull_rule/report.md) |
+| `pull_rule_qwen/` | The same claims, tested blind by Qwen | Same answers on all four claims |
+
+```bash
+python experiments/movement_reading.py --help
+```
+
+Run by Claude, except the last one. All can be repeated on the PC.

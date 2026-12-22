@@ -3,6 +3,7 @@
   "title": "Self-Organizing Map on the iris data",
   "files": [
     "../../som_lab.py",
+    "../../som_core.py",
     "../../data/iris.csv"
   ],
   "lab_module": "som_lab",

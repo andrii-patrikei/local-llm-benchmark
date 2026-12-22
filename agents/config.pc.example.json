@@ -62,7 +62,7 @@
     "per_source": 6,
     "chunks_per_article": 2,
     "reranker": {
-      "url": "http://100.127.4.59:8085/v1",
+      "url": "http://100.x.x.x:8085/v1",
       "model": "rerank"
     }
   },

@@ -18,6 +18,7 @@ import datetime as dt
 import json
 import multiprocessing as mp
 import os
+import re
 import sys
 import threading
 import time
@@ -152,7 +153,7 @@ def main():
     name = dt.datetime.now().strftime("%Y%m%d-%H%M%S") + f"_{args.role}" + \
         (f"_cpu{args.cpu_load}" if args.cpu_load else "")
     with open(os.path.join(out_dir, name + ".json"), "w") as f:
-        json.dump({"url": url, "role": args.role, "max_tokens": args.max_tokens,
+        json.dump({"url": re.sub(r"//[^:/]+", "//host", url), "role": args.role, "max_tokens": args.max_tokens,
                    "cpu_load": args.cpu_load, "results": results}, f, indent=2)
     print(f"\nSaved: results/bench/{name}.json")
 

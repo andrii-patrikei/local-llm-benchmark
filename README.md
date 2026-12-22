@@ -1,4 +1,24 @@
-# Local LLM Coding Benchmark: Qwen4-35B-A3B on a 16 GB GPU
+# Local LLMs at home: a small AI research team and a coding benchmark
+
+What can language models do on ordinary hardware, without a cloud? This repository has two parts. Both follow one rule: don't trust the model, trust the test.
+
+| | Part 1: [AI research team](agents/README.md) | Part 2: [Coding benchmark](#part-2-coding-benchmark-qwen4-35b-a3b-on-a-16-gb-gpu) |
+|---|---|---|
+| **What** | Local models on two home computers propose ideas, test them with code in a sandbox and review each other. Plain code does the scoring | One local model writes, runs and checks scientific code in Python, C++, R and Julia |
+| **Models** | Qwen4-35B-A3B (PC, 16 GB GPU), NemoChonk 95B-A7B (laptop, 8 GB GPU + RAM) | Qwen4-35B-A3B in several versions, compared with Claude models |
+| **Best result** | Groups of children's movements read from the same map with 87% instead of 82% accuracy, on real data from my research | 9 to 9.5 out of 10 on most tasks at about 170 tokens/s |
+| **Most useful lesson** | "No difference" from 30 random seeds was wrong 3 times out of 3 | A second language found a precision bug that every other check had missed |
+| **Look** | **[Results page with charts](https://andrii-patrikei.github.io/local-llm-benchmark/results/)** · [How it works](agents/README.md) | This page, below |
+
+<p align="center">
+  <img src="images/agents_results.png" width="920" alt="Left: share of movement recordings of unseen children in the right group for six methods, from 73.4% for the published map to 88.1% for ten small maps that vote. Right: forecast against experiment for 359 settings, all close to the diagonal.">
+</p>
+
+*Left: 81 children, seven movement tasks, no labels used ([report](agents/experiments/movement_reading/report.md)). Clustering without any map is as good as the best map. Right: a calculation with nothing to tune forecasts how much a map forgets ([report](agents/experiments/meanfield/report.md)). Claude, a cloud model that is not part of the local system, proposed and ran these two experiments; the [agents page](agents/README.md) says who did what.*
+
+---
+
+# Part 2: Coding benchmark, Qwen4-35B-A3B on a 16 GB GPU
 
 A hands-on evaluation of a **local, quantized Mixture-of-Experts LLM** running as a coding agent on a single consumer workstation. The model writes, runs and verifies scientific code in **Python, C++, R and Julia** inside a sandbox, with **offline documentation via MCP** (Kiwix ZIM archives).
 
@@ -24,8 +44,6 @@ The goal was practical: find the best model, quantization and settings for **rea
 - [Repository layout](#repository-layout)
 - [Skills demonstrated](#skills-demonstrated)
 - [Next steps](#next-steps)
-
-**[Results page: a small AI research team on two home computers](https://andrii-patrikei.github.io/local-llm-benchmark/results/)** (interactive charts; the multi-agent part of this project, code in [agents/](agents/README.md))
 
 Detailed pages: [Setup](docs/SETUP.md) · [MCP / offline docs](docs/MCP.md) · [Tools used and what helped](docs/TOOLS.md) · [llm_tools plot checks](tools/README.md) · [All prompts](docs/PROMPTS.md) · [Custom instructions](docs/INSTRUCTIONS.md) · [Full results log](docs/RESULTS.md) · [Local vs Claude](docs/CLAUDE_COMPARISON.md)
 
@@ -232,7 +250,7 @@ VRAM: ~15.3 of 16.0 GB used (llama.cpp `--fit-target` keeps ~1 GB free as a safe
 
 ## Key findings
 
-1. **The math was correct in every run.** Failures were in output: plot orientation, colour scales, labels, and reading ambiguous specs.
+1. **The core math was right in almost every run.** Most failures were in the output: plot orientation, colour scales, labels, and reading ambiguous specs. Two precision bugs got past the model's own checks (points 10 and 15).
 2. **ISTA IQ3_XXS ≈ Unsloth Q4_K_XL in quality** (9 to 9.5 vs 9.5) while being ~1.5 to 2× faster on this machine and leaving RAM free. Non-uniform low-bit quantization holds up well.
 3. **The BF16 n-gram table gave no measurable gain** over IQ4_NL, cost 30 GB more disk, pushed data to swap, and halved Q4's speed.
 4. **Context size matters more than quantization:** a compressed (summarized) context caused spec errors that the same model avoided with room to work.
@@ -273,6 +291,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 ```
 .
 ├── README.md                     this report
+├── agents/                       part 1: the research team (own README, tests, evidence)
 ├── docs/
 │   ├── SETUP.md                  hardware, models, server flags, memory tuning
 │   ├── MCP.md                    offline documentation via Kiwix + openzim-mcp
@@ -314,6 +333,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 - **Local LLM deployment:** llama.cpp / Unsloth Studio on consumer hardware; MoE expert offload; context and KV-cache sizing; VRAM budgeting.
 - **Quantization evaluation:** comparing Unsloth dynamic Q4 against ISTA GSQ-RCO IQ3_XXS; n-gram table precision (IQ4_NL vs BF16); verifying GGUF contents and splits directly.
 - **Agent tooling:** sandboxed code execution, MCP server integration (stdio and HTTP), offline retrieval from Kiwix archives.
+- **Multi-agent system:** tool-using agents in parallel on one server, sandboxed scripts, a scorer protected against shortcuts, versioned prompts, tests with a fake model, CI ([agents/](agents/README.md)).
 - **Evaluation design:** reproducible prompts, reference implementations, known-answer checks, controlled comparisons (one variable at a time), and manual auditing of model output.
 - **Scientific computing:** SOMs, fractals, OpenMP, arbitrary-precision arithmetic (MPFR), numerical error analysis, Python/C++/R/Julia.
 - **Systems debugging:** OOM kills, swap pressure, symlinked model splits, server flags, and tool connectivity issues.
@@ -324,14 +344,18 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 
 ## Next steps
 
-- Done: SOM and C++ precision retests with v5 + `llm_tools`; both gaps to Claude closed (see [comparison](docs/CLAUDE_COMPARISON.md)).
-- Retest on Unsloth Studio v0.1.934 (Qwen4 speed patch) to separate version effects. SOM done: 3 runs (runs 17 to 19: 86K, 28K, 58K tokens; scores 9, 9.5, 9; 165 to 172 tok/s), no change from v0.1.933. C++ precision still to do.
-- Fix the C++ scratch precision and rerun.
-- Python precision on v0.1.934: 4 ISTA runs done (P8 to P11), all 241; 2 looped. Q6 on the laptop (P12): also 241, no loop, 59K tokens, score 9, but 9.8 tok/s. v5.1 against the loop: 1 loop in 4 runs (line placed at the end; now moved to the top). P15 to P18 with `llm_tools` 0.2.0: the hidden lines were handled in all 4 runs; 0 loops in 3 with the line at the top; P18 had a precision-switch bug (113/242). Next: a second Q6 run, and animation checks in `check_plotly` (done: `llm_tools` 0.2.0).
-- Measure **reasoning effort** (Extra High vs High) on identical prompts.
-- New task types: time-series modelling (AR(2) with interval coverage), bug finding with planted bugs, data cleaning.
-- Cross-check SOMs against reference libraries (MiniSom, R `kohonen`).
-- A small **LoRA fine-tune** with Unsloth on scientific-coding examples, evaluated with this same benchmark.
+**Research team**
+- Let it improve the movement method overnight: ideas from the laptop, three agents on the PC, a fixed scorer (`agents/night.sh`).
+- Run the harder claim sets (24 about the iris map, 12 about the movement data) and see whether the reviewer is worth its tokens.
+- Try Muse Glimmer 1.5 30B as the coder on the same claims: another model family that fits on the GPU as a whole.
+
+**Benchmark**
+- Fix the scratch precision in the C++ run and repeat it.
+- Extra High against High reasoning effort on identical prompts.
+- New kinds of tasks: a time-series model with interval coverage, finding planted bugs, cleaning data.
+- A small **LoRA fine-tune** on scientific-coding examples, judged with this same benchmark.
+
+Done so far, run by run: [docs/RESULTS.md](docs/RESULTS.md).
 
 ## License
 

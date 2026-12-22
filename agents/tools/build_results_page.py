@@ -1,7 +1,8 @@
 """Build docs/results/index.html: one self-contained page (no external files).
 
-Reads results/evals/*/summary.md, experiments/critical_period/results.csv and
-results/page_data.json, and fills tools/results_page.html.
+Reads results/evals/*/summary.md, the result files of experiments/ (critical_period,
+pull_rule, meanfield, movement_reading) and results/page_data.json, and fills
+tools/results_page.html.
 
   python tools/build_results_page.py        # from the agents folder
 """
@@ -82,6 +83,43 @@ def rule_test(path, pull=0.008):
     return [[k[0], round(m[k][0], 3)] for k in sorted(m)]
 
 
+MOVE = [("The published map (2026)", "classical_map", 1), ("My robust map", "robust_map", 1),
+        ("Same robust map, better reading", "robust_links", 1), ("Ten small maps vote", "vote_links", 1),
+        ("No map: k-means", "kmeans_7", 0), ("No map: spectral clustering", "spectral_7", 0)]
+
+
+def movement(path):
+    """Accuracy per method: the article's protocol, and the mean on the 27 locked children."""
+    with open(path, encoding="utf-8") as f:
+        rows = {(r["part"], r["method"]): r for r in csv.DictReader(f)}
+    return {"sets": ["rqa", "autocorr", "spectr", "mix", "tsfresh"],
+            "rows": [[t, rows["paper", m], is_map, rows["locked", m]["mean"]] for t, m, is_map in MOVE]}
+
+
+def data_name(key):
+    """breast_cancer -> breast cancer; blobs3 and blobs_sep3 -> artificial groups, distance 3."""
+    d = re.fullmatch(r"blobs(?:_sep)?(\d+)", key)
+    return f"artificial groups, distance {d[1]}" if d else key.replace("_", " ")
+
+
+def forecast(path):
+    """Forecast against experiment for every setting with a learning rate up to 0.05."""
+    from experiments.meanfield import SMALL, fit
+    with open(path, encoding="utf-8") as f:
+        c = [{**r, "alpha": float(r["alpha"]), "measured": float(r["measured"]), "forecast": float(r["forecast"])} for r in csv.DictReader(f)]
+    low = [r for r in c if r["alpha"] <= SMALL]
+    table = []
+    for name, sel in (("All", low), ("New settings, forecast saved first", [r for r in low if r["part"] == "new"]),
+                      ("Earlier experiments", [r for r in low if r["part"] != "new"]),
+                      ("Learning rate above 0.05 (not in the chart)", [r for r in c if r["alpha"] > SMALL])):
+        r2, err = fit(sel)
+        table.append([name, len(sel), f"{r2:.3f}", f"{100 * err:.1f} points"])
+    pts = [[round(r["forecast"], 3), round(r["measured"], 3), int(r["part"] == "new"),
+            f"{data_name(r['data'])}, {r['grid'].split(' ')[0]} grid, alpha {r['alpha']:.3g}, sigma {float(r['sigma']):.2g}, {int(r['steps']):,} steps"]
+           for r in sorted(low, key=lambda r: r["part"] == "new")]
+    return {"points": pts, "table": table}
+
+
 def build(out=os.path.join(AGENTS, "..", "docs", "results", "index.html")):
     data = json.load(open(os.path.join(AGENTS, "results", "page_data.json"), encoding="utf-8"))
     data["evals"] = eval_rows(os.path.join(AGENTS, "results", "evals"), data.pop("evals_extra"))
@@ -90,6 +128,8 @@ def build(out=os.path.join(AGENTS, "..", "docs", "results", "index.html")):
                                                "example_maps.json"), encoding="utf-8"))
     data["sets"] = datasets()
     data["rule"] = rule_test(os.path.join(AGENTS, "experiments", "pull_rule", "results.csv"))
+    data["move"] = movement(os.path.join(AGENTS, "experiments", "movement_reading", "accuracy.csv"))
+    data["forecast"] = forecast(os.path.join(AGENTS, "experiments", "meanfield", "conditions.csv"))
     page = open(os.path.join(HERE, "results_page.html"), encoding="utf-8").read()
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     assert page.count("/*DATA*/null") == 1

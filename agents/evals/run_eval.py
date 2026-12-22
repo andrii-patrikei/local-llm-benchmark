@@ -98,6 +98,9 @@ def summarize(rows, the_set, out_dir, meta):
     def mean(k):
         v = [r[k] for r in rows if isinstance(r[k], (int, float))]
         return round(sum(v) / len(v), 1) if v else "n/a"
+    asked = [i for i in the_set["items"] if any(r["item"] == i["id"] for r in rows)]
+    kinds = ("SUPPORTED", "PARTLY_SUPPORTED", "REJECTED", "INCONCLUSIVE")
+    guess = max(kinds, key=lambda k: sum(k in i["accept"] for i in asked))
     fixed = sum(1 for r in rows if not r["correct_first"] and r["correct_final"])
     broke = sum(1 for r in rows if r["correct_first"] and not r["correct_final"])
     lines = [f"# Eval {meta['name']}  ({meta['started']})", "",
@@ -111,6 +114,7 @@ def summarize(rows, the_set, out_dir, meta):
              f"| Correct verdict before review | {pct('correct_first')} |",
              f"| Correct verdict after review | {pct('correct_final')} |",
              f"| Most precise verdict (best) | {pct('best_final')} |",
+             f"| Without any work: always {guess} | {sum(guess in i['accept'] for i in asked)}/{len(asked)} |",
              f"| Review turned wrong into right | {fixed} |",
              f"| Review turned right into wrong | {broke} |",
              f"| Runs with a major review issue | {sum(1 for r in rows if (r['review_major'] or 0) > 0)} |",

@@ -79,7 +79,7 @@ footer{padding-top:48px;padding-bottom:64px}
 </header>
 <main>
 <h2>How it works</h2>
-<p>The test problem is a self-organizing map (SOM): a small neural network that arranges data, here 150 iris flowers, on a grid so that similar flowers sit close together.</p>
+<p>The problem is a self-organizing map (SOM): a small neural network that arranges data on a grid so that similar items sit close together. The team practises on 150 iris flowers. Next it gets real data from my research, shown below.</p>
 <ol class="flow">
 <li><b>Propose</b><span>Models play roles, such as biologist or mathematician, and suggest testable ideas.</span></li>
 <li><b>Filter</b><span>Code removes repeats. A checker drops ideas that are vague or cannot be tested.</span></li>
@@ -87,6 +87,19 @@ footer{padding-top:48px;padding-bottom:64px}
 <li><b>Review</b><span>A second pass checks each claim against the output. Code checks the verdict.</span></li>
 <li><b>Look it up</b><span>A scout searches a local paper library. Its quotes are verified by code.</span></li>
 </ol>
+
+<h2>On real data: a better way to read the map</h2>
+<p>In <a href="https://doi.org/10.5507/ag.2026.004">a study I published with colleagues in 2026</a>, 81 children did seven movement tasks with a motion sensor on the back. A map sorts the recordings into seven groups without being told the tasks. How many recordings of children it has never seen end up in the right group?</p>
+<figure>
+<h3>Same map, better reading: 82% becomes 87%</h3>
+<p>Recordings of unseen children in the right group, mean of five feature sets</p>
+<div class="bars" id="move" style="margin-top:14px"></div>
+<figcaption style="margin-top:12px">All 81 children, nine groups held out in turn, ten random seeds. The first two bars match my <a href="https://github.com/andrii-patrikei/movement_classification_v2026">earlier report</a> to three decimals, although the program was rewritten.</figcaption>
+<details><summary>Show the numbers</summary><div class="scroll" id="tbM"></div></details>
+</figure>
+<p>The published way to read groups from a map looks at its 25 nodes only. It treats a node with one recording like a node with forty. The better way asks the data: two nodes belong together if many recordings have them as first and second choice (<a href="https://doi.org/10.1109/TNN.2008.2005409">Taşdemir and Merényi, 2009</a>).</p>
+<p>Before the new readings were tried, 27 children were set aside. On them the better reading gains 4.2 points over my robust map, and the vote of ten small maps gains 6.5. Each of the two is better for 26 of the 27 children.</p>
+<p class="note">Honest limits: clustering without any map does as well as the vote, so the map earns its place as a picture, not by accuracy. The features were chosen on all 81 children, which makes every number here a little too good. Claude proposed and ran these tests. Next, the local agents try to beat them, and a fixed scorer decides.</p>
 
 <h2>Case study: when does the map stop changing?</h2>
 <p>Think of the map as 40 seats shared by three kinds of flower. What happens to the seats of one kind if it never shows up again? That depends on when it leaves.</p>
@@ -129,14 +142,29 @@ footer{padding-top:48px;padding-bottom:64px}
 <h3 style="margin-top:34px">My first explanation was wrong</h3>
 <p>One formula seemed to predict the switch everywhere: how hard a node's direct neighbour is pulled at each step. So I tried to break it. I kept that pull fixed and changed how it was made. If the formula were right, every bar would be the same.</p>
 <figure><h3>Same pull on the neighbour, very different outcomes</h3><div class="bars" id="rule" style="margin-top:14px"></div><figcaption style="margin-top:12px">Share of nodes kept on iris at a pull of 0.008, 20 seeds.</figcaption></figure>
-<p>A second formula, learning rate times sigma cubed, fits much better, but only for a given grid size and duration. Then Qwen tested the claims blind: new random seeds, its own code, and no access to the earlier results.</p>
+<p>A second formula, learning rate times sigma cubed, fits much better, but only for a given grid size and duration. Qwen tested the claims blind: new random seeds, its own code, and no access to the earlier results.</p>
 <div class="scroll"><table id="rep"></table></div>
-<p class="note" style="margin-top:8px">One of Qwen's four tests had to be repeated because the claim was badly worded. The second formula was chosen from five candidates, so it still needs a test on new data.</p>
+<p class="note" style="margin-top:8px">One of Qwen's four tests had to be repeated because the claim was badly worded.</p>
+
+<h3 style="margin-top:34px">A calculation with nothing to tune</h3>
+<p>So we stopped guessing formulas and averaged the training rule itself over the flowers that are still shown. That gives a direct calculation of where every node ends up. We drew 60 new settings at random, saved the forecasts, and only then ran the experiments.</p>
+<figure>
+<h3>Forecast and experiment agree in 359 settings</h3>
+<p>Share of nodes a class keeps after it is removed. On the diagonal both are equal.</p>
+<div class="legend sq" id="lgF"></div><div class="plot" id="chF" style="max-width:560px"></div>
+<figcaption>One dot is one setting: data set, grid, learning rate up to 0.05, sigma and duration. In the new settings the forecast agrees with the experiment about as well as one half of the random seeds agrees with the other half.</figcaption>
+<details><summary>Show the numbers</summary><div class="scroll" id="tbF"></div></details>
+</figure>
+<p class="note" style="margin-top:14px">Above a learning rate of 0.05 the jitter of single flowers takes over and the forecast gets worse. Averaging the rule is a classic tool (<a href="https://doi.org/10.1007/BF00205972">Ritter and Schulten, 1988</a>). I have not found it used to forecast forgetting, but my search was not complete.</p>
 
 <h2>What I learned about AI agents</h2>
 <h3 style="margin-top:22px">Running an experiment beats guessing</h3>
 <p>Thirteen claims about the map have known answers. Asked to predict them, even the best local model was not far above a trivial baseline, and extra reading did not help. Once it could run code, it got all thirteen right.</p>
 <figure><h3>Correct answers out of 13</h3><div class="bars" id="guess" style="margin-top:14px"></div><figcaption id="capG" style="margin-top:12px"></figcaption></figure>
+
+<h3 style="margin-top:34px">"No difference" was wrong three times out of three</h3>
+<p>The team had noted three results as "no difference", from 30 to 40 random seeds each. A faster program made 1,000 seeds affordable. All three were real, if small, differences. The findings that said "this changes that" held up. Seeing nothing in a small test is not a finding.</p>
+<div class="scroll"><table id="nulls"></table></div>
 
 <h3 style="margin-top:34px">Papers did not give the models better ideas</h3>
 <p id="reading"></p>
@@ -162,11 +190,11 @@ footer{padding-top:48px;padding-bottom:64px}
 <p>Every change to the prompts is checked against claims with known answers. The reviewer has its own test: it caught 8 of 8 planted mistakes with no false alarms.</p>
 <div class="pick" id="pick"></div>
 <div class="scroll"><table id="evals"></table></div>
-<p class="note" style="margin-top:8px">"Most precise" means the best possible verdict, for example "partly supported" where that is the exact answer. The set is now too easy to show further progress, so harder questions come next.</p>
+<p class="note" style="margin-top:8px">"Most precise" means the best possible verdict, for example "partly supported" where that is the exact answer. These two sets are now too easy to show progress. Two harder ones are ready: 24 claims about the iris map, where a check with only five seeds gets about 4 of 20 wrong by bad luck alone, and 12 about the movement data. Their results will appear here.</p>
 
 <h2>Hardware and limits</h2>
 <p><b>PC:</b> Ryzen 9 9950X, RTX 4070 Ti SUPER (16 GB), running Qwen4-35B-A3B in a 3-bit version at about 170 to 190 tokens per second. <b>Laptop:</b> RTX 3070 (8 GB), 64 GB RAM, running the second researcher and the search models.</p>
-<p>Most comparisons between models are single runs with 13 to 19 ideas. Except for the critical period, everything about the map comes from one small data set, so it may not carry over to other problems. Claude, a cloud model that is not part of the running system, helped write the code and the role descriptions, suggested both formulas, ran the critical period and formula experiments, and rechecked key results.</p>
+<p>Most comparisons between models are single runs with 13 to 19 ideas. The findings about the map come from one small data set, the iris flowers. Claude, a cloud model that is not part of the running system, helped write the code and the role descriptions, suggested the formulas and the forecast, ran the movement, critical period and forecast experiments, and rechecked key results with 1,000 seeds.</p>
 </main>
 <footer><p class="note" id="foot"></p></footer>
 <script>
@@ -210,6 +238,25 @@ const bars=(id,rows,max)=>$(id).innerHTML=rows.map(r=>`<div>${esc(r[0])}</div><d
 bars("guess",D.guess_vs_run.rows.map(r=>[r[0],r[1],r[2]=="run"?C("s1"):C("mute"),r[1]]),13);$("capG").textContent="One run per row.";
 bars("checker",D.checker.rows.map(r=>[r[0],r[1],r[2]=="baseline"?C("mute"):C("s1"),r[1]]),D.checker.n);
 bars("rule",D.rule.map(r=>["Sigma "+r[0].toFixed(1),r[1],C("s1"),pc(r[1])]),1);
+const mv=D.move;bars("move",mv.rows.map(r=>[r[0],+r[1].mean,r[2]?C("s1"):C("mute"),(100*r[1].mean).toFixed(1)+"%"]),1);
+$("tbM").innerHTML=`<table><tr><th>Method<th class="n">${mv.sets.map(esc).join('<th class="n">')}<th class="n">Mean<th class="n">27 children set aside</tr>${mv.rows.map(r=>`<tr><td>${esc(r[0])}${mv.sets.map(k=>`<td class="n">${r[1][k]}`).join("")}<td class="n">${r[1].mean}<td class="n">${r[3]}</tr>`).join("")}</table>`;
+$("nulls").innerHTML="<tr><th>Noted as no difference<th>With 1,000 seeds</tr>"+D.nulls.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}`).join("")}</tr>`).join("");
+function scatter(id,pts,cols,w,h){
+ const L=66,R=12,T=10,B=46,x=v=>L+v*(w-L-R),y=v=>T+(1-v)*(h-T-B);let g="";
+ for(const v of [0,.25,.5,.75,1])g+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v?"grid":"mute"})"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${pc(v)}</text><text x="${x(v)}" y="${h-B+20}" text-anchor="middle">${pc(v)}</text>`;
+ g+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--mute)"/><text x="${(L+w-R)/2}" y="${h-4}" text-anchor="middle">Forecast</text><text transform="translate(12 ${(T+h-B)/2}) rotate(-90)" text-anchor="middle">Experiment</text>`;
+ g+=pts.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="${cols[p[2]]}" stroke="var(--card)" stroke-width="1"/>`).join("");
+ const el=$(id);el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Scatter plot of forecast and experiment, numbers in the table below">${g}<circle class="on" r="7" fill="none" stroke="var(--ink)" stroke-width="2" opacity="0"/></svg><div class="tip"></div>`;
+ const svg=el.firstChild,tip=el.lastChild,on=svg.querySelector(".on");
+ el.onpointermove=e=>{const b=svg.getBoundingClientRect(),k=w/b.width,mx=(e.clientX-b.left)*k,my=(e.clientY-b.top)*k;let q=null,m=900;
+  for(const p of pts){const d=(x(p[0])-mx)**2+(y(p[1])-my)**2;if(d<m){m=d;q=p}}
+  if(!q)return el.onpointerleave();on.setAttribute("cx",x(q[0]));on.setAttribute("cy",y(q[1]));on.setAttribute("opacity",1);
+  tip.textContent="";const t=document.createElement("b");t.textContent=`Forecast ${pc(q[0])}, experiment ${pc(q[1])}`;tip.append(t,document.createElement("br"),q[3]);
+  tip.style.opacity=1;const px=x(q[0])/k;tip.style.left=Math.max(0,Math.min(px+12,b.width-tip.offsetWidth))+"px";tip.style.top=Math.max(0,y(q[1])/k-58)+"px"};
+ el.onpointerleave=()=>{tip.style.opacity=0;on.setAttribute("opacity",0)}}
+const fc=[C("s1"),C("s2")];$("lgF").innerHTML=["Settings of the earlier experiments","New settings, forecast saved first"].map((t,i)=>`<span><i style="background:${fc[i]};border-radius:50%"></i>${t}</span>`).join("");
+scatter("chF",D.forecast.points,fc,small?370:560,small?340:480);
+$("tbF").innerHTML="<table><tr><th>Settings<th class='n'>Number<th class='n'>R&sup2;<th class='n'>Typical error</tr>"+D.forecast.table.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="n"':""}>${esc(c)}`).join("")}</tr>`).join("")+"</table>";
 $("rep").innerHTML="<tr><th>Claim<th>First test<th>Qwen, blind</tr>"+D.replication.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}`).join("")}</tr>`).join("");
 $("panel").innerHTML=`<tr><th>Role<th>Asks<th class="n">Tested<th class="n">Findings</tr>`+D.panel.rows.map(r=>`<tr><td>${r[0]}<td>${esc(r[1])}<td class="n">${r[2]}<td class="n">${r[3]}</tr>`).join("");
 const rd=D.reading;$("reading").textContent=`I gave the expert roles passages from a library of papers and compared them with the same roles without any reading. With papers, ${rd.with[0]} of ${rd.with[1]} ideas were worth testing. Without, ${rd.without[0]} of ${rd.without[1]}. ${rd.overlap}% of the ideas were the same either way. So I moved the library to a later step, where it answers a better question: is this result already known?`;

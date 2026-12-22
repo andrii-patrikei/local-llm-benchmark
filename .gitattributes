@@ -6,3 +6,4 @@
 *.png binary
 *.gguf binary
 *.zim binary
+*.npz binary

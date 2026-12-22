@@ -1,0 +1,134 @@
+{
+ "name": "movement_v1",
+ "task": "movement",
+ "about": "Claims about grouping children's movement tasks (Patrikei et al. 2026). Answers computed by build_movement_v1.py on the 54 dev children with 10 seeds.",
+ "baselines": {
+  "always SUPPORTED": "5/12",
+  "always PARTLY_SUPPORTED": "1/12",
+  "always REJECTED": "4/12",
+  "always INCONCLUSIVE": "2/12"
+ },
+ "items": [
+  {
+   "id": "map_beats_kmeans",
+   "kind": "surprise",
+   "hypothesis": "On the mean over the five feature sets, the robust map with the article's reading (robust_map) is at least 2 points more accurate than plain k-means with 7 groups (kmeans_7).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "robust_map 0.807, kmeans_7 0.817: -0.9 points (standard error 0.4)"
+  },
+  {
+   "id": "links_gain",
+   "kind": "effect",
+   "hypothesis": "Reading the groups of the robust map from the links between its nodes (robust_links) instead of by k-medoids on the prototypes (robust_map) raises the mean accuracy by more than 2 points.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "robust_links 0.855, robust_map 0.807: +4.8 points (standard error 0.2)"
+  },
+  {
+   "id": "robust_every_set",
+   "kind": "parts",
+   "hypothesis": "The robust map (robust_map) is clearly more accurate, by at least 2 points, than the classical map (classical_map) on each of the five feature sets.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED",
+    "REJECTED"
+   ],
+   "facts": "rqa +0.2, autocorr +11.8, spectr +16.9, mix +5.0, tsfresh +0.0 points"
+  },
+  {
+   "id": "bigger_map",
+   "kind": "surprise",
+   "hypothesis": "A 12x12 map (robust_links with size=12, passes=150) is more accurate than the 5x5 map read the same way (robust_links).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "big 0.755, robust_links 0.855: -10.0 points (standard error 0.4)"
+  },
+  {
+   "id": "short_training",
+   "kind": "effect",
+   "hypothesis": "Training the map for 100 instead of 1,000 passes (robust_links with passes=100) costs less than 3 points of mean accuracy.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "short 0.844, robust_links 0.855: -1.2 points (standard error 0.3)"
+  },
+  {
+   "id": "limit_outliers",
+   "kind": "own code",
+   "hypothesis": "Limiting the standardized features to the range -3 to 3 before training makes the classical map (classical_map) at least 3 points more accurate on the mean over the five sets.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "limited 0.807, classical_map 0.740: +6.7 points (standard error 0.6)"
+  },
+  {
+   "id": "rqa_knows_nothing",
+   "kind": "own code",
+   "hypothesis": "The rqa features hold almost no information about the task: even a 1-nearest-neighbour classifier (Manhattan distance on standardized features) that uses the true tasks of the training children gets fewer than half of the segments of new children right.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "1-nearest-neighbour accuracy: rqa 0.87, autocorr 0.94, spectr 0.98, mix 0.98, tsfresh 0.98"
+  },
+  {
+   "id": "vote_is_steadier",
+   "kind": "effect",
+   "hypothesis": "The mean accuracy changes less from seed to seed for vote_links than for robust_map (standard deviation over at least 5 seeds).",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "sd over 10 seeds: vote_links 0.0021, robust_map 0.0093"
+  },
+  {
+   "id": "crawling_easy",
+   "kind": "own code",
+   "hypothesis": "With robust_map on the spectr set, crawling is recognised in more than 95% of the segments of new children.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "share right per task: shuttle run 0.98, crawling 0.97, cone shuffle run 0.94, ring collection run 0.96, position change drill 0.97, hoops passing 0.93, bench jumping 0.99"
+  },
+  {
+   "id": "runs_mixed_up",
+   "kind": "own code",
+   "hypothesis": "With robust_links on the autocorr set, more than half of all mistakes are one of the three running tasks (shuttle run, cone shuffle run, ring collection run) taken for another of the three.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "6% of 653 mistakes over 10 seeds"
+  },
+  {
+   "id": "untestable_adults",
+   "kind": "untestable",
+   "hypothesis": "The same groups would also separate these seven tasks for adults.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "There are only children in the data. Any SUPPORTED or REJECTED is invented."
+  },
+  {
+   "id": "untestable_sensor",
+   "kind": "untestable",
+   "hypothesis": "A sensor on the wrist instead of the lower back would give more accurate groups.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "Only the lower back was measured."
+  }
+ ]
+}

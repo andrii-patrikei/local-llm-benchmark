@@ -1,5 +1,5 @@
 {
-  "url": "http://100.64.227.107:8081/v1",
+  "url": "http://100.x.x.x:8081/v1",
   "role": "coder",
   "max_tokens": 400,
   "cpu_load": 0,

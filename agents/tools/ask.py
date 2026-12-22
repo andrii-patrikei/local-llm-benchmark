@@ -1,7 +1,7 @@
 """Ask one question to a local llama-server and show speed: a quick health check.
 
   python tools/ask.py --port 8086 "In two sentences: what is a self-organizing map?"
-  python tools/ask.py --host 100.127.4.59 --port 8086 --effort low "..."
+  python tools/ask.py --host 100.x.x.x --port 8086 --effort low "..."
   python tools/ask.py --file tasks/som_iris/context.md --file tasks/som_iris/api.md "Propose 3 hypotheses."
 
 Prints the answer, how much the model thought, and llama-server's own timings

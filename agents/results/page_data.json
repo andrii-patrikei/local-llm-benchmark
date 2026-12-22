@@ -130,13 +130,13 @@
     ],
     [
       "Empty nodes form a wall",
-      "Unused nodes sit inside the map, never in a corner. More than half lie in the gap between setosa and the other two species.",
-      "40 to 60 seeds"
+      "Unused nodes sit inside the map; not one of 4,840 was in a corner. More than half lie in the gap between setosa and the other two species.",
+      "40 to 1,000 seeds"
     ],
     [
       "A petal gradient",
-      "Petal length rises steadily along the long side of the grid (correlation 0.96), not across the short side (0.12).",
-      "40 seeds"
+      "Petal length rises steadily along the long side of the grid (correlation 0.96), not across the short side (0.06).",
+      "1,000 seeds"
     ],
     [
       "Different seeds, mirrored maps",
@@ -150,8 +150,8 @@
     ],
     [
       "Odd flowers cause the mistakes",
-      "232 of 233 misplaced flowers are versicolor and virginica confused with each other. The misplaced virginicas are unusual ones; the versicolors are typical.",
-      "20 to 40 seeds"
+      "99.8% of the misplaced flowers are versicolor and virginica confused with each other. The misplaced virginicas are unusual ones; the versicolors are typical.",
+      "1,000 seeds"
     ],
     [
       "A finished map never sits still",
@@ -160,8 +160,8 @@
     ],
     [
       "Accuracy and order trade off",
-      "Ending with a larger neighbourhood gives a tidier map but a less exact one. No tested setting escaped the trade-off.",
-      "20 to 30 seeds"
+      "Ending with a larger neighbourhood gives a tidier map but a less exact one. None of 1,100 random settings escaped the trade-off.",
+      "24 to 1,000 seeds"
     ]
   ],
   "panel": {
@@ -223,5 +223,19 @@
         "Supported"
       ]
     ]
-  }
+  },
+  "nulls": [
+    [
+      "A 10x4 grid instead of 8x5 (30 seeds)",
+      "25% fewer order errors (TE 0.0169 to 0.0127)"
+    ],
+    [
+      "A wider start, sigma 5 instead of 3 (20 to 40 seeds)",
+      "18% fewer order errors, slightly higher purity"
+    ],
+    [
+      "Effect of a higher final learning rate on purity (40 seeds)",
+      "Purity rises by 0.3 points, eight times its standard error"
+    ]
+  ]
 }

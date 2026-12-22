@@ -9,16 +9,27 @@ With the defaults (8 x 5 grid, 10,000 steps, alpha 0.5 -> 0.01,
 sigma 3.0 -> 0.5, seed 42) it reproduces the benchmark run exactly:
 QE 0.3706, TE 0.0267, 35 / 40 nodes used, purity 0.9667.
 
+Training runs in compiled code when it can (som_core.c, bit for bit the same
+weights, about 20 times faster), else in the NumPy loop below.
+
 Quick use:
-    from som_lab import load_iris, train_som, evaluate
+    from som_lab import load_iris, train_som, train_many, evaluate, evaluate_many
     X, Xz, y = load_iris()
     W, info = train_som(Xz, seed=42)
     print(evaluate(Xz, W, y, rows=8, cols=5))
+    m = evaluate_many(Xz, train_many(Xz, seeds=range(200)), y, 8, 5)   # under 1 s
+    print(m["qe"].mean(), m["te"].mean())
 """
 import csv
 import os
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
+
+try:
+    import som_core
+except ImportError:                      # a lone copy of this file still works
+    som_core = None
 
 FEATURES = ["Sepal.Length", "Sepal.Width", "Petal.Length", "Petal.Width"]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -120,11 +131,21 @@ def train_som(Xz, rows=8, cols=5, steps=10_000, alpha=(0.5, 0.01),
         W0 = initial_weights(Xz, rows, cols, init, seed, init_scale)
 
     W = W0.copy()
-    r = np.repeat(np.arange(rows), cols).astype(float)
-    c = np.tile(np.arange(cols), rows).astype(float)
     bmus = np.empty(steps, dtype=int)
     qe_trace = []
-    for t in range(steps):
+    fast = som_core is not None and som_core.lib() is not None and alpha[0] and sigma[0]
+    if fast:                              # compiled loop, in pieces that end at every QE record
+        a, s2 = som_core.schedule(steps, alpha, sigma)
+        ends = list(range(record_every, steps + 1, record_every)) if record_every else []
+        t0 = 0
+        for t1 in ends + [steps] * (not ends or ends[-1] != steps):
+            bmus[t0:t1] = som_core.steps(W, Xz, sample_idx[t0:t1], a[t0:t1], s2[t0:t1], rows, cols)
+            if record_every and t1 % record_every == 0:
+                qe_trace.append((t1, quantisation_error(distances(Xz, W))))
+            t0 = t1
+    r = np.repeat(np.arange(rows), cols).astype(float)
+    c = np.tile(np.arange(cols), rows).astype(float)
+    for t in range(0 if not fast else steps, steps):
         a, s = schedule(t, steps, alpha, sigma)
         x = Xz[sample_idx[t]]
         d2 = ((W - x) ** 2).sum(axis=1)
@@ -139,6 +160,14 @@ def train_som(Xz, rows=8, cols=5, steps=10_000, alpha=(0.5, 0.01),
     info = {"W0": W0, "sample_idx": sample_idx, "bmus": bmus,
             "qe_trace": qe_trace, "rows": rows, "cols": cols, "init": init if isinstance(init, str) else "array"}
     return W, info
+
+
+def train_many(Xz, seeds, threads=None, **settings):
+    """One map per seed, trained in parallel. settings: the options of train_som.
+    Returns the weights as one array of shape (n_seeds, rows*cols, n_features)."""
+    threads = threads or int(os.environ.get("SOM_THREADS", 2))
+    with ThreadPoolExecutor(threads) as pool:
+        return np.stack(list(pool.map(lambda s: train_som(Xz, seed=int(s), **settings)[0], seeds)))
 
 
 # ------------------------------------------------------------ metrics
@@ -183,6 +212,12 @@ def evaluate(Xz, W, y, rows, cols):
         "nodes_total": int(rows * cols),
         "purity": purity(d2, y),
     }
+
+
+def evaluate_many(Xz, Ws, y, rows, cols):
+    """evaluate() for every map of train_many: a dict of arrays, one value per seed."""
+    ms = [evaluate(Xz, W, y, rows, cols) for W in Ws]
+    return {k: np.array([m[k] for m in ms]) for k in ms[0]}
 
 
 def node_species(Xz, W, y):

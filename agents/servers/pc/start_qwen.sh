@@ -4,6 +4,9 @@
 # plus network access and an API key. Key is read from ~/LLMs/servers/llm_key.txt.
 # Unsloth's llama-server is a CUDA build but does not bundle the CUDA runtime;
 # Studio adds its own copy to the library path, so we do the same here.
+# LLAMA=~/LLMs/llama.cpp-b13146 ./start_qwen.sh starts Qwen with a saved older engine, so that
+# speeds and eval results stay comparable after an update.
+LLAMA="${LLAMA:-$HOME/.unsloth/llama.cpp}"
 export LD_LIBRARY_PATH="$HOME/.unsloth/studio/unsloth_studio/lib/python3.13/site-packages/nvidia/cu13/lib:$LD_LIBRARY_PATH"
 KEY=$(cat ~/LLMs/servers/llm_key.txt)
 QWEN="$HOME/.cache/huggingface/hub/models--ISTA-DASLab--Qwen4-35B-A3B-GSQ-RCO-GGUF/snapshots/5ad37d0645bfce69cab202c1077fad1243e25bed/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
@@ -13,7 +16,7 @@ MMPROJ="${MMPROJ:-$(ls "$(dirname "$QWEN")"/mmproj*.gguf 2>/dev/null | head -1)}
 VISION=()
 if [ -n "$MMPROJ" ]; then VISION=(--mmproj "$MMPROJ"); echo "vision on: $MMPROJ"; else echo "vision off (no mmproj file found)"; fi
 
-~/.unsloth/llama.cpp/llama-server \
+"$LLAMA/llama-server" \
   -m "$QWEN" "${VISION[@]}" \
   --host 0.0.0.0 --port 8081 --alias qwen \
   --api-key "$KEY" \

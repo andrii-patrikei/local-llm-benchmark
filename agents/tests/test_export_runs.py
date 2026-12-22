@@ -1,0 +1,47 @@
+"""tools/export_runs.py: evidence goes to git, private things do not."""
+import json
+import os
+import subprocess
+import sys
+
+from conftest import AGENTS
+
+sys.path.insert(0, os.path.join(AGENTS, "tools"))
+import export_runs as ex  # noqa: E402
+
+
+def make(root, path, text):
+    p = root / path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+
+
+def test_export(tmp_path):
+    runs, out = tmp_path / "runs", tmp_path / "results"
+    rec = {"hypothesis": {"hypothesis": "h"}, "result": {"verdict": "REJECTED"}, "steps": ["long"], "summary": {"turns": 3},
+           "coder": {"server": {"model_path": "/home/someone/.cache/x/Qwen.gguf", "build_info": "b13146", "n_ctx": 262144}}}
+    for sub in ("20261220_agent_old", "01_nolib/20261222_agent_new"):      # before and after --jobs
+        make(runs, f"batch/20261221-1/{sub}/record.json", json.dumps(rec))
+        make(runs, f"batch/20261221-1/{sub}/scripts/step01.py", "print('/home/someone/LLMs')")
+        make(runs, f"batch/20261221-1/{sub}/messages.json", "[]")
+    make(runs, "batch/20261221-1/summary.md", "server http://100.99.1.2:8081/v1, version 100.5.1.2")
+    make(runs, "ideas/q/ideas.jsonl", "a passage from a book")
+    make(runs, "ideas/q/summary.md", "x" * 200_000)
+    make(runs, "scout/s/report.md", "ok")
+    cmd = [sys.executable, os.path.join(AGENTS, "tools", "export_runs.py"), "--runs", str(runs), "--out", str(out)]
+    assert "Nothing copied" in subprocess.run(cmd, capture_output=True, text=True, check=True).stdout and not out.exists()
+    subprocess.run([*cmd, "--write"], capture_output=True, text=True, check=True)
+    got = sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file())
+    assert "batches/20261221-1/20261220_agent_old/verdict.json" in got
+    assert "batches/20261221-1/01_nolib/20261222_agent_new/scripts/step01.py" in got
+    assert not any("messages" in g or "jsonl" in g for g in got)
+    v = json.loads((out / "batches/20261221-1/20261220_agent_old/verdict.json").read_text())
+    assert v["model"] == {"file": "Qwen.gguf", "build": "b13146", "context": 262144} and "steps" not in v
+    assert (out / "batches/20261221-1/summary.md").read_text() == "server http://100.x.x.x:8081/v1, version 100.5.1.2"
+    assert "someone" not in "".join(p.read_text() for p in out.rglob("*") if p.is_file())
+    assert len((out / "ideas/q/summary.md").read_text()) < 61_000
+    assert "0 new or changed files" in subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+
+
+def test_clean_leaves_ordinary_text_alone():
+    assert ex.clean("QE 100.70 -> 0.37; D:\\LLMs\\x") == "QE 100.70 -> 0.37; D:\\LLMs\\x"

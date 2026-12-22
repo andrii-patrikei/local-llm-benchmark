@@ -87,7 +87,7 @@ def wrap(argv, run_dir, mode, env=None):
     # environment: nothing secret, HOME inside the run folder, plots without a screen
     keep_vars = ("PATH", "LANG", "LC_ALL", "PYTHONIOENCODING", "PYTHONDONTWRITEBYTECODE",
                  "PYTHONPATH", "VIRTUAL_ENV", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS",
-                 "MKL_NUM_THREADS")
+                 "MKL_NUM_THREADS", "SOM_THREADS")
     new_env = {k: env[k] for k in keep_vars if k in env}
     new_env.update(HOME=run_dir, MPLBACKEND="Agg", MPLCONFIGDIR=os.path.join(run_dir, "tmp", "mpl"),
                    OMP_NUM_THREADS=env.get("OMP_NUM_THREADS", "2"),

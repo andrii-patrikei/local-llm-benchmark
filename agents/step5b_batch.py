@@ -9,6 +9,10 @@ Run it where step5_agent.py runs (the PC, environment active, servers up):
   python step5b_batch.py                         # newest runs/ideas/*/queue.json, 6 ideas
   python step5b_batch.py --limit 8 --queue runs/ideas/<folder>/queue.json
   python step5b_batch.py --modes lib             # only with the library
+  python step5b_batch.py --modes nolib --jobs 4  # 4 agents at once (the server has 4 slots)
+
+--jobs 4 is the setting for getting through a queue. Use --jobs 1 (default for --modes both)
+when the minutes with and without the library are to be compared.
 
 Output in runs/batch/<date-time>/:
   results.csv   one row per run: idea, mode, verdict, searches, review, time
@@ -27,6 +31,7 @@ import os
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODES = {"nolib": [], "lib": ["--library"]}
@@ -41,6 +46,8 @@ def newest_queue():
 
 
 def run_one(idea, mode, runs_dir, extra, log=print):
+    """One agent run in its own folder, so that several can run at the same time."""
+    os.makedirs(runs_dir, exist_ok=True)
     before = set(os.listdir(runs_dir))
     cmd = [sys.executable, os.path.join(HERE, "step5_agent.py"), "--runs-dir", runs_dir,
            "--hypothesis", idea["hypothesis"], "--prediction", idea.get("prediction") or ""]
@@ -125,6 +132,7 @@ def main():
     ap.add_argument("--limit", type=int, default=6)
     ap.add_argument("--modes", default="both", choices=["both", "lib", "nolib"])
     ap.add_argument("--out", default=os.path.join(HERE, "runs", "batch"))
+    ap.add_argument("--jobs", type=int, default=0, help="agent runs at the same time (default: 4, or 1 for --modes both)")
     ap.add_argument("--dry-run", action="store_true", help="pass --dry-run to step 5 (no LLMs)")
     args, passthrough = ap.parse_known_args()   # anything else goes to step5_agent.py
 
@@ -139,17 +147,23 @@ def main():
     os.makedirs(out, exist_ok=True)
     print(f"[batch] {len(ideas)} ideas x {len(modes)} modes from {qpath}\n[batch] -> {out}")
 
-    rows, t0 = [], time.time()
-    for n, idea in enumerate(ideas, 1):
-        order = modes if n % 2 else list(reversed(modes))
-        print(f"\n[{n}/{len(ideas)}] {idea['hypothesis'][:100]}")
-        for m in order:
-            r = run_one(idea, m, out, extra)
-            r.update({"idea": n, "hypothesis": idea["hypothesis"],
-                      "checker_predicts": idea.get("checker_predicts")})
-            rows.append(r)
-            print(f"    {m:5s}: {r['verdict']:16s} searches {r.get('searches', '-')}, "
-                  f"review {r.get('review')}, {r['seconds']} s")
+    jobs = args.jobs or (4 if len(modes) == 1 else 1)
+    work = [(n, idea, m) for n, idea in enumerate(ideas, 1) for m in (modes if n % 2 else list(reversed(modes)))]
+    print(f"[batch] {jobs} at a time")
+    t0 = time.time()
+
+    def one(w):
+        n, idea, m = w
+        sub = f"{n:02d}_{m}"
+        r = run_one(idea, m, os.path.join(out, sub), extra)
+        r.update({"idea": n, "hypothesis": idea["hypothesis"], "checker_predicts": idea.get("checker_predicts"),
+                  "folder": f"{sub}/{r['folder']}" if r["folder"] else ""})
+        print(f"[{n}/{len(ideas)}] {m:5s} {r['verdict']:16s} searches {r.get('searches', '-')}, "
+              f"review {r.get('review')}, {r['seconds']} s: {idea['hypothesis'][:80]}", flush=True)
+        return r
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        rows = list(pool.map(one, work))            # in the order of the queue, whoever finishes first
 
     cols = ["idea", "mode", "hypothesis", "checker_predicts", "verdict", "searches", "scripts",
             "scripts_failed", "review", "review_issues", "review_major", "corrected",

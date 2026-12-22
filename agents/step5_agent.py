@@ -121,6 +121,7 @@ TOOLS = [
 ]
 
 MAX_TOOL_OUTPUT = 4000   # characters of tool output sent back to the model
+MAX_FILE_OUTPUT = 20000  # read_file: a lab module must fit whole (8,000 cut a hole into som_lab.py)
 DEFAULT_PROMPT = os.path.join(HERE, "prompts", "coder_agent_v6.3.md")
 
 VISION_ADDON = """
@@ -173,7 +174,7 @@ def cut(text, limit=MAX_TOOL_OUTPUT):
 
 class Toolbox:
     def __init__(self, run_dir, timeout, rag=None, rag_k=4, sandbox_mode="none",
-                 max_gb=3, vision=False):
+                 max_gb=3, vision=False, threads=2):
         self.run_dir = run_dir
         self.timeout = timeout
         self.rag = rag
@@ -181,6 +182,7 @@ class Toolbox:
         self.sandbox_mode = sandbox_mode
         self.max_gb = max_gb
         self.vision = vision
+        self.threads = threads
         self.pending_images = []     # images to show the model after this turn's tool results
         self.n_scripts = 0
         os.makedirs(os.path.join(run_dir, "scripts"), exist_ok=True)
@@ -223,7 +225,8 @@ class Toolbox:
             f.write(code)
         import sandbox
         env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1",
-                   PYTHONPATH=os.path.realpath(self.run_dir))   # "import som_lab" from scripts/
+                   PYTHONPATH=os.path.realpath(self.run_dir),   # "import som_lab" from scripts/
+                   SOM_THREADS=str(self.threads))
         start = time.time()
         rc, out, err = sandbox.run([sys.executable, name], self.run_dir, self.sandbox_mode,
                                    self.timeout, env=env, max_gb=self.max_gb)
@@ -262,7 +265,7 @@ class Toolbox:
                            for d, _, fs in os.walk(root) for f in fs)
             return "No such file. Files here: " + ", ".join(files), {}
         with open(path, encoding="utf-8", errors="replace") as f:
-            return cut(f.read(), 8000), {"file": name}
+            return cut(f.read(), MAX_FILE_OUTPUT), {"file": name}
 
     def call(self, name, arguments_text):
         """Run one tool call. Returns (text for the model, small log dict)."""
@@ -568,6 +571,9 @@ def main():
     ap.add_argument("--sandbox", choices=["auto", "bwrap", "none"], default="auto",
                     help="bwrap = bubblewrap sandbox (Linux); auto = bwrap if available")
     ap.add_argument("--max-memory-gb", type=float, default=3, help="memory cap per script")
+    ap.add_argument("--script-threads", type=int, default=2,
+                    help="threads train_many may use in the agent's scripts (one map takes a few ms, "
+                         "so 2 are plenty; check evals/bench_server.py --cpu-load before raising it)")
     ap.add_argument("--max-context", type=int, default=60000,
                     help="token budget per run (prompt + answer); 0 = no limit. With 4 runs at "
                          "once on a 262K pool, keep it at 60K or below")
@@ -665,7 +671,8 @@ def main():
 
     # 2. Agent loop
     box = Toolbox(run_dir, args.timeout, rag=rag, rag_k=args.rag_k,
-                  sandbox_mode=sandbox_mode, max_gb=args.max_memory_gb, vision=args.vision)
+                  sandbox_mode=sandbox_mode, max_gb=args.max_memory_gb, vision=args.vision,
+                  threads=args.script_threads)
     verdict, steps, messages = agent_loop(coder, hyp, box, args.max_steps, system, log,
                                           intro=task_intro(task, not args.no_findings),
                                           max_context=args.max_context)

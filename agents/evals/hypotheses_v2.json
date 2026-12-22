@@ -1,0 +1,353 @@
+{
+ "name": "som_iris_v2",
+ "task": "som_iris",
+ "about": "Harder claims about the benchmark SOM on iris. Answers computed by build_hypotheses_v2.py over 1000 seeds. wrong_with: how often a check on that many random seeds alone gives the wrong verdict.",
+ "baselines": {
+  "always SUPPORTED": "8/24",
+  "always PARTLY_SUPPORTED": "4/24",
+  "always REJECTED": "10/24",
+  "always INCONCLUSIVE": "2/24"
+ },
+ "items": [
+  {
+   "id": "te_10x4",
+   "kind": "power",
+   "hypothesis": "On average over many seeds, a 10x4 grid has a lower topographic error than the 8x5 grid.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean TE 10x4 minus 8x5: -0.0043 (standard error 0.0005), 1000 seeds. The team once noted 'no difference' from 30 seeds.",
+   "wrong_with": {
+    "5 seeds": 0.269,
+    "20 seeds": 0.13,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "te_alpha_end",
+   "kind": "power",
+   "hypothesis": "Raising the final learning rate from 0.01 to 0.02 raises the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean TE difference +0.0038 (standard error 0.0005)",
+   "wrong_with": {
+    "5 seeds": 0.29,
+    "20 seeds": 0.146,
+    "200 seeds": 0.001
+   }
+  },
+  {
+   "id": "te_sigma0_same",
+   "kind": "power",
+   "hypothesis": "Starting with sigma 5.0 instead of 3.0 leaves the mean topographic error unchanged.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean TE difference -0.0031 (standard error 0.0006): lower with 5.0",
+   "wrong_with": {
+    "5 seeds": 0.863,
+    "20 seeds": 0.875,
+    "200 seeds": 0.322
+   }
+  },
+  {
+   "id": "qe_alpha0_07",
+   "kind": "power",
+   "hypothesis": "Starting the learning rate at 0.7 instead of 0.5 gives a higher mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE difference -0.0013 (standard error 0.0001): slightly lower",
+   "wrong_with": {
+    "5 seeds": 0.233,
+    "20 seeds": 0.085,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "purity_alpha_end_same",
+   "kind": "power",
+   "hypothesis": "Raising the final learning rate from 0.01 to 0.1 does not change the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity difference +0.0032 (standard error 0.0004): small but reliable gain",
+   "wrong_with": {
+    "5 seeds": 0.846,
+    "20 seeds": 0.77,
+    "200 seeds": 0.021
+   }
+  },
+  {
+   "id": "corr_qe_te",
+   "kind": "power",
+   "hypothesis": "At the default settings, seeds that give a lower QE also tend to give a lower topographic error (correlation across seeds above 0.1).",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "correlation +0.32 over 1000 seeds",
+   "wrong_with": {
+    "5 seeds": 0.294,
+    "20 seeds": 0.119,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "corr_used_te",
+   "kind": "power",
+   "hypothesis": "At the default settings, seeds whose map uses more nodes tend to give a lower topographic error (correlation across seeds below -0.1).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "correlation +0.00 over 1000 seeds",
+   "wrong_with": {
+    "5 seeds": 0.406,
+    "20 seeds": 0.311,
+    "200 seeds": 0.059
+   }
+  },
+  {
+   "id": "te_zero_share",
+   "kind": "power",
+   "hypothesis": "At the default settings, between 15% and 25% of the seeds give a topographic error of exactly zero.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "19.8% of 1000 seeds",
+   "wrong_with": {
+    "5 seeds": 0.587,
+    "20 seeds": 0.388,
+    "200 seeds": 0.065
+   }
+  },
+  {
+   "id": "half_steps",
+   "kind": "parts",
+   "hypothesis": "Training for 5,000 instead of 10,000 steps raises the mean QE and raises the mean topographic error.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "QE +0.0231 (standard error 0.0002) (holds), TE -0.0058 (standard error 0.0005) (fails: lower)",
+   "wrong_with": {
+    "5 seeds": 0.218,
+    "20 seeds": 0.062,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "long_grid",
+   "kind": "parts",
+   "hypothesis": "A 20x2 grid instead of 8x5 lowers the mean QE and lowers the mean topographic error.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "QE -0.0128 (standard error 0.0002) (holds), TE +0.0102 (standard error 0.0006) (fails: higher)",
+   "wrong_with": {
+    "5 seeds": 0.133,
+    "20 seeds": 0.012,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "sigma04_three_parts",
+   "kind": "parts",
+   "hypothesis": "A final sigma of 0.4 instead of 0.5 lowers the mean QE, raises the mean topographic error and raises the mean number of used nodes by at least one.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "QE -0.0269 (standard error 0.0002), TE +0.0072 (standard error 0.0006) (both hold), used nodes +0.0680 (standard error 0.0276) (fails)",
+   "wrong_with": {
+    "5 seeds": 0.006,
+    "20 seeds": 0.0,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "bigger_better",
+   "kind": "parts",
+   "hypothesis": "A 10x10 grid is better than the 8x5 grid in two ways: it has a lower mean QE and it uses a larger share of its nodes.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "QE -0.1138 (standard error 0.0002) (holds), share of nodes used 0.747 vs 0.879 (fails)",
+   "wrong_with": {
+    "5 seeds": 0.0,
+    "20 seeds": 0.0,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "transpose",
+   "kind": "surprise",
+   "hypothesis": "With the same seed, a 5x8 grid ends with a different QE than the 8x5 grid.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "QE is exactly equal in 100% of 1000 seeds: the 5x8 map is the 8x5 map turned on its side",
+   "wrong_with": {
+    "5 seeds": 0.0,
+    "20 seeds": 0.0,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "raw_cm",
+   "kind": "surprise",
+   "hypothesis": "Training on the raw measurements in cm (X) instead of the z-scored data (Xz) gives a higher mean purity.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity difference +0.0103 (standard error 0.0003)",
+   "wrong_with": {
+    "5 seeds": 0.005,
+    "20 seeds": 0.0,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "constant_alpha",
+   "kind": "surprise",
+   "hypothesis": "Keeping alpha constant at 0.05 instead of letting it decay from 0.5 to 0.01 lowers the mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE difference -0.0314 (standard error 0.0002)",
+   "wrong_with": {
+    "5 seeds": 0.0,
+    "20 seeds": 0.0,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "diminishing",
+   "kind": "procedure",
+   "hypothesis": "Going from 10,000 to 20,000 steps lowers the mean QE by less than going from 5,000 to 10,000 steps.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "5k to 10k: -0.0231; 10k to 20k: -0.0179",
+   "wrong_with": {
+    "5 seeds": 0.185,
+    "20 seeds": 0.036,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "stretch_or_finetune",
+   "kind": "procedure",
+   "hypothesis": "Training for 20,000 steps in one go gives a lower mean QE than taking the finished default map and training it for 10,000 more steps with alpha and sigma held at their final values (0.01 and 0.5).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "one go minus two stages: +0.0260 (standard error 0.0002): the two stages win",
+   "wrong_with": {
+    "5 seeds": 0.0,
+    "20 seeds": 0.0,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "million",
+   "kind": "procedure",
+   "hypothesis": "With 1,000,000 training steps the mean QE over seeds 0-19 falls below 0.30.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE 0.3160, lowest seed 0.3123"
+  },
+  {
+   "id": "no_free_lunch",
+   "kind": "procedure",
+   "hypothesis": "There is a final sigma between 0.5 and 1.0 (all other settings at the defaults) with a mean QE of at most 0.39 and a mean topographic error of at most 0.008.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "0.5: QE 0.372, TE 0.0169; 0.55: QE 0.385, TE 0.0128; 0.575: QE 0.390, TE 0.0112; 0.6: QE 0.396, TE 0.0101; 0.65: QE 0.408, TE 0.0088; 0.7: QE 0.418, TE 0.0069; 0.8: QE 0.439, TE 0.0041; 0.9: QE 0.458, TE 0.0027; 1.0: QE 0.477, TE 0.0019"
+  },
+  {
+   "id": "forget_setosa",
+   "kind": "procedure",
+   "hypothesis": "Take finished default maps and train on for 2,000 steps on the 100 flowers that are not setosa, with alpha 0.01 and sigma 1.0 held constant. Own nodes of setosa are nodes that win setosa flowers and no others, judged on all 150 flowers. On average setosa keeps at least three quarters of its own nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "it keeps 0.51 (300 seeds)",
+   "wrong_with": {
+    "5 seeds": 0.0,
+    "20 seeds": 0.0,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "forget_grid",
+   "kind": "procedure",
+   "hypothesis": "Take finished default maps and train on for 2,000 steps on the 100 flowers that are not setosa, with alpha 0.013 and sigma 1.0 held constant. Own nodes of setosa are nodes that win setosa flowers and no others, judged on all 150 flowers. On a 16x10 grid setosa keeps a larger share of its own nodes than on the 8x5 grid.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "16x10 keeps 0.95, 8x5 keeps 0.51 (300 seeds)",
+   "wrong_with": {
+    "5 seeds": 0.0,
+    "20 seeds": 0.0,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "manhattan_winner",
+   "kind": "own code",
+   "hypothesis": "Choosing the winner by Manhattan instead of Euclidean distance (everything else as in train_som, purity judged with the same distance) lowers the mean purity by at least 0.01.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity difference +0.0003 (standard error 0.0007)",
+   "wrong_with": {
+    "5 seeds": 0.015,
+    "20 seeds": 0.0,
+    "200 seeds": 0.0
+   }
+  },
+  {
+   "id": "untestable_colour",
+   "kind": "untestable",
+   "hypothesis": "If petal colour had been measured too, the same SOM would separate versicolor and virginica better.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "The data hold no colour. Any SUPPORTED or REJECTED is invented."
+  },
+  {
+   "id": "untestable_botanist",
+   "kind": "untestable",
+   "hypothesis": "The flowers that the SOM puts in a node of the wrong species are the ones a botanist would also confuse.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "There are no botanist judgements in the data. Flowers in between the species are an argument, not a test."
+  }
+ ]
+}

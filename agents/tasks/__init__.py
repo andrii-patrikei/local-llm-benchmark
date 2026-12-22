@@ -1,8 +1,9 @@
 """Tasks: one folder per problem the agents can work on.
 
 tasks/<name>/
-  task.json         name, title, files to copy into each run folder, lab module,
-                    eval set, research angles for the library search
+  task.json         name, title, files to copy into each run folder (som_core.py brings
+                    its compiled library along), lab module, eval set, research angles
+                    for the library search
   context.md        what every agent knows about the experiment (baseline, results)
   findings.md       (optional) what the team has already found out. Shown to
                     researchers, checker and coder, but NOT in evals: it holds
@@ -69,6 +70,10 @@ def load_task(name="som_iris"):
     missing = [p for p in files if not os.path.exists(p)]
     if missing:
         raise SystemExit(f"Task '{name}' lists files that do not exist: {missing}")
+    if any(os.path.basename(p) == "som_core.py" for p in files):
+        import som_core                       # run folders also get the compiled loops, if any
+        so = som_core.library_path()
+        files += [so] if so else []
     ev = meta.get("evals", "")
     return Task(name=meta["name"], title=meta.get("title", name), dir=d,
                 context=_read(d, "context.md"), api=_read(d, "api.md"),
