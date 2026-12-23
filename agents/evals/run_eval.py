@@ -232,8 +232,12 @@ def main():
         from concurrent.futures import ThreadPoolExecutor, as_completed
         print(f"Running {total} runs, {args.jobs} at a time ...")
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for fut in as_completed([pool.submit(one, w) for w in work]):
-                report(fut.result())
+            try:
+                for fut in as_completed([pool.submit(one, w) for w in work]):
+                    report(fut.result())
+            except KeyboardInterrupt:          # Ctrl+C: do not start the claims that still wait
+                pool.shutdown(wait=False, cancel_futures=True)
+                sys.exit(f"Stopped after {len(rows)} of {total} runs. They are in {out_dir}")
     meta["minutes"] = round((time.time() - t0) / 60, 1)
     with open(os.path.join(out_dir, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)

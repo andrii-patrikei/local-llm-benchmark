@@ -8,10 +8,11 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 | Coder | `coder_agent_v6.3.md` | step 5, evals |
 | Reviewer | `reviewer_v3.md` | step 5, evals |
 | Expert roles for ideas | `roles/*.md` | step 6 |
-| Idea writer for a real method | `ideas_v1.md`; with expert roles `ideas_v2.md` | step 10 |
+| Idea writer for a real method | `ideas_v1.md`; with expert roles `ideas_v3.md` | step 10 |
 | Expert roles for a real method | `experts/*.md` | step 10 `--roles`, step 11 |
 | Builder of one idea | `improver_v1.md` | step 10 |
-| Two quick tests of the roles | `twins_v1.md`, `rate_v1.md` | step 11 |
+| Is it an earlier idea in other words? | `twins_v1.md` | step 10, step 11 |
+| What is an idea worth? (the sieve) | `rate_v1.md` | step 10, step 11 |
 
 ## What changed in the coder prompt, and why
 
@@ -23,6 +24,10 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 | v6.1 | One library search before the main experiment; print the side effects of a change | A wider final sigma cut TE from 0.016 to 0.002 but raised QE from 0.37 to 0.48, and the verdict did not say so |
 | v6.2 | Definitions of measures come from the lab's code, not from the library; never retype numbers into a script | Searches for "topographic error" returned the update rule; one run copied 20 values by hand |
 | **v6.3** | If a claim compares two settings, the comparison on the same seeds decides | Two runs saw identical results and gave different verdicts |
+
+**Idea writers.** `ideas_v2.md` was used until Dec 22. `ideas_v3.md` adds one condition: an idea must
+be possible with what the method gets. In the role test 16 of 162 expert ideas needed the task or the
+child of a recording, which the method never sees.
 
 ## The expert roles in `experts/`
 

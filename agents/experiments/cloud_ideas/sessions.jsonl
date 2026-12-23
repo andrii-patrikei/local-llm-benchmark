@@ -1,0 +1,14 @@
+{"model":"sonnet","session":1,"tokens":95660,"tool_uses":25,"ms":883233}
+{"model":"haiku","session":1,"tokens":103833,"tool_uses":34,"ms":1765318}
+{"model":"sonnet","session":2,"tokens":97305,"tool_uses":23,"ms":1225442}
+{"model":"haiku","session":2,"tokens":105246,"tool_uses":31,"ms":674306}
+{"model":"sonnet","session":3,"tokens":101949,"tool_uses":24,"ms":1268385}
+{"model":"haiku","session":3,"tokens":104851,"tool_uses":33,"ms":709747}
+{"model":"sonnet","session":4,"tokens":96993,"tool_uses":16,"ms":282492}
+{"model":"opus","session":1,"tokens":216000,"tool_uses":60,"ms":4726226}
+{"model":"sonnet","session":5,"tokens":98629,"tool_uses":16,"ms":226348}
+{"model":"haiku","session":4,"tokens":114938,"tool_uses":41,"ms":3208932}
+{"model":"haiku","session":5,"tokens":112410,"tool_uses":32,"ms":661429}
+{"model":"sonnet_builds","session":1,"tokens":106830,"tool_uses":null,"ms":null}
+{"model":"haiku_builds","session":1,"tokens":119503,"tool_uses":null,"ms":null}
+{"model":"opus","session":2,"tokens":280164,"tool_uses":null,"ms":null}

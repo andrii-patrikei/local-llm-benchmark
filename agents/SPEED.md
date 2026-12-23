@@ -70,7 +70,9 @@ the server log) keeps them in normal memory. Not tested yet.
 The models were not the slow part: one 8x5 map took 54 ms in NumPy, so 1,000 seeds took a
 minute and the agents settled for 5 to 40. `som_core.c` does the same steps with **the same
 result to the last bit** in about 2.5 ms (measured on a small cloud machine, one thread), and
-`train_many` uses several threads. `python som_core.py` checks both on your machine. What more
+`train_many` uses several threads. `python som_core.py` checks both on your machine. For the robust maps of the
+movement data there is a second version for processors with AVX-512, again with the same bits: 16 instead of 47 ms per
+map on the cloud machine, so one look of the scorer takes 15 instead of 39 seconds there. What more
 seeds changed: [experiments/findings_recheck/report.md](experiments/findings_recheck/report.md).
 
 ## The processor: clock limit, time and heat
@@ -80,24 +82,38 @@ clock limit, and that limit is part of every time measured here. Since Dec 22 ev
 (`clock_limit_ghz` in `history.jsonl` and `verdict.json`), and every run of step 10 also notes the
 real clock and the temperature in its `summary.md`.
 
-| When | Limit | Temperature |
-|---|---|---|
-| Until the evening of Dec 21 | none | up to 96 °C |
-| The night of Dec 21 to 22 | 4.2 GHz, set shortly after the start | about 65 °C |
-| Blocks by day since Dec 22 | up to 5.0 GHz | 80 to 90 °C are fine |
+**The clock test (Dec 22).** The same fixed job, 16 processes, no graphics card, 4 minutes per limit
+([results/bench](results/bench)):
+
+| Limit | Speed | Temperature, mean (highest) | Power | Energy for one round |
+|---|---|---|---|---|
+| 4.2 GHz | 1.00 | 63 °C (64) | 135 W | 1.50 kJ |
+| **4.6 GHz** | **1.09** | **76 °C (77)** | **172 W** | **1.75 kJ** |
+| 4.8 GHz | 1.12 | 82 °C (84) | 189 W | 1.88 kJ |
+| 5.0 GHz | 1.12 | 84 °C (87) | 191 W | 1.89 kJ |
+
+- **Power is the limit, not heat.** At about 190 W the processor does not get faster any more (the
+  socket limit of this model is 200 W). Judged by its speed it then runs at about 4.7 GHz, whatever
+  the limit says.
+- **4.6 GHz is the setting for long runs:** 97% of the top speed, 9 °C cooler than 5.0, and room for the
+  heat of the graphics card.
+- All rounds at all limits gave the same groups to the last bit, so the processor makes no mistakes.
+- The column "Real clock" in the file of this first test is too rough. 4.41 GHz at the 4.8 limit cannot
+  be right, because that run was faster than the one at 4.6. The script now counts only the threads
+  that work.
+
+| When | Limit |
+|---|---|
+| Until the evening of Dec 21 | none |
+| The night of Dec 21 to 22 | 4.2 GHz, set shortly after the start |
+| Blocks by day since Dec 22 | 4.6 GHz. With the graphics card working: 73 to 79 °C on average, 89 °C at most |
 
 ```bash
 python machine.py               # limit, real clock and temperature now
-python machine.py --limit 5.0   # set the limit, a restart removes it
+python machine.py --limit 4.6   # set the limit, a restart removes it
 python evals/bench_clock.py     # the clock test, about 16 minutes
 ```
 
-The clock test runs the same fixed job at 4.2, 4.6, 4.8 and 5.0 GHz and saves time, real clock,
-temperature and power for git ([results/bench](results/bench)). It stops when a limit gets hotter than
-88 °C and leaves the fastest one that stayed cooler. It also checks that every round gives the same
-result to the last bit: a processor that is too fast for its cooling or voltage makes mistakes before
-it crashes. **Not run yet.**
-
-What to expect: in the night one idea took 3.7 minutes, and roughly half of that was processor work
-(scripts and scores), the rest was Qwen on the graphics card. So 5.0 instead of 4.2 GHz (+19%) should
-give about 8% more ideas per hour, and up to 19% more settings of the dice.
+What it brings: in the night one idea took 3.7 minutes, and roughly half of that was processor work
+(scripts and scores), the rest was Qwen on the graphics card. So 4.6 instead of 4.2 GHz should give
+about 4% more ideas per hour, and up to 9% more settings of the dice. This is an estimate.

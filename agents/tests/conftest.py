@@ -38,6 +38,8 @@ class FakeServer:
                     self._send({"model_path": "/models/fake.gguf", "build_info": "test",
                                 "default_generation_settings": {"n_ctx": 4096},
                                 "total_slots": 1, "modalities": {"vision": False}})
+                elif self.path == "/health":
+                    self._send({"status": "ok"})
                 else:
                     self._send({"error": "not found"}, 404)
 

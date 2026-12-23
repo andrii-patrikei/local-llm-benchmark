@@ -1,0 +1,67 @@
+{
+ "note": "Qwen4-35B-A3B in the third block of Dec 22 (results/improve_own/history.jsonl, ideas 106 to 409 without the dice)",
+ "ideas": 90,
+ "scored": 70,
+ "better_on_search": 13,
+ "hits": 2,
+ "kept": [
+  {
+   "n": 57,
+   "id": 374,
+   "title": "Decorrelate features by whitening rotation",
+   "search": 0.93692,
+   "fresh": {
+    "diff": 0.01546,
+    "se": 0.00376,
+    "better": 39,
+    "worse": 11,
+    "seeds": [
+     38400,
+     38404
+    ],
+    "mean": 0.96704,
+    "best": 0.95157
+   }
+  },
+  {
+   "n": 62,
+   "id": 380,
+   "title": "Use link-based node similarity directly",
+   "search": 0.93924,
+   "fresh": {
+    "diff": 0.00139,
+    "se": 0.00041,
+    "better": 23,
+    "worse": 7,
+    "seeds": [
+     39000,
+     39014
+    ],
+    "mean": 0.96877,
+    "best": 0.96738
+   }
+  }
+ ],
+ "median_gain_on_search": -0.17,
+ "best_gain_on_search": 4.98,
+ "first_20": {
+  "ideas": 20,
+  "scored": 14,
+  "better_on_search": 4,
+  "hits": 0,
+  "kept": 0,
+  "median_gain_on_search": -0.26,
+  "best_gain_on_search": 0.06
+ },
+ "first_8": {
+  "ideas": 8,
+  "scored": 6,
+  "better_on_search": 0,
+  "hits": 0,
+  "kept": 0,
+  "median_gain_on_search": -0.62,
+  "best_gain_on_search": 0.0
+ },
+ "minutes": 119,
+ "tokens_per_idea": 8668
+}

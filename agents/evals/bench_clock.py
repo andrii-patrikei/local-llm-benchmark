@@ -7,8 +7,8 @@ Only the second half counts, because then the processor is as warm as it gets.
 - The test goes from slow to fast and stops when a limit gets hotter than --max-temp.
 - Every round must give the same groups to the last bit. If not, the processor makes mistakes at
   this clock (cooling, voltage or memory) and no result from it can be trusted.
-- At the end the fastest limit that stayed cool enough is set, until the next restart. After
-  Ctrl+C the old limit is set again.
+- At the end the lowest limit with at least 97% of the top speed is set, until the next restart: the
+  last few percent cost the most heat and power. After Ctrl+C the old limit is set again.
 
   python evals/bench_clock.py                       # 4.2, 4.6, 4.8 and 5.0 GHz, about 16 minutes
   python evals/bench_clock.py --limits 4.4,5.2 --minutes 3 --max-temp 85
@@ -106,6 +106,13 @@ def fine(r, max_temp):
     return r["same_groups"] and r["temp_c"] is not None and r["temp_c"] <= max_temp
 
 
+def choose(rows, max_temp, enough=0.97):
+    """The lowest limit that is fine and has nearly the top speed, or None."""
+    good = [r for r in rows if fine(r, max_temp)]
+    top = min((r["round_s"] for r in good), default=0)
+    return next((r["limit_ghz"] for r in good if r["round_s"] * enough <= top), None)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--limits", default="4.2,4.6,4.8,5.0", help="GHz")
@@ -131,7 +138,7 @@ def main():
                 rows.append({**row, "same_groups": all(p == want for p in prints)})
                 if not fine(rows[-1], a.max_temp):
                     break
-        now = max((r["limit_ghz"] for r in rows if fine(r, a.max_temp)), default=limits[0])
+        now = choose(rows, a.max_temp) or limits[0]
     finally:
         machine.set_limit(now)
     when, last = dt.datetime.now(), rows[-1]
@@ -142,7 +149,9 @@ def main():
         L += [f"**At {last['limit_ghz']} GHz the same job gave different groups. The processor makes mistakes there. Do not use this clock.**", ""]
     elif not fine(last, a.max_temp):
         L += [f"{last['limit_ghz']} GHz was hotter than {a.max_temp:g} °C, so the test stopped there.", ""]
-    L += [f"Set now: **{now} GHz**. A restart removes the limit. To set it again: `python machine.py --limit {now}`", ""]
+    if len(rows) > 1 and rows[-2]["round_s"] < 1.01 * last["round_s"]:
+        L += [f"{last['limit_ghz']} GHz is not faster than {rows[-2]['limit_ghz']} GHz: the processor is at its power or heat limit.", ""]
+    L += [f"Set now: **{now} GHz**, the lowest limit with at least 97% of the top speed. A restart removes it. To set it again: `python machine.py --limit {now}`", ""]
     os.makedirs(a.out, exist_ok=True)
     name = os.path.join(a.out, f"clock_{when:%Y%m%d-%H%M%S}")
     for end, text in ((".md", "\n".join(L)), (".json", json.dumps({"date": when.isoformat(timespec="seconds"), "cpu": cpu, "processes": a.processes, "minutes": a.minutes,

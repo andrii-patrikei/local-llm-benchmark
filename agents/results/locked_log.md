@@ -42,3 +42,35 @@ best.py against vote_links: -0.1 points (standard error 0.5), children better / 
 This look only tested the program, before the first night on this task. The method that is called best.py here was
 not kept, and nothing was chosen from it. Five guesses at what it was did not match (the program showed only "same"
 or "different"). From now on every look saves its method in locked_looks/.
+
+## Look 5: Dec 22, experiments/whitening.py
+
+Five methods, fixed in advance, every child on its own scale. Main comparison: ten short maps with whitening (idea 374
+of the third block) against the same without. The best program of the loop is the last one that it kept (idea 380).
+
+| Method | rqa | autocorr | spectr | mix | tsfresh | Mean |
+|---|---|---|---|---|---|---|
+| published map | 0.710 | 0.919 | 0.994 | 0.986 | 0.968 | 0.916 |
+| vote_links | 0.771 | 0.969 | 0.998 | 0.996 | 1.000 | 0.947 |
+| vote_links, whitened | 0.857 | 0.949 | 0.984 | 0.985 | 1.000 | 0.955 |
+| best program of the loop | 0.876 | 0.956 | 0.986 | 0.990 | 1.000 | 0.962 |
+| with labels: LDA | 0.917 | 0.968 | 0.995 | 0.995 | 0.995 | 0.974 |
+
+Whitening: +0.8 points (95% interval +0.1 to +1.6, p = 0.048), children better / worse 19 / 7. Half of what the 54
+children had shown (+1.6), and all of it in rqa. The best program of the loop against vote_links: +1.5 points
+(+0.6 to +2.4, p = 0.003), 21 / 6. [Report](../experiments/whitening/report.md)
+
+## Look 6: Dec 22, evening, experiments/cloud_ideas (Haiku, Sonnet and Opus in the place of Qwen)
+
+Three programs, fixed in advance: the start of the third block, the last program of Opus after 8 ideas, the last program of the
+local loop (the same as in look 5). Haiku and Sonnet kept nothing, so their program is the start.
+
+| Method | rqa | autocorr | spectr | mix | tsfresh | Mean |
+|---|---|---|---|---|---|---|
+| start (idea 8, twenty maps that vote) | 0.789 | 0.967 | 0.998 | 0.995 | 1.000 | 0.950 |
+| local loop, idea 380 | 0.873 | 0.955 | 0.987 | 0.991 | 1.000 | 0.961 |
+| Opus, idea 109 | 0.925 | 0.968 | 0.995 | 0.991 | 0.995 | 0.975 |
+
+Opus against the start: +2.5 points (95% interval +1.3 to +3.7), children better / worse 20 / 5.
+Opus against the local loop: +1.4 points (+0.3 to +2.4). [Report](../experiments/cloud_ideas/report.md),
+[the program](../experiments/cloud_ideas/programs/)

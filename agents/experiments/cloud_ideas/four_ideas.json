@@ -1,0 +1,30 @@
+[
+ {
+  "id": 105,
+  "title": "Cut fourteen groups, then merge to seven",
+  "change": "In vote_links take the 14 leading vectors of S instead of 7 and let kmeans cut 14 small groups on unit_rows(U); new rows go to the nearest of the 14 centres exactly as now. Then merge small groups until 7 are left, each time the pair (a, b) with the lowest cost n_a*n_b/(n_a+n_b) * (m_a-m_b)' inv(C_ab) (m_a-m_b), where m_a and m_b are the group means of the 27 clipped features of the training rows. C_ab is the scatter inside the pair itself, steadied by the scatter inside all groups: C_ab = (S_a + S_b + 50*P) / (n_a + n_b + 50), with S_a the sum of squares and products of group a around its mean and P the pooled covariance inside all current groups plus 10% of its mean diagonal on the diagonal. After every merge compute n, m, S and P again; training rows and new rows take the number of the merged group in which their small group ends up.",
+  "why": "The cut through crawling goes through one broad cloud, so its halves lie close together in units of their own scatter, while cone shuffle run and bench jumping can be told apart in 96% of the cases by a weighted sum of features, which is what this cost measures. So the halves of crawling should be joined before the two tasks are.",
+  "base": "programs/start.py"
+ },
+ {
+  "id": 106,
+  "title": "Replay the groups into a linear discriminant",
+  "change": "The current method stays the fast first system and gives the training rows their groups. Then a slow second system learns them by replay: from the current groups compute the means m_g, the shares p_g and the pooled covariance P inside the groups (add 10% of its mean diagonal to the diagonal), and give every training row x the group with the highest score m_g' inv(P) x - 0.5 * m_g' inv(P) m_g + log(p_g). Repeat this with the new groups up to 20 times or until no row changes; a group that would fall under 10 rows keeps its old mean. The new segments get their group from the final scores and no longer from the nearest centre in the vote space.",
+  "why": "In rqa a linear rule with labels reaches 0.94 and the maps reach 0.80, so the borders between the tasks are weighted sums of correlated features, which a Manhattan distance to prototypes cannot see. The rough groups are mostly right, so a rule with one common covariance learned from them can correct the segments near the borders, also the shuttle runs and bench jumps that are mixed up in autocorr.",
+  "base": "programs/opus_105.py"
+ },
+ {
+  "id": 107,
+  "title": "Second round of maps in fluctuation units",
+  "change": "Run the current method as it is, but stop merging at 12 groups. Compute P, the pooled covariance of the 27 clipped features inside these 12 groups (plus 1% of its mean diagonal on the diagonal), and T, the covariance of all training rows, and find the directions v_j and ratios r_j with T v = r P v, scaled so that v'Pv = 1. Every training row and every new row z gets the new coordinates y_j = sqrt(max(0, 1 - 1/r_j)) * v_j'z, so each direction is measured in units of its own fluctuation and directions that only fluctuate disappear. Then train the 20 maps a second time, on y instead of z, and do votes, cut and merge to 7 on y exactly as now; the groups of this second round are the result for training rows and new rows.",
+  "why": "In rqa the inner variance of a task is up to 6 in its longest direction and far below 1 in most others, and cone shuffle run and bench jumping differ by small steps across that direction, which a Manhattan distance in the raw features drowns. In units of the fluctuation the clouds become round, so the same maps can separate and place them; where the tasks are already far apart (the other sets) the votes stay as clear as they are.",
+  "base": "programs/opus_105.py"
+ },
+ {
+  "id": 108,
+  "title": "Many cuts at several scales vote",
+  "change": "Keep the vote matrix S, but repeat the cut and the merge 25 times with a different seed of kmeans and a different number of small groups each time (16, 20, 24, 28, 32, 36, 40 in turn), every time down to 7 groups for the training rows and the new rows. Take as reference the run whose training groups agree best with all other runs (highest mean share of pairs of training rows that both runs treat alike, together in both or apart in both). Rename the groups of every run: a group gets the number of the reference group with which it shares most training rows. Every training row and every new row then gets the number that it received most often in the 25 runs.",
+  "why": "One cut with one number of small groups depends on chance: in some folds a small group that mixes cone shuffle run and bench jumping pulls the two tasks together. Such errors differ from run to run, while the borders between real tasks come back at every scale, so the majority keeps the right ones.",
+  "base": "programs/opus_107.py"
+ }
+]

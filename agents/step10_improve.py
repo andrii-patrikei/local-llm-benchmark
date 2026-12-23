@@ -24,6 +24,8 @@ looks at the two feature sets that still have room. --task movement is the first
   roles    --roles all: experts from five fields and a general writer take turns (roles.py,
            prompts/experts/). The builder is not told who had the idea, and the summary counts
            what each field brought. Without --roles all ideas come from the general prompt.
+  sieve    before an idea is built, five raters guess what it is worth. The worst third is not built
+           (sieve.py). It is on once its rule has passed a check (step11_roles.py sieve).
   dice     the control. One worker without a model tries the 320 settings of the voting maps
            (number, size, training, limit for outliers) in random order, by the same rules,
            on CPU cores that would be idle. If the models find nothing better than the dice,
@@ -54,6 +56,7 @@ import itertools
 import json
 import os
 import queue
+import random
 import re
 import shutil
 import signal
@@ -70,6 +73,7 @@ import machine  # noqa: E402
 import movement_lab as lab  # noqa: E402
 import roles  # noqa: E402
 import sandbox  # noqa: E402
+import sieve  # noqa: E402
 from step5_agent import Toolbox, code_version, cut  # noqa: E402
 
 FILES = {p: os.path.join(HERE, "data", f"movement_{p}.npz") for p in ("dev", "locked")}
@@ -257,6 +261,10 @@ def fresh_test(judge, code, old, number, step=5, most=20, z=3):
 # ideas --------------------------------------------------------------------------------
 def outcome(h):
     """What happened to an idea, in a few words."""
+    if h.get("sieve") == "skipped":
+        return "judged to be worse, not built"
+    if "looks" not in h and not h.get("running"):
+        return "waiting"
     if h.get("search") is not None:
         return f"{h['search'] - h['search_best']:+.4f}"
     if h.get("running"):
@@ -274,7 +282,7 @@ def tried_text(history, limit=25, titles=200):
         lines = ["Older ideas, title and result:", *(f"- {h['title']}{': ' + h['change'][:90] if h.get('by') == 'dice' else ''} [{outcome(h)}{', KEPT' if h.get('accepted') else ''}]"
                                                      for h in older), "The latest ideas:"]
     for h in history[-limit:]:
-        r = outcome(h) if "looks" in h or h.get("running") else "waiting"
+        r = outcome(h)
         r += " on the search seeds" if h.get("search") is not None else ""
         if h.get("fresh"):
             r += f", {h['fresh']['diff']:+.4f} on fresh seeds"
@@ -322,7 +330,7 @@ def propose(model, n, task, best_code, best_mean, history, max_tokens=3500, role
     """Asks a model for n ideas. Returns (new ideas, ideas that repeat earlier ones, the view of the role)."""
     from rag.notebook import similarity
     from step7_lead_rag import extract_json
-    with open(os.path.join(HERE, "prompts", "ideas_v2.md" if role else "ideas_v1.md"), encoding="utf-8") as f:
+    with open(os.path.join(HERE, "prompts", "ideas_v3.md" if role else "ideas_v1.md"), encoding="utf-8") as f:
         system = f.read().replace("{n}", str(n))
     user = (f"{task.full_context}\n{task.api}\n\nCurrent best method, mean accuracy {best_mean:.4f}:\n{method_text(best_code)}\n\n"
             f"Already tried (difference to the best at that time):\n{tried_text(history)}\n\n")
@@ -484,8 +492,10 @@ def read_proposals(out):
 
 def experts(out, per_hour=0):
     """Writes experts.md, the comparison over all blocks. Returns its lines (empty without roles)."""
-    L = roles.so_far(read_history(), read_proposals(out), per_hour)
+    rows, written = read_history(), read_proposals(out)
+    L = roles.so_far(rows, written, per_hour)
     if L:
+        L += ["", *sieve.report(rows, written)]
         with open(os.path.join(KEEP, "experts.md"), "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(L) + "\n")
     return L
@@ -525,7 +535,7 @@ def summary(folder, rows, start, best, info, proposals=()):
     L = [f"# Improvement run {os.path.basename(folder)}", "",
          f"{len(everything)} ideas in {info['minutes']} minutes ({info['per_hour']:.0f} of the models per hour), {info['agents']} agents, ideas by {info['ideas_from']}. "
          f"Start {start['mean']:.4f}, best now {best['mean']:.4f} (search seeds; this number is optimistic, --final is the honest one). {info['machine']}".rstrip(), "",
-         *control(everything), *who, "## Ideas", "",
+         *control(everything), *who, *sieve.report(everything, proposals), "## Ideas", "",
          "| # | Idea | By | Looks | Search seeds | Fresh seeds (standard error) | Children better / worse | Kept |", "|---|---|---|---|---|---|---|---|"]
     for h in rows:
         s, f = outcome(h), h.get("fresh")
@@ -537,14 +547,15 @@ def summary(folder, rows, start, best, info, proposals=()):
         f.write("\n".join(L) + "\n")
 
 
-def log_proposals(folder, proposals, lock, tag, new, old, twins, view):
-    """Every idea that was written, also the repeats: runs/improve/<time>/proposals.jsonl"""
-    rows = [{"task": TASK, **tag, "status": s, **i} for s, ideas in (("new", new), ("repeat", old), ("twin", twins)) for i in ideas]
+def log_proposals(folder, proposals, lock, rows):
+    """Every idea that was written, also the repeats: runs/improve/<time>/proposals.jsonl. The view of the
+    role is only kept there."""
     with lock:
-        proposals += rows
         with open(os.path.join(folder, "proposals.jsonl"), "a", encoding="utf-8") as f:
-            for r in rows:
-                f.write(json.dumps({**r, "view": view}, ensure_ascii=False) + "\n")
+            for status, idea in rows:
+                view = idea.pop("view", "")
+                proposals.append({"task": TASK, "status": status, **idea})
+                f.write(json.dumps({**proposals[-1], "view": view}, ensure_ascii=False) + "\n")
 
 
 def improve(args):
@@ -604,24 +615,46 @@ def run(args, todo, halt):
     t0, stop, rows, given = time.time(), threading.Event(), [], [0]
     turns = roles.Turns(roles.teams(args.roles), len(history), Counter(h.get("role") for h in history)) if args.roles else None
     batch, proposals, again = args.batch or (2 if turns else 4), [], []
-    info = {"agents": args.agents, "ideas_from": ", ".join([n for n, _ in writers] + (["dice"] if args.dice else [])), "machine": ""}
+    sieving = bool(args.agents) and (args.sieve == "on" or args.sieve == "auto" and sieve.passed())
+    pool, sifting, rng = [], threading.Lock(), random.Random(len(history))       # pool: ideas that wait for the sieve
+    skipped = [{**p, "sieve": "skipped"} for p in read_proposals(args.out) if p["status"] == "skipped"]
+    info = {"agents": args.agents, "ideas_from": ", ".join([n for n, _ in writers] + (["dice"] if args.dice else [])) + (", with the sieve" if sieving else ""), "machine": ""}
     if args.agents:
+        print(f"[sieve] {'on' if sieving else 'off'}")
         for i in waiting():                                 # written in an earlier run, not built yet
-            todo.put(i)
+            if sieving and "sieve" not in i:
+                pool.append(i)
+            else:
+                todo.put(i)
         waiting([])
 
     def time_left():
         return not halt.is_set() and (not args.hours or time.time() - t0 < args.hours * 3600)
 
+    def sift(last):
+        """Lets the raters judge the pool when it is large enough. Returns [(status, idea)]."""
+        with sifting:
+            ideas = list(pool)
+            if not ideas or len(ideas) < sieve.BATCH and not last:
+                return []
+            with lock:
+                code, mean = best["code"], best["mean"]
+            build, bad = sieve.sort_out(helper, task, mean, method_text(code), ideas, rng)
+            with lock:
+                skipped.extend(bad)
+                del pool[:len(ideas)]
+            print(f"[sieve] {len(ideas)} ideas judged, {len(bad)} not built: {'; '.join(i['title'] for i in bad)}", flush=True)
+            return [("new", i) for i in build] + [("skipped", i) for i in bad]
+
     def writer(k, name, model):
         fails = 0
         while not stop.is_set() and time_left() and fails < 15:         # nothing new 15 times: out of ideas, or the server is gone
-            if todo.qsize() >= args.agents:
+            if todo.qsize() >= args.agents * (2 if sieving else 1):
                 stop.wait(1)
                 continue
             with lock:
                 code, mean = best["code"], best["mean"]
-                seen = [h for h in history if h["by"] != "dice" or h.get("accepted")] + list(todo.queue)
+                seen = [*skipped, *(h for h in history if h["by"] != "dice" or h.get("accepted")), *todo.queue, *pool]
                 team, role = turns.next() if turns else ("", None)
             tag, ideas, twins = {"by": name, "team": team, "role": role["name"]} if role else {"by": name}, [], []
             try:
@@ -630,17 +663,23 @@ def run(args, todo, halt):
                     old = twin(helper, i, [h for h in seen if h["by"] != "dice"] + ideas)
                     if old:
                         twins.append({**i, "twin_of": old["title"]})
-                        again.append(f"{i['title']}: the same as \"{old['title']}\" [{outcome(old) if 'looks' in old else 'waiting'}]")
+                        again.append(f"{i['title']}: the same as \"{old['title']}\" [{outcome(old)}]")
                     else:
-                        ideas.append({**i, **tag})
+                        ideas.append({**i, **tag, "view": view})
             except Exception as e:
                 repeats, view = [], ""
                 print(f"[ideas] {name}: {str(e)[:150]}")
             fails = 0 if ideas else fails + 1
-            log_proposals(folder, proposals, lock, tag, ideas, repeats, twins, view)
-            for i in ideas:
-                todo.put(i)
             print(f"[ideas] {name}{' as ' + role['name'] if role else ''}: {len(ideas)} new, {len(repeats) + len(twins)} tried before", flush=True)
+            done = [("new", i) for i in ideas]
+            if sieving:
+                with lock:
+                    pool.extend(ideas)
+                done = sift(last=fails >= 15)
+            log_proposals(folder, proposals, lock, done + [(s, {**i, **tag, "view": view}) for s, old in (("repeat", repeats), ("twin", twins)) for i in old])
+            for status, i in done:
+                if status == "new":
+                    todo.put(i)
 
     def register(idea):
         """Returns the best method at this moment and the idea's entry in the history."""
@@ -742,7 +781,7 @@ def run(args, todo, halt):
         wait_for(control_worker, patient=False)
     sandbox.stop_all()
     if args.agents:
-        waiting(list(todo.queue))
+        waiting(list(todo.queue) + pool)
     print(f"\n{len(rows)} ideas, {sum(h['accepted'] for h in rows)} kept. {info['machine']}" + (f" Read {os.path.join(folder, 'summary.md')}" if rows else ""))
     if args.roles:
         L = experts(args.out, info.get("per_hour", 0))
@@ -791,6 +830,7 @@ def main():
     ap.add_argument("--no-dice", dest="dice", action="store_false", help="without the control worker")
     ap.add_argument("--ideas-from", default="nemochonk,coder", help="config sections that write ideas")
     ap.add_argument("--roles", default="", help="experts take turns with the general writer: all, bio, bio:each, math_graphs, bio:name ... (see roles.py)")
+    ap.add_argument("--sieve", choices=["auto", "on", "off"], default="auto", help="do not build the third that the raters judge worst; auto: if its check was passed")
     ap.add_argument("--batch", type=int, default=0, help="ideas asked for at a time (default 4, with roles 2)")
     ap.add_argument("--idea-tokens", type=int, default=3500)
     ap.add_argument("--max-steps", type=int, default=14, help="tool calls per idea")

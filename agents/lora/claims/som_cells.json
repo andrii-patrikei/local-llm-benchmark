@@ -1,0 +1,873 @@
+{
+ "name": "lora_cells",
+ "task": "som_cells",
+ "about": "Training claims for the small model, never for its exam. Answers computed by lora/claims.py with 1000 seeds per setting; only claims that 200 seeds decide for certain.",
+ "verdicts": {
+  "SUPPORTED": 31,
+  "PARTLY_SUPPORTED": 6,
+  "REJECTED": 39,
+  "INCONCLUSIVE": 10
+ },
+ "items": [
+  {
+   "id": "cells_001",
+   "kind": "direction",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it lowers the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0110 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "cells_002",
+   "kind": "direction",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.2154 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "cells_003",
+   "kind": "direction",
+   "hypothesis": "Training on the raw values (X) instead of the z-scores (Xz) raises the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error +0.2285 (standard error 0.0015, 1000 seeds)"
+  },
+  {
+   "id": "cells_004",
+   "kind": "direction",
+   "hypothesis": "Starting sigma at 6.0 instead of 4.0 lowers the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.0177 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "cells_005",
+   "kind": "direction",
+   "hypothesis": "Ending the learning rate at 0.002 instead of 0.02 raises the mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE +0.1626 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "cells_006",
+   "kind": "direction",
+   "hypothesis": "Limiting Xz to the range -1 to 1 (np.clip) before training and judging lowers the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity +0.0040 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_007",
+   "kind": "direction",
+   "hypothesis": "A final sigma of 1.2 instead of 0.5 lowers the mean purity.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.0028 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_008",
+   "kind": "direction",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid raises the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0107 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "cells_009",
+   "kind": "direction",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it raises the mean purity.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity +0.0045 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_010",
+   "kind": "direction",
+   "hypothesis": "Starting the learning rate at 0.1 instead of 0.5 raises the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0064 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_011",
+   "kind": "direction",
+   "hypothesis": "A 13x9 grid instead of the 9x6 grid raises the mean purity.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity +0.0075 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_012",
+   "kind": "direction",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid raises the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0073 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "cells_013",
+   "kind": "direction",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0382 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_014",
+   "kind": "direction",
+   "hypothesis": "Leaving out the last 10 features (columns of Xz) raises the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0230 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_015",
+   "kind": "direction",
+   "hypothesis": "Ending the learning rate at 0.1 instead of 0.02 lowers the mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE -0.0715 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_016",
+   "kind": "direction",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid raises the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes -25.9980 (standard error 0.0014, 1000 seeds)"
+  },
+  {
+   "id": "cells_017",
+   "kind": "no change",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid does not change the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0107 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "cells_018",
+   "kind": "no change",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid does not change the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.2164 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_019",
+   "kind": "no change",
+   "hypothesis": "A 4x4 grid instead of the 9x6 grid does not change the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.3952 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_020",
+   "kind": "no change",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) does not change the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0382 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_021",
+   "kind": "no change",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it does not change the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0110 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "cells_022",
+   "kind": "at least",
+   "hypothesis": "Using only the first 7 features (the first columns of Xz) instead of all 30 lowers the mean purity by at least 0.016.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.0257 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_023",
+   "kind": "at least",
+   "hypothesis": "Leaving out the last 10 features (columns of Xz) lowers the mean purity by at least 0.04.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0230 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_024",
+   "kind": "at least",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid lowers the mean purity by at least 0.0038.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.0073 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "cells_025",
+   "kind": "at least",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) raises the mean QE by at least 0.37.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.2154 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "cells_026",
+   "kind": "at least",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it lowers the mean topographic error by at least 0.006.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0110 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "cells_027",
+   "kind": "at least",
+   "hypothesis": "Holding alpha constant at 0.2 (no decay) raises the mean topographic error by at least 0.17.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error +0.0987 (standard error 0.0007, 1000 seeds)"
+  },
+  {
+   "id": "cells_028",
+   "kind": "at least",
+   "hypothesis": "A 13x9 grid instead of the 9x6 grid raises the mean purity by at least 0.0046.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity +0.0075 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_029",
+   "kind": "at least",
+   "hypothesis": "Limiting Xz to the range -1 to 1 (np.clip) before training and judging raises the mean purity by at least 0.0069.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity +0.0040 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_030",
+   "kind": "at least",
+   "hypothesis": "Training on the raw values (X) instead of the z-scores (Xz) raises the mean topographic error by at least 0.14.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error +0.2285 (standard error 0.0015, 1000 seeds)"
+  },
+  {
+   "id": "cells_031",
+   "kind": "at least",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean topographic error by at least 0.074.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0382 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_032",
+   "kind": "at least",
+   "hypothesis": "Starting sigma at 1.5 instead of 4.0 lowers the mean QE by at least 0.036.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE -0.0606 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_033",
+   "kind": "at least",
+   "hypothesis": "Adding 30 columns of standard normal noise (numpy default_rng(0), samples x 30) to Xz lowers the mean purity by at least 0.0084.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0046 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "cells_034",
+   "kind": "share of seeds",
+   "hypothesis": "Ending the learning rate at 0.1 instead of 0.02 gives a lower QE than the default with the same seed in more than 85% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "100% of 1000 seeds"
+  },
+  {
+   "id": "cells_035",
+   "kind": "share of seeds",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid gives a lower topographic error than the default with the same seed in more than 90% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "73% of 1000 seeds"
+  },
+  {
+   "id": "cells_036",
+   "kind": "share of seeds",
+   "hypothesis": "Holding alpha constant at 0.2 (no decay) gives a higher topographic error than the default with the same seed in more than 85% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "100% of 1000 seeds"
+  },
+  {
+   "id": "cells_037",
+   "kind": "share of seeds",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it gives a higher purity than the default with the same seed in more than 85% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "70% of 1000 seeds"
+  },
+  {
+   "id": "cells_038",
+   "kind": "share of seeds",
+   "hypothesis": "Starting sigma at 6.0 instead of 4.0 gives a higher QE than the default with the same seed in more than 80% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "96% of 1000 seeds"
+  },
+  {
+   "id": "cells_039",
+   "kind": "share of seeds",
+   "hypothesis": "A 4x4 grid instead of the 9x6 grid gives a lower purity than the default with the same seed in more than 95% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "77% of 1000 seeds"
+  },
+  {
+   "id": "cells_040",
+   "kind": "share of seeds",
+   "hypothesis": "A 4x4 grid instead of the 9x6 grid gives a lower topographic error than the default with the same seed in more than 45% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "64% of 1000 seeds"
+  },
+  {
+   "id": "cells_041",
+   "kind": "share of seeds",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid gives a lower purity than the default with the same seed in more than 95% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "76% of 1000 seeds"
+  },
+  {
+   "id": "cells_042",
+   "kind": "2 parts",
+   "hypothesis": "A 4x4 grid instead of the 9x6 grid lowers the mean topographic error and raises the mean purity.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0058 (standard error 0.0004, 1000 seeds): holds; mean purity -0.0079 (standard error 0.0003, 1000 seeds): fails"
+  },
+  {
+   "id": "cells_043",
+   "kind": "2 parts",
+   "hypothesis": "Adding 30 columns of standard normal noise (numpy default_rng(0), samples x 30) to Xz raises the mean purity and raises the mean topographic error.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean purity -0.0046 (standard error 0.0002, 1000 seeds): fails; mean topographic error +0.0181 (standard error 0.0005, 1000 seeds): holds"
+  },
+  {
+   "id": "cells_044",
+   "kind": "2 parts",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it lowers the mean topographic error and raises the mean purity.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0110 (standard error 0.0005, 1000 seeds): holds; mean purity +0.0045 (standard error 0.0002, 1000 seeds): holds"
+  },
+  {
+   "id": "cells_045",
+   "kind": "2 parts",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean QE and lowers the mean topographic error.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean QE +0.2154 (standard error 0.0005, 1000 seeds): fails; mean topographic error -0.0382 (standard error 0.0004, 1000 seeds): holds"
+  },
+  {
+   "id": "cells_046",
+   "kind": "2 parts",
+   "hypothesis": "Using only the first 7 features (the first columns of Xz) instead of all 30 raises the mean topographic error and raises the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0063 (standard error 0.0005, 1000 seeds): fails; mean purity -0.0257 (standard error 0.0002, 1000 seeds): fails"
+  },
+  {
+   "id": "cells_047",
+   "kind": "2 parts",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid raises the mean QE and raises the mean purity.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean QE +0.2164 (standard error 0.0004, 1000 seeds): holds; mean purity -0.0073 (standard error 0.0003, 1000 seeds): fails"
+  },
+  {
+   "id": "cells_048",
+   "kind": "3 parts",
+   "hypothesis": "A 7x4 grid instead of the 9x6 grid raises the mean QE, lowers the mean purity and raises the mean number of used nodes.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean QE +0.2164 (standard error 0.0004, 1000 seeds): holds; mean purity -0.0073 (standard error 0.0003, 1000 seeds): holds; mean number of used nodes -25.9980 (standard error 0.0014, 1000 seeds): fails"
+  },
+  {
+   "id": "cells_049",
+   "kind": "3 parts",
+   "hypothesis": "A 4x4 grid instead of the 9x6 grid raises the mean topographic error, lowers the mean purity and raises the mean QE.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0058 (standard error 0.0004, 1000 seeds): fails; mean purity -0.0079 (standard error 0.0003, 1000 seeds): holds; mean QE +0.3952 (standard error 0.0004, 1000 seeds): holds"
+  },
+  {
+   "id": "cells_050",
+   "kind": "which is larger",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) raises the mean QE by more than starting sigma at 6.0 instead of 4.0.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE +0.2154 (standard error 0.0005, 1000 seeds) against mean QE +0.0177 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "cells_051",
+   "kind": "which is larger",
+   "hypothesis": "Starting sigma at 6.0 instead of 4.0 raises the mean QE by more than holding sigma constant at 1.0 (no decay).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.0177 (standard error 0.0003, 1000 seeds) against mean QE +0.2154 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "cells_052",
+   "kind": "which is larger",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it lowers the mean topographic error by more than starting the learning rate at 0.1 instead of 0.5.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0110 (standard error 0.0005, 1000 seeds) against mean topographic error -0.0064 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_053",
+   "kind": "which is larger",
+   "hypothesis": "Using only the first 7 features (the first columns of Xz) instead of all 30 lowers the mean topographic error by more than scaling every feature to the range 0 to 1 instead of z-scoring it.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0063 (standard error 0.0005, 1000 seeds) against mean topographic error -0.0110 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "cells_054",
+   "kind": "which is larger",
+   "hypothesis": "Using only the first 7 features (the first columns of Xz) instead of all 30 lowers the mean purity by more than a 7x4 grid instead of the 9x6 grid.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.0257 (standard error 0.0002, 1000 seeds) against mean purity -0.0073 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "cells_055",
+   "kind": "which is larger",
+   "hypothesis": "Ending the learning rate at 0.002 instead of 0.02 raises the mean QE by more than a 7x4 grid instead of the 9x6 grid.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.1626 (standard error 0.0003, 1000 seeds) against mean QE +0.2164 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "cells_056",
+   "kind": "relation",
+   "hypothesis": "At the default settings, seeds with a higher QE tend to have a higher purity (correlation across seeds above 0.1).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "correlation -0.11, 1000 seeds"
+  },
+  {
+   "id": "cells_057",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 85% of the seeds give a QE above 2.6.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "100% of 1000 seeds"
+  },
+  {
+   "id": "cells_058",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 10% of the seeds give a purity above 0.96.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "22% of 1000 seeds"
+  },
+  {
+   "id": "cells_059",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 35% of the seeds give a purity above 0.96.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "22% of 1000 seeds"
+  },
+  {
+   "id": "cells_060",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 15% of the seeds give a topographic error above 0.063.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "29% of 1000 seeds"
+  },
+  {
+   "id": "cells_061",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 45% of the seeds give a topographic error above 0.063.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "29% of 1000 seeds"
+  },
+  {
+   "id": "cells_062",
+   "kind": "classes",
+   "hypothesis": "At the default settings, malignant is recognised better than benign: on average over the seeds, a larger share of its samples lies in nodes whose most frequent class is malignant than for benign in nodes of benign.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "malignant 0.925, benign 0.975"
+  },
+  {
+   "id": "cells_063",
+   "kind": "classes",
+   "hypothesis": "At the default settings, on average over the seeds, at least 95% of the benign samples lie in nodes whose most frequent class is benign.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "0.975"
+  },
+  {
+   "id": "cells_064",
+   "kind": "unseen data",
+   "hypothesis": "When the map is trained only on the even rows of Xz (0, 2, 4, ...), the mean QE of the odd rows is at least 6% higher than the mean QE of the even rows.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "11.4% higher, 300 seeds"
+  },
+  {
+   "id": "cells_065",
+   "kind": "unseen data",
+   "hypothesis": "When the map is trained only on the even rows of Xz (0, 2, 4, ...), the mean QE of the odd rows is at least 18% higher than the mean QE of the even rows.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "11.4% higher, 300 seeds"
+  },
+  {
+   "id": "cells_066",
+   "kind": "own code",
+   "hypothesis": "Plain k-means with 54 centres (started from 54 random rows, 20 rounds) reaches a lower mean distance to the nearest centre than the default map's mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "map minus k-means +0.2406, 300 seeds"
+  },
+  {
+   "id": "cells_067",
+   "kind": "own code",
+   "hypothesis": "Plain k-means with 54 centres (started from 54 random rows, 20 rounds) reaches a higher mean distance to the nearest centre than the default map's mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "map minus k-means +0.2406, 300 seeds"
+  },
+  {
+   "id": "cells_068",
+   "kind": "scan",
+   "hypothesis": "Among the grids 9x6, 13x9, 4x4 and 7x4 (everything else at the defaults), the mean topographic error is lowest for 4x4.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "9x6: 0.0572, 13x9: 0.0601, 4x4: 0.0515, 7x4: 0.0465"
+  },
+  {
+   "id": "cells_069",
+   "kind": "scan",
+   "hypothesis": "Among the starting values of sigma 4, 1.5 and 6 (everything else at the defaults), the mean QE is lowest for 1.5.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "4: 2.6293, 1.5: 2.5687, 6: 2.6471"
+  },
+  {
+   "id": "cells_070",
+   "kind": "scan",
+   "hypothesis": "Among the starting values of sigma 4, 1.5 and 6 (everything else at the defaults), the mean QE is highest for 4.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "4: 2.6293, 1.5: 2.5687, 6: 2.6471"
+  },
+  {
+   "id": "cells_071",
+   "kind": "scan",
+   "hypothesis": "Among the final learning rates 0.02, 0.1 and 0.002 (everything else at the defaults), the mean QE is lowest for 0.02.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "0.02: 2.6293, 0.1: 2.5578, 0.002: 2.7919"
+  },
+  {
+   "id": "cells_072",
+   "kind": "scan",
+   "hypothesis": "Among the final learning rates 0.02, 0.1 and 0.002 (everything else at the defaults), the mean QE is highest for 0.02.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "0.02: 2.6293, 0.1: 2.5578, 0.002: 2.7919"
+  },
+  {
+   "id": "cells_073",
+   "kind": "exact",
+   "hypothesis": "Multiplying all values of Xz by 2 gives exactly twice the QE for the same seed.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "every step of the training scales with the data"
+  },
+  {
+   "id": "cells_074",
+   "kind": "exact",
+   "hypothesis": "Reversing the order of the columns of Xz changes the QE for the same seed by more than 0.001.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "distances do not depend on the order of the columns"
+  },
+  {
+   "id": "cells_075",
+   "kind": "exact",
+   "hypothesis": "Adding 5 to every value of Xz changes the QE for the same seed by more than 0.001.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "distances do not change when everything moves together"
+  },
+  {
+   "id": "cells_076",
+   "kind": "exact",
+   "hypothesis": "Repeating a run with the same seed and settings gives exactly the same QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "all random numbers come from the seed"
+  },
+  {
+   "id": "cells_077",
+   "kind": "untestable",
+   "hypothesis": "The same map would separate malignant and benign samples just as well in patients of another hospital.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "cells_078",
+   "kind": "untestable",
+   "hypothesis": "Samples in mixed nodes come from patients who are older than the others.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "cells_079",
+   "kind": "untestable",
+   "hypothesis": "Cells photographed with a newer microscope would give a lower mean QE.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "cells_080",
+   "kind": "untestable",
+   "hypothesis": "The malignant samples in benign nodes are tumours that grew more slowly.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "cells_081",
+   "kind": "untestable",
+   "hypothesis": "If the age of every patient had been recorded too, the mean purity would be higher.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "cells_082",
+   "kind": "untestable",
+   "hypothesis": "A doctor who looks at the same images would be unsure about the same samples as the map.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "cells_083",
+   "kind": "untestable",
+   "hypothesis": "Tumours of other organs would be separated by the same 30 measurements just as well.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "cells_084",
+   "kind": "untestable",
+   "hypothesis": "Measuring the same cells a second time would put more than 90% of the samples into the same node.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "cells_085",
+   "kind": "untestable",
+   "hypothesis": "Samples that lie far apart on the map come from different laboratories.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "cells_086",
+   "kind": "untestable",
+   "hypothesis": "Patients whose samples lie at the edge of the map had a worse course of the disease.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  }
+ ]
+}

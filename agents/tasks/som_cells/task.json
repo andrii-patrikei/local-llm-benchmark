@@ -1,0 +1,17 @@
+{
+  "name": "som_cells",
+  "title": "Self-Organizing Map on cells of breast tumours",
+  "files": [
+    "../../lora/labs/cells_lab.py",
+    "../../som_lab.py",
+    "../../som_core.py",
+    "../../data/cells.csv"
+  ],
+  "lab_module": "cells_lab",
+  "evals": "../../lora/claims/som_cells.json",
+  "research_angles": [
+    "unsupervised maps of tumour measurements",
+    "correlated features in a self-organizing map",
+    "learning rate and radius of a self-organizing map"
+  ]
+}
