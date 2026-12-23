@@ -1,0 +1,49 @@
+# Local and cloud models next to each other
+
+Written by `compare.py` from the history files of the loop, the same counting for all. The story behind it: [report.md](report.md).
+
+## Having ideas
+
+| | Ideas | Never got a score | Changed almost nothing | Clearly worse | Real gains | Kept | Largest gain | "Guess" about the reason |
+|---|---|---|---|---|---|---|---|---|
+| Qwen4-35B-A3B, PC | 90 | 20 | 36% | 27% | 2 | 2 | +1.55 | 77 of 90 |
+| Haiku 5.5 | 20 | 0 | 45% | 15% | 0 | 0 | none | 20 of 20 |
+| Sonnet 5.6 | 20 | 0 | 15% | 35% | 2 | 0 | +0.24 | 20 of 20 |
+| Opus 5.6 | 8 | 0 | 12% | 0% | 5 | 4 | +1.19 | 2 of 8 |
+| NemoChonk 95B, laptop, first night* | 60 | 10 | 26% | 32% | 0 | 0 | none | 47 of 60 |
+| Qwen4-35B-A3B, PC, first night* | 331 | 68 | 32% | 29% | 8 | 1 | +0.95 | 217 of 331 |
+
+\* The first night, before every child was compared with itself. Another start and other seeds, so only a rough comparison.
+
+Almost nothing: at most 0.1 points on the search seeds. Clearly worse: 0.5 points or more. Real gain: better on the search seeds and again on fresh seeds by more than two standard errors. Never got a score: dropped by the builder after its own tests, or crashed.
+
+Qwen also wrote 31 ideas in this block (31 of 124) that were earlier ones in other words. The loop did not build them. In the cloud runs nobody checked this.
+
+## Building ideas
+
+Gain in points on fresh seeds against the method that Opus had at that moment (54 children, five feature sets). "kept": more than three standard errors. "not better": already worse on the search seeds.
+
+| Idea | built by Opus | built by Sonnet | built by Haiku | built by Qwen on the PC |
+|---|---|---|---|---|
+| Cut fourteen groups, then merge to seven | +1.19 kept | +0.49 kept | +0.49 kept | - |
+| Replay the groups into a linear discriminant | +0.88 | +0.90 kept | +0.90 kept | - |
+| Second round of maps in fluctuation units | +0.76 kept | +0.64 | +0.62 | - |
+| Many cuts at several scales vote | +0.25 kept | +0.19 kept | +0.18 kept | - |
+
+
+## The same prompts, four models
+
+Two ideas per prompt. In brackets the change on the search seeds in points, bold: a real gain. All start from the same method. From the second prompt on every model also sees its own results so far.
+
+| Role in the prompt | Qwen4-35B-A3B | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+|---|---|---|---|---|
+| bio_neuroscientist | Normalize node occupancy before building votes (no score)<br>Drop maps with too-spread winner distribution (+0.00) | Fatigue on frequent winners during map training (-0.49)<br>Count links only for near second-best nodes (-0.09) | Slow linear learner consolidates the fast groups (-0.09)<br>Many small groups first, then join by co-activity (-1.48) | Cut fourteen groups, then merge to seven (**+4.08**)<br>Replay the groups into a linear discriminant (**+2.40**) |
+| phys_matter | Diffuse vote matrix before spectral cut (-3.47)<br>Longer maps with decaying learning rate (-0.69) | Momentum in map training to pass small bumps (-0.26)<br>Diffusion-time weighting of the spectral embedding (-0.26) | One diffusion step toward nearest training segments (-0.20)<br>Elastic map relaxing from stiff to soft (-10.97) | Second round of maps in fluctuation units (**+2.08**)<br>Many cuts at several scales vote (**+0.35**) |
+| general | Size-corrected spectral cut on vote matrix (no score)<br>Weight maps by link-matrix consistency (+0.03) | Place test rows by vote of nearest training rows in the embedding (-0.06)<br>Smooth the link matrix over grid neighbours (+0.09) | Weight features by how well groups explain them (-0.58)<br>Balanced-size spectral k-means on the vote matrix (-0.06) | Every group gets its own width (**+0.90**)<br>Every map of round two has own units (-0.06) |
+| lit_translator | Per-feature scaling by within-child variance (-0.26)<br>Merge crawling via mutual nearest neighbors (-12.50) | Fit group centres only on segments both halves agree on (-0.03)<br>Place test rows by mean link affinity per group (+0.09) | Half the maps read softly whitened features (**+0.61**)<br>Add a shared-neighbour witness to the vote matrix (-0.32) | Two translators teach each other (-0.17)<br>Squares unmask tasks with the same mean (+0.23) |
+| arch_engineer | Alternate Manhattan and Euclidean distances across maps (-0.55)<br>Boost weakest inter-node links before spectral cut (+0.03) | Refit k-means centres on the strongest rows only (-0.03)<br>Tie empty map nodes to their nearest used node (+0.00) | Close the weakest cut, open the weakest group (+0.20)<br>Soft winners give each vote some tolerance (-0.32) |  |
+| general | Cut 6, split the tightest group (-11.17)<br>Split-tie refinement of final groups (no score) | Square the co-association matrix before the eigen step (-0.09)<br>Average-linkage merge instead of k-means on the embedding (-0.38) | Shrink the noise directions seen between near neighbours (**+0.70**)<br>Symmetric non-negative factorisation replaces the k-means cut (-0.11) |  |
+| math_dynamics | Average prototypes over last third of passes (no score)<br>Use element-wise median across map vote matrices (+0.06) | Average each map's prototypes over its last passes (+0.12)<br>Blend the map co-association with raw feature closeness (-3.47) | Let every map come to rest at its mean (-0.14)<br>Each map decides its groups, then maps vote (-0.09) |  |
+| math_geometry | Density-aware mutual-kNN pre-cut (-5.99)<br>Shared-neighbour Jaccard on vote matrix (no score) | Smooth the spectral rows over mutual neighbours first (+0.12)<br>Place test rows by distance relative to group spread (-0.69) | Maps learn only from the dense core (-1.16)<br>Place new segments by locally scaled neighbours (-0.20) |  |
+| lit_narrators | Rank maps by cross-map agreement, keep top half (-0.03)<br>Add second-best node votes to link matrix (+0.03) | Drop one feature from each highly correlated pair (-0.32)<br>Shared-neighbour similarity for the co-association matrix (-0.29) | Maps read sparse rows more often than repeated ones (-0.43)<br>Cap each feature's voice when choosing nodes (-1.07) |  |
+| phys_measurement | Subtract common-mode baseline from vote matrix (-0.26)<br>Precision-weighted group count by eigengap (-1.71) | Keep extreme training rows out of map training only (+0.00)<br>Keep only the strong principal directions of features (-5.24) | Gain per feature from leave-one-out twin noise (-2.78)<br>Half the votes from a second kind of map (-1.01) |  |

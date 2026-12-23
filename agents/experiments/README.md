@@ -1,7 +1,7 @@
 # Experiments
 
 Controlled experiments that answer one question each. Each has a script, a folder with its data and
-a report. No language model is needed to repeat them.
+a report. No language model is needed to repeat them, except for the last two.
 
 | Script | Question | Answer |
 |---|---|---|
@@ -13,9 +13,11 @@ a report. No language model is needed to repeat them.
 | `critical_period.py` | When does a map stop changing? (iris, wine, breast cancer, digits) | When the neighbourhood gets narrow. [Data](critical_period/results.csv), chart on the results page |
 | `pull_rule.py` | Does one number decide when it locks? | The first formula: no. Learning rate times sigma cubed: only for one grid size and duration. [Report](pull_rule/report.md) |
 | `pull_rule_qwen/` | The same claims, tested blind by Qwen | Same answers on all four claims |
+| `cloud_ideas/` | What if Haiku, Sonnet or Opus has the ideas in step 10 instead of Qwen? | Opus: 5 real gains in 8 ideas. Haiku and Sonnet: 2 small ones in 40. Qwen: 2 in 90. Small models can build the ideas of Opus from the text alone. [Report](cloud_ideas/report.md), [side by side](cloud_ideas/comparison.md) |
+| `given_ideas.py` | Can the local Qwen build the ideas of Opus? | Not run yet |
 
 ```bash
 python experiments/movement_reading.py --help
 ```
 
-Run by Claude, except `pull_rule_qwen/`. All can be repeated on the PC.
+Run by Claude, except `pull_rule_qwen/`. All but `cloud_ideas/` can be repeated on the PC.

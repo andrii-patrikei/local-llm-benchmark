@@ -70,7 +70,9 @@ the server log) keeps them in normal memory. Not tested yet.
 The models were not the slow part: one 8x5 map took 54 ms in NumPy, so 1,000 seeds took a
 minute and the agents settled for 5 to 40. `som_core.c` does the same steps with **the same
 result to the last bit** in about 2.5 ms (measured on a small cloud machine, one thread), and
-`train_many` uses several threads. `python som_core.py` checks both on your machine. What more
+`train_many` uses several threads. `python som_core.py` checks both on your machine. For the robust maps of the
+movement data there is a second version for processors with AVX-512, again with the same bits: 16 instead of 47 ms per
+map on the cloud machine, so one look of the scorer takes 15 instead of 39 seconds there. What more
 seeds changed: [experiments/findings_recheck/report.md](experiments/findings_recheck/report.md).
 
 ## The processor: clock limit, time and heat

@@ -17,6 +17,7 @@ my research, children's movement recordings
 | **Compare every child with itself.** One step before the map: scale each feature over the child's own recordings, not over all children | The published map puts 92.4% instead of 73.4% of the recordings of unseen children into the right group. On 27 children set aside first: +19.4 points, better for all 27 | [child_zscore](experiments/child_zscore/report.md) |
 | **A better way to read a trained map**: from the links between its nodes, and with ten small maps that vote | 86.6% and 88.1% with the old scale, 93.8% and 95.1% with the new one. Clustering without any map gets 94.0%, so the map is worth it as a picture, not for the accuracy | [movement_reading](experiments/movement_reading/report.md) |
 | **The local models search for improvements**: 481 ideas in 12 hours, with 640 random settings as the control | They found the last 1.5 points: 94.7% became 96.2% on the 27 children set aside, a method that sees the labels gets 97.4%. About half of it is one idea, features that do not repeat each other (whitening). And the ideas that could not be built led to the first row | [whitening](experiments/whitening/report.md), [Step 10](#step-10-the-team-improves-a-real-method) |
+| **The ideas are the bottleneck, not the building.** Haiku, Sonnet and Opus took the place of Qwen in the same loop | Opus: 5 real gains in 8 ideas, its method gets 97.5% on the 27 children set aside. Qwen: 2 in 90 and 96.1%. Haiku and Sonnet: 2 small ones in 40. But from the text alone small models got about 70% of the gain of the first four ideas of Opus | [cloud_ideas](experiments/cloud_ideas/report.md) |
 | **A forecast of forgetting** with nothing to tune: how much of its place does a class keep when it is no longer shown? | 359 settings, R² 0.993. 60 of them were forecast before they were run: R² 0.996 | [meanfield](experiments/meanfield/report.md) |
 | **The team's own "no difference" findings were wrong**, 3 out of 3 | 30 to 40 random seeds were too few, 1,000 showed small but real effects | [findings_recheck](experiments/findings_recheck/report.md) |
 | **Running code beats guessing** | Qwen guessed 9 of 13 known results, and got 13 of 13 by experiment. On 36 harder claims it got 33 right | [results/evals](results/evals) |
@@ -120,9 +121,10 @@ A search that runs all night finds every hole in its scorer, so the holes are cl
 | Every child compared with itself | 91.6% | reading the ideas that could not be built |
 | Ten small maps that vote | 94.7% | one experiment on how to read a map |
 | 1,121 tries in 12 hours | 96.2% | the local models, and the dice a little |
+| Instead of the last 90 ideas of Qwen: 8 ideas of Opus, same rules ([comparison](experiments/cloud_ideas/report.md)) | 97.5% | a cloud model |
 | A simple method that sees the labels | 97.4% | for comparison |
 
-Two good questions brought almost 23 points, the long search 1.5. With these features about one point is
+Two good questions brought almost 23 points, the long search 1.5. With these features almost nothing is
 left. For more it takes better features, made from the raw recordings.
 
 **It works in blocks.** Ctrl+C ends a block at any time: the ideas in work are finished first, and the
