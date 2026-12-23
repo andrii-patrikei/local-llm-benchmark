@@ -14,8 +14,9 @@ script copies the parts a reader needs to check a claim, and leaves out the bulk
                                idea the versions that were scored; the transcript only if the
                                idea beat the best method on the search seeds
   runs/roles/<time>_<test>/ -> results/roles/            summary.md and every idea or guess
-  results/evals/<name>/runs -> results/evals/<name>/wrong/  verdict and scripts of the wrong answers
-                               (the folder runs/ of an eval is not in git either)
+  results/evals/<name>/runs -> results/evals/<name>/wrong/  verdict and scripts of the wrong answers,
+                               the transcript if there was no verdict (the folder runs/ of an
+                               eval is not in git either)
 
 Private addresses (100.64.0.0/10, Tailscale) and home folders are replaced. Passages of
 papers and books are never copied: ideas.jsonl and scout.json stay where they are.
@@ -83,9 +84,15 @@ def plan(runs, evals=None):
         d = os.path.dirname(table)
         with open(table, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
-                if r.get("correct_final") == "0" and r.get("run_dir"):
+                if r.get("correct_final") != "0":
+                    continue
+                name = f"{r['item']}_r{r['repeat']}"
+                if r.get("run_dir"):
                     run = os.path.join(d, *r["run_dir"].replace("\\", "/").split("/")[-3:])
-                    one_run(run, f"evals/{os.path.basename(d)}/wrong/{r['item']}_r{r['repeat']}")
+                    one_run(run, f"evals/{os.path.basename(d)}/wrong/{name}")
+                if not r.get("verdict_final"):                        # out of time, or lost: only the transcript shows how
+                    for t in sorted(glob.glob(os.path.join(d, "runs", name, "*", "transcript.md"))):
+                        take(t, f"evals/{os.path.basename(d)}/wrong/{name}/transcript.md")
     for kind, files in (("ideas", ("summary.md", "ideas.csv", "queue.json")), ("scout", ("report.md",)),
                         ("checker_test", ("summary.md", "predictions.jsonl")), ("roles", ("summary.md", "ideas.md", "ideas.jsonl", "ratings.jsonl"))):
         for d in sorted(glob.glob(os.path.join(runs, kind, "*", ""))):

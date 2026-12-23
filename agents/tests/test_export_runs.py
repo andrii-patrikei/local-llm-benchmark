@@ -72,5 +72,14 @@ def test_wrong_verdicts_and_only_the_interesting_transcripts(tmp_path):
     assert len([g for g in got if g.endswith("cluster_1.py")]) == 3
 
 
+def test_runs_without_a_verdict_keep_their_transcript(tmp_path):
+    """A model that ran out of time leaves no record.json; only the transcript shows what it did."""
+    evals = tmp_path / "evals"
+    make(tmp_path, "evals/e1/results.csv", "item,repeat,correct_final,verdict_final,run_dir\nlost,1,0,,\nwrong,1,0,REJECTED,\n")
+    for item in ("lost", "wrong"):
+        make(tmp_path, f"evals/e1/runs/{item}_r1/20261222_agent_x/transcript.md", "round and round")
+    assert set(ex.plan(str(tmp_path / "runs"), str(evals))) == {"evals/e1/wrong/lost_r1/transcript.md"}
+
+
 def test_clean_leaves_ordinary_text_alone():
     assert ex.clean("QE 100.70 -> 0.37; D:\\LLMs\\x") == "QE 100.70 -> 0.37; D:\\LLMs\\x"
