@@ -1,0 +1,1013 @@
+{
+ "name": "lora_digits",
+ "task": "som_digits",
+ "about": "Training claims for the small model, never for its exam. Answers computed by lora/claims.py with 1000 seeds per setting; only claims that 200 seeds decide for certain.",
+ "verdicts": {
+  "SUPPORTED": 37,
+  "PARTLY_SUPPORTED": 10,
+  "REJECTED": 43,
+  "INCONCLUSIVE": 10
+ },
+ "items": [
+  {
+   "id": "digits_001",
+   "kind": "direction",
+   "hypothesis": "Adding 64 columns of standard normal noise (numpy default_rng(0), samples x 64) to Xz raises the mean number of used nodes.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +2.4060 (standard error 0.0868, 1000 seeds)"
+  },
+  {
+   "id": "digits_002",
+   "kind": "direction",
+   "hypothesis": "A 8x6 grid instead of the 10x8 grid raises the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes -27.4590 (standard error 0.0771, 1000 seeds)"
+  },
+  {
+   "id": "digits_003",
+   "kind": "direction",
+   "hypothesis": "Leaving out the last 21 features (columns of Xz) raises the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error +0.0076 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "digits_004",
+   "kind": "direction",
+   "hypothesis": "Leaving out the last 21 features (columns of Xz) raises the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0252 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_005",
+   "kind": "direction",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it raises the mean purity.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity +0.0259 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_006",
+   "kind": "direction",
+   "hypothesis": "Training on the raw values (X) instead of the z-scores (Xz) raises the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes -1.6410 (standard error 0.0930, 1000 seeds)"
+  },
+  {
+   "id": "digits_007",
+   "kind": "direction",
+   "hypothesis": "Adding 64 columns of standard normal noise (numpy default_rng(0), samples x 64) to Xz lowers the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0067 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "digits_008",
+   "kind": "direction",
+   "hypothesis": "Using only the first 16 features (the first columns of Xz) instead of all 64 raises the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.3289 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_009",
+   "kind": "direction",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it lowers the mean number of used nodes.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes -1.6730 (standard error 0.0951, 1000 seeds)"
+  },
+  {
+   "id": "digits_010",
+   "kind": "direction",
+   "hypothesis": "A final sigma of 0.3 instead of 0.7 lowers the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity +0.0197 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_011",
+   "kind": "direction",
+   "hypothesis": "A 8x6 grid instead of the 10x8 grid raises the mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE +0.3374 (standard error 0.0007, 1000 seeds)"
+  },
+  {
+   "id": "digits_012",
+   "kind": "direction",
+   "hypothesis": "Limiting Xz to the range -1 to 1 (np.clip) before training and judging lowers the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity +0.0115 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_013",
+   "kind": "direction",
+   "hypothesis": "Ending the learning rate at 0.1 instead of 0.01 lowers the mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE -0.1382 (standard error 0.0008, 1000 seeds)"
+  },
+  {
+   "id": "digits_014",
+   "kind": "direction",
+   "hypothesis": "A 4x4 grid instead of the 10x8 grid raises the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0039 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "digits_015",
+   "kind": "direction",
+   "hypothesis": "Using only the first 16 features (the first columns of Xz) instead of all 64 lowers the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0048 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "digits_016",
+   "kind": "direction",
+   "hypothesis": "A 4x4 grid instead of the 10x8 grid lowers the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +1.1478 (standard error 0.0006, 1000 seeds)"
+  },
+  {
+   "id": "digits_017",
+   "kind": "no change",
+   "hypothesis": "Holding alpha constant at 0.2 (no decay) does not change the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error +0.0351 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_018",
+   "kind": "no change",
+   "hypothesis": "Training for 45,000 instead of 15,000 steps does not change the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity +0.0079 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_019",
+   "kind": "no change",
+   "hypothesis": "Using only the first 16 features (the first columns of Xz) instead of all 64 does not change the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes +5.0380 (standard error 0.0746, 1000 seeds)"
+  },
+  {
+   "id": "digits_020",
+   "kind": "no change",
+   "hypothesis": "A 14x11 grid instead of the 10x8 grid does not change the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0026 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "digits_021",
+   "kind": "no change",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) does not change the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.1846 (standard error 0.0007, 1000 seeds)"
+  },
+  {
+   "id": "digits_022",
+   "kind": "at least",
+   "hypothesis": "Leaving out the last 21 features (columns of Xz) raises the mean topographic error by at least 0.0046.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error +0.0076 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "digits_023",
+   "kind": "at least",
+   "hypothesis": "A 4x4 grid instead of the 10x8 grid lowers the mean purity by at least 0.24.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.1417 (standard error 0.0008, 1000 seeds)"
+  },
+  {
+   "id": "digits_024",
+   "kind": "at least",
+   "hypothesis": "Adding 64 columns of standard normal noise (numpy default_rng(0), samples x 64) to Xz raises the mean number of used nodes by at least 1 node.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +2.4060 (standard error 0.0868, 1000 seeds)"
+  },
+  {
+   "id": "digits_025",
+   "kind": "at least",
+   "hypothesis": "A 8x6 grid instead of the 10x8 grid lowers the mean purity by at least 0.075.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0346 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_026",
+   "kind": "at least",
+   "hypothesis": "Ending the learning rate at 0.002 instead of 0.01 raises the mean QE by at least 0.13.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE +0.2430 (standard error 0.0007, 1000 seeds)"
+  },
+  {
+   "id": "digits_027",
+   "kind": "at least",
+   "hypothesis": "Starting sigma at 1.5 instead of 4.0 raises the mean purity by at least 0.017.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity +0.0084 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_028",
+   "kind": "at least",
+   "hypothesis": "Using only the first 16 features (the first columns of Xz) instead of all 64 raises the mean number of used nodes by at least 2 nodes.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +5.0380 (standard error 0.0746, 1000 seeds)"
+  },
+  {
+   "id": "digits_029",
+   "kind": "at least",
+   "hypothesis": "A 14x11 grid instead of the 10x8 grid lowers the mean topographic error by at least 0.005.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0026 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "digits_030",
+   "kind": "at least",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) raises the mean QE by at least 0.12.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE +0.1846 (standard error 0.0007, 1000 seeds)"
+  },
+  {
+   "id": "digits_031",
+   "kind": "at least",
+   "hypothesis": "A 4x4 grid instead of the 10x8 grid lowers the mean topographic error by at least 0.0084.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0039 (standard error 0.0002, 1000 seeds)"
+  },
+  {
+   "id": "digits_032",
+   "kind": "at least",
+   "hypothesis": "Adding 64 columns of standard normal noise (numpy default_rng(0), samples x 64) to Xz lowers the mean purity by at least 0.0078.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.0156 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_033",
+   "kind": "at least",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean number of used nodes by at least 8 nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes -4.2040 (standard error 0.1066, 1000 seeds)"
+  },
+  {
+   "id": "digits_034",
+   "kind": "share of seeds",
+   "hypothesis": "Limiting Xz to the range -1 to 1 (np.clip) before training and judging gives a higher purity than the default with the same seed in more than 60% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "76% of 1000 seeds"
+  },
+  {
+   "id": "digits_035",
+   "kind": "share of seeds",
+   "hypothesis": "Leaving out the last 21 features (columns of Xz) gives a higher number of used nodes than the default with the same seed in more than 90% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "71% of 1000 seeds"
+  },
+  {
+   "id": "digits_036",
+   "kind": "share of seeds",
+   "hypothesis": "Starting sigma at 1.5 instead of 4.0 gives a lower QE than the default with the same seed in more than 85% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "100% of 1000 seeds"
+  },
+  {
+   "id": "digits_037",
+   "kind": "share of seeds",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it gives a lower number of used nodes than the default with the same seed in more than 80% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "65% of 1000 seeds"
+  },
+  {
+   "id": "digits_038",
+   "kind": "share of seeds",
+   "hypothesis": "Ending the learning rate at 0.1 instead of 0.01 gives a lower QE than the default with the same seed in more than 85% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "100% of 1000 seeds"
+  },
+  {
+   "id": "digits_039",
+   "kind": "share of seeds",
+   "hypothesis": "Training for 3,750 instead of 15,000 steps gives a lower number of used nodes than the default with the same seed in more than 75% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "59% of 1000 seeds"
+  },
+  {
+   "id": "digits_040",
+   "kind": "share of seeds",
+   "hypothesis": "Starting sigma at 1.5 instead of 4.0 gives a lower number of used nodes than the default with the same seed in more than 40% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "59% of 1000 seeds"
+  },
+  {
+   "id": "digits_041",
+   "kind": "share of seeds",
+   "hypothesis": "Leaving out the last 21 features (columns of Xz) gives a higher topographic error than the default with the same seed in more than 95% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "76% of 1000 seeds"
+  },
+  {
+   "id": "digits_042",
+   "kind": "2 parts",
+   "hypothesis": "A 4x4 grid instead of the 10x8 grid raises the mean purity and lowers the mean topographic error.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean purity -0.1417 (standard error 0.0008, 1000 seeds): fails; mean topographic error -0.0039 (standard error 0.0002, 1000 seeds): holds"
+  },
+  {
+   "id": "digits_043",
+   "kind": "2 parts",
+   "hypothesis": "A 14x11 grid instead of the 10x8 grid raises the mean topographic error and raises the mean purity.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0026 (standard error 0.0003, 1000 seeds): fails; mean purity +0.0363 (standard error 0.0004, 1000 seeds): holds"
+  },
+  {
+   "id": "digits_044",
+   "kind": "2 parts",
+   "hypothesis": "Starting sigma at 1.5 instead of 4.0 lowers the mean number of used nodes and raises the mean purity.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes -1.2230 (standard error 0.0988, 1000 seeds): holds; mean purity +0.0084 (standard error 0.0005, 1000 seeds): holds"
+  },
+  {
+   "id": "digits_045",
+   "kind": "2 parts",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean number of used nodes and lowers the mean QE.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean number of used nodes -4.2040 (standard error 0.1066, 1000 seeds): holds; mean QE +0.1846 (standard error 0.0007, 1000 seeds): fails"
+  },
+  {
+   "id": "digits_046",
+   "kind": "2 parts",
+   "hypothesis": "Leaving out the last 21 features (columns of Xz) raises the mean purity and lowers the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0252 (standard error 0.0005, 1000 seeds): fails; mean topographic error +0.0076 (standard error 0.0003, 1000 seeds): fails"
+  },
+  {
+   "id": "digits_047",
+   "kind": "2 parts",
+   "hypothesis": "Adding 64 columns of standard normal noise (numpy default_rng(0), samples x 64) to Xz lowers the mean purity and lowers the mean number of used nodes.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean purity -0.0156 (standard error 0.0005, 1000 seeds): holds; mean number of used nodes +2.4060 (standard error 0.0868, 1000 seeds): fails"
+  },
+  {
+   "id": "digits_048",
+   "kind": "2 parts",
+   "hypothesis": "Training for 3,750 instead of 15,000 steps lowers the mean purity and raises the mean number of used nodes.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean purity -0.0128 (standard error 0.0005, 1000 seeds): holds; mean number of used nodes -1.3200 (standard error 0.1058, 1000 seeds): fails"
+  },
+  {
+   "id": "digits_049",
+   "kind": "2 parts",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it raises the mean purity and lowers the mean number of used nodes.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity +0.0259 (standard error 0.0005, 1000 seeds): holds; mean number of used nodes -1.6730 (standard error 0.0951, 1000 seeds): holds"
+  },
+  {
+   "id": "digits_050",
+   "kind": "2 parts",
+   "hypothesis": "Using only the first 16 features (the first columns of Xz) instead of all 64 lowers the mean number of used nodes and lowers the mean purity.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +5.0380 (standard error 0.0746, 1000 seeds): fails; mean purity -0.3289 (standard error 0.0005, 1000 seeds): holds"
+  },
+  {
+   "id": "digits_051",
+   "kind": "2 parts",
+   "hypothesis": "A 8x6 grid instead of the 10x8 grid raises the mean purity and raises the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0346 (standard error 0.0005, 1000 seeds): fails; mean number of used nodes -27.4590 (standard error 0.0771, 1000 seeds): fails"
+  },
+  {
+   "id": "digits_052",
+   "kind": "3 parts",
+   "hypothesis": "Using only the first 16 features (the first columns of Xz) instead of all 64 raises the mean purity, lowers the mean topographic error and raises the mean number of used nodes.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean purity -0.3289 (standard error 0.0005, 1000 seeds): fails; mean topographic error -0.0048 (standard error 0.0002, 1000 seeds): holds; mean number of used nodes +5.0380 (standard error 0.0746, 1000 seeds): holds"
+  },
+  {
+   "id": "digits_053",
+   "kind": "3 parts",
+   "hypothesis": "A 8x6 grid instead of the 10x8 grid raises the mean number of used nodes, raises the mean QE and lowers the mean purity.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean number of used nodes -27.4590 (standard error 0.0771, 1000 seeds): fails; mean QE +0.3374 (standard error 0.0007, 1000 seeds): holds; mean purity -0.0346 (standard error 0.0005, 1000 seeds): holds"
+  },
+  {
+   "id": "digits_054",
+   "kind": "3 parts",
+   "hypothesis": "Adding 64 columns of standard normal noise (numpy default_rng(0), samples x 64) to Xz lowers the mean topographic error, lowers the mean purity and raises the mean number of used nodes.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0067 (standard error 0.0002, 1000 seeds): holds; mean purity -0.0156 (standard error 0.0005, 1000 seeds): holds; mean number of used nodes +2.4060 (standard error 0.0868, 1000 seeds): holds"
+  },
+  {
+   "id": "digits_055",
+   "kind": "3 parts",
+   "hypothesis": "Starting sigma at 1.5 instead of 4.0 raises the mean QE, raises the mean purity and lowers the mean number of used nodes.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean QE -0.1291 (standard error 0.0007, 1000 seeds): fails; mean purity +0.0084 (standard error 0.0005, 1000 seeds): holds; mean number of used nodes -1.2230 (standard error 0.0988, 1000 seeds): holds"
+  },
+  {
+   "id": "digits_056",
+   "kind": "3 parts",
+   "hypothesis": "A 4x4 grid instead of the 10x8 grid raises the mean purity, lowers the mean QE and raises the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.1417 (standard error 0.0008, 1000 seeds): fails; mean QE +1.1478 (standard error 0.0006, 1000 seeds): fails; mean number of used nodes -57.8070 (standard error 0.0686, 1000 seeds): fails"
+  },
+  {
+   "id": "digits_057",
+   "kind": "3 parts",
+   "hypothesis": "Leaving out the last 21 features (columns of Xz) lowers the mean purity, raises the mean topographic error and lowers the mean number of used nodes.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean purity -0.0252 (standard error 0.0005, 1000 seeds): holds; mean topographic error +0.0076 (standard error 0.0003, 1000 seeds): holds; mean number of used nodes +2.0580 (standard error 0.0893, 1000 seeds): fails"
+  },
+  {
+   "id": "digits_058",
+   "kind": "which is larger",
+   "hypothesis": "Adding 64 columns of standard normal noise (numpy default_rng(0), samples x 64) to Xz lowers the mean topographic error by more than a 14x11 grid instead of the 10x8 grid.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0067 (standard error 0.0002, 1000 seeds) against mean topographic error -0.0026 (standard error 0.0003, 1000 seeds)"
+  },
+  {
+   "id": "digits_059",
+   "kind": "which is larger",
+   "hypothesis": "Leaving out the last 21 features (columns of Xz) lowers the mean purity by more than a 4x4 grid instead of the 10x8 grid.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0252 (standard error 0.0005, 1000 seeds) against mean purity -0.1417 (standard error 0.0008, 1000 seeds)"
+  },
+  {
+   "id": "digits_060",
+   "kind": "which is larger",
+   "hypothesis": "Using only the first 16 features (the first columns of Xz) instead of all 64 lowers the mean purity by more than leaving out the last 21 features (columns of Xz).",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.3289 (standard error 0.0005, 1000 seeds) against mean purity -0.0252 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_061",
+   "kind": "which is larger",
+   "hypothesis": "A final sigma of 0.3 instead of 0.7 raises the mean purity by more than a 14x11 grid instead of the 10x8 grid.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity +0.0197 (standard error 0.0005, 1000 seeds) against mean purity +0.0363 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "digits_062",
+   "kind": "which is larger",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean number of used nodes by more than training for 3,750 instead of 15,000 steps.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes -4.2040 (standard error 0.1066, 1000 seeds) against mean number of used nodes -1.3200 (standard error 0.1058, 1000 seeds)"
+  },
+  {
+   "id": "digits_063",
+   "kind": "which is larger",
+   "hypothesis": "Training for 45,000 instead of 15,000 steps raises the mean purity by more than scaling every feature to the range 0 to 1 instead of z-scoring it.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity +0.0079 (standard error 0.0005, 1000 seeds) against mean purity +0.0259 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "digits_064",
+   "kind": "relation",
+   "hypothesis": "At the default settings, seeds with a higher number of used nodes tend to have a higher QE (correlation across seeds above 0.1).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "correlation -0.06, 1000 seeds"
+  },
+  {
+   "id": "digits_065",
+   "kind": "relation",
+   "hypothesis": "At the default settings, seeds with a higher QE tend to have a higher purity (correlation across seeds above 0.1).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "correlation -0.21, 1000 seeds"
+  },
+  {
+   "id": "digits_066",
+   "kind": "relation",
+   "hypothesis": "At the default settings, seeds with a higher topographic error tend to have a higher purity (correlation across seeds above 0.1).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "correlation -0.17, 1000 seeds"
+  },
+  {
+   "id": "digits_067",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 85% of the seeds give a QE above 4.6.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "100% of 1000 seeds"
+  },
+  {
+   "id": "digits_068",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 15% of the seeds give a purity above 0.92.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "28% of 1000 seeds"
+  },
+  {
+   "id": "digits_069",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 40% of the seeds give a purity above 0.92.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "28% of 1000 seeds"
+  },
+  {
+   "id": "digits_070",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 15% of the seeds give a topographic error above 0.018.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "29% of 1000 seeds"
+  },
+  {
+   "id": "digits_071",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 45% of the seeds give a topographic error above 0.018.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "29% of 1000 seeds"
+  },
+  {
+   "id": "digits_072",
+   "kind": "classes",
+   "hypothesis": "At the default settings, d9 is recognised better than d0: on average over the seeds, a larger share of its samples lies in nodes whose most frequent class is d9 than for d0 in nodes of d0.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "d9 0.813, d0 0.999"
+  },
+  {
+   "id": "digits_073",
+   "kind": "classes",
+   "hypothesis": "At the default settings, on average over the seeds, at least 97% of the d0 samples lie in nodes whose most frequent class is d0.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "0.999"
+  },
+  {
+   "id": "digits_074",
+   "kind": "classes",
+   "hypothesis": "At the default settings, d9 is recognised better than d8: on average over the seeds, a larger share of its samples lies in nodes whose most frequent class is d9 than for d8 in nodes of d8.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "d9 0.813, d8 0.848"
+  },
+  {
+   "id": "digits_075",
+   "kind": "classes",
+   "hypothesis": "At the default settings, on average over the seeds, at least 82% of the d8 samples lie in nodes whose most frequent class is d8.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "0.848"
+  },
+  {
+   "id": "digits_076",
+   "kind": "classes",
+   "hypothesis": "At the default settings, d8 is recognised better than d0: on average over the seeds, a larger share of its samples lies in nodes whose most frequent class is d8 than for d0 in nodes of d0.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "d8 0.848, d0 0.999"
+  },
+  {
+   "id": "digits_077",
+   "kind": "unseen data",
+   "hypothesis": "When the map is trained only on the even rows of Xz (0, 2, 4, ...), the mean QE of the odd rows is at least 11% higher than the mean QE of the even rows.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "19.9% higher, 300 seeds"
+  },
+  {
+   "id": "digits_078",
+   "kind": "unseen data",
+   "hypothesis": "When the map is trained only on the even rows of Xz (0, 2, 4, ...), the mean QE of the odd rows is at least 30% higher than the mean QE of the even rows.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "19.9% higher, 300 seeds"
+  },
+  {
+   "id": "digits_079",
+   "kind": "own code",
+   "hypothesis": "Plain k-means with 80 centres (started from 80 random rows, 20 rounds) reaches a lower mean distance to the nearest centre than the default map's mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "map minus k-means +1.0238, 300 seeds"
+  },
+  {
+   "id": "digits_080",
+   "kind": "own code",
+   "hypothesis": "Plain k-means with 80 centres (started from 80 random rows, 20 rounds) reaches a higher mean distance to the nearest centre than the default map's mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "map minus k-means +1.0238, 300 seeds"
+  },
+  {
+   "id": "digits_081",
+   "kind": "scan",
+   "hypothesis": "Among the starting values of sigma 4, 1.5 and 6 (everything else at the defaults), the mean purity is highest for 1.5.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "4: 0.9144, 1.5: 0.9229, 6: 0.9122"
+  },
+  {
+   "id": "digits_082",
+   "kind": "scan",
+   "hypothesis": "Among the starting values of sigma 4, 1.5 and 6 (everything else at the defaults), the mean number of used nodes is lowest for 1.5.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "4: 73.8060, 1.5: 72.5830, 6: 74.0170"
+  },
+  {
+   "id": "digits_083",
+   "kind": "scan",
+   "hypothesis": "Among the grids 10x8, 4x4 and 8x6 (everything else at the defaults), the mean QE is highest for 8x6.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "10x8: 4.6386, 4x4: 5.7864, 8x6: 4.9761"
+  },
+  {
+   "id": "digits_084",
+   "kind": "scan",
+   "hypothesis": "Among the starting values of sigma 4, 1.5 and 6 (everything else at the defaults), the mean QE is lowest for 1.5.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "4: 4.6386, 1.5: 4.5095, 6: 4.6852"
+  },
+  {
+   "id": "digits_085",
+   "kind": "scan",
+   "hypothesis": "Among the final learning rates 0.01, 0.1 and 0.002 (everything else at the defaults), the mean QE is lowest for 0.01.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "0.01: 4.6386, 0.1: 4.5004, 0.002: 4.8816"
+  },
+  {
+   "id": "digits_086",
+   "kind": "scan",
+   "hypothesis": "Among the final learning rates 0.01, 0.1 and 0.002 (everything else at the defaults), the mean QE is highest for 0.002.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "0.01: 4.6386, 0.1: 4.5004, 0.002: 4.8816"
+  },
+  {
+   "id": "digits_087",
+   "kind": "exact",
+   "hypothesis": "Multiplying all values of Xz by 2 gives exactly twice the QE for the same seed.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "every step of the training scales with the data"
+  },
+  {
+   "id": "digits_088",
+   "kind": "exact",
+   "hypothesis": "Reversing the order of the columns of Xz changes the QE for the same seed by more than 0.001.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "distances do not depend on the order of the columns"
+  },
+  {
+   "id": "digits_089",
+   "kind": "exact",
+   "hypothesis": "Adding 5 to every value of Xz changes the QE for the same seed by more than 0.001.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "distances do not change when everything moves together"
+  },
+  {
+   "id": "digits_090",
+   "kind": "exact",
+   "hypothesis": "Repeating a run with the same seed and settings gives exactly the same QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "all random numbers come from the seed"
+  },
+  {
+   "id": "digits_091",
+   "kind": "untestable",
+   "hypothesis": "People would confuse the same digits that share a node on this map.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "digits_092",
+   "kind": "untestable",
+   "hypothesis": "Digits written with the left hand would have a higher mean QE than those written with the right hand.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "digits_093",
+   "kind": "untestable",
+   "hypothesis": "With images of 28 x 28 pixels instead of 8 x 8, the mean purity would be higher.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "digits_094",
+   "kind": "untestable",
+   "hypothesis": "Digits written by children would be recognised worse by this map.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "digits_095",
+   "kind": "untestable",
+   "hypothesis": "The images in mixed nodes were written faster than the others.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "digits_096",
+   "kind": "untestable",
+   "hypothesis": "If the same people had written letters instead of digits, the map would use more nodes.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "digits_097",
+   "kind": "untestable",
+   "hypothesis": "Digits written on paper and digits written on a tablet would land in different nodes.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "digits_098",
+   "kind": "untestable",
+   "hypothesis": "A map trained on digits of another country would have a lower mean purity on these images.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "digits_099",
+   "kind": "untestable",
+   "hypothesis": "The samples with the largest distance to their node are the ones that their writers would call ugly.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "digits_100",
+   "kind": "untestable",
+   "hypothesis": "Images of one person lie closer together on the map than images of different people.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  }
+ ]
+}

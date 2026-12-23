@@ -45,6 +45,19 @@ def names(evals=EVALS):
     return sorted(first, key=first.get)
 
 
+def untrained(name):
+    """"4B" for tables that we trained on the 4B (named lora_<time>), "" for any other model."""
+    f = os.path.join(AGENTS, "results", "lora", f"train_{name.removeprefix('lora_')}.json")
+    if not os.path.isfile(f):
+        return ""
+    with open(f, encoding="utf-8") as h:
+        return json.load(h)["settings"]["base"].rstrip("/").rsplit("-", 1)[-1]
+
+
+def title(name):
+    return f"{untrained(name)} + our training ({name})" if untrained(name) else name
+
+
 def claims(s):
     with open(os.path.join(AGENTS, "evals", SETS[s][1]), encoding="utf-8") as f:
         return json.load(f)["items"]
@@ -79,17 +92,17 @@ def table(evals=EVALS):
          "A model gets a claim, writes and runs scripts, and gives a verdict. No reviewer. What the training is about: [lora](../../lora/README.md)", "",
          "| Model | " + " | ".join(t for t, _ in SETS.values()) + " | Together | Tokens per claim | Seconds per claim |", "|---|" + "---|" * (len(SETS) + 3)]
     L += [line("The big one: Qwen4-35B-A3B", big)] if big else []
-    L += [line(f"Small: {m}", runs_of(m, evals)) for m in everyone]
+    L += [line(f"Small: {title(m)}", runs_of(m, evals)) for m in everyone]
     L += [f"| No work at all: always {guess} | " + " | ".join(f"{a} of {b}" for a, b in zip(fixed[guess], n)) + f" | {sum(fixed[guess])} of {sum(n)} | | |", ""]
     if len(everyone) > 1:
-        base = runs_of(everyone[0], evals)
-        L += [f"Claim by claim against {everyone[0]}:", "", "| Model | Better | Worse | p (luck alone) |", "|---|---|---|---|"]
+        L += ["Claim by claim:", "", "| Model | Against | Better | Worse | p (luck alone) |", "|---|---|---|---|---|"]
         for m in everyone[1:]:
-            up, down, p = versus(base, runs_of(m, evals))
-            L.append(f"| {m} | {up} | {down} | {p:.3f} |")
+            before = untrained(m) if untrained(m) in everyone else everyone[0]
+            up, down, p = versus(runs_of(before, evals), runs_of(m, evals))
+            L.append(f"| {title(m)} | {before} | {up} | {down} | {p:.3f} |")
         L.append("")
     L += ["What the wrong answers look like:", "", "| Model | No verdict | Too positive | Too negative | Gave up (INCONCLUSIVE) | Other |", "|---|---|---|---|---|---|"]
-    for label, runs in [("The big one", big)] * bool(big) + [(m, runs_of(m, evals)) for m in everyone]:
+    for label, runs in [("The big one", big)] * bool(big) + [(title(m), runs_of(m, evals)) for m in everyone]:
         c = Counter(kind(x) for r in runs.values() for v in r.values() for x in v if x["correct_final"] == "0")
         L.append(f"| {label} | " + " | ".join(str(c[k]) for k in ("none", "up", "down", "gave up", "other")) + " |")
     return "\n".join(L) + "\n"

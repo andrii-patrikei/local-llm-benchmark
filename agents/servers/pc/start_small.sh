@@ -5,7 +5,8 @@
 #
 #   bash servers/pc/start_small.sh                 Qwen3.5-4B, 8 bit (4.5 GB), downloaded if missing
 #   SIZE=2B bash servers/pc/start_small.sh         the 2B
-#   MODEL=~/LLMs/models/small/x.gguf bash ...      any other file, for example our own trained one
+#   MODEL=~/LLMs/models/small/x.gguf bash ...      any other file
+#   TABLES=~/.../lora_x/tables.gguf bash ...       the same model with the small tables that we trained (LoRA)
 #   GET=1 bash servers/pc/start_small.sh           only download, do not start
 #
 # lora.sh starts and stops it by itself. Settings: thinking is off by default in the small models,
@@ -30,8 +31,11 @@ export LD_LIBRARY_PATH="$HOME/.unsloth/studio/unsloth_studio/lib/python3.13/site
 KEY=$(cat ~/LLMs/servers/llm_key.txt)
 echo "engine: $("$LLAMA/llama-server" --version 2>&1 | head -1)   model: $MODEL"
 
+LORA=()
+[ -n "$TABLES" ] && LORA=(--lora "$TABLES") && echo "with our own tables: $TABLES"
+
 exec "$LLAMA/llama-server" \
-  -m "$MODEL" \
+  -m "$MODEL" "${LORA[@]}" \
   --host 0.0.0.0 --port "${PORT:-8081}" --alias small \
   --api-key "$KEY" \
   -ngl 99 --parallel 4 --kv-unified -c 262144 \

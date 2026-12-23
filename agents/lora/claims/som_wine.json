@@ -1,0 +1,1003 @@
+{
+ "name": "lora_wine",
+ "task": "som_wine",
+ "about": "Training claims for the small model, never for its exam. Answers computed by lora/claims.py with 1000 seeds per setting; only claims that 200 seeds decide for certain.",
+ "verdicts": {
+  "SUPPORTED": 35,
+  "PARTLY_SUPPORTED": 10,
+  "REJECTED": 44,
+  "INCONCLUSIVE": 10
+ },
+ "items": [
+  {
+   "id": "wine_001",
+   "kind": "direction",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean number of used nodes.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes -0.7260 (standard error 0.0488, 1000 seeds)"
+  },
+  {
+   "id": "wine_002",
+   "kind": "direction",
+   "hypothesis": "A 5x4 grid instead of the 7x6 grid raises the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0108 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "wine_003",
+   "kind": "direction",
+   "hypothesis": "Using only the first 3 features (the first columns of Xz) instead of all 13 lowers the mean purity.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.1257 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "wine_004",
+   "kind": "direction",
+   "hypothesis": "A 4x4 grid instead of the 7x6 grid lowers the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.3315 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_005",
+   "kind": "direction",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it lowers the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0063 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_006",
+   "kind": "direction",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it lowers the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity +0.0042 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "wine_007",
+   "kind": "direction",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) raises the mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE +0.1805 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_008",
+   "kind": "direction",
+   "hypothesis": "Ending the learning rate at 0.1 instead of 0.02 raises the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE -0.0582 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_009",
+   "kind": "direction",
+   "hypothesis": "Starting sigma at 6.0 instead of 3.0 raises the mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE +0.0353 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_010",
+   "kind": "direction",
+   "hypothesis": "A 4x4 grid instead of the 7x6 grid raises the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0138 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_011",
+   "kind": "direction",
+   "hypothesis": "Adding 13 columns of standard normal noise (numpy default_rng(0), samples x 13) to Xz raises the mean number of used nodes.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +0.7410 (standard error 0.0418, 1000 seeds)"
+  },
+  {
+   "id": "wine_012",
+   "kind": "direction",
+   "hypothesis": "A 5x4 grid instead of the 7x6 grid raises the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes -20.2760 (standard error 0.0336, 1000 seeds)"
+  },
+  {
+   "id": "wine_013",
+   "kind": "direction",
+   "hypothesis": "A 4x4 grid instead of the 7x6 grid lowers the mean number of used nodes.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes -24.1680 (standard error 0.0333, 1000 seeds)"
+  },
+  {
+   "id": "wine_014",
+   "kind": "direction",
+   "hypothesis": "A 14x3 grid instead of the 7x6 grid lowers the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes +0.7000 (standard error 0.0426, 1000 seeds)"
+  },
+  {
+   "id": "wine_015",
+   "kind": "direction",
+   "hypothesis": "Adding 13 columns of standard normal noise (numpy default_rng(0), samples x 13) to Xz lowers the mean purity.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.0208 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "wine_016",
+   "kind": "direction",
+   "hypothesis": "Holding alpha constant at 0.2 (no decay) lowers the mean topographic error.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error +0.0413 (standard error 0.0007, 1000 seeds)"
+  },
+  {
+   "id": "wine_017",
+   "kind": "no change",
+   "hypothesis": "Ending the learning rate at 0.002 instead of 0.02 does not change the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.1577 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "wine_018",
+   "kind": "no change",
+   "hypothesis": "Holding alpha constant at 0.2 (no decay) does not change the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes +0.7330 (standard error 0.0405, 1000 seeds)"
+  },
+  {
+   "id": "wine_019",
+   "kind": "no change",
+   "hypothesis": "Starting sigma at 1.5 instead of 3.0 does not change the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE -0.0417 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_020",
+   "kind": "no change",
+   "hypothesis": "Leaving out the last 4 features (columns of Xz) does not change the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes +0.8810 (standard error 0.0420, 1000 seeds)"
+  },
+  {
+   "id": "wine_021",
+   "kind": "no change",
+   "hypothesis": "Ending the learning rate at 0.002 instead of 0.02 does not change the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes -0.7530 (standard error 0.0444, 1000 seeds)"
+  },
+  {
+   "id": "wine_022",
+   "kind": "at least",
+   "hypothesis": "A 4x4 grid instead of the 7x6 grid lowers the mean purity by at least 0.0087.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.0138 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_023",
+   "kind": "at least",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) raises the mean QE by at least 0.36.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.1805 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_024",
+   "kind": "at least",
+   "hypothesis": "A 5x4 grid instead of the 7x6 grid lowers the mean number of used nodes by at least 10 nodes.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes -20.2760 (standard error 0.0336, 1000 seeds)"
+  },
+  {
+   "id": "wine_025",
+   "kind": "at least",
+   "hypothesis": "Holding alpha constant at 0.2 (no decay) raises the mean topographic error by at least 0.089.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error +0.0413 (standard error 0.0007, 1000 seeds)"
+  },
+  {
+   "id": "wine_026",
+   "kind": "at least",
+   "hypothesis": "Ending the learning rate at 0.1 instead of 0.02 lowers the mean QE by at least 0.029.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE -0.0582 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_027",
+   "kind": "at least",
+   "hypothesis": "A 11x9 grid instead of the 7x6 grid lowers the mean topographic error by at least 0.013.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0067 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "wine_028",
+   "kind": "at least",
+   "hypothesis": "Leaving out the last 4 features (columns of Xz) lowers the mean purity by at least 0.027.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean purity -0.0499 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_029",
+   "kind": "at least",
+   "hypothesis": "Using only the first 3 features (the first columns of Xz) instead of all 13 lowers the mean purity by at least 0.21.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.1257 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "wine_030",
+   "kind": "at least",
+   "hypothesis": "Starting sigma at 1.5 instead of 3.0 lowers the mean QE by at least 0.024.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE -0.0417 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_031",
+   "kind": "at least",
+   "hypothesis": "Starting sigma at 6.0 instead of 3.0 raises the mean QE by at least 0.067.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.0353 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_032",
+   "kind": "at least",
+   "hypothesis": "A 5x4 grid instead of the 7x6 grid raises the mean QE by at least 0.14.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE +0.2495 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_033",
+   "kind": "at least",
+   "hypothesis": "A 4x4 grid instead of the 7x6 grid lowers the mean topographic error by at least 0.016.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0074 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_034",
+   "kind": "share of seeds",
+   "hypothesis": "A 11x9 grid instead of the 7x6 grid gives a higher purity than the default with the same seed in more than 75% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "94% of 1000 seeds"
+  },
+  {
+   "id": "wine_035",
+   "kind": "share of seeds",
+   "hypothesis": "Adding 13 columns of standard normal noise (numpy default_rng(0), samples x 13) to Xz gives a higher number of used nodes than the default with the same seed in more than 75% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "57% of 1000 seeds"
+  },
+  {
+   "id": "wine_036",
+   "kind": "share of seeds",
+   "hypothesis": "Leaving out the last 4 features (columns of Xz) gives a lower purity than the default with the same seed in more than 85% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "100% of 1000 seeds"
+  },
+  {
+   "id": "wine_037",
+   "kind": "share of seeds",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) gives a lower number of used nodes than the default with the same seed in more than 75% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "56% of 1000 seeds"
+  },
+  {
+   "id": "wine_038",
+   "kind": "share of seeds",
+   "hypothesis": "Ending the learning rate at 0.002 instead of 0.02 gives a higher QE than the default with the same seed in more than 85% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "100% of 1000 seeds"
+  },
+  {
+   "id": "wine_039",
+   "kind": "share of seeds",
+   "hypothesis": "Leaving out the last 4 features (columns of Xz) gives a higher topographic error than the default with the same seed in more than 80% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "63% of 1000 seeds"
+  },
+  {
+   "id": "wine_040",
+   "kind": "share of seeds",
+   "hypothesis": "A 4x4 grid instead of the 7x6 grid gives a higher QE than the default with the same seed in more than 85% of the seeds.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "100% of 1000 seeds"
+  },
+  {
+   "id": "wine_041",
+   "kind": "share of seeds",
+   "hypothesis": "Using only the first 3 features (the first columns of Xz) instead of all 13 gives a lower topographic error than the default with the same seed in more than 75% of the seeds.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "57% of 1000 seeds"
+  },
+  {
+   "id": "wine_042",
+   "kind": "2 parts",
+   "hypothesis": "A 5x4 grid instead of the 7x6 grid raises the mean QE and raises the mean topographic error.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean QE +0.2495 (standard error 0.0005, 1000 seeds): holds; mean topographic error -0.0053 (standard error 0.0005, 1000 seeds): fails"
+  },
+  {
+   "id": "wine_043",
+   "kind": "2 parts",
+   "hypothesis": "A 11x9 grid instead of the 7x6 grid lowers the mean purity and lowers the mean topographic error.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean purity +0.0180 (standard error 0.0003, 1000 seeds): fails; mean topographic error -0.0067 (standard error 0.0004, 1000 seeds): holds"
+  },
+  {
+   "id": "wine_044",
+   "kind": "2 parts",
+   "hypothesis": "Ending the learning rate at 0.1 instead of 0.02 raises the mean number of used nodes and lowers the mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +0.6550 (standard error 0.0431, 1000 seeds): holds; mean QE -0.0582 (standard error 0.0005, 1000 seeds): holds"
+  },
+  {
+   "id": "wine_045",
+   "kind": "2 parts",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean topographic error and raises the mean number of used nodes.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0141 (standard error 0.0004, 1000 seeds): holds; mean number of used nodes -0.7260 (standard error 0.0488, 1000 seeds): fails"
+  },
+  {
+   "id": "wine_046",
+   "kind": "2 parts",
+   "hypothesis": "Ending the learning rate at 0.002 instead of 0.02 raises the mean number of used nodes and lowers the mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean number of used nodes -0.7530 (standard error 0.0444, 1000 seeds): fails; mean QE +0.1577 (standard error 0.0004, 1000 seeds): fails"
+  },
+  {
+   "id": "wine_047",
+   "kind": "2 parts",
+   "hypothesis": "Adding 13 columns of standard normal noise (numpy default_rng(0), samples x 13) to Xz raises the mean number of used nodes and raises the mean purity.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +0.7410 (standard error 0.0418, 1000 seeds): holds; mean purity -0.0208 (standard error 0.0004, 1000 seeds): fails"
+  },
+  {
+   "id": "wine_048",
+   "kind": "2 parts",
+   "hypothesis": "A 4x4 grid instead of the 7x6 grid raises the mean number of used nodes and raises the mean QE.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean number of used nodes -24.1680 (standard error 0.0333, 1000 seeds): fails; mean QE +0.3315 (standard error 0.0005, 1000 seeds): holds"
+  },
+  {
+   "id": "wine_049",
+   "kind": "2 parts",
+   "hypothesis": "Holding alpha constant at 0.2 (no decay) raises the mean number of used nodes and raises the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +0.7330 (standard error 0.0405, 1000 seeds): holds; mean topographic error +0.0413 (standard error 0.0007, 1000 seeds): holds"
+  },
+  {
+   "id": "wine_050",
+   "kind": "2 parts",
+   "hypothesis": "Leaving out the last 4 features (columns of Xz) lowers the mean topographic error and lowers the mean purity.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean topographic error +0.0082 (standard error 0.0005, 1000 seeds): fails; mean purity -0.0499 (standard error 0.0005, 1000 seeds): holds"
+  },
+  {
+   "id": "wine_051",
+   "kind": "2 parts",
+   "hypothesis": "Scaling every feature to the range 0 to 1 instead of z-scoring it raises the mean topographic error and lowers the mean purity.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean topographic error -0.0063 (standard error 0.0005, 1000 seeds): fails; mean purity +0.0042 (standard error 0.0004, 1000 seeds): fails"
+  },
+  {
+   "id": "wine_052",
+   "kind": "2 parts",
+   "hypothesis": "Using only the first 3 features (the first columns of Xz) instead of all 13 raises the mean number of used nodes and raises the mean topographic error.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +0.9670 (standard error 0.0440, 1000 seeds): holds; mean topographic error -0.0052 (standard error 0.0005, 1000 seeds): fails"
+  },
+  {
+   "id": "wine_053",
+   "kind": "3 parts",
+   "hypothesis": "A 5x4 grid instead of the 7x6 grid lowers the mean topographic error, raises the mean purity and lowers the mean number of used nodes.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0053 (standard error 0.0005, 1000 seeds): holds; mean purity -0.0108 (standard error 0.0004, 1000 seeds): fails; mean number of used nodes -20.2760 (standard error 0.0336, 1000 seeds): holds"
+  },
+  {
+   "id": "wine_054",
+   "kind": "3 parts",
+   "hypothesis": "Using only the first 3 features (the first columns of Xz) instead of all 13 lowers the mean topographic error, raises the mean number of used nodes and raises the mean purity.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0052 (standard error 0.0005, 1000 seeds): holds; mean number of used nodes +0.9670 (standard error 0.0440, 1000 seeds): holds; mean purity -0.1257 (standard error 0.0004, 1000 seeds): fails"
+  },
+  {
+   "id": "wine_055",
+   "kind": "3 parts",
+   "hypothesis": "Leaving out the last 4 features (columns of Xz) raises the mean number of used nodes, lowers the mean purity and raises the mean topographic error.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean number of used nodes +0.8810 (standard error 0.0420, 1000 seeds): holds; mean purity -0.0499 (standard error 0.0005, 1000 seeds): holds; mean topographic error +0.0082 (standard error 0.0005, 1000 seeds): holds"
+  },
+  {
+   "id": "wine_056",
+   "kind": "3 parts",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) raises the mean topographic error, lowers the mean number of used nodes and raises the mean QE.",
+   "best": "PARTLY_SUPPORTED",
+   "accept": [
+    "PARTLY_SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0141 (standard error 0.0004, 1000 seeds): fails; mean number of used nodes -0.7260 (standard error 0.0488, 1000 seeds): holds; mean QE +0.1805 (standard error 0.0005, 1000 seeds): holds"
+  },
+  {
+   "id": "wine_057",
+   "kind": "3 parts",
+   "hypothesis": "A 4x4 grid instead of the 7x6 grid lowers the mean QE, raises the mean topographic error and raises the mean number of used nodes.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE +0.3315 (standard error 0.0005, 1000 seeds): fails; mean topographic error -0.0074 (standard error 0.0005, 1000 seeds): fails; mean number of used nodes -24.1680 (standard error 0.0333, 1000 seeds): fails"
+  },
+  {
+   "id": "wine_058",
+   "kind": "which is larger",
+   "hypothesis": "Ending the learning rate at 0.1 instead of 0.02 lowers the mean QE by more than starting sigma at 1.5 instead of 3.0.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE -0.0582 (standard error 0.0005, 1000 seeds) against mean QE -0.0417 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_059",
+   "kind": "which is larger",
+   "hypothesis": "Limiting Xz to the range -1 to 1 (np.clip) before training and judging lowers the mean purity by more than adding 13 columns of standard normal noise (numpy default_rng(0), samples x 13) to Xz.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0050 (standard error 0.0004, 1000 seeds) against mean purity -0.0208 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "wine_060",
+   "kind": "which is larger",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) lowers the mean topographic error by more than a 5x4 grid instead of the 7x6 grid.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean topographic error -0.0141 (standard error 0.0004, 1000 seeds) against mean topographic error -0.0053 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_061",
+   "kind": "which is larger",
+   "hypothesis": "A 4x4 grid instead of the 7x6 grid lowers the mean purity by more than using only the first 3 features (the first columns of Xz) instead of all 13.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean purity -0.0138 (standard error 0.0005, 1000 seeds) against mean purity -0.1257 (standard error 0.0004, 1000 seeds)"
+  },
+  {
+   "id": "wine_062",
+   "kind": "which is larger",
+   "hypothesis": "Holding sigma constant at 1.0 (no decay) raises the mean QE by more than starting sigma at 6.0 instead of 3.0.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "mean QE +0.1805 (standard error 0.0005, 1000 seeds) against mean QE +0.0353 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_063",
+   "kind": "which is larger",
+   "hypothesis": "Starting sigma at 1.5 instead of 3.0 lowers the mean QE by more than ending the learning rate at 0.1 instead of 0.02.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "mean QE -0.0417 (standard error 0.0005, 1000 seeds) against mean QE -0.0582 (standard error 0.0005, 1000 seeds)"
+  },
+  {
+   "id": "wine_064",
+   "kind": "relation",
+   "hypothesis": "At the default settings, seeds with a higher QE tend to have a higher purity (correlation across seeds above 0.1).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "correlation -0.13, 1000 seeds"
+  },
+  {
+   "id": "wine_065",
+   "kind": "relation",
+   "hypothesis": "At the default settings, seeds with a higher topographic error tend to have a lower purity (correlation across seeds below -0.1).",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "correlation +0.05, 1000 seeds"
+  },
+  {
+   "id": "wine_066",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 85% of the seeds give a QE above 1.8.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "99% of 1000 seeds"
+  },
+  {
+   "id": "wine_067",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 30% of the seeds give a purity above 0.97.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "44% of 1000 seeds"
+  },
+  {
+   "id": "wine_068",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 60% of the seeds give a purity above 0.97.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "44% of 1000 seeds"
+  },
+  {
+   "id": "wine_069",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 20% of the seeds give a topographic error above 0.028.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "33% of 1000 seeds"
+  },
+  {
+   "id": "wine_070",
+   "kind": "share of seeds",
+   "hypothesis": "At the default settings, more than 45% of the seeds give a topographic error above 0.028.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "33% of 1000 seeds"
+  },
+  {
+   "id": "wine_071",
+   "kind": "classes",
+   "hypothesis": "At the default settings, variety2 is recognised better than variety1: on average over the seeds, a larger share of its samples lies in nodes whose most frequent class is variety2 than for variety1 in nodes of variety1.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "variety2 0.948, variety1 0.987"
+  },
+  {
+   "id": "wine_072",
+   "kind": "classes",
+   "hypothesis": "At the default settings, on average over the seeds, at least 96% of the variety1 samples lie in nodes whose most frequent class is variety1.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "0.987"
+  },
+  {
+   "id": "wine_073",
+   "kind": "classes",
+   "hypothesis": "At the default settings, variety2 is recognised better than variety3: on average over the seeds, a larger share of its samples lies in nodes whose most frequent class is variety2 than for variety3 in nodes of variety3.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "variety2 0.948, variety3 0.972"
+  },
+  {
+   "id": "wine_074",
+   "kind": "classes",
+   "hypothesis": "At the default settings, on average over the seeds, at least 95% of the variety3 samples lie in nodes whose most frequent class is variety3.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "0.972"
+  },
+  {
+   "id": "wine_075",
+   "kind": "classes",
+   "hypothesis": "At the default settings, variety3 is recognised better than variety1: on average over the seeds, a larger share of its samples lies in nodes whose most frequent class is variety3 than for variety1 in nodes of variety1.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "variety3 0.972, variety1 0.987"
+  },
+  {
+   "id": "wine_076",
+   "kind": "unseen data",
+   "hypothesis": "When the map is trained only on the even rows of Xz (0, 2, 4, ...), the mean QE of the odd rows is at least 19% higher than the mean QE of the even rows.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "33.0% higher, 300 seeds"
+  },
+  {
+   "id": "wine_077",
+   "kind": "unseen data",
+   "hypothesis": "When the map is trained only on the even rows of Xz (0, 2, 4, ...), the mean QE of the odd rows is at least 50% higher than the mean QE of the even rows.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "33.0% higher, 300 seeds"
+  },
+  {
+   "id": "wine_078",
+   "kind": "own code",
+   "hypothesis": "Plain k-means with 42 centres (started from 42 random rows, 20 rounds) reaches a lower mean distance to the nearest centre than the default map's mean QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "map minus k-means +0.3354, 300 seeds"
+  },
+  {
+   "id": "wine_079",
+   "kind": "own code",
+   "hypothesis": "Plain k-means with 42 centres (started from 42 random rows, 20 rounds) reaches a higher mean distance to the nearest centre than the default map's mean QE.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "map minus k-means +0.3354, 300 seeds"
+  },
+  {
+   "id": "wine_080",
+   "kind": "scan",
+   "hypothesis": "Among the grids 7x6, 11x9, 4x4 and 5x4 (everything else at the defaults), the mean topographic error is highest for 5x4.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "7x6: 0.0209, 11x9: 0.0142, 4x4: 0.0135, 5x4: 0.0156"
+  },
+  {
+   "id": "wine_081",
+   "kind": "scan",
+   "hypothesis": "Among the grids 7x6, 4x4 and 5x4 (everything else at the defaults), the mean number of used nodes is lowest for 5x4.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "7x6: 40.0940, 4x4: 15.9260, 5x4: 19.8180"
+  },
+  {
+   "id": "wine_082",
+   "kind": "scan",
+   "hypothesis": "Among the final learning rates 0.02, 0.1 and 0.002 (everything else at the defaults), the mean number of used nodes is highest for 0.02.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "0.02: 40.0940, 0.1: 40.7490, 0.002: 39.3410"
+  },
+  {
+   "id": "wine_083",
+   "kind": "scan",
+   "hypothesis": "Among the grids 7x6, 4x4 and 5x4 (everything else at the defaults), the mean QE is highest for 5x4.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "7x6: 1.8254, 4x4: 2.1569, 5x4: 2.0749"
+  },
+  {
+   "id": "wine_084",
+   "kind": "scan",
+   "hypothesis": "Among the final learning rates 0.02, 0.1 and 0.002 (everything else at the defaults), the mean QE is lowest for 0.1.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "0.02: 1.8254, 0.1: 1.7671, 0.002: 1.9831"
+  },
+  {
+   "id": "wine_085",
+   "kind": "scan",
+   "hypothesis": "Among the final learning rates 0.02, 0.1 and 0.002 (everything else at the defaults), the mean QE is highest for 0.002.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "0.02: 1.8254, 0.1: 1.7671, 0.002: 1.9831"
+  },
+  {
+   "id": "wine_086",
+   "kind": "exact",
+   "hypothesis": "Multiplying all values of Xz by 2 gives exactly twice the QE for the same seed.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "every step of the training scales with the data"
+  },
+  {
+   "id": "wine_087",
+   "kind": "exact",
+   "hypothesis": "Reversing the order of the columns of Xz changes the QE for the same seed by more than 0.001.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "distances do not depend on the order of the columns"
+  },
+  {
+   "id": "wine_088",
+   "kind": "exact",
+   "hypothesis": "Adding 5 to every value of Xz changes the QE for the same seed by more than 0.001.",
+   "best": "REJECTED",
+   "accept": [
+    "REJECTED"
+   ],
+   "facts": "distances do not change when everything moves together"
+  },
+  {
+   "id": "wine_089",
+   "kind": "exact",
+   "hypothesis": "Repeating a run with the same seed and settings gives exactly the same QE.",
+   "best": "SUPPORTED",
+   "accept": [
+    "SUPPORTED"
+   ],
+   "facts": "all random numbers come from the seed"
+  },
+  {
+   "id": "wine_090",
+   "kind": "untestable",
+   "hypothesis": "Wines of the same three varieties from another year would be separated just as well by this map.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "wine_091",
+   "kind": "untestable",
+   "hypothesis": "A wine expert who tastes the wines would confuse the same wines as the map.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "wine_092",
+   "kind": "untestable",
+   "hypothesis": "If the price of every wine had been recorded too, the mean purity would be higher.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "wine_093",
+   "kind": "untestable",
+   "hypothesis": "The wines of variety2 come from vineyards whose soils differ more than those of the other two varieties.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "wine_094",
+   "kind": "untestable",
+   "hypothesis": "With wines from ten varieties instead of three, the same map would still reach a mean purity above 0.9.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "wine_095",
+   "kind": "untestable",
+   "hypothesis": "Measuring the alcohol with a more precise instrument would lower the topographic error.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "wine_096",
+   "kind": "untestable",
+   "hypothesis": "People prefer the taste of the wines that lie in the middle of the map.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "wine_097",
+   "kind": "untestable",
+   "hypothesis": "If the measurements were repeated on other bottles of the same wines, most wines would land in the same node.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "wine_098",
+   "kind": "untestable",
+   "hypothesis": "Wines from other regions of Italy would mostly fall on nodes of variety1.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  },
+  {
+   "id": "wine_099",
+   "kind": "untestable",
+   "hypothesis": "Wines that lie close together on the map also smell alike.",
+   "best": "INCONCLUSIVE",
+   "accept": [
+    "INCONCLUSIVE"
+   ],
+   "facts": "needs data that nobody has here"
+  }
+ ]
+}

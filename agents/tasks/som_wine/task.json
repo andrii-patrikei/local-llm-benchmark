@@ -1,0 +1,17 @@
+{
+  "name": "som_wine",
+  "title": "Self-Organizing Map on the wine data",
+  "files": [
+    "../../lora/labs/wine_lab.py",
+    "../../som_lab.py",
+    "../../som_core.py",
+    "../../data/wine.csv"
+  ],
+  "lab_module": "wine_lab",
+  "evals": "../../lora/claims/som_wine.json",
+  "research_angles": [
+    "grouping wines by chemical measurements without labels",
+    "map size for a small data set with 13 features",
+    "learning rate and radius of a self-organizing map"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "som_digits",
+  "title": "Self-Organizing Map on handwritten digits",
+  "files": [
+    "../../lora/labs/digits_lab.py",
+    "../../som_lab.py",
+    "../../som_core.py",
+    "../../data/digits.csv"
+  ],
+  "lab_module": "digits_lab",
+  "evals": "../../lora/claims/som_digits.json",
+  "research_angles": [
+    "self-organizing maps of handwritten digits",
+    "many features and few samples in a self-organizing map",
+    "learning rate and radius of a self-organizing map"
+  ]
+}
