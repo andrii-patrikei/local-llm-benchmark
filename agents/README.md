@@ -16,17 +16,18 @@ my research, children's movement recordings
 |---|---|---|
 | **Compare every child with itself.** One step before the map: scale each feature over the child's own recordings, not over all children | The published map puts 92.4% instead of 73.4% of the recordings of unseen children into the right group. On 27 children set aside first: +19.4 points, better for all 27 | [child_zscore](experiments/child_zscore/report.md) |
 | **A better way to read a trained map**: from the links between its nodes, and with ten small maps that vote | 86.6% and 88.1% with the old scale, 93.8% and 95.1% with the new one. Clustering without any map gets 94.0%, so the map is worth it as a picture, not for the accuracy | [movement_reading](experiments/movement_reading/report.md) |
-| **A whole night of local models**: 389 ideas in 8 hours without me, 312 of them scored | One real gain, +0.7 points on new seeds. About as many small gains as random settings find. But the ideas that could not be built led to the first row | [Step 10](#step-10-the-team-improves-a-real-method) |
+| **The local models search for improvements**: 481 ideas in 12 hours, with 640 random settings as the control | They found the last 1.5 points: 94.7% became 96.2% on the 27 children set aside, a method that sees the labels gets 97.4%. About half of it is one idea, features that do not repeat each other (whitening). And the ideas that could not be built led to the first row | [whitening](experiments/whitening/report.md), [Step 10](#step-10-the-team-improves-a-real-method) |
 | **A forecast of forgetting** with nothing to tune: how much of its place does a class keep when it is no longer shown? | 359 settings, R² 0.993. 60 of them were forecast before they were run: R² 0.996 | [meanfield](experiments/meanfield/report.md) |
 | **The team's own "no difference" findings were wrong**, 3 out of 3 | 30 to 40 random seeds were too few, 1,000 showed small but real effects | [findings_recheck](experiments/findings_recheck/report.md) |
 | **Running code beats guessing** | Qwen guessed 9 of 13 known results, and got 13 of 13 by experiment. On 36 harder claims it got 33 right | [results/evals](results/evals) |
 | **The reviewer is not worth its tokens** | On the 36 harder claims it corrected none of the 3 wrong verdicts and used as many tokens as the coder | same folder |
+| **21 expert roles are not better than a general writer** in two quick tests | 75% against 71% new ideas that can be built, 62% against 61% in judging ideas (a coin flip gets 50%). But the experts look at more parts of the method | [Step 11](#step-11-who-should-have-the-ideas) |
 | **No model could foresee results** | 11 and 9 of 36 ideas right, "always rejected" gets 23 | results page |
 
-**Who did what.** The local models wrote the ideas and the tests of the iris findings, and the 389
-ideas of the night. Claude, a cloud model that is not part of the running system, wrote much of the
-code with me, and proposed and ran the experiments on reading the map and on forgetting. The first
-row of the table is shared: Qwen proposed nearly this step three times (ideas 523, 667 and 675, ranks
+**Who did what.** The local models wrote the ideas and the tests of the iris findings, and the 481
+ideas of the search. Whitening is their own idea, and they built it. Claude, a cloud model that is not
+part of the running system, wrote much of the code with me, and proposed and ran the experiments on
+reading the map and on forgetting. The first row of the table is shared: Qwen proposed nearly this step three times (ideas 523, 667 and 675, ranks
 within the child), but the scorer shuffles the rows and had not told the models which belong
 together. Claude read the failed ideas the next morning and tested it.
 
@@ -97,14 +98,41 @@ A search that runs all night finds every hole in its scorer, so the holes are cl
 - 27 children are never used in the search. `--final` tests the best method on them, and
   [every such look](results/locked_log.md) is written down, with the method it tested.
 
-**Since Dec 22 it works in blocks by day.** Ctrl+C ends a block at any time: the ideas in work are
-finished first, and the next block goes on with the same history, best method and waiting ideas.
-Every idea is saved with the clock limit of the processor, because run times depend on it
+**Two blocks by day (Dec 22, together 2.5 hours, every child compared with itself):**
+
+| | Built and scored | Kept | Gain on fresh seeds |
+|---|---|---|---|
+| Models | 90 (77 with a score) | 2 | Whitening +1.5 points, reading the links directly +0.1 |
+| Dice | 320 | 1 | 20 maps instead of 10, larger and trained longer: +0.5 |
+
+- **Whitening** turns and stretches the data until no feature says what another one already said. Qwen
+  proposed it in the role "math and information". It is the largest single gain of all 1,121 tries.
+- **Checked by hand outside the loop** ([report](experiments/whitening/report.md)): it helps the maps that
+  vote, and only on the child's own scale. It makes the published map worse (-4.7 points) and spectral
+  clustering too (-3.3). On the 27 children set aside whitening alone brings +0.8 points (95% interval
+  +0.1 to +1.6), the whole program of the loop +1.5 (+0.6 to +2.4).
+
+**Here the search on this data ends.** Where the points came from, on the 27 children set aside:
+
+| Step | Right group | Found by |
+|---|---|---|
+| The published map | 72.1% | the article |
+| Every child compared with itself | 91.6% | reading the ideas that could not be built |
+| Ten small maps that vote | 94.7% | one experiment on how to read a map |
+| 1,121 tries in 12 hours | 96.2% | the local models, and the dice a little |
+| A simple method that sees the labels | 97.4% | for comparison |
+
+Two good questions brought almost 23 points, the long search 1.5. With these features about one point is
+left. For more it takes better features, made from the raw recordings.
+
+**It works in blocks.** Ctrl+C ends a block at any time: the ideas in work are finished first, and the
+next block goes on with the same history, best method and waiting ideas. Every idea is saved with the
+clock limit of the processor, because run times depend on it
 ([SPEED.md](SPEED.md#the-processor-clock-limit-time-and-heat)).
 
 ```bash
 bash day.sh                                    # a block of 2 hours with expert roles, then save the evidence
-bash day.sh tests                              # the two role tests of step 11, about 40 minutes
+bash day.sh tests                              # the two role tests of step 11, about 30 minutes
 python step10_improve.py --ideas 2             # a short test with the models, about 15 minutes
 python step10_improve.py --agents 0 --hours 1  # only the dice, needs no model
 python step10_improve.py --final               # the honest number, use it rarely
@@ -122,12 +150,35 @@ expert is right, but whether experts find improvements that a general writer mis
 
 | Test | Question | Time |
 |---|---|---|
-| `step11_roles.py write` | Who has more really different ideas? And is the name of a role enough, or does its text matter? Nothing is built | about 15 minutes |
-| `step11_roles.py rate --task movement` | Who can tell good ideas from bad ones, without seeing the results of the first night? And is that talent or luck? | about 15 minutes |
+| `step11_roles.py write` | Who has more really different ideas? And is the name of a role enough, or does its text matter? Nothing is built | 14 minutes |
+| `step11_roles.py rate --task movement` | Who can tell good ideas from bad ones, without seeing the results of the first night? And is that talent or luck? | 14 minutes |
+| `step11_roles.py sieve` | Can these guesses save work? | about 5 minutes, before the next block |
 | `day.sh` | Whose ideas improve the method? | 300 ideas, about 6 hours in blocks by day. 600 if it is still open |
 
-The general writer always plays along as the control, and the agent that builds an idea is not told
-who had it. **The rules were fixed before the first block** ([roles.py](roles.py)):
+**The two quick tests (Dec 22, 28 minutes together)**
+
+| | General writer | Experts, only the name | Experts, full role |
+|---|---|---|---|
+| Really different ideas | 59 of 82 (72%) | 66 of 82 (80%) | 65 of 80 (81%) |
+| ... that can also be built | 58 (71%) | 58 (71%) | 60 (75%) |
+| New ideas about one part only, how the groups are cut | 42% | 17% | 18% |
+| Good and bad ideas put in the right order (a coin flip gets 50%) | 61% | not tested | 62% |
+
+- **Experts look in more places** (p = 0.02 for the shares of all seven parts), but they do not have more usable ideas.
+  The difference in the first row can be luck (p = 0.14), and 16 of 162 expert ideas needed something
+  that the method never sees, such as the child of a recording. Of the general writer's 82 it was one.
+- **The text of a role adds nothing** to its name.
+- **Nobody is an expert in judging.** The best expert gets 70%, the best of 21 identical general writers 71%.
+- **But bad ideas are easy to spot.** The third with the worst guesses of all 42 raters held none of the
+  8 small gains and 16 of the 20 ideas that failed. So there is a [sieve](sieve.py): five raters look at twelve ideas, and
+  the worst third is not built, except one of four as a control. It may only be used after a check on
+  267 other ideas of the first night. The search ended before that, so nobody knows yet if it works.
+
+[All ideas and guesses](results/roles)
+
+**The long test: whose ideas improve the method?** The general writer always plays along as the control,
+and the agent that builds an idea is not told who had it. The rules were fixed before the first block
+([roles.py](roles.py)):
 
 - A hit is an idea that beats the best method and does it again on up to 20 fresh seeds by more than
   two standard errors. An idea without any effect passes in about 1 of 100 cases.
@@ -138,7 +189,17 @@ who had it. **The rules were fixed before the first block** ([roles.py](roles.py
   100, the experts have to hit about 12 times to be noticed almost surely (90%).
   `python roles.py --plan` shows the whole table.
 
-**Not run yet.**
+**Stopped after 90 of 300 ideas, without a verdict**, because the search itself ended
+([table](results/improve_own/experts.md)). The experts had 2 hits in 67 built ideas, the general writer
+none in 23. That says nothing: with equal luck both hits would fall on the experts in more than half of
+all cases. An answer takes another problem with more room.
+
+## Next: a small model learns from the big one
+
+Can a model of 4.5 GB learn to check claims like the big one? The big Qwen solves 285 new claims about
+other data, plain code keeps only the good solutions, and Qwen3.5-4B learns from them (LoRA). It takes the
+same exam before and after: 49 claims that it never sees in the training. Fixed before the first run: what
+counts as a success, and what as "not shown". How it works, and every command: [lora/](lora/README.md)
 
 ## The other steps
 
@@ -159,10 +220,11 @@ Every script explains itself: `python <script> --help`.
 
 | Task | Data | Lab module | Known answers |
 |---|---|---|---|
-| `movement_own` | The same data, every child compared with itself. Room is left in one feature set only (rqa: 80%, with labels 94%) | `movement_lab.py` | none yet |
+| `movement_own` | The same data, every child compared with itself. The search ended here on Dec 22 | `movement_lab.py` | none |
 | `movement` | 54 of the 81 children of the article, 5 feature sets | `movement_lab.py`. Same maps as my R code, seed by seed | `evals/movement_v1.json`, 12 claims |
 | `som_iris` | 150 iris flowers | `som_lab.py`. Reproduces the benchmark run bit for bit; the training loop is compiled, 20 times faster with identical results | `evals/hypotheses_v2.json`, 24 claims (v1: 13) |
 | `fractals` | Mandelbrot and Julia sets | `fractal_lab.py` | `evals/fractals_v1.json`, 13 claims |
+| `som_wine`, `som_cells`, `som_digits` | Wines, tumour cells, handwritten digits. Only for the training of a small model | [lora/labs/](lora/labs) | [lora/claims/](lora/claims), 285 claims |
 
 A task is a folder in `tasks/`: `context.md` (what everybody knows), `findings.md` (what the team
 found; hidden in evals, because it holds answers), `api.md`, `coder_notes.md` and `task.json`.
@@ -223,6 +285,6 @@ so agents run on the PC only.
 ## Folders
 
 `tasks/` problems · `prompts/` versioned instructions and expert roles · `evals/` claims with known
-answers · `experiments/` controlled experiments with reports · `results/` evidence in git · `runs/`
-everything of every run, not in git · `rag/` [library search](rag/README.md) · `servers/` start
-scripts · `tools/` helpers · `tests/`
+answers · `experiments/` controlled experiments with reports · `lora/` [training of a small
+model](lora/README.md) · `results/` evidence in git · `runs/` everything of every run, not in git ·
+`rag/` [library search](rag/README.md) · `servers/` start scripts · `tools/` helpers · `tests/`

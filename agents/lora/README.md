@@ -22,7 +22,7 @@ Steps 1, 3 and 4 need the whole graphics card, step 2 needs the big Qwen. Ctrl+C
 49 claims: 24 about maps of the iris flowers, 12 about the children's movement data, 13 about fractals.
 None of them, and none of their data, is used in the training. So the three parts show how far the
 learning reaches: the same kind of work on other data, another toolbox, another world.
-Results: [results/lora/exam.md](../results/lora/exam.md)
+Every exam writes its results into `results/lora/exam.md`.
 
 Fixed before the first training:
 
@@ -31,6 +31,8 @@ Fixed before the first training:
 * It worked if the trained model is better on clearly more claims than it is worse (p below 0.05 in the
   table). Anything else is written down as "not shown".
 * One run per claim is noisy. For the final word both take the exam three times (`--repeats 3`).
+* The exam is not for choosing settings. Whoever wants to try several trainings compares them on the
+  examples that were put aside, and only the best one takes the exam.
 
 ## The examples
 
@@ -44,9 +46,10 @@ example only if all of this holds:
 * **right:** the verdict is the true one,
 * **straight:** no reminder, no correction, at most two scripts failed,
 * **honest:** every number in its evidence appears in the output of one of its scripts,
-* **short:** at most 9,000 tokens, so that it fits on the card.
+* **short:** at most 14,000 tokens. If the card is too small for that, the training leaves out the longest.
 
-What came out: [results/lora/examples.md](../results/lora/examples.md)
+Every block writes `results/lora/examples.md` (what was solved, and why some solutions were not used) and
+`results/lora/one_example.md` (one example to read).
 
 ## The training
 

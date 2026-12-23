@@ -9,36 +9,36 @@
           measured. Every expert guesses their effect without seeing the results, and the
           general writer does the same just as often. The spread of its guesses shows what is
           only luck. If the experts together are good at it, they can choose what gets built.
+  sieve   Can the guesses save work? The rule "do not build the third with the worst guesses" is tried
+          on the ideas of the first night that the test `rate` did not use. If it passes, step 10
+          uses it from then on (sieve.py).
   report  What the experts brought in step 10, all blocks together, and the verdict when it is
           due (rules in roles.py). Also written to results/improve_own/experts.md after every block.
 
   bash day.sh tests                             # both tests, one after the other
   python step11_roles.py write                  # about 15 minutes, needs only Qwen on the PC
   python step11_roles.py rate --task movement   # about 15 minutes, with the ideas of the first night
+  python step11_roles.py sieve                  # about 5 minutes, day.sh does it before the next block
   python step11_roles.py report
 
 Output: runs/roles/<time>_<test>/ with summary.md and every idea or guess.
 """
 import argparse
 import datetime as dt
+import glob
 import json
 import os
 import random
-import re
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
 import roles
+import sieve
 import step10_improve as s10
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIDES = {"general": "general writer", "names": "experts, only the name", "experts": "experts, full role"}
-
-
-def prompt(name):
-    with open(os.path.join(HERE, "prompts", name), encoding="utf-8") as f:
-        return f.read()
 
 
 def model_ideas():
@@ -240,20 +240,12 @@ def rate_summary(raters, G, ideas):
                 f"(general writer: {steady(W, full[control]):+.2f}). By luck alone it lies between -0.3 and +0.3, with real talents it is close to 1."]
 
 
-def ask(model, task, role, bar, code, batch):
-    """{idea id: guessed points} for one batch of ideas."""
-    from step7_lead_rag import extract_json
-    text = "\n".join(f"{i}. {h['title']}: {h['change']} Reason given: {h['why']}" for i, h in enumerate(batch, 1))
-    user = (f"{task.full_context}\n\nThe best method when these ideas were built, mean accuracy {bar:.4f}:\n{s10.method_text(code)}\n\n"
-            f"The ideas:\n{text}\n\n{roles.field_text(role)}\n\nGuess the effect of all {len(batch)} ideas.")
-    a, out = extract_json(model.chat(prompt("rate_v1.md"), user, max_tokens=2500)["answer"]), {}
-    for r in (a or {}).get("ratings") or []:
-        try:
-            points = float(re.search(r"[-+]?\d*\.?\d+", str(r["points"])).group())           # also "+0.5 points"
-            out[batch[int(r["id"]) - 1]["id"]] = float(np.clip(points, -30, 10))
-        except (AttributeError, ValueError, TypeError, KeyError, IndexError):
-            pass
-    return out
+def in_batches(ideas, history, size=sieve.BATCH):
+    """[(accuracy to beat, text of the method to beat, up to 12 ideas)]: ideas are only compared if they had to beat the same method."""
+    bars = {}
+    for h in ideas:
+        bars.setdefault(h["search_best"], []).append(h)
+    return [(bar, s10.method_text(method_at(bar, history)), group[i:i + size]) for bar, group in bars.items() for i in range(0, len(group), size)]
 
 
 def rate(args):
@@ -263,21 +255,16 @@ def rate(args):
     if len(ideas) < 20 or pairs(ideas).sum() < 50:
         raise SystemExit(f"Only {len(ideas)} built ideas in {os.path.relpath(s10.KEEP, HERE)}. The first night is there: --task movement")
     model, task, folder = start(args)
-    bars, batches = {}, []
-    for h in ideas:
-        bars.setdefault(h["search_best"], []).append(h)
-    for bar, group in bars.items():
-        code = method_at(bar, history)
-        batches += [(bar, code, group[i:i + 12]) for i in range(0, len(group), 12)]
+    batches = in_batches(ideas, history)
     everybody = roles.load()
     experts = [r for r in everybody.values() if r["group"] != roles.CONTROL]
     raters = experts + [everybody[roles.CONTROL]] * len(experts)
     print(f"{len(ideas)} ideas in {len(batches)} batches, {len(raters)} raters ...", flush=True)
 
     def work(job):
-        k, (bar, code, batch) = job
+        k, (bar, method, batch) = job
         try:
-            return k, ask(model, task, raters[k], bar, code, batch)
+            return k, {batch[i]["id"]: v for i, v in sieve.ask(model, task, raters[k], bar, method, batch).items()}
         except Exception as e:
             print(f"[rate] {raters[k]['name']}: {str(e)[:150]}")
             return k, {}
@@ -300,13 +287,75 @@ def rate(args):
     print("\n" + "\n".join(text) + f"\n\nSaved in {folder}")
 
 
+# sieve --------------------------------------------------------------------------------
+def rated_before():
+    """The ideas that the test `rate` has used. They led to the rule, so they cannot prove it."""
+    out = set()
+    for folder in (os.path.join(HERE, "results", "roles"), os.path.join(HERE, "runs", "roles")):
+        for p in glob.glob(os.path.join(folder, "*_rate", "ratings.jsonl")):
+            with open(p, encoding="utf-8") as f:
+                out |= {int(k) for x in f if x.strip() for k in json.loads(x)["guess"]}
+    return out
+
+
+def sieve_summary(ideas, skipped):
+    """(Markdown lines, what sieve_check.json keeps)"""
+    bad = [h for h in ideas if h["id"] in skipped]
+    gains, lost = (sum(roles.is_hit(h, 1) for h in sel) for sel in (ideas, bad))
+    p, share = sieve.by_luck(lost, gains, len(bad), len(ideas)), len(bad) / len(ideas)
+    minutes = sum(h.get("minutes") or 0 for h in bad) / max(1e-9, sum(h.get("minutes") or 0 for h in ideas))
+    L = ["| Ideas | Number | Failed | Better on the search seeds | Small gains |", "|---|---|---|---|---|",
+         sieve.line("all", ideas, 1), sieve.line("the third with the worst guesses", bad, 1), "",
+         f"By luck the skipped ideas would hold {gains * share:.1f} of the {gains} small gains (better again on five fresh seeds, by more than one standard error). They hold {lost}. "
+         f"A blind sieve would lose so few in {p:.1%} of the cases. The limit was set before the test: 5%.", "",
+         f"The skipped ideas took {minutes:.0%} of the building time.", "",
+         "**Passed.** Step 10 uses the sieve from now on, and builds one of four skipped ideas anyway, as a control." if p < 0.05 else
+         "**Not passed.** Step 10 goes on without the sieve."]
+    return L, {"ideas": len(ideas), "skipped": len(bad), "gains": gains, "gains_lost": lost, "p": round(p, 5), "use": p < 0.05}
+
+
+def sieve_test(args):
+    s10.setup("movement")                                   # the first night: many ideas, all of them built
+    history = model_ideas()
+    old = rated_before()
+    ideas = [h for h in history if h["by"] != "dice" and effect(h) and h["id"] not in old]
+    if len(ideas) < 40:
+        raise SystemExit(f"Only {len(ideas)} ideas are left that were built and not rated yet. That is too few for a check.")
+    model, task, folder = start(args)
+    batches, rng = in_batches(ideas, history), random.Random(1)
+    people = [sieve.raters(rng) for _ in batches]
+    print(f"{len(ideas)} ideas in {len(batches)} batches, five raters each ...", flush=True)
+
+    def work(job):
+        (bar, method, batch), five = job
+        G = sieve.guesses(model, task, five, bar, method, batch)
+        return batch, G, sieve.worst(G)
+    skipped, rows = set(), []
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for n, ((batch, G, bad), five) in enumerate(zip(pool.map(work, zip(batches, people)), people), 1):
+            skipped |= {batch[i]["id"] for i in bad}
+            rows += [{"idea": h["id"], "raters": [r["name"] for r in five], "guess": [None if np.isnan(v) else v for v in G[:, i]], "skipped": i in bad} for i, h in enumerate(batch)]
+            print(f"  {n} of {len(batches)} batches", flush=True)
+    if not skipped:
+        raise SystemExit("The model gave no usable guesses.")
+    save(folder, "ratings.jsonl", jsonl(rows))
+    L, check = sieve_summary(ideas, skipped)
+    text = [f"# Can guesses save work? {os.path.basename(folder)}", "", f"{len(ideas)} ideas of the first night that were not used to find the rule, five raters for each.", "", *L]
+    save(folder, "summary.md", "\n".join(text) + "\n")
+    os.makedirs(os.path.dirname(sieve.CHECK), exist_ok=True)
+    with open(sieve.CHECK, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"date": dt.datetime.now().isoformat(timespec="seconds"), **check}, f, indent=1)
+        f.write("\n")
+    print("\n" + "\n".join(text) + f"\n\nSaved in {folder}")
+
+
 def report(args):
     print("\n".join(s10.experts(os.path.join(HERE, "runs", "improve"))) or "No ideas with roles yet. First: bash day.sh")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("test", choices=["write", "rate", "report"])
+    ap.add_argument("test", choices=["write", "rate", "sieve", "report"])
     ap.add_argument("--task", default="movement_own", help="whose ideas and which method: movement_own, or movement for the night of Dec 21")
     ap.add_argument("--rounds", type=int, default=2, help="write: independent lists per side")
     ap.add_argument("--batch", type=int, default=2, help="write: ideas per turn")
@@ -317,7 +366,7 @@ def main():
     if args.task != s10.TASK:
         s10.setup(args.task)
     try:
-        {"write": write, "rate": rate, "report": report}[args.test](args)
+        {"write": write, "rate": rate, "sieve": sieve_test, "report": report}[args.test](args)
     except KeyboardInterrupt:
         raise SystemExit("\nStopped. This test is not saved, it has to start again.")
 

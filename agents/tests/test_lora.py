@@ -122,6 +122,9 @@ def test_only_good_solutions_become_examples():
     assert [x["role"] for x in e["messages"]] == ["system", "user", "assistant", "tool", "assistant"]       # ends with the verdict
     assert e["messages"][2]["tool_calls"][0]["function"]["arguments"] == {"code": "print(1)"}               # a table, not text
     assert [t["function"]["name"] for t in e["tools"]] == list(examples.GIVEN)
+    e["messages"][3]["content"] = "written to /home/somebody/run, 0.1234"
+    page = examples.readable(e, {**claim, "hypothesis": "More is better.", "facts": "0.123"})
+    assert "## Learn: a script" in page and "~~~python\nprint(1)\n~~~" in page and "/home/somebody" not in page
 
 
 # text ------------------------------------------------------------------------------------

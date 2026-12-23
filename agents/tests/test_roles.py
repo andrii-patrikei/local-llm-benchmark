@@ -73,10 +73,10 @@ def test_table_counts_hits():
     rows = [built("general", "general", -1) for _ in range(18)] + [built("general", "general", 1, 0.003), built("general", "general", 1, 0.005)]
     rows += [built("bio", "bio_cells", 1, 0.005) for _ in range(10)] + [built("bio", "bio_cells", None)] * 10 + [built("lit", "lit_metaphor", 2, 0.01, True)]
     rows += [{"by": "dice", "search": 0.9, "search_best": 0.89, "fresh": None}]
-    L = roles.table(rows, [{"team": "bio", "status": "repeat"}, {"team": "bio", "status": "new"}])
+    L = roles.table(rows, [{"team": "bio", "status": "repeat"}, {"team": "bio", "status": "new"}, {"team": "bio", "status": "skipped"}])
     line = {x.split(" | ")[0].strip("| "): [c.strip() for c in x.strip("| ").split(" | ")] for x in L if x.startswith("|")}
-    assert line["general"][3:5] == ["20", "**1** (5%)"] and line["bio"][1:5] == ["2", "1", "20", "**10** (50%)"]
-    assert line["all experts"][3:6] == ["21", "**11** (52%)", "1"]
+    assert line["general"][4:6] == ["20", "**1** (5%)"] and line["bio"][1:6] == ["3", "1", "1", "20", "**10** (50%)"]
+    assert line["all experts"][4:7] == ["21", "**11** (52%)", "1"]
     assert L[2].startswith("| lit") and "only 1 built ideas" in L[-1] and " p " not in L[0]     # no p before the verdict is due
     assert roles.table([{"by": "coder", "search": 0.9, "search_best": 0.89}]) == []
     assert roles.fisher(3, 10, 3, 10) == 1 and roles.fisher(1, 9, 11, 14) == pytest.approx(0.002759, abs=2e-5)     # textbook example 1/9 against 11/14

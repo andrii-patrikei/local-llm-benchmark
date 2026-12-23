@@ -42,3 +42,20 @@ best.py against vote_links: -0.1 points (standard error 0.5), children better / 
 This look only tested the program, before the first night on this task. The method that is called best.py here was
 not kept, and nothing was chosen from it. Five guesses at what it was did not match (the program showed only "same"
 or "different"). From now on every look saves its method in locked_looks/.
+
+## Look 5: Dec 22, experiments/whitening.py
+
+Five methods, fixed in advance, every child on its own scale. Main comparison: ten short maps with whitening (idea 374
+of the third block) against the same without. The best program of the loop is the last one that it kept (idea 380).
+
+| Method | rqa | autocorr | spectr | mix | tsfresh | Mean |
+|---|---|---|---|---|---|---|
+| published map | 0.710 | 0.919 | 0.994 | 0.986 | 0.968 | 0.916 |
+| vote_links | 0.771 | 0.969 | 0.998 | 0.996 | 1.000 | 0.947 |
+| vote_links, whitened | 0.857 | 0.949 | 0.984 | 0.985 | 1.000 | 0.955 |
+| best program of the loop | 0.876 | 0.956 | 0.986 | 0.990 | 1.000 | 0.962 |
+| with labels: LDA | 0.917 | 0.968 | 0.995 | 0.995 | 0.995 | 0.974 |
+
+Whitening: +0.8 points (95% interval +0.1 to +1.6, p = 0.048), children better / worse 19 / 7. Half of what the 54
+children had shown (+1.6), and all of it in rqa. The best program of the loop against vote_links: +1.5 points
+(+0.6 to +2.4, p = 0.003), 21 / 6. [Report](../experiments/whitening/report.md)

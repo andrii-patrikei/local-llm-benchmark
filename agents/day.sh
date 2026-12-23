@@ -4,14 +4,14 @@
 #   bash day.sh                   2 hours of step 10: experts and the general writer take turns
 #   bash day.sh 1                 the same for 1 hour
 #   bash day.sh 2 --agents 4      what follows the hours goes to step10_improve.py
-#   bash day.sh tests             the two role tests (about 40 minutes), dice on the processor meanwhile.
+#   bash day.sh tests             the two role tests (about 30 minutes), dice on the processor meanwhile.
 #                                 A test that is already done is left out
 #
 # Ctrl+C ends a block early: the ideas in work are finished first (a few minutes), everything is
 # saved, and the next block goes on from there. Ctrl+C twice stops at once.
 #
 # Before the first block of the day: start Qwen (~/LLMs/servers/start_qwen.sh) and set the clock
-# limit (python machine.py --limit 5.0, a restart removes it). The laptop is not needed. The
+# limit (python machine.py --limit 4.6, a restart removes it). The laptop is not needed. The
 # scripts run at low priority, so the PC can be used meanwhile, and it does not fall asleep.
 # Everything is also written to runs/day_*.log.
 cd "$(dirname "$0")" || exit 1
@@ -39,7 +39,9 @@ if [ "$1" = tests ]; then
 else
   HOURS="${1:-2}"
   [ $# -gt 0 ] && shift
-  step python step10_improve.py --hours "$HOURS" --agents 3 --roles all --ideas-from coder "$@"
+  # Once, about 5 minutes: may the model throw out the ideas that it judges worst? See sieve.py
+  [ -f results/improve/sieve_check.json ] || step python step11_roles.py sieve
+  [ $STOP = 1 ] || step python step10_improve.py --hours "$HOURS" --agents 3 --roles all --ideas-from coder "$@"
 fi
 step python tools/export_runs.py --write
 echo

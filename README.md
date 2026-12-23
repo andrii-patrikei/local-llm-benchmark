@@ -6,7 +6,7 @@ What can language models do on ordinary hardware, without a cloud? This reposito
 |---|---|---|
 | **What** | Local models on two home computers propose ideas, test them with code in a sandbox and review each other. Plain code does the scoring | One local model writes, runs and checks scientific code in Python, C++, R and Julia |
 | **Models** | Qwen4-35B-A3B (PC, 16 GB GPU), NemoChonk 95B-A7B (laptop, 8 GB GPU + RAM) | Qwen4-35B-A3B in several versions, compared with Claude models |
-| **Best result** | Children's movements sorted into the right group: 92% instead of 73% with the same published map, on real data from my research | 9 to 9.5 out of 10 on most tasks at about 170 tokens/s |
+| **Best result** | Children's movements sorted into the right group: 92% instead of 73% with the same published map, on real data from my research. The best method reaches 96%, and the local models found its last 1.5 points | 9 to 9.5 out of 10 on most tasks at about 170 tokens/s |
 | **Most useful lesson** | "No difference" from 30 random seeds was wrong 3 times out of 3 | A second language found a precision bug that every other check had missed |
 | **Look** | **[Results page with charts](https://andrii-patrikei.github.io/local-llm-benchmark/results/)** · [How it works](agents/README.md) | This page, below |
 
@@ -14,7 +14,7 @@ What can language models do on ordinary hardware, without a cloud? This reposito
   <img src="images/agents_results.png" width="920" alt="Left: share of movement recordings of unseen children in the right group for six methods. Every method gains when a child is compared with itself instead of with all children, the published map from 73% to 92%. Right: forecast against experiment for 359 settings, all close to the diagonal.">
 </p>
 
-*Left: 81 children, seven movement tasks, no labels used ([report](agents/experiments/child_zscore/report.md)). The hint came from a night in which the local models worked through 389 ideas. Clustering without any map is nearly as good as the best map. Right: a calculation with nothing to tune forecasts how much a map forgets ([report](agents/experiments/meanfield/report.md)). Claude, a cloud model that is not part of the local system, ran both experiments; the [agents page](agents/README.md) says who did what.*
+*Left: 81 children, seven movement tasks, no labels used ([report](agents/experiments/child_zscore/report.md)). The hint came from a night in which the local models worked through 389 ideas. In all they tried 481, and the best of these [holds up on children set aside](agents/experiments/whitening/report.md). Clustering without any map is nearly as good as the best map. Right: a calculation with nothing to tune forecasts how much a map forgets ([report](agents/experiments/meanfield/report.md)). Claude, a cloud model that is not part of the local system, ran both experiments; the [agents page](agents/README.md) says who did what.*
 
 ---
 
@@ -338,22 +338,21 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 - **Scientific computing:** SOMs, fractals, OpenMP, arbitrary-precision arithmetic (MPFR), numerical error analysis, Python/C++/R/Julia.
 - **Systems debugging:** OOM kills, swap pressure, symlinked model splits, server flags, and tool connectivity issues.
 
-*No fine-tuning was performed in this project; it focuses on inference, quantization and agent evaluation.*
+*The benchmark uses the models as they are. Fine-tuning has its own experiment, without a result yet: a small Qwen learns from the solved claims of the big one and takes the same exam before and after ([agents/lora/](agents/lora/README.md)).*
 
 ---
 
 ## Next steps
 
 **Research team**
-- Expert roles, in blocks by day: do 21 experts from five fields find improvements that a general writer misses (`agents/day.sh`)?
-- Close the last gap in the movement data: two tasks still share one group in the recurrence features.
+- **LoRA:** can a model of 4.5 GB learn to check claims from the big one ([agents/lora/](agents/lora/README.md))?
+- The search on the movement data has ended (96%, a simple method that sees the labels gets 97%). The next problem should have more room: better features from raw recordings, or another data set.
 - Try Muse Glimmer 1.5 30B as the coder on the same claims: another model family that fits on the GPU as a whole.
 
 **Benchmark**
 - Fix the scratch precision in the C++ run and repeat it.
 - Extra High against High reasoning effort on identical prompts.
 - New kinds of tasks: a time-series model with interval coverage, finding planted bugs, cleaning data.
-- A small **LoRA fine-tune** on scientific-coding examples, judged with this same benchmark.
 
 Done so far, run by run: [docs/RESULTS.md](docs/RESULTS.md).
 

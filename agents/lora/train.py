@@ -32,6 +32,7 @@ import time
 
 os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")          # examples of any length: fewer gaps in the memory
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", os.environ["PYTORCH_ALLOC_CONF"])
+os.environ.setdefault("UNSLOTH_BLOCK_COMPILE", "0")          # compiling pays off in long trainings, not in a hundred steps of all lengths
 import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 from torch.utils.checkpoint import checkpoint  # noqa: E402
@@ -68,11 +69,12 @@ def load(a):
 
 def loss_of(model, ids, labels, piece=512):
     """Mean loss over the tokens that the model writes itself. The word scores are computed in small
-    pieces and only for these tokens: a table of 9,000 tokens x 248,000 words would not fit."""
+    pieces and only for these tokens: a table of 14,000 tokens x 248,000 words would not fit."""
     dev = next(model.parameters()).device
     x, y = torch.tensor([ids], device=dev), torch.tensor(labels[1:], device=dev)
     core = model.get_base_model()
-    h = core.model(input_ids=x, attention_mask=torch.ones_like(x), use_cache=False).last_hidden_state[0, :-1]
+    with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):              # as every Trainer does it
+        h = core.model(input_ids=x, attention_mask=torch.ones_like(x), use_cache=False).last_hidden_state[0, :-1]
     own = y != SKIP
     h, y = h[own], y[own]
     head = core.get_output_embeddings().weight
@@ -176,7 +178,7 @@ def main():
     ap.add_argument("--epochs", type=float, default=2)
     ap.add_argument("--rate", type=float, default=2e-4, help="learning rate at its highest")
     ap.add_argument("--batch", type=int, default=4, help="examples per step")
-    ap.add_argument("--max-tokens", type=int, default=10000)
+    ap.add_argument("--max-tokens", type=int, default=15000)
     ap.add_argument("--aside", type=float, default=0.1, help="share of the examples that is only used to check")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--try-only", action="store_true", help="load everything, try the longest example, train nothing")

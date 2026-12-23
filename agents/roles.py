@@ -36,7 +36,7 @@ from math import comb
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = os.path.join(HERE, "prompts", "experts")
 FIELDS = {"bio": "biology", "math": "mathematics", "phys": "physics", "arch": "architecture", "lit": "literature"}
-PARTS = ("features", "distance", "training", "links", "groups", "voting", "placing")     # as in prompts/ideas_v2.md
+PARTS = ("features", "distance", "training", "links", "groups", "voting", "placing")     # as in prompts/ideas_v3.md
 CONTROL = "general"
 
 
@@ -153,11 +153,12 @@ def table(rows, proposals=(), key="team"):
         sel, own = list(filter(who(n), rows)), list(filter(who(n), proposals))
         gain = [100 * (h["search"] - h["search_best"]) for h in sel if h.get("search") is not None]
         hits = sum(map(is_hit, sel))
-        stats.append((hits / len(sel) if sel else -1, n, f"| {n} | {len(own) or len(sel)} | {sum(q['status'] != 'new' for q in own)} | {len(sel)} | "
+        stats.append((hits / len(sel) if sel else -1, n, f"| {n} | {len(own) or len(sel)} | {sum(q['status'] in ('repeat', 'twin') for q in own)} | "
+                      f"{sum(q['status'] == 'skipped' for q in own)} | {len(sel)} | "
                       + (f"**{hits}** ({hits / len(sel):.0%})" if sel else "") + f" | {sum(h.get('accepted', False) for h in sel)} | "
                       + (f"{sum(gain) / len(gain):+.2f} | {max(gain):+.2f} |" if gain else " | |")))
     few = min(sum(h[key] == n for h in rows) for n in names - {"all experts"})
-    return [f"| {key.capitalize()} | Proposed | Repeats | Built | Hits | Kept | Mean gain | Best gain |", "|---|---|---|---|---|---|---|---|",
+    return [f"| {key.capitalize()} | Proposed | Repeats | Judged bad | Built | Hits | Kept | Mean gain | Best gain |", "|---|---|---|---|---|---|---|---|---|",
             *[s[2] for s in sorted(stats, key=lambda s: (-s[0], s[1]))],
             *(["", f"Do not rank yet: one {key} has only {few} built ideas."] if few < 100 else [])]
 

@@ -12,7 +12,7 @@ A solution is kept as an example if all of this holds (plain code decides, no mo
   short      at most --max-tokens, so that it fits on the graphics card during the training
 
 The examples are written to runs/lora/examples.jsonl (not in git, it is several MB), the table to
-results/lora/examples.md.
+results/lora/examples.md, and one of them in a readable form to results/lora/one_example.md.
 """
 import argparse
 import csv
@@ -32,6 +32,7 @@ AGENTS = os.path.dirname(HERE)
 sys.path.insert(0, AGENTS)
 from evals.run_eval import run_item  # noqa: E402
 from step5_agent import TOOLS, consistency_issues  # noqa: E402
+from tools.export_runs import clean  # noqa: E402
 
 RUNS = os.path.join(AGENTS, "runs", "lora")
 KINDS = ("SUPPORTED", "PARTLY_SUPPORTED", "REJECTED", "INCONCLUSIVE")
@@ -151,6 +152,25 @@ def report(rows, total, max_tokens):
     return "\n".join(L) + "\n"
 
 
+def readable(e, claim):
+    """One example as a page for people: what the small model reads, and what it learns to write."""
+    L = [f"# One training example ({e['id']})", "", "The small model learns to write the parts marked **learn**. The rest it only reads.", "",
+         f"**Claim:** {claim['hypothesis']}", "", f"**True answer:** {claim['best']}. {claim['facts']}", ""]
+    for m in e["messages"][2:]:                                      # the first two are the rules and the task
+        if m["role"] == "tool":
+            L += ["## Read: the output", "", "~~~", clean(m["content"].strip()), "~~~", ""]
+            continue
+        call = m["tool_calls"][0]["function"]
+        L += [f"## Learn: {'the verdict' if call['name'] == 'submit_verdict' else 'a script' if call['name'] == 'run_python' else call['name']}", ""]
+        L += [f"> {x}" if x.strip() else ">" for x in clean(m.get("reasoning_content") or "").strip().splitlines()] + [""]
+        if m.get("content"):
+            L += [clean(m["content"].strip()), ""]
+        for k, v in call["arguments"].items():
+            v = clean(v if isinstance(v, str) else json.dumps(v)).strip()
+            L += ["~~~python", v, "~~~", ""] if k == "code" else [f"**{k}:** {v}", ""]
+    return "\n".join(L)
+
+
 def save(folder, max_tokens):
     rows = collect(folder, max_tokens)
     with open(os.path.join(os.path.dirname(folder), "examples.jsonl"), "w", encoding="utf-8", newline="\n") as f:
@@ -162,6 +182,10 @@ def save(folder, max_tokens):
     text = report(rows, len(claims()), max_tokens)
     with open(os.path.join(out, "examples.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    good = sorted((r for r in rows if not r[1]), key=lambda r: (r[0]["kind"] != "2 parts", (r[2].get("summary") or {}).get("max_context_used") or 0))
+    if good:                                                         # a short one with two parts, for the curious
+        with open(os.path.join(out, "one_example.md"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(readable(good[0][3], good[0][0]))
     with open(os.path.join(out, "solved.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["claim", "task", "kind", "true", "said", "used", "why_not", "tokens", "context", "seconds"])
@@ -211,7 +235,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--hours", type=float, default=2)
     ap.add_argument("--jobs", type=int, default=4)
-    ap.add_argument("--max-tokens", type=int, default=9000)
+    ap.add_argument("--max-tokens", type=int, default=14000)
     ap.add_argument("--out", default=os.path.join(RUNS, "examples"))
     ap.add_argument("--show", action="store_true", help="do not solve anything, only count")
     a, extra = ap.parse_known_args()                             # the rest goes to step5_agent.py
