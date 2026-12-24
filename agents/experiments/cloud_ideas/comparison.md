@@ -17,7 +17,7 @@ Written by `compare.py` from the history files of the loop, the same counting fo
 
 Almost nothing: at most 0.1 points on the search seeds. Clearly worse: 0.5 points or more. Real gain: better on the search seeds and again on fresh seeds by more than two standard errors. Never got a score: dropped by the builder after its own tests, or crashed.
 
-Qwen also wrote 31 ideas in this block (31 of 124) that were earlier ones in other words. The loop did not build them. In the cloud runs nobody checked this.
+Qwen also wrote 31 ideas in this block (31 of 124) that were earlier ones in other words. The loop did not build them. In the cloud runs nobody checked this. Qwen wrote the ideas of this block without thinking first, because that saves time. The cloud models could think.
 
 ## Building ideas
 
@@ -29,11 +29,13 @@ Gain in points on fresh seeds against the method that Opus had at that moment (5
 | Replay the groups into a linear discriminant | +0.88 | +0.90 kept | +0.90 kept | +0.90 kept, +0.90 kept, +0.90 kept |
 | Second round of maps in fluctuation units | +0.76 kept | +0.64 | +0.62 | +0.03, +0.53, +0.53 |
 | Many cuts at several scales vote | +0.25 kept | +0.19 kept | +0.18 kept | +0.17 kept, +0.23 kept, +0.32 kept |
+| Together, mean of the tries | +3.1 | +2.2 | +2.2 | +1.7 |
+| Together, the try with the best search score | | | | +2.2 |
 
 Qwen: 7 of 12 tries kept, 9 better by more than two standard errors, 6 minutes and 14,935 tokens per try.
 
 
-## The same prompts, four models
+## The same prompts, all models
 
 Two ideas per prompt. In brackets the change on the search seeds in points, bold: a real gain. All start from the same method. From the second prompt on every model also sees its own results so far.
 

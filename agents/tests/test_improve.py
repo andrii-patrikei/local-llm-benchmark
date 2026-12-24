@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 import movement_lab as lab
+import sandbox
 import som_core
 import step10_improve as s10
 from conftest import tool_call
@@ -48,6 +49,16 @@ def test_every_child_is_compared_with_itself(tmp_path):
     assert np.allclose(small, [[-0.5 ** 0.5, 0], [0.5 ** 0.5, 0], [0, 0]])  # a feature that never changes, a child with one recording
     with np.load(s10.write_data(str(tmp_path))) as f:
         assert np.allclose(f["X_rqa"], X) and np.array_equal(f["y"], y)
+
+
+@pytest.mark.skipif(not sandbox.bwrap_available(), reason="bubblewrap not usable here")
+def test_a_scored_program_cannot_read_the_labels(tmp_path, monkeypatch):
+    monkeypatch.setattr(sandbox, "HIDE", set())
+    spy = f"import os\nfrom movement_lab import kmeans_7\nSEEN = os.path.exists({s10.FILES['dev']!r})\n\n\n" \
+          "def cluster(Ztr, Zte, seed):\n    if SEEN:\n        raise OSError('the labels are here')\n    return kmeans_7(Ztr, Zte, seed)\n"
+    mode, _ = sandbox.resolve_mode("bwrap", hide=[s10.HERE])
+    r = s10.Judge(str(tmp_path / "j"), mode, threads=2, sets=("rqa",)).run(spy, (1,))
+    assert r["ok"], r["error"]
 
 
 def test_a_promising_idea_gets_more_seeds():

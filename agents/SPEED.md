@@ -28,6 +28,25 @@ prompt is new, so nothing comes from the cache (the worst case).
 - Real agent turns are closer to the short case: the server reuses each chat's cached
   history and reads only the new part (the last script and its output).
 
+**Drafting with MTP helps one chat and slows down four (Dec 23).** MTP guesses two tokens ahead, and the
+model checks them in the same step. `bench_server.py --context 2000 --max-tokens 1500`, clock limit
+4.6 GHz, one run each. Tokens per second, all chats together (one chat while it writes):
+
+| Chats | With MTP | Without |
+|---|---|---|
+| 1 | **140** (165) | 113 (127) |
+| 2 | 177 (107) | 183 (103) |
+| 4 | 220 (68) | **263** (76), 20% more |
+
+- Without MTP a step takes 7.9 ms with one chat, 9.7 with two and 13.1 with four, so every further token
+  in a step costs about 1.8 ms. For one chat two guesses make a step 45% longer and bring about twice the
+  tokens (if two of three guesses are right). For four chats eight guesses make it twice as long, also for
+  about twice the tokens: nothing is won. This is an estimate from the table, not a measurement.
+- MTP also needs memory. Without it 6.4 GB of the experts stay on the card, with it 4.6 GB (Dec 18).
+- So `MTP=off ./start_qwen.sh` for the agents, and MTP on for one chat.
+- The test writes normal text. Code is easier to guess, so the difference may be smaller there. Not measured.
+- These numbers cannot be compared with the table above (1,500 instead of 400 tokens, and a clock limit).
+
 **Busy scripts on the CPU:** with 4 low-priority scripts running (`--cpu-load 4`), writing
 speed was unchanged (162 / 108 / 70 t/s for 1 / 2 / 4 chats). The GPU sets the pace; the
 16-core CPU stayed mostly idle in the system monitor.

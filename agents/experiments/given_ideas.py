@@ -63,6 +63,16 @@ def cell(rows):
     return ", ".join("nothing that runs" if r["search"] is None else "not better" if not r["fresh"] else f"{100 * r['fresh']['diff']:+.2f}{' kept' if r['kept'] else ''}" for r in rows) or "-"
 
 
+def gain(r):
+    return 100 * r["fresh"]["diff"] if r["fresh"] else 0.0       # 0: already worse on the search seeds, or nothing that runs
+
+
+def together(ideas, rows, best=False):
+    """The gain of all ideas added up: the mean of the tries, or of each idea the try with the best search score (that choice does not see the fresh seeds)."""
+    tries = [[r for r in rows if r["id"] == i["id"]] for i in ideas]
+    return sum(gain(max(t, key=lambda r: r["search"] or 0)) if best else sum(map(gain, t)) / len(t) for t in tries if t)
+
+
 def report(ideas, rows):
     by = [("Opus", "opus"), ("Sonnet", "sonnet"), ("Haiku", "haiku"), ("Qwen on the PC", "qwen")]
     L = ["# Four ideas of Opus, built by four models", "",
@@ -70,7 +80,10 @@ def report(ideas, rows):
          "\"kept\": more than three standard errors. \"not better\": already worse on the search seeds.", "",
          "| Idea | " + " | ".join(f"built by {n}" for n, _ in by) + " |", "|---|" + "---|" * len(by)]
     L += [f"| {i['title']} | " + " | ".join(cell([r for r in rows if r["id"] == i["id"] and r["by"] == b]) for _, b in by) + " |" for i in ideas]
+    L.append("| Together, mean of the tries | " + " | ".join(f"{together(ideas, r):+.1f}" if (r := [x for x in rows if x["by"] == b]) else "-" for _, b in by) + " |")
     mine = [r for r in rows if r["by"] == "qwen"]
+    if len(mine) > len(ideas):
+        L.append("| Together, the try with the best search score | | | | " + f"{together(ideas, mine, best=True):+.1f} |")
     if mine:
         L += ["", f"Qwen: {sum(r['kept'] for r in mine)} of {len(mine)} tries kept, {sum(bool(r['fresh']) and r['fresh']['diff'] > 2 * r['fresh']['se'] for r in mine)} better by more than two standard "
               f"errors, {sum(r['minutes'] for r in mine) / len(mine):.0f} minutes and {sum(r['tokens'] for r in mine) // len(mine):,} tokens per try."]
@@ -94,7 +107,7 @@ def main():
         from llm import load_config
         from step6_ideas import make_model
         from tasks import load_task
-        mode, note = sandbox.resolve_mode(args.sandbox)
+        mode, note = sandbox.resolve_mode(args.sandbox, hide=[os.path.dirname(HERE)])            # Qwen must not find the programs of Opus
         coder = make_model(load_config(), "coder", None)
         if "error" in coder.server_info():
             raise SystemExit("Cannot reach Qwen (port 8081). Start it with ~/LLMs/servers/start_qwen.sh")
