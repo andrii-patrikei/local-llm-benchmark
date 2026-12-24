@@ -1,5 +1,6 @@
 # holds the server addresses and possibly the API key
 config.json
+config.json.*
 *.key
 llm_key.txt
 

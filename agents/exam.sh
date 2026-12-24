@@ -1,6 +1,6 @@
 #!/bin/bash
-# The code exam (evals/code_exam.py), the review exam (evals/review_exam.py) and the hard exam (evals/hard_exam.py) with one line. Run on the PC,
-# from the agents folder:
+# The exams with one line: code exam (evals/code_exam.py), review exam (evals/review_exam.py), hard exam (evals/hard_exam.py) and the question
+# if libraries help (evals/help_exam.py). Run on the PC, from the agents folder:
 #
 #   bash exam.sh check             first, about a minute, no model: do Python, R, Julia and C++ work in the sandbox?
 #   bash exam.sh muse              starts Muse with its eyes, lets it write the 24 programs, stops it again
@@ -15,12 +15,16 @@
 #   bash exam.sh hard              Muse writes 32 hard programs and checks them, then Qwen checks the same programs
 #   bash exam.sh hard muse         only the first half, bash exam.sh hard qwen only the second
 #
+#   bash exam.sh libs check        no model: do Stack Overflow, Wikipedia and the manuals answer?
+#   bash exam.sh libs easy         Muse writes the 24 programs of the code exam without and with these libraries
+#   bash exam.sh libs hard         the 32 hard programs with the libraries. Run bash exam.sh hard first, it writes the ones without
+#
 # It needs the whole graphics card: stop any other model first (Ctrl+C in its window). Ctrl+C ends the exam at any
 # time and stops the model too, the same line goes on where it stopped. Everything is also written to runs/exam_*.log,
 # what the model server says to runs/muse_server.log and runs/qwen_server.log.
 cd "$(dirname "$0")" || exit 1
 [ -f ~/.venvs/agents/bin/activate ] && source ~/.venvs/agents/bin/activate
-EXAM="${EXAM:-evals/code_exam.py}" REVIEW="${REVIEW:-evals/review_exam.py}" HARD="${HARD:-evals/hard_exam.py}"
+EXAM="${EXAM:-evals/code_exam.py}" REVIEW="${REVIEW:-evals/review_exam.py}" HARD="${HARD:-evals/hard_exam.py}" HELP="${HELP:-evals/help_exam.py}"
 mkdir -p runs
 exec > >(tee -ia "runs/exam_$(date +%Y%m%d-%H%M).log") 2>&1
 SERVER="" AWAKE=""
@@ -72,6 +76,16 @@ if [ "$WHO" = review ] || [ "$WHO" = hard ]; then
   if [ "$WHO" = hard ]; then EXAM="$HARD"; else EXAM="$REVIEW"; fi
   WHO=both
   case "$1" in muse|qwen|both|check) WHO="$1"; shift ;; esac
+fi
+if [ "$WHO" = libs ]; then
+  EXAM="$HELP" WHO=muse KIND="$1"
+  [ $# -gt 0 ] && shift
+  case "$KIND" in
+    check) WHO=check ;;
+    easy) set -- --exam code --ways short short_library "$@" ;;
+    hard) set -- --exam hard --ways short short_library "$@" ;;
+    *) WHO=help ;;
+  esac
 fi
 case "$WHO" in
   check) python "$EXAM" --check "$@" ;;

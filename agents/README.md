@@ -248,8 +248,9 @@ python evals/run_eval.py --set evals/hypotheses_v2.json --jobs 4 --tag qwen
 python evals/compare.py results/evals/<first> results/evals/<second>     # item by item, with a sign test
 python evals/run_reviewer_eval.py                                        # 8 planted mistakes
 python evals/plot_exam.py                                                # the eye test: 24 plots with a planted mistake, 24 without (EYES=ram servers/pc/start_glimmer.sh)
-python evals/help_exam.py --check                                        # the help exam: does the offline library answer, and how fast? No model needed
-EXAM=evals/help_exam.py bash exam.sh muse                                # Muse writes the programs of the hard exam with a longer text, with the library, and with both
+bash exam.sh libs check                                                  # do Stack Overflow, Wikipedia and the manuals answer, and how fast? No model needed
+bash exam.sh libs easy                                                   # Muse writes the 24 easy programs without and with these libraries. libs hard: the same with the hard ones
+EXAM=evals/help_exam.py bash exam.sh muse                                # all four ways with the hard tasks: a longer text, the library, both, and neither
 bash exam.sh check                                                       # the code exam: do all four languages work in the sandbox, are the right programs accepted?
 bash exam.sh both                                                        # Muse, then Qwen: a map and the Mandelbrot set in Python, R, Julia and C++, three tries each
 bash exam.sh review                                                      # the review exam: both check 57 programs, 24 of them with a hidden mistake
@@ -274,9 +275,10 @@ bash exam.sh hard                                                        # the h
 - **The reviewer has not earned its cost.** In these 36 runs and in the 120 runs of Dec 18 it changed
   no verdict, right or wrong, and used as many tokens as the coder. It did improve the wording of the
   evidence. `--no-review` leaves it out.
-- **The help exam (not run yet)** asks what the builder is missing: the long instructions of the first tests, the offline
-  Wikipedia, Stack Overflow and manuals, or nothing. The same programs are written in four ways, so each question is answered
-  with 64 programs against 64, and the rule was fixed before the first run ([help_exam.py](evals/help_exam.py)).
+- **The help exam (only a trial so far)** asks what the builder is missing: the long instructions of the first tests, the offline
+  Wikipedia, Stack Overflow and manuals, or nothing. The rule was fixed before the first run ([help_exam.py](evals/help_exam.py)).
+  In a trial with four easy programs Muse was allowed to search and never did. So now two searches come before the first file. First only
+  the libraries are compared: with the easy tasks of the code exam, then with the hard ones.
 
 `python -m pytest` runs all tests without a GPU, against a fake model. GitHub Actions does the
 same on every push.

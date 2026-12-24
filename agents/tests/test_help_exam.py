@@ -75,6 +75,21 @@ def test_the_builder_searches_only_with_a_library(tmp_path, zim):
     assert a["query"] == "matrix binary file" and a["found"] == ["Order of a matrix in a binary file (stackoverflow.zim)"] and a["ranking"] == "bm25" and b["found"] == [] and b["ranking"] == "nothing"
 
 
+def test_the_first_file_waits_for_the_searches(tmp_path):
+    def ask(query):
+        return "a passage", {"found": [], "ranking": "error", "seconds": 0.0}
+    shop, file = Workshop(str(tmp_path), "none", library=ask, look_first=h.LOOK_FIRST), '{"name": "a.cpp", "text": "int main() {}"}'
+    assert h.LOOK_FIRST == 2 and "search at least twice" in h.instructions("short_library") and "search at least twice" in h.instructions("long_library")
+    assert "at least 2 times. So far: 0" in shop.call("write_file", file)
+    shop.call("search_library", '{"query": "matrix"}')
+    assert "So far: 1" in shop.call("write_file", file) and not os.listdir(tmp_path)
+    shop.call("search_library", '{"query": "matrix"}')                                     # a search that finds nothing or fails counts too, so nobody waits for ever
+    assert "1 lines written" in shop.call("write_file", file) and os.listdir(tmp_path) == ["a.cpp"]
+    assert "Not allowed" in shop.call("write_file", '{"name": "../b.cpp", "text": "x"}')
+    for free in (Workshop(str(tmp_path), "none", look_first=2), Workshop(str(tmp_path), "none", library=ask), Workshop(str(tmp_path), "none")):      # nobody waits without a library or without the rule
+        assert "1 lines written" in free.call("write_file", file)
+
+
 def test_a_search_never_ends_the_work():
     class Broken:
         last = {}
@@ -136,8 +151,8 @@ LANGUAGES, NAMES = {"cpp": ("C++",), "julia": ("Julia",)}, {f"t{i}": f"Task {i}"
 
 
 def test_the_table_and_the_rule():
-    def table(R, tries=2):
-        return h.report("Muse", "hard", LANGUAGES, NAMES, R, tries)
+    def table(R, tries=2, exam="hard"):
+        return h.report("Muse", exam, LANGUAGES, NAMES, R, tries)
     text = table(rows(lambda way, task, lang, k: task < (6 if "long" in way else 3)))
     assert "| | short text | long text | short text + library | long text + library |" in text and "| **Right programs** | **12 of 32** | **24 of 32** | **12 of 32** | **24 of 32** |" in text
     assert "| The longer text | 48 of 64 | 24 of 64 | +24 | below 1 in 100 |" in text and "| The library | 36 of 64 | 36 of 64 | +0 | 100 in 100 |" in text
@@ -149,8 +164,23 @@ def test_the_table_and_the_rule():
     easy = table(rows(lambda way, task, lang, k: "long" in way or task > 0))
     assert "Only 4 programs of the short way were wrong: too easy" in easy and "so it stays out" not in easy
     part = table(rows(lambda way, task, lang, k: "long" in way, ways=("short", "long")))
-    assert "| The longer text | 32 of 32 | 0 of 32 | +32 |" in part and "| The library |" not in part and "right programs of" not in part and "What it looked up" not in part      # no verdict before everything is there
+    assert "| The longer text | 32 of 32 | 0 of 32 | +32 |" in part and "| The library |" not in part and "**The longer text goes into the pipeline: +32 right programs of 32.**" in part and "What it looked up" not in part
+    started = rows(lambda way, task, lang, k: "long" in way, ways=("short", "long"))
+    assert "right programs of" not in table(started[:-1]) and "right programs of" not in table(started, tries=3)      # no verdict before everything is there
     assert "| Help |" not in table(rows(lambda *_: False, ways=("short",)))
+
+
+def test_only_the_library_first_the_easy_tasks():
+    def table(right, exam):
+        return h.report("Muse", exam, LANGUAGES, NAMES, rows(right, ways=("short", "short_library")), 2)
+    same = table(lambda way, task, lang, k: task > 0, "code")
+    assert "| | short text | short text + library |" in same and "| The library | 28 of 32 | 28 of 32 | +0 |" in same and "too easy to show a gain" in same and "**The library: +0 right programs of 32. It goes on to the hard tasks.**" in same
+    assert "**The library: -2 right programs of 32. It goes on" in table(lambda way, task, lang, k: way == "short" or task > 0 or k == 1, "code")
+    assert "**The library: -4 right programs of 32. Look at the reasons before the hard tasks.**" in table(lambda way, task, lang, k: way == "short" or task > 0, "code")
+    assert "goes on to the hard tasks." not in table(lambda way, task, lang, k: task > 0, "hard")                                # that question is only for the easy ones
+    assert "**The library goes into the pipeline: +12 right programs of 32.**" in table(lambda way, task, lang, k: task > (1 if way == "short_library" else 4), "hard")
+    small = table(lambda way, task, lang, k: task > 4 or (task == 4 and lang == "cpp" and way == "short_library"), "hard")
+    assert "| The library | 14 of 32 | 12 of 32 | +2 | 17 in 100 |" in small and "**The library has no gain that can be shown, so it stays out: +2 right programs of 32.**" in small
 
 
 def test_only_the_same_task_is_compared():
@@ -173,16 +203,18 @@ def test_a_whole_exam(monkeypatch, fake_server, config_file, tmp_path, capsys, m
             return f.read()
 
     def reply(body, srv):
-        """Counts one step too few, unless it has read the long text. With a library it searches first."""
+        """Counts one step too few, unless it has read the long text. With a library it wants to write at once, but it has to search twice first."""
         system, seen = body["messages"][0]["content"], [m for m in body["messages"] if m["role"] == "assistant"]
         library, turn = "search_library" in [t["function"]["name"] for t in body["tools"]], len(seen)
         assert library == ("Library:" in system) and "{" not in system.replace("{ram_gb}", "x{")
+        assert f"at most {32 if library else 30} tool calls" in system                       # the two searches come on top
         if library:
-            if turn == 0:
-                return tool_call("search_library", {"query": "matrix binary file"}, turn)
-            if turn == 1:
-                assert "column by column" in body["messages"][-1]["content"]
-            turn -= 1
+            last = body["messages"][-1]["content"]
+            assert turn != 1 or "Not written yet" in last
+            assert turn not in (2, 3) or "column by column" in last
+            if turn in (1, 2):
+                return tool_call("search_library", {"query": ["matrix binary file", "matrix column by column"][turn - 1]}, turn)
+            turn = max(turn - 3, 0)
         if turn < 2:
             file = ["mandelbrot.py", "plot.py"][turn]
             text = key("mandelbrot", file)
@@ -205,19 +237,19 @@ def test_a_whole_exam(monkeypatch, fake_server, config_file, tmp_path, capsys, m
             h.main()
             return len(srv.requests)
     assert start("--ways", "short") == 3 and "[library]" not in capsys.readouterr().out      # no library is opened if nobody needs it
-    folder = tmp_path / "runs" / "help_exam" / "code" / "Muse-30B"
+    folder = tmp_path / "runs" / os.path.basename(h.RUNS) / "code" / "Muse-30B"
     shutil.move(folder / "short" / "mandelbrot_python_1", tmp_path / "runs" / "code_exam" / "Muse-30B" / "mandelbrot_python_1")        # as if the code exam itself had written it
     path = tmp_path / "runs" / "code_exam" / "Muse-30B" / "mandelbrot_python_1" / "record.json"
     shutil.rmtree(tmp_path / "results")
     record = json.loads(path.read_text())
     record["sources"] = record.pop("files")
     path.write_text(json.dumps(record))
-    assert start() == 3 + 4 + 4
+    assert start() == 3 + 6 + 6
     out = capsys.readouterr().out
-    assert "4 programs, 1 are there already, 1 of them from the code exam itself" in out and "1 sources: stackoverflow.zim" in out and "short_library, mandelbrot_python_1: done" in out and "1 searches" in out
+    assert "4 programs, 1 are there already, 1 of them from the code exam itself" in out and "1 sources: stackoverflow.zim" in out and "short_library, mandelbrot_python_1: done" in out and "2 searches" in out
     assert "| **Right programs** | **0 of 1** | **1 of 1** | **0 of 1** | **1 of 1** |" in out and "| The longer text | 2 of 2 | 0 of 2 | +2 | 25 in 100 |" in out and "| The library | 1 of 2 | 1 of 2 | +0 |" in out
     assert start() == 0                                                                    # it goes on where it stopped
-    result = tmp_path / "results" / "help_v1_code_Muse-30B"
+    result = tmp_path / "results" / f"help_v{h.VERSION}_code_Muse-30B"
     lines = [json.loads(x) for x in (result / "tries.jsonl").read_text().splitlines()]
     assert [r["way"] for r in lines] == list(h.WAYS) and lines[0]["from_the_exam"] and not {"files", "sources"} & set().union(*lines) and lines[2]["searches"][0]["found"] and str(tmp_path) not in json.dumps(lines)
     assert sorted(os.listdir(result / "programs")) == ["long", "long_library", "short_library"] and sorted(os.listdir(result / "programs" / "short_library" / "mandelbrot_python_1")) == ["mandelbrot.py", "plot.py", "transcript.md"]
@@ -227,6 +259,50 @@ def test_a_whole_exam(monkeypatch, fake_server, config_file, tmp_path, capsys, m
     h.main()
     assert (result / "summary.md").read_text() in capsys.readouterr().out
     assert start("--ways", "short", build="b2") == 3                                       # another engine: the program of the exam does not count
+
+
+def test_the_hard_tasks_with_the_library(monkeypatch, fake_server, config_file, tmp_path, capsys, mode, zim):
+    """The hard exam writes two programs without a library, the help exam only the two with it."""
+    if mode != "bwrap" or not shutil.which("g++"):
+        pytest.skip("the exam needs the sandbox and C++")
+    import hard_exam as e
+    from hard_tasks.mistakes import MISTAKES, plant
+    for module, name in ((h, "help"), (e, "hard")):
+        monkeypatch.setattr(module, "RESULTS", str(tmp_path / "results"))
+        monkeypatch.setattr(module, "RUNS", str(tmp_path / "runs" / name))
+    last_value = next(m[2] for m in MISTAKES if m[3].startswith("the last value instead"))
+
+    def reply(body, srv):
+        """Without a library it takes the last value for the limit. When it checks its own programs it finds nothing."""
+        q, turn, library = body["messages"][1]["content"], sum(m["role"] == "assistant" for m in body["messages"]), "search_library" in [t["function"]["name"] for t in body["tools"]]
+        task = "doubling" if "road into chaos" in q else "centres"
+        if "that he got" in q:
+            return tool_call("finish", {"verdict": "right", "mistakes": "none"}, turn)
+        if library and turn in (1, 2):
+            return tool_call("search_library", {"query": f"matrix file {turn}"}, turn)
+        if turn == (3 if library else 0) or (library and turn == 0):
+            text = e.source(os.path.join(e.TEXTS, "key"), task, "cpp")
+            return tool_call("write_file", {"name": f"{task}.cpp", "text": text if library or task == "centres" else plant(text, last_value)}, turn)
+        return tool_call("finish", {"summary": "done"}, turn)
+
+    def start(module, *more):
+        monkeypatch.setattr(llm.Model, "server_info", lambda self: {"model_path": "/m/Muse-30B.gguf", "modalities": {"vision": True}, "total_slots": 3, "n_ctx": 9000, "build_info": "b1"})
+        monkeypatch.setattr(sys, "argv", ["x", "--languages", "cpp", "--tasks", "doubling", "centres", "--tries", "1", *more])
+        with fake_server(reply) as srv:
+            path = config_file(srv.url)
+            with open(path, encoding="utf-8") as f:
+                cfg = json.load(f)
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump({**cfg, "library": {"zims": [zim]}}, f)
+            module.main()
+            return len(srv.requests)
+    assert start(e) == 2 * 2 + 2
+    capsys.readouterr()
+    assert start(h, "--exam", "hard", "--ways", "short", "short_library") == 2 * 5
+    out = capsys.readouterr().out
+    assert "4 programs, 2 are there already, 2 of them from the hard exam itself" in out and "short_library, doubling_cpp_1: done" in out
+    assert "| **Right programs** | **1 of 2** | **2 of 2** |" in out and "| The library | 2 of 2 | 1 of 2 | +1 | 50 in 100 |" in out and "| Searches, for each program | - | 2.0 |" in out
+    assert "- short, doubling_cpp_1: limits: the limit of delta is off by" in out and "- 2 of 2 programs with a library used it, 4 searches in all" in out
 
 
 def test_the_check_needs_no_model(monkeypatch, config_file, zim, capsys):

@@ -34,6 +34,14 @@
       "name": "Hard exam", "about": "With Muse first: it writes 32 hard programs and checks them. Then with Qwen: it only checks them",
       "run": "python evals/hard_exam.py --context {context}"
     },
+    "libs_easy": {
+      "name": "Libraries, easy tasks", "about": "24 easy programs without and 24 with Stack Overflow, Wikipedia and the manuals",
+      "run": "python evals/help_exam.py --exam code --ways short short_library --context {context}"
+    },
+    "libs_hard": {
+      "name": "Libraries, hard tasks", "about": "The 32 programs of the hard exam with the libraries. Run the hard exam first",
+      "run": "python evals/help_exam.py --exam hard --ways short short_library --context {context}"
+    },
     "eyes": {
       "name": "Eye test", "about": "48 pictures, half of them with a mistake",
       "run": "python evals/plot_exam.py"

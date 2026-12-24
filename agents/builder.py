@@ -50,10 +50,12 @@ def picture_size(data):
 class Workshop:
     """The folder of one task and the tools that work in it."""
 
-    def __init__(self, folder, mode, timeout=300, ram_gb=2, threads=4, eyes=True, finish=TOOLS[-1], library=None):
-        """library: a function that answers (text, what was found) to a query, see reader() in rag/zim_search.py. Without it there is no search_library."""
+    def __init__(self, folder, mode, timeout=300, ram_gb=2, threads=4, eyes=True, finish=TOOLS[-1], library=None, look_first=0):
+        """library: a function that answers (text, what was found) to a query, see reader() in rag/zim_search.py. Without it there is no search_library.
+        look_first: so many searches have to come before the first write_file."""
         self.folder, self.mode, self.timeout, self.ram_gb, self.threads, self.eyes, self.finish = os.path.realpath(folder), mode, timeout, ram_gb, threads, eyes, finish
         self.images, self.count, self.library = [], {"runs": 0, "failed_runs": 0, "looks": 0, "script_seconds": 0.0}, library
+        self.look_first = look_first if library else 0
         if library:
             self.count["searches"] = []
 
@@ -69,6 +71,9 @@ class Workshop:
         p = self.path(a["name"])
         if p is None:
             return "Not allowed: only files in your folder."
+        done = len(self.count.get("searches", ()))
+        if done < self.look_first:
+            return f"Not written yet: first look into the library with search_library, at least {self.look_first} times. So far: {done}. Then send the file again."
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8", newline="\n") as f:
             f.write(str(a["text"]))

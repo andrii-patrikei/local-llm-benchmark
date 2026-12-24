@@ -18,7 +18,7 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 | Is it an earlier idea in other words? | `twins_v1.md` | step 10, step 11 |
 | What is an idea worth? (the sieve) | `rate_v1.md` | step 10, step 11 |
 | Builder with the rules of the first tests, being compared with the short text | `builder_long_v1.md` | `evals/help_exam.py` |
-| Added to a builder text if there is an offline library | `library_v1.md` | `evals/help_exam.py` |
+| Added to a builder text if there is an offline library | `library_v2.md` | `evals/help_exam.py` |
 
 ## What changed in the coder prompt, and why
 
@@ -35,6 +35,10 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 that the builder has today. Its rules come from the tests of December, mistakes of Qwen and habits of the better models. None was
 written for the hard exam. What the sandbox does by itself is left out (no sudo, no installing). `builder_free_v2.md` for the phone has
 three of these rules more than v1: a logarithmic colour scale for counts, more digits for deep zooms, and the order of a matrix in R and Julia.
+
+`library_v1.md` only allowed the builder to search, and told it not to search for what it knows for certain. In the trial of Dec 24 Muse
+wrote four programs and never searched. `library_v2.md` asks for two searches before the first file, and `write_file` waits for them.
+The coder has had such a rule since v6.1.
 
 **Idea writers.** `ideas_v2.md` was used until Dec 22. `ideas_v3.md` adds one condition: an idea must
 be possible with what the method gets. In the role test 16 of 162 expert ideas needed the task or the
