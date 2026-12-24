@@ -30,7 +30,7 @@ Ctrl+C or closing the window ends it and takes the model off the card. The PC do
 1. **Load.** One model at a time fits on the card. If you pick another one, the first one is stopped. After 30 minutes without
    work the card is freed.
 2. **Build.** The model gets an empty folder, a shell and, if it has them, its eyes ([builder.py](../builder.py), the same as in
-   the code exam, [prompt](../prompts/builder_free_v1.md)). You see every step live, and Stop ends it at once.
+   the code exam, [prompt](../prompts/builder_free_v2.md)). You see every step live, and Stop ends it at once.
 3. **Run from zero.** Plain code copies only the program files into a new folder and starts `run.sh` there. What the page shows
    comes from this run. If it fails, the job counts as failed, no matter what the model says.
 

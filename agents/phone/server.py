@@ -44,7 +44,7 @@ from llm import Model, load_config  # noqa: E402
 from step5_agent import code_version, cut  # noqa: E402
 
 sys.path.append(LLM_TOOLS)                                                     # the sandbox shows this folder to the programs
-RUNS, PROMPT = os.path.join(AGENTS, "runs", "phone"), os.path.join(AGENTS, "prompts", "builder_free_v1.md")
+RUNS, PROMPT = os.path.join(AGENTS, "runs", "phone"), os.path.join(AGENTS, "prompts", "builder_free_v2.md")
 PORT, IDLE, LOADING = 8090, 30 * 60, 60 * 60                                   # seconds until an unused model leaves the card, and for loading (the first time it downloads)
 STEPS, CONTEXT, TOKENS = 40, 60000, 24576                                      # limits for one program: tool calls, context, tokens of one answer
 SMALL = {"timeout": 300, "ram_gb": 4, "threads": 8}                            # limits for one command

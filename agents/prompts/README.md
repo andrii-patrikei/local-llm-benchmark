@@ -13,9 +13,11 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 | Builder of one idea | `improver_v1.md` | step 10 |
 | Checks and repairs the program of another model | `code_reviewer_v1.md` | `evals/review_exam.py` |
 | Builder of a whole program, in any language, that looks at its pictures | `builder_v1.md` | `evals/code_exam.py`, next the new pipeline |
-| Builder for any task from the phone. Lines with `[eyes]`, `[big]` or `[small]` are only for some jobs | `builder_free_v1.md` | [phone/](../phone/README.md) |
+| Builder for any task from the phone. Lines with `[eyes]`, `[big]` or `[small]` are only for some jobs | `builder_free_v2.md` | [phone/](../phone/README.md) |
 | Is it an earlier idea in other words? | `twins_v1.md` | step 10, step 11 |
 | What is an idea worth? (the sieve) | `rate_v1.md` | step 10, step 11 |
+| Builder with the rules of the first tests, being compared with the short text | `builder_long_v1.md` | `evals/help_exam.py` |
+| Added to a builder text if there is an offline library | `library_v1.md` | `evals/help_exam.py` |
 
 ## What changed in the coder prompt, and why
 
@@ -27,6 +29,11 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 | v6.1 | One library search before the main experiment; print the side effects of a change | A wider final sigma cut TE from 0.016 to 0.002 but raised QE from 0.37 to 0.48, and the verdict did not say so |
 | v6.2 | Definitions of measures come from the lab's code, not from the library; never retype numbers into a script | Searches for "topographic error" returned the update rule; one run copied 20 values by hand |
 | **v6.3** | If a claim compares two settings, the comparison on the same seeds decides | Two runs saw identical results and gave different verdicts |
+
+**Builder texts.** `builder_long_v1.md` (1,030 words) is v5.2 of the [first instructions](../../docs/INSTRUCTIONS.md) for the tools
+that the builder has today. Its rules come from the tests of December, mistakes of Qwen and habits of the better models. None was
+written for the hard exam. What the sandbox does by itself is left out (no sudo, no installing). `builder_free_v2.md` for the phone has
+three of these rules more than v1: a logarithmic colour scale for counts, more digits for deep zooms, and the order of a matrix in R and Julia.
 
 **Idea writers.** `ideas_v2.md` was used until Dec 22. `ideas_v3.md` adds one condition: an idea must
 be possible with what the method gets. In the role test 16 of 162 expert ideas needed the task or the

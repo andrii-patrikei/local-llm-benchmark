@@ -28,10 +28,11 @@ import argparse
 import json
 import os
 import re
+import threading
 import time
 import urllib.request
 
-from rag.index import BM25, is_junk
+from rag.index import BM25, format_hits, is_junk
 from rag.zim_text import chunk_text, html_to_text
 
 
@@ -222,11 +223,28 @@ def library_from_config(cfg, use_reranker=True):
     return z
 
 
+def reader(lib, k=3):
+    """A function for a tool of an agent: query -> (the best passages as text, {"found", "ranking", "seconds"}). Several chats may ask at the
+    same time, they wait for each other. A search never ends the work of an agent, a mistake becomes an answer."""
+    lock = threading.Lock()
+
+    def read(query):
+        with lock:
+            try:
+                hits = lib.search(query, k=k)
+            except Exception as e:
+                return f"The search did not work: {type(e).__name__}: {str(e)[:200]}", {"found": [], "ranking": "error", "seconds": 0.0}
+            if "rerank_error" in lib.last:                # the laptop is off now: do not wait for it in every search
+                lib.reranker = None
+            about = {"found": [f"{h['title']} ({h['zim']})" for h in hits], "ranking": lib.last.get("ranking", "nothing"), "seconds": lib.last.get("seconds", lib.last.get("keyword_seconds", 0.0))}
+        return format_hits(hits) or "Nothing found. Try fewer or other key words.", about
+    return read
+
+
 def main():
     import sys
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from llm import load_config
-    from rag.index import format_hits
     ap = argparse.ArgumentParser(description="Keyword search in big ZIMs + reranking.")
     ap.add_argument("query")
     ap.add_argument("-k", type=int, default=4)
