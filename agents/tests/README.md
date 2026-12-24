@@ -18,6 +18,8 @@ python -m pytest            # about 2 minutes, no GPU, no models
 | `test_improve.py` | step 10: the judge gives no labels and closes the shortcuts (row order, other test rows, dice, fitted numbers); a promising idea gets more seeds; an idea in other words is not built again; a full run with a fake model; the control without a model |
 | `test_roles.py` | expert roles: at least three per field and of the same length, fair turns, the comparison with the general writer, both quick tests of step 11, a run of step 10 in which the builder is not told who had the idea |
 | `test_evals_v2.py`, `test_evals_movement.py` | the harder claim sets; their answers are recomputed on other seeds |
+| `test_plot_exam.py` | the eye test: good plots pass the code check, each planted mistake changes the picture, counting with a model that sees everything and a blind one |
+| `test_code_exam.py` | the code exam: the right programs pass in every language that is installed, 16 planted mistakes are found; the tools of the builder stay in their folder; a whole exam with a fake model |
 | `test_batch.py`, `test_ideas.py`, `test_compare*.py`, `test_checker_test.py`, `test_scout.py` | steps 5b, 6, 9 and 8, comparing idea runs and eval runs |
 | `test_rag_hybrid.py`, `test_zim_search.py`, `test_openalex.py`, `test_notebook.py`, `test_lead_rag.py` | library search and step 7 |
 | `test_results_page.py`, `test_export_runs.py` | the results page is complete and needs no other files; exported evidence has no private addresses |

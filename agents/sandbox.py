@@ -23,6 +23,8 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 
 HIDDEN_DIRS = ["/home", "/root", "/mnt", "/media", "/run/user", "/srv"]
 HIDE = set()                              # folders that stay hidden although Python uses them (labels, earlier results)
@@ -91,7 +93,7 @@ def wrap(argv, run_dir, mode, env=None):
     # environment: nothing secret, HOME inside the run folder, plots without a screen
     keep_vars = ("PATH", "LANG", "LC_ALL", "PYTHONIOENCODING", "PYTHONDONTWRITEBYTECODE",
                  "PYTHONPATH", "VIRTUAL_ENV", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS",
-                 "MKL_NUM_THREADS", "SOM_THREADS")
+                 "MKL_NUM_THREADS", "SOM_THREADS", "JULIA_NUM_THREADS")
     new_env = {k: env[k] for k in keep_vars if k in env}
     new_env.update(HOME=run_dir, MPLBACKEND="Agg", MPLCONFIGDIR=os.path.join(run_dir, "tmp", "mpl"),
                    OMP_NUM_THREADS=env.get("OMP_NUM_THREADS", "2"),
@@ -134,11 +136,52 @@ def stop_all():
         kill(p)
 
 
-def run(argv, run_dir, mode, timeout, env=None, max_gb=3, niceness=10):
+def ram_used(pid):
+    """Memory of a process and of everything it has started, in MB. Shared pages count once (Pss)."""
+    parent = {}
+    for d in os.listdir("/proc"):
+        if d.isdigit():
+            try:
+                with open(f"/proc/{d}/stat", encoding="utf-8", errors="replace") as f:
+                    parent[int(d)] = int(f.read().rsplit(")", 1)[1].split()[1])
+            except (OSError, IndexError):
+                pass                              # it has just ended
+    tree, new = {pid}, {pid}
+    while new:
+        new = {c for c, p in parent.items() if p in new} - tree
+        tree |= new
+    kb = 0
+    for p in tree:
+        for name, word in (("smaps_rollup", "Pss:"), ("status", "VmRSS:")):       # the second one if the first may not be read
+            try:
+                with open(f"/proc/{p}/{name}", encoding="utf-8") as f:
+                    kb += next(int(x.split()[1]) for x in f if x.startswith(word))
+                break
+            except (OSError, StopIteration):
+                pass
+    return kb / 1024
+
+
+def _guard(p, ram_gb, info, end):
+    """Notes the largest memory of a script, and stops it when it takes more than ram_gb."""
+    while not end.wait(0.1):
+        info["peak_mb"] = max(info["peak_mb"], round(ram_used(p.pid), 1))
+        if info["peak_mb"] > ram_gb * 1024:
+            info["too_big"] = True
+            return kill(p)
+
+
+def run(argv, run_dir, mode, timeout, env=None, max_gb=3, niceness=10, ram_gb=None, info=None):
     """Run argv in run_dir (sandboxed if mode == 'bwrap'). Returns (returncode, stdout, stderr).
 
     The script has its own session: Ctrl+C in the terminal stops the program that started it, not
-    the script, so step 10 can finish the ideas in work."""
+    the script, so step 10 can finish the ideas in work.
+
+    max_gb limits the addresses that every process may reserve. Julia reserves many more than it uses, so for
+    other languages take max_gb=None and ram_gb: the memory that all processes together really use (Linux).
+    info, a dict, gets seconds and peak_mb (measured ten times a second)."""
+    info = {} if info is None else info
+    info.update(seconds=0.0, peak_mb=0.0)
     cmd, env = wrap(argv, run_dir, mode, env)
     env.setdefault("OMP_NUM_THREADS", "2")        # also without the sandbox
     env.setdefault("OPENBLAS_NUM_THREADS", "2")
@@ -146,8 +189,13 @@ def run(argv, run_dir, mode, timeout, env=None, max_gb=3, niceness=10):
                          text=True, encoding="utf-8", errors="replace", preexec_fn=memory_limit(max_gb, niceness),
                          start_new_session=True)
     RUNNING.add(p)
+    start, end = time.time(), threading.Event()
+    if ram_gb and os.path.isdir("/proc/self"):
+        threading.Thread(target=_guard, args=(p, ram_gb, info, end), daemon=True).start()
     try:
         out, err = p.communicate(timeout=timeout)
+        if info.get("too_big"):
+            return None, out, err + f"\nSTOPPED: it used more than {ram_gb} GB of memory"
         return p.returncode, out, err
     except subprocess.TimeoutExpired:
         kill(p)
@@ -157,6 +205,8 @@ def run(argv, run_dir, mode, timeout, env=None, max_gb=3, niceness=10):
         p.wait()
         raise
     finally:
+        end.set()
+        info["seconds"] = round(time.time() - start, 2)
         RUNNING.discard(p)
 
 
