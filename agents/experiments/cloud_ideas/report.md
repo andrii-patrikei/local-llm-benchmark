@@ -63,29 +63,38 @@ All four combinations on the search seeds:
 
 ## Is it the idea or the building?
 
-Haiku and Sonnet built the first four ideas of Opus from the text alone, each on the method that Opus had at that moment. Gain on fresh
-seeds in points, standard error in brackets:
+Haiku, Sonnet and (on Dec 23, with `python experiments/given_ideas.py`) the local Qwen built the first four ideas of Opus from the text
+alone, each on the method that Opus had at that moment. Gain on fresh seeds in points, standard error in brackets:
 
-| Idea of Opus | built by Opus | built by Sonnet | built by Haiku |
-|---|---|---|---|
-| Cut fourteen groups, then merge to seven | +1.19 (0.19), kept | +0.49 (0.16), kept | +0.49 (0.16), kept |
-| Replay the groups into a linear discriminant | +0.88 (0.33) | +0.90 (0.28), kept | +0.90 (0.28), kept |
-| Second round of maps in fluctuation units | +0.76 (0.22), kept | +0.64 (0.24) | +0.62 (0.24) |
-| Many cuts at several scales vote | +0.25 (0.06), kept | +0.19 (0.05), kept | +0.18 (0.06), kept |
-| Together | +3.1 | +2.2 | +2.2 |
+| Idea of Opus | built by Opus | built by Sonnet | built by Haiku | built by Qwen on the PC, three tries |
+|---|---|---|---|---|
+| Cut fourteen groups, then merge to seven | +1.19 (0.19), kept | +0.49 (0.16), kept | +0.49 (0.16), kept | +0.49 (0.16), kept. One hidden bug, one never ran |
+| Replay the groups into a linear discriminant | +0.88 (0.33) | +0.90 (0.28), kept | +0.90 (0.28), kept | +0.90 (0.28), kept, three times |
+| Second round of maps in fluctuation units | +0.76 (0.22), kept | +0.64 (0.24) | +0.62 (0.24) | +0.03 (0.24), +0.53 (0.25), +0.53 (0.24) |
+| Many cuts at several scales vote | +0.25 (0.06), kept | +0.19 (0.05), kept | +0.18 (0.06), kept | +0.23 (0.06), +0.17 (0.05), +0.32 (0.07), all kept |
+| Together | +3.1 | +2.2 | +2.2 | **+1.7** with one try, **+2.2** with the best of three |
 
-So the idea is the bottleneck. The smallest model gets about 70% of the gain with it and had three of four builds kept. The rest is what
-Opus changed while testing, mostly in the first idea (28 small groups instead of 14). Haiku and Sonnet never saw each other's programs and
-still wrote practically the same method for the first three ideas (the same groups in 10 of 10 splits).
+"One try" is the mean of the three, a failed one counts as 0. "The best of three" takes the try with the best score on the search seeds, so
+the choice does not see the fresh seeds. Before the run the rule was: with +1.1 or more the building can stay at home.
 
-Can the local Qwen do it too? `python experiments/given_ideas.py` lets it build the same four ideas three times (about 30 minutes on
-the PC). Not run yet.
+So the idea is the bottleneck. Small models, the local Qwen included, get about 70% of the gain with it. The rest is what Opus changed while
+testing, mostly in the first idea (28 small groups instead of 14). Haiku and Sonnet never saw each other's programs and still wrote
+practically the same method for the first three ideas (the same groups in 10 of 10 splits), and the good builds of Qwen have about the same gains.
+
+**A good idea can die of a bad build.** In one of the twelve tries Qwen forgot that a merged group has the rows of both parts. Nothing crashed,
+the score was 2.3 points worse than before, and Qwen wrote "the idea loses" and gave a reason for it. With one word corrected
+(`_stats(Ztr, mapping[lab], current)` instead of `lab`) the same program gets the same +1.24 on the search seeds and +0.49 on fresh ones as the
+good build. Another try got no score at all: Qwen found two bugs in its own loop and stopped at the third. So one build per idea is not
+enough. Three are cheap: the twelve tries took 26 minutes, with three agents side by side.
+
+Did Qwen look at the programs of Opus? It could have, the sandbox showed it the folder of the agents. Its programs are not more like those of
+Opus than like those of Haiku and Sonnet, and its gains are those of Haiku and Sonnet, not those of Opus. Since Dec 23 the folder is hidden.
 
 ## Strong and weak points
 
 | Model | Building | Real gains from its own ideas | Weak point |
 |---|---|---|---|
-| Qwen4-35B-A3B, PC | 70 of 90 ideas got a score. The ideas of Opus: not tested yet | 2 of 90 | Repeats itself: 31 of 124 ideas were earlier ones in other words. Guesses the reason in 77 of 90 |
+| Qwen4-35B-A3B, PC | 3 of 4 ideas of Opus kept, but not in every try. Of its own ideas 70 of 90 got a score | 2 of 90 | Repeats itself: 31 of 124 ideas were earlier ones in other words. Guesses the reason in 77 of 90 |
 | NemoChonk 95B, laptop | wrote ideas only | 0 of 60 (first night, other start) | Almost three times bigger than Qwen, but no better ideas |
 | Haiku 5.5 | 3 of 4 ideas of Opus kept | 0 of 20 | Small, careful changes: 9 of 20 moved the result by 0.1 points or less |
 | Sonnet 5.6 | 3 of 4 ideas of Opus kept | 2 small ones of 20 | Right direction, wrong detail: two of its ideas were nearly those of Opus |
@@ -98,6 +107,7 @@ takes the scatter inside the groups. All ideas side by side: [comparison.md](com
 ## What this means for the local system
 
 - **Buy the ideas, keep the work at home.** A few pages of ideas from a large model, building and testing on the PC.
+- **Build every idea three times** and keep the best on the search seeds. If two builds of the same idea differ a lot, one of them has a bug.
 - **Fewer ideas, more tests of the reason.** A builder that ends with "guess" gives the next writer little to work with. In the next
   problem the loop should ask for a script that shows what is still wrong, and pass its output on.
 - **Little is left here.** With these features a simple rule that sees the labels gets 97 to 98%, and the last three ideas of Opus brought

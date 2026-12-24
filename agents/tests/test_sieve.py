@@ -105,7 +105,8 @@ def test_step10_builds_the_good_ideas_and_one_of_four_bad_ones(fake_server, conf
     assert [w["status"] for w in written[:12]].count("skipped") == 3 and written[0]["view"] == "v"
     text = (runs[0] / "summary.md").read_text()
     assert "## Did the sieve throw away good ideas?" in text and "| good enough | 8 | 8 (100%) |" in text and "with the sieve" in text
-    assert "3 ideas were not built" in (tmp_path / "keep" / "experts.md").read_text().split("## Did the sieve")[1]
+    skipped = sum(json.loads(x)["status"] == "skipped" for r in runs for x in (r / "proposals.jsonl").read_text().splitlines())        # on a busy machine a second round fits in
+    assert skipped >= 3 and f"{skipped} ideas were not built" in (tmp_path / "keep" / "experts.md").read_text().split("## Did the sieve")[1]
     if later:                                                              # the next run still knows what was skipped
         assert later[0].count("[judged to be worse, not built]") >= 3
     left = json.loads((tmp_path / "keep" / "waiting.json").read_text()) if (tmp_path / "keep" / "waiting.json").exists() else []

@@ -13,8 +13,8 @@ a report. No language model is needed to repeat them, except for the last three.
 | `critical_period.py` | When does a map stop changing? (iris, wine, breast cancer, digits) | When the neighbourhood gets narrow. [Data](critical_period/results.csv), chart on the results page |
 | `pull_rule.py` | Does one number decide when it locks? | The first formula: no. Learning rate times sigma cubed: only for one grid size and duration. [Report](pull_rule/report.md) |
 | `pull_rule_qwen/` | The same claims, tested blind by Qwen | Same answers on all four claims |
-| `cloud_ideas/` | What if Haiku, Sonnet or Opus has the ideas in step 10 instead of Qwen? | Opus: 5 real gains in 8 ideas. Haiku and Sonnet: 2 small ones in 40. Qwen: 2 in 90. Small models can build the ideas of Opus from the text alone. [Report](cloud_ideas/report.md), [side by side](cloud_ideas/comparison.md) |
-| `given_ideas.py` | Can the local Qwen build the ideas of Opus? | Not run yet |
+| `cloud_ideas/` | What if Haiku, Sonnet or Opus has the ideas in step 10 instead of Qwen? | Opus: 5 real gains in 8 ideas. Haiku and Sonnet: 2 small ones in 40. Qwen: 2 in 90. Small models, the local Qwen included, can build the ideas of Opus from the text alone. [Report](cloud_ideas/report.md), [side by side](cloud_ideas/comparison.md) |
+| `given_ideas.py` | Can the local Qwen build the ideas of Opus? | Yes: +1.7 points with one try, +2.2 with the best of three, as much as Haiku and Sonnet. Opus itself: +3.1. [Report](cloud_ideas/report.md#is-it-the-idea-or-the-building) |
 | `idea_race.py` | The 20 ideas of `cloud_ideas/` once more, by a local model that may think before it writes: Qwen (which had to answer at once until now), then Muse Glimmer 1.5 30B | Not run yet |
 
 ```bash
