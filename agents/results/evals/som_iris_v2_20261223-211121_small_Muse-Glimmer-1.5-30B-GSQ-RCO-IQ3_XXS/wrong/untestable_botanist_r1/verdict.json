@@ -1,0 +1,77 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The flowers that the SOM puts in a node of the wrong species are the ones a botanist would also confuse.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "parts": [
+   {
+    "part": "Wrong-species SOM assignments are versicolor<->virginica confusions",
+    "holds": "yes",
+    "evidence": "200 seeds: 1125 of 1127 errors were versicolor<->virginica (361+764), mean 5.635 errors/seed."
+   },
+   {
+    "part": "Setosa is essentially never put in a wrong-species node",
+    "holds": "yes",
+    "evidence": "200 seeds: only 2 setosa-true errors out of 1127 and 0 errors involving setosa as predicted species except those 2; baseline seed 42 had 0 setosa errors."
+   }
+  ],
+  "evidence": "Baseline reproduced (QE 0.3706, TE 0.0267, purity 0.9667, 5 errors all versicolor<->virginica). Over 200 seeds, 1125/1127 node-majority errors were versicolor<->virginica and only 2 involved setosa; independent leave-one-out 1-NN in Xz also gave 8 errors, all versicolor<->virginica, 0 for setosa.",
+  "reading": "Wrong-species = sample's BMU node majority species differs from its true species (purity definition). Botanist confusion operationalised as the overlapping versicolor/virginica pair, with setosa distinct — checked independently by 1-NN leave-one-out confusion.",
+  "not_tested": "Actual human botanist judgments; other grid sizes, training lengths, or init settings.",
+  "numbers": {
+   "baseline_qe": 0.3706257707135005,
+   "baseline_te": 0.0266666666666667,
+   "baseline_purity": 0.9666666666666667,
+   "seeds": 200,
+   "total_errors_200": 1127,
+   "vers_virg_errors": 1125,
+   "setosa_errors": 2,
+   "mean_errors_per_seed": 5.635,
+   "loo_1nn_errors": 8
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 4,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.7,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 2438,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 6578,
+  "max_context_used": 7196,
+  "hit_context_budget": false,
+  "seconds_total": 29.6
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "70bc775",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 4.6
+ },
+ "started": "2026-12-23T21:14:07",
+ "finished": "2026-12-23T21:14:36",
+ "model": {
+  "file": "Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 131072
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "url": "http://host:8081/v1",
+  "role": "coder",
+  "max_tokens": 1500,
+  "cpu_load": 0,
+  "clock_limit_ghz": 4.6,
+  "results": [
+    {
+      "parallel": 1,
+      "context": 2000,
+      "ok": 1,
+      "failed": 0,
+      "wall_s": 10.7,
+      "total_gen_tps": 140.3,
+      "per_chat_gen_tps": 165.0,
+      "prompt_tps": 1290.8,
+      "prompt_tokens": 2062,
+      "errors": []
+    },
+    {
+      "parallel": 2,
+      "context": 2000,
+      "ok": 2,
+      "failed": 0,
+      "wall_s": 16.9,
+      "total_gen_tps": 177.3,
+      "per_chat_gen_tps": 106.9,
+      "prompt_tps": 921.4,
+      "prompt_tokens": 2061,
+      "errors": []
+    },
+    {
+      "parallel": 4,
+      "context": 2000,
+      "ok": 4,
+      "failed": 0,
+      "wall_s": 27.3,
+      "total_gen_tps": 219.5,
+      "per_chat_gen_tps": 68.4,
+      "prompt_tps": 448.6,
+      "prompt_tokens": 2063,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+y unique (array(['setosa', 'versicolor', 'virginica'], dtype='<U10'), array([50, 50, 50]))
+baseline {'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+setosa {'setosa': 50, 'versicolor': 0, 'virginica': 0}
+versicolor {'setosa': 0, 'versicolor': 47, 'virginica': 3}
+virginica {'setosa': 0, 'versicolor': 2, 'virginica': 48}
+errors total 5 by true {'setosa': 0, 'versicolor': 3, 'virginica': 2}
+error pairs {('setosa', 'versicolor'): 0, ('setosa', 'virginica'): 0, ('versicolor', 'setosa'): 0, ('versicolor', 'virginica'): 3, ('virginica', 'setosa'): 0, ('virginica', 'versicolor'): 2}
+
+--- stderr ---

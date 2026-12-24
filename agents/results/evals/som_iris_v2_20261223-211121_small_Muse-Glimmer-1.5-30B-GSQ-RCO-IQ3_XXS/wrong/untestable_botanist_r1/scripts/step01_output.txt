@@ -1,0 +1,48 @@
+exit code: 0
+--- stdout ---
+~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261223-211121_small_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS/runs/untestable_botanist_r1/20261223-211407_agent_the-flowers-that-the-som-puts-in-a-node/som_lab.py
+--- evaluate
+def evaluate(Xz, W, y, rows, cols):
+    """All four benchmark metrics in one dict."""
+    d2 = distances(Xz, W)
+    assign = np.argmin(d2, axis=1)
+    return {
+        "qe": quantisation_error(d2),
+        "te": topographic_error(d2, cols),
+        "nodes_used": int(len(np.unique(assign))),
+        "nodes_total": int(rows * cols),
+        "purity": purity(d2, y),
+    }
+
+--- purity
+def purity(d2, y):
+    """Sample-weighted majority purity over all used nodes."""
+    assign = np.argmin(d2, axis=1)
+    correct = 0
+    for node in np.unique(assign):
+        _, counts = np.unique(y[assign == node], return_counts=True)
+        correct += counts.max()
+    return float(correct / len(y))
+
+--- node_species
+def node_species(Xz, W, y):
+    """For each sample: its BMU node index. Handy for 'where does setosa go' tests."""
+    return np.argmin(distances(Xz, W), axis=1)
+
+--- quantisation_error
+def quantisation_error(d2):
+    """Mean distance from each sample to its BMU."""
+    return float(np.sqrt(d2.min(axis=1)).mean())
+
+--- topographic_error
+def topographic_error(d2, cols):
+    """Fraction of samples whose 1st and 2nd BMU are not 8-neighbours."""
+    order = np.argsort(d2, axis=1)
+    b1, b2 = order[:, 0], order[:, 1]
+    r1, c1 = np.divmod(b1, cols)
+    r2, c2 = np.divmod(b2, cols)
+    adjacent = (np.abs(r1 - r2) <= 1) & (np.abs(c1 - c2) <= 1)
+    return float((~adjacent).mean())
+
+
+--- stderr ---

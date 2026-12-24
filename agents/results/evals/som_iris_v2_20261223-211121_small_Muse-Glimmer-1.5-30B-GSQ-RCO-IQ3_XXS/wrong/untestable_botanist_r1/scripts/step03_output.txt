@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+Ws shape (200, 40, 4)
+mean qe 0.3713436322971864 mean te 0.016533333333333334 mean purity 0.9624333333333334
+purity min/max 0.94 0.98
+seeds 200 mean errors per seed 5.635 seeds with >=1 err 200
+total errors (200 seeds) 1127 setosa-true errors 2 vers<->virg errors 1125 other errors 0
+frac errors vv 0.9982253771073647
+pair counts {(np.str_('versicolor'), np.str_('virginica')): 361, (np.str_('virginica'), np.str_('versicolor')): 764, (np.str_('setosa'), np.str_('versicolor')): 2}
+
+--- stderr ---

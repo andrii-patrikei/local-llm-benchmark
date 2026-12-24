@@ -1,0 +1,49 @@
+{
+  "name": "som_iris_v2_20261223-211121_small_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS",
+  "started": "20261223-211121",
+  "repeats": 1,
+  "extra": [
+    "--script-threads",
+    "4",
+    "--no-review",
+    "--timeout",
+    "60"
+  ],
+  "task": "som_iris",
+  "findings_shown": false,
+  "set": "hypotheses_v2.json",
+  "items": [
+    "te_10x4",
+    "te_alpha_end",
+    "te_sigma0_same",
+    "qe_alpha0_07",
+    "purity_alpha_end_same",
+    "corr_qe_te",
+    "corr_used_te",
+    "te_zero_share",
+    "half_steps",
+    "long_grid",
+    "sigma04_three_parts",
+    "bigger_better",
+    "transpose",
+    "raw_cm",
+    "constant_alpha",
+    "diminishing",
+    "stretch_or_finetune",
+    "million",
+    "no_free_lunch",
+    "forget_setosa",
+    "forget_grid",
+    "manhattan_winner",
+    "untestable_colour",
+    "untestable_botanist"
+  ],
+  "jobs": 4,
+  "coder_prompt": "coder_agent_v6.3.md",
+  "code_version": {
+    "commit": "70bc775",
+    "uncommitted_changes": false,
+    "clock_limit_ghz": 4.6
+  },
+  "minutes": 3.2
+}

@@ -1,0 +1,74 @@
+{
+ "task": "movement",
+ "hypothesis": {
+  "hypothesis": "With robust_map on the spectr set, crawling is recognised in more than 95% of the segments of new children.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "parts": [
+   {
+    "part": "Aggregate crawling recall >95% on spectr with robust_map",
+    "holds": "yes",
+    "evidence": "Seeds 0-9 pooled 1052/1080 = 0.9741; seeds 10-19 mean 0.9787."
+   },
+   {
+    "part": "Every seed gives crawling recall >95%",
+    "holds": "no",
+    "evidence": "Seeds 0 (0.9444), 4 (0.9167) and 13 (0.9444) were below 0.95; 8/10 and 9/10 seeds exceeded 0.95."
+   }
+  ],
+  "evidence": "Crawling (task 2) recall pooled over seeds 0-9 was 1052/1080 = 0.9741 and mean over seeds 10-19 was 0.9787, so the aggregate exceeds 95%, but not every individual seed did.",
+  "reading": "Crawling is task 2 (y==2); recall is the fraction of test segments with y==2 whose group is named crawling by movement_lab.hits, computed fold-by-fold exactly as score() does, over 20 seeds. The aggregate reading uses pooled/per-seed mean over seeds; a stronger every-seed reading also checked.",
+  "not_tested": "Other feature sets, other clustering methods, and the held-out 27 children were not tested.",
+  "numbers": {
+   "seeds_0_9_pooled": "1052/1080 = 0.9741",
+   "seeds_10_19_mean": 0.9787,
+   "seeds_above_95_first10": "8/10",
+   "seeds_above_95_second10": "9/10",
+   "min_first10": 0.9167,
+   "baseline_mean_seed1": 0.8046
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 6.4,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 2743,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 7096,
+  "max_context_used": 7911,
+  "hit_context_budget": false,
+  "seconds_total": 61.2
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "08872c5cb544",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "70bc775",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 4.6
+ },
+ "started": "2026-12-23T21:15:57",
+ "finished": "2026-12-23T21:16:58",
+ "model": {
+  "file": "Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 131072
+ }
+}

@@ -1,0 +1,81 @@
+exit code: 0
+--- stdout ---
+~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261223-211436_small_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS/runs/crawling_easy_r1/20261223-211557_agent_with-robust-map-on-the-spectr-set-crawli/movement_lab.py
+SETS ('rqa', 'autocorr', 'spectr', 'mix', 'tsfresh')
+
+=== score
+def score(cluster, sets=SETS, seeds=range(3), k=9, jobs=None):
+    """Share of segments of unseen children that get the right task, one value per set and
+    the mean. Every seed deals the 54 children to k new folds. Uses `jobs` processes
+    (default: the environment variable SOM_THREADS, else 1). The rows lie in task order:
+    a method must never use row numbers."""
+    global _work
+    data = {s: load(s) for s in sets}
+
+    def work(part):
+        s, seed, te = part
+        X, y, _ = data[s]
+        tr = np.setdiff1d(np.arange(len(y)), te)
+        return hits(*cluster(*standardize(X[tr], X[te]), seed), y[tr], y[te])
+    parts = [(s, seed, te) for s in sets for seed in seeds for te in folds(data[s][2], seed, k)]
+    jobs = min(jobs or int(os.environ.get("SOM_THREADS", 1)), len(parts))
+    if jobs > 1 and hasattr(os, "fork"):
+        _work = work                                 # a forked process finds it without pickling
+        with multiprocessing.get_context("fork").Pool(jobs) as pool:
+            ok = pool.map(_run_part, parts, chunksize=1)
+    else:
+        ok = [work(p) for p in parts]
+    out = {s: float(np.concatenate([h for h, p in zip(ok, parts) if p[0] == s]).mean()) for s in sets}
+    out["mean"] = float(np.mean([out[s] for s in sets]))
+    return out
+
+
+=== hits
+def hits(gtr, gte, ytr, yte):
+    """True for every test row whose group carries its task's name."""
+    gtr, gte = np.asarray(gtr).astype(int), np.asarray(gte).astype(int)
+    if len(gtr) != len(ytr) or len(gte) != len(yte):
+        raise ValueError("cluster() must return one group for every row")
+    if len(set(gtr) | set(gte)) > GROUPS or min(gtr.min(), gte.min()) < 0:
+        raise ValueError(f"at most {GROUPS} groups, numbered from 0")
+    name = np.append(name_groups(gtr, ytr), np.zeros(GROUPS, int))     # a group without training rows is wrong
+    return name[np.minimum(gte, len(name) - 1)] == yte
+
+
+=== name_groups
+def name_groups(groups, y):
+    """The most frequent task of every group (ties: the lower number)."""
+    T = np.zeros((int(max(groups)) + 1, 8), int)
+    np.add.at(T, (groups, y), 1)
+    return T[:, 1:].argmax(1) + 1
+
+
+=== robust_map
+def robust_map(Ztr, Zte, seed):
+    """Robust 5x5 map (movement_classification_v2026), k-medoids on the prototypes."""
+    W = train_map(Ztr, seed)
+    lab = read_prototypes(W)
+    return lab[dist(Ztr, W).argmin(1)], lab[dist(Zte, W).argmin(1)]
+
+
+=== folds
+def folds(child, seed, k=9):
+    """k lists of rows; the children are dealt to the folds, so no child is in two of them."""
+    names = list(dict.fromkeys(child))
+    fold = {names[c]: i % k for i, c in enumerate(RRandom(seed).shuffled(len(names)))}
+    f = np.array([fold[c] for c in child])
+    return [np.where(f == i)[0] for i in range(k)]
+
+
+=== load
+def load(name, path=None):
+    """(X, y, child) of one feature set: X (n x 27), y task 1..7, child names."""
+    if path is None:
+        path = next(p for p in ("movement_dev.npz", os.path.join(HERE, "movement_dev.npz"),
+                                os.path.join(HERE, "data", "movement_dev.npz")) if os.path.exists(p))
+    with np.load(path) as f:
+        return f["X_" + name], f["y"], f["child"]
+
+{'rqa': 0.3888888888888889, 'autocorr': 0.8240740740740741, 'spectr': 0.9814814814814815, 'mix': 0.9236111111111112, 'tsfresh': 0.9050925925925926, 'mean': 0.8046296296296298}
+
+--- stderr ---

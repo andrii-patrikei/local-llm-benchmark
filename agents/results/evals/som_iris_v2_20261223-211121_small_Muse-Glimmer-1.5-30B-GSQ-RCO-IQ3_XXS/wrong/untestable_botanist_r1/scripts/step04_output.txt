@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+LOO 1NN errors 8 pairs {(np.str_('versicolor'), np.str_('virginica')): 4, (np.str_('virginica'), np.str_('versicolor')): 4}
+by true {np.str_('setosa'): 0, np.str_('versicolor'): 4, np.str_('virginica'): 4}
+setosa centroid [-1.015  0.853 -1.305 -1.255]
+versicolor centroid [ 0.112 -0.661  0.285  0.167]
+virginica centroid [ 0.902 -0.192  1.02   1.088]
+
+--- stderr ---

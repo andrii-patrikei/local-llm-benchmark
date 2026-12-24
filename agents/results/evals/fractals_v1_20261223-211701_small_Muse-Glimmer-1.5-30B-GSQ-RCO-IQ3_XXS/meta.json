@@ -1,0 +1,38 @@
+{
+  "name": "fractals_v1_20261223-211701_small_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS",
+  "started": "20261223-211701",
+  "repeats": 1,
+  "extra": [
+    "--script-threads",
+    "4",
+    "--no-review",
+    "--timeout",
+    "60"
+  ],
+  "task": "fractals",
+  "findings_shown": false,
+  "set": "fractals_v1.json",
+  "items": [
+    "minus1_inside",
+    "cusp_026",
+    "minus2_boundary",
+    "neck_above_300",
+    "area_drops_with_iter",
+    "area_within_1pct",
+    "symmetry_exact",
+    "float32_deep_zoom",
+    "float32_shallow_95",
+    "period3_orbit",
+    "julia0_disk",
+    "deep_zoom_needs_iter",
+    "untestable_gpu"
+  ],
+  "jobs": 4,
+  "coder_prompt": "coder_agent_v6.3.md",
+  "code_version": {
+    "commit": "70bc775",
+    "uncommitted_changes": false,
+    "clock_limit_ghz": 4.6
+  },
+  "minutes": 1.7
+}

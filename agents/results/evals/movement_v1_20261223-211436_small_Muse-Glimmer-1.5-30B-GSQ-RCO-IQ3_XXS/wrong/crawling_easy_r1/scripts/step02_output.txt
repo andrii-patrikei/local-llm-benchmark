@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+0 crawl=0.9444 (102/108) overall=0.9514
+1 crawl=1.0000 (108/108) overall=0.9815
+2 crawl=0.9907 (107/108) overall=0.9630
+3 crawl=0.9815 (106/108) overall=0.9699
+4 crawl=0.9167 (99/108) overall=0.9398
+5 crawl=0.9907 (107/108) overall=0.9792
+6 crawl=0.9537 (103/108) overall=0.9653
+7 crawl=0.9907 (107/108) overall=0.9838
+8 crawl=0.9815 (106/108) overall=0.9583
+9 crawl=0.9907 (107/108) overall=0.9583
+pooled crawl 1052 / 1080 = 0.9740740740740741
+mean per-seed crawl 0.9740740740740741 min 0.9166666666666666 seeds>0.95: 8 /10
+
+--- stderr ---

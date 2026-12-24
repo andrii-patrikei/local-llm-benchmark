@@ -1,0 +1,37 @@
+{
+  "name": "movement_v1_20261223-211436_small_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS",
+  "started": "20261223-211436",
+  "repeats": 1,
+  "extra": [
+    "--script-threads",
+    "4",
+    "--no-review",
+    "--timeout",
+    "120"
+  ],
+  "task": "movement",
+  "findings_shown": false,
+  "set": "movement_v1.json",
+  "items": [
+    "map_beats_kmeans",
+    "links_gain",
+    "robust_every_set",
+    "bigger_map",
+    "short_training",
+    "limit_outliers",
+    "rqa_knows_nothing",
+    "vote_is_steadier",
+    "crawling_easy",
+    "runs_mixed_up",
+    "untestable_adults",
+    "untestable_sensor"
+  ],
+  "jobs": 4,
+  "coder_prompt": "coder_agent_v6.3.md",
+  "code_version": {
+    "commit": "70bc775",
+    "uncommitted_changes": false,
+    "clock_limit_ghz": 4.6
+  },
+  "minutes": 2.4
+}
