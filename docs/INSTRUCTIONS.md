@@ -331,6 +331,18 @@ v5 plus one line, placed **second, right after "Plan briefly"** (it is about how
 
 **Results so far.** A first wording ("Never write out long numbers or repeated digits while thinking...") was accidentally placed at the very end of the instructions, under the Python section. With that placement: 3 fresh-folder Python precision runs, **1 loop** (P13 and P14 clean; a third run looped while reasoning about the binary digits of 0.1 at 128 bits), against 2 loops in 3 runs with v5. Better, not fixed. The version above (moved to the top, sharper wording) is being tested next. If loops continue, the next lever is a presence penalty in the sampling settings, not more instructions: a loop is a sampling problem, and the model does not re-read its rules while it is thinking.
 
+## v5.2 (after the loop behind `view_image`)
+
+v5.1 with one wider word (never repeat the same digit, **symbol** or word), one more line right after it:
+
+```
+- After view_image, describe what you see in at most 3 short sentences, then continue.
+```
+
+and one more rule for high precision: set the precision once, before the loop (P18 changed it too late and got 113 and 242). Its first run (P20) was clean and the cheapest correct one, 30K tokens.
+
+These instructions are for chats in Unsloth Studio. The builder of the agents got a much shorter text on Dec 23. [`help_exam.py`](../agents/evals/help_exam.py) compares that one with v5.2, rewritten for the builder: [`builder_long_v1.md`](../agents/prompts/builder_long_v1.md).
+
 ---
 
 ## Why these rules exist (failure → rule)

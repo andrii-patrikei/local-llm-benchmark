@@ -38,6 +38,8 @@ TOOLS = [
     _tool("view_image", f"Look at a PNG or JPG file in your folder, at most {MAX_PIXELS} pixels wide and high. You see it in the next message.", name="file name"),
     _tool("finish", "End the work. Call it when all files are there and checked.", summary="2 to 4 sentences: what you checked and how, and what you did not check"),
 ]
+SEARCH = _tool("search_library", "Search offline copies of Wikipedia, Stack Overflow and the manuals of the languages. Returns a few short passages.",
+               query="a few key words in English, for example: python csv skip header line")
 
 
 def picture_size(data):
@@ -48,12 +50,15 @@ def picture_size(data):
 class Workshop:
     """The folder of one task and the tools that work in it."""
 
-    def __init__(self, folder, mode, timeout=300, ram_gb=2, threads=4, eyes=True, finish=TOOLS[-1]):
+    def __init__(self, folder, mode, timeout=300, ram_gb=2, threads=4, eyes=True, finish=TOOLS[-1], library=None):
+        """library: a function that answers (text, what was found) to a query, see reader() in rag/zim_search.py. Without it there is no search_library."""
         self.folder, self.mode, self.timeout, self.ram_gb, self.threads, self.eyes, self.finish = os.path.realpath(folder), mode, timeout, ram_gb, threads, eyes, finish
-        self.images, self.count = [], {"runs": 0, "failed_runs": 0, "looks": 0, "script_seconds": 0.0}
+        self.images, self.count, self.library = [], {"runs": 0, "failed_runs": 0, "looks": 0, "script_seconds": 0.0}, library
+        if library:
+            self.count["searches"] = []
 
     def tools(self):
-        return [t for t in TOOLS[:-1] if self.eyes or t["function"]["name"] != "view_image"] + [self.finish]
+        return [t for t in TOOLS[:-1] if self.eyes or t["function"]["name"] != "view_image"] + ([SEARCH] if self.library else []) + [self.finish]
 
     def path(self, name):
         """The place of a file, or None if it is outside the folder (also over a link that a program has made)."""
@@ -110,6 +115,11 @@ class Workshop:
         self.images.append((a["name"], f"data:image/{'png' if picture_size(data) else 'jpeg'};base64,{base64.b64encode(data).decode()}"))
         self.count["looks"] += 1
         return "You see it in the next message."
+
+    def search_library(self, a):
+        text, found = self.library(str(a["query"]))
+        self.count["searches"].append({"query": str(a["query"])[:300], **found})
+        return text
 
     def call(self, name, arguments_text):
         """Answer of one tool, as text. A mistake of the model never ends the work."""
