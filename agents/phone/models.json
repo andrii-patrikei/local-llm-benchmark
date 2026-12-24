@@ -30,6 +30,10 @@
       "name": "Review exam", "about": "57 programs, 24 of them with one hidden mistake. Does the model find and repair it?",
       "run": "python evals/review_exam.py --context {context}"
     },
+    "hard": {
+      "name": "Hard exam", "about": "With Muse first: it writes 32 hard programs and checks them. Then with Qwen: it only checks them",
+      "run": "python evals/hard_exam.py --context {context}"
+    },
     "eyes": {
       "name": "Eye test", "about": "48 pictures, half of them with a mistake",
       "run": "python evals/plot_exam.py"
