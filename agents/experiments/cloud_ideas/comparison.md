@@ -25,10 +25,12 @@ Gain in points on fresh seeds against the method that Opus had at that moment (5
 
 | Idea | built by Opus | built by Sonnet | built by Haiku | built by Qwen on the PC |
 |---|---|---|---|---|
-| Cut fourteen groups, then merge to seven | +1.19 kept | +0.49 kept | +0.49 kept | - |
-| Replay the groups into a linear discriminant | +0.88 | +0.90 kept | +0.90 kept | - |
-| Second round of maps in fluctuation units | +0.76 kept | +0.64 | +0.62 | - |
-| Many cuts at several scales vote | +0.25 kept | +0.19 kept | +0.18 kept | - |
+| Cut fourteen groups, then merge to seven | +1.19 kept | +0.49 kept | +0.49 kept | +0.49 kept, not better, nothing that runs |
+| Replay the groups into a linear discriminant | +0.88 | +0.90 kept | +0.90 kept | +0.90 kept, +0.90 kept, +0.90 kept |
+| Second round of maps in fluctuation units | +0.76 kept | +0.64 | +0.62 | +0.03, +0.53, +0.53 |
+| Many cuts at several scales vote | +0.25 kept | +0.19 kept | +0.18 kept | +0.17 kept, +0.23 kept, +0.32 kept |
+
+Qwen: 7 of 12 tries kept, 9 better by more than two standard errors, 6 minutes and 14,935 tokens per try.
 
 
 ## The same prompts, four models
