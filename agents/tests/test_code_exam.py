@@ -41,19 +41,24 @@ def test_the_answer_key_is_right_in_every_language(task, lang, mode, tmp_path):
         pytest.skip(f"no {lang} here")
     r = e.test(key(task, lang), str(tmp_path / "t"), task, lang, 2, mode)
     assert r["solved"], r["checks"]
-    assert r["warnings"] == 0 and set(r["checks"]) == {"runs", "picture", "numbers"} | ({"map", "nodes"} if task == "som" else {"counts", "memory"})
+    assert r["warnings"] == 0 and set(r["checks"]) == {"runs", "picture", "numbers"} | ({"map", "nodes", "drawing"} if task == "som" else {"counts", "memory"})
 
 
 # (task, what is replaced, by what, the checks that must notice it)
 MISTAKES = [
-    ("som", "som.py", "/ X.std(0) ", "/ X.std(0, ddof=1) ", {"map", "numbers"}),
-    ("som", "som.py", "3 * (0.5 / 3) ** u", "3 + (0.5 - 3) * u", {"map", "nodes", "numbers"}),                      # the trap of the first tests: sigma falls in a straight line
+    ("som", "som.py", "/ X.std(0) ", "/ X.std(0, ddof=1) ", {"map", "numbers", "drawing"}),
+    ("som", "som.py", "3 * (0.5 / 3) ** u", "3 + (0.5 - 3) * u", {"map", "nodes", "numbers", "drawing"}),                      # the trap of the first tests: sigma falls in a straight line
     ("som", "som.py", "(abs(row[b] - row[c]) > 1) | (abs(col[b] - col[c]) > 1)", "abs(row[b] - row[c]) + abs(col[b] - col[c]) > 1", {"numbers"}),          # the diagonal does not count
-    ("som", "som.py", "{i},{k}\\n", "{i},{k + 1}\\n", {"nodes"}),
+    ("som", "som.py", "{i},{k}\\n", "{i},{k + 1}\\n", {"nodes", "drawing"}),
     ("som", "som.py", "{row[k]},{col[k]},", "{k // 8},{k % 8},", {"map"}),
     ("som", "som.py", '"max_diff": max_diff', '"max_diff": 0.2', {"numbers"}),
-    ("som", "plot.py", 'fig.savefig("map.png")', 'plt.figure(figsize=(9, 5)).savefig("map.png")', {"picture"}),
+    ("som", "plot.py", 'fig.savefig("map.png")', 'plt.figure(figsize=(9, 5)).savefig("map.png")', {"picture", "drawing"}),
     ("som", "plot.py", 'fig.savefig("map.png")', 'fig.savefig("plot.png")', {"picture"}),
+    ("som", "plot.py", 'a.imshow(values, origin="lower", cmap="viridis")', 'a.pcolormesh(range(6), range(9), values)', {"drawing"}),        # shifted by half a cell, as Muse did once
+    ("som", "plot.py", 'a.imshow(values, origin="lower", cmap="viridis")', 'a.imshow(values[::-1], origin="lower", cmap="viridis")', {"drawing"}),
+    ("som", "plot.py", "np.linalg.norm(W[r, c] - W[q])", "abs(W[r, c, 2] - W[q][2])", {"drawing"}),
+    ("som", "plot.py", "label=name", "label=marker", {"drawing"}),
+    ("som", "plot.py", "P.append((k % 5 -", "P.append((4 - k % 5 -", {"drawing"}),
     ("mandelbrot", "mandelbrot.py", "f.write(part.astype", "f.write((part - (part > 1)).astype", {"counts"}),                       # one step too few
     ("mandelbrot", "mandelbrot.py", "np.meshgrid(-2 + 2.5 * np.arange(n) / (n - 1)", "np.meshgrid(-2 + 2.5 * np.arange(n) / (n - (n < 99))", {"counts"}),
     ("mandelbrot", "mandelbrot.py", "inside / N**2 * 6.25", "inside / N**2", {"numbers"}),
@@ -160,7 +165,7 @@ def test_the_loop_of_the_builder(tmp_path, mode):
     (tmp_path / "w").mkdir()
     m = Script("I think", "long", ("write_file", {"name": "a.txt", "text": "one\ntwo"}), ("run", {"command": "cat a.txt; exit 3"}), ("finish", {"summary": "all good"}))
     r = go(m)
-    assert (r["finished"], r["summary"], r["turns"], r["steps"], r["tokens"], r["cut_off"], r["runs"], r["failed_runs"], r["end"]) == (True, "all good", 5, 3, 50, 1, 1, 1, "finish")
+    assert r["said"] == {"summary": "all good"} and (r["finished"], r["summary"], r["turns"], r["steps"], r["tokens"], r["cut_off"], r["runs"], r["failed_runs"], r["end"]) == (True, "all good", 5, 3, 50, 1, 1, 1, "finish")
     assert m.seen[0][0]["content"] == "At most 30 calls, 9 s, 2 GB" and "use a tool" in m.seen[1][-1]["content"] and "cut off" in m.seen[2][-1]["content"]
     assert "exit code: 3" in m.seen[-1][-1]["content"] and "two" in m.seen[-1][-1]["content"]
     text = (tmp_path / "t.md").read_text()
@@ -217,17 +222,17 @@ def test_a_whole_exam(monkeypatch, fake_server, config_file, tmp_path, capsys, m
     assert (out / "summary.md").read_text() in text and (out / "pictures" / "mandelbrot_python_1.jpg").stat().st_size > 10_000
     assert (out / "programs" / "som_python_1" / "som.py").read_text().startswith("import json") and sorted(os.listdir(out / "programs" / "som_python_2")) == ["plot.py", "som.py", "transcript.md"]
     rows = [json.loads(x) for x in (out / "tries.jsonl").read_text().splitlines()]
-    assert len(rows) == 4 and rows[0]["looks"] == 1 and rows[0]["server"]["total_slots"] == 3 and "sources" not in rows[0] and str(tmp_path) not in json.dumps(rows)
+    assert len(rows) == 4 and rows[0]["looks"] == 1 and rows[0]["max_context"] == 60000 and rows[0]["server"]["total_slots"] == 3 and "sources" not in rows[0] and str(tmp_path) not in json.dumps(rows)
     with pytest.raises(SystemExit, match="cannot see"):
         start("Mole", 1, vision=False)
 
 
 def test_the_rule(monkeypatch):
     def rows(solved):
-        return [{"name": f"{t}_{lang}_{k}", "task": t, "lang": lang, "started": 100.0 * i, "seconds": 150, "tokens": 5000, "model_seconds": 50, "failed_runs": 1, "looks": 1, "finished": True,
+        return [{"name": f"{t}_{lang}_{k}", "task": t, "lang": lang, "started": 100.0 * i, "seconds": 150, "tokens": 5000, "end": "finish" if i else "step limit", "model_seconds": 50, "failed_runs": 1, "looks": 1, "finished": True,
                  "test": {"solved": i < solved, "checks": {"runs": True, "numbers": True, "picture": i < solved or "too dark"}, "program_seconds": 1.5, "peak_mb": 80.0, "warnings": 0}}
                 for i, (k, t, lang) in enumerate((k, t, lang) for k in (1, 2, 3) for t in e.NAMES for lang in e.LANGUAGES)]
     text = e.report([("Muse-Glimmer", rows(20)), ("Qwen4", rows(22))])
     assert "**Muse solved 20, Qwen 22 of 24: Muse builds.**" in text and "| All numbers right | 24 of 24 | 24 of 24 |" in text and "| Tokens per second in one chat | 100 | 100 |" in text
-    assert "| Minutes for all of them, several at the same time | 41 | 41 |" in text and "| SOM, C++ | 1.50 (80) | 1.50 (80) |" in text and "too dark" in text
+    assert "| Minutes for all of them, several at the same time | 41 | 41 |" in text and "| SOM, C++ | 1.50 (80) | 1.50 (80) |" in text and "| Stopped by the limit of tool calls or tokens | 1 | 1 |" in text and "too dark" in text
     assert "Qwen builds" in e.report([("Muse-Glimmer", rows(19)), ("Qwen4", rows(22))]) and "builds.**" not in e.report([("Muse-Glimmer", rows(19))]) + e.report([("Muse-Glimmer", rows(8)[:8]), ("Qwen4", rows(8)[:8])])

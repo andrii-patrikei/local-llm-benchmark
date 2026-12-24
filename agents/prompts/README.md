@@ -11,6 +11,7 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 | Idea writer for a real method | `ideas_v1.md`; with expert roles `ideas_v3.md` | step 10 |
 | Expert roles for a real method | `experts/*.md` | step 10 `--roles`, step 11 |
 | Builder of one idea | `improver_v1.md` | step 10 |
+| Checks and repairs the program of another model | `code_reviewer_v1.md` | `evals/review_exam.py` |
 | Builder of a whole program, in any language, that looks at its pictures | `builder_v1.md` | `evals/code_exam.py`, next the new pipeline |
 | Is it an earlier idea in other words? | `twins_v1.md` | step 10, step 11 |
 | What is an idea worth? (the sieve) | `rate_v1.md` | step 10, step 11 |

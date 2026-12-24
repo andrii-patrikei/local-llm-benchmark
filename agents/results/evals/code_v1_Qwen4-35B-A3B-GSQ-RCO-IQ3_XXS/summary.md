@@ -18,7 +18,7 @@ The same two tasks in four languages, checked by plain code. How it works: [code
 | Tokens per second in one chat | 60 | 76 |
 | Commands that failed, for each program | 1.0 | 3.2 |
 | Looks at pictures, for each program | 1.5 | 1.5 |
-| Did not end by itself | 0 | 0 |
+| Stopped by the limit of tool calls or tokens | 1 | 15 |
 | C++ programs with compiler warnings | 0 | 0 |
 
 How fast are the programs? Seconds, the middle of the programs with right numbers, each alone on the machine with 4 threads. In brackets the largest memory in MB.
