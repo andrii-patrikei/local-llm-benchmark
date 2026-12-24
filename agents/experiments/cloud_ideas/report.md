@@ -70,9 +70,11 @@ alone, each on the method that Opus had at that moment. Gain on fresh seeds in p
 |---|---|---|---|---|
 | Cut fourteen groups, then merge to seven | +1.19 (0.19), kept | +0.49 (0.16), kept | +0.49 (0.16), kept | +0.49 (0.16), kept. One hidden bug, one never ran |
 | Replay the groups into a linear discriminant | +0.88 (0.33) | +0.90 (0.28), kept | +0.90 (0.28), kept | +0.90 (0.28), kept, three times |
-| Second round of maps in fluctuation units | +0.76 (0.22), kept | +0.64 (0.24) | +0.62 (0.24) | +0.03 (0.24), +0.53 (0.25), +0.53 (0.24) |
+| Second round of maps in fluctuation units | +0.76 (0.22), kept | +0.64 (0.24) | +0.62 (0.24) | +0.03 (0.24)*, +0.53 (0.25), +0.53 (0.24) |
 | Many cuts at several scales vote | +0.25 (0.06), kept | +0.19 (0.05), kept | +0.18 (0.06), kept | +0.23 (0.06), +0.17 (0.05), +0.32 (0.07), all kept |
 | Together | +3.1 | +2.2 | +2.2 | **+1.7** with one try, **+2.2** with the best of three |
+
+\* The test stopped this one after five seeds. With all twenty it has +0.31 (0.23), so it is not a bad build.
 
 "One try" is the mean of the three, a failed one counts as 0. "The best of three" takes the try with the best score on the search seeds, so
 the choice does not see the fresh seeds. Before the run the rule was: with +1.1 or more the building can stay at home.
@@ -90,11 +92,45 @@ enough. Three are cheap: the twelve tries took 26 minutes, with three agents sid
 Did Qwen look at the programs of Opus? It could have, the sandbox showed it the folder of the agents. Its programs are not more like those of
 Opus than like those of Haiku and Sonnet, and its gains are those of Haiku and Sonnet, not those of Opus. Since Dec 23 the folder is hidden.
 
+## Two more local runs (Dec 23): may the writer think first, and does another model do better?
+
+In step 10 Qwen writes its ideas without thinking first, because that saves time. The cloud models could think, so the comparison was not
+fair. [idea_race.py](../idea_race.py) repeats the 20 ideas on the PC with one model that thinks, writes and builds, like the cloud models did.
+
+| | Ideas | Real gains | Kept | Largest gain | Time for everything |
+|---|---|---|---|---|---|
+| Qwen4-35B-A3B, thinks first | 20 | 1 | 1 | +0.8 points | 34 minutes |
+| Muse Glimmer 1.5 30B, thinks first (medium) | 20 | 0 | 0 | none | 16 minutes |
+| Qwen4-35B-A3B, block 3, no thinking | 90 | 2 | 2 | +1.5 points | 2 hours, three agents |
+
+The rule, fixed before: 3 or more real gains in 20 ideas are clearly better than 2 in 90. Neither got there. So thinking first does not explain
+the distance to Opus (5 of 8 against 1 of 20: p = 0.003), and neither does the choice of the local model: 3 real gains in 130 ideas together.
+Both runs used a newer engine (llama.cpp build 13656) than block 3.
+
+The one gain of Qwen takes half of the strongest common direction out of the 27 features: +0.81 (0.21) on fresh seeds, and on ten new seeds 96.0%
+instead of 95.1% (+0.9, +0.5 to +1.3, 54 children). Again a better measure, as with whitening.
+
+**The same idea six more times.** "Cut more groups, then join the closest" came up in both runs, with other meanings of "closest":
+
+| Who | Closest means | Change on the search seeds |
+|---|---|---|
+| Qwen, idea 105 | shortest distance between the group means, eight groups | -5.2 points |
+| Qwen, idea 109 | the maps put them together most often, after a cut through the loosest group | -5.1 points |
+| Qwen, idea 112 | the maps put them together most often, ten groups | -0.5 points |
+| Muse, idea 106 | the maps put them together most often, eight groups | -0.5 points |
+| Muse, idea 113 | links between two groups against all links of the smaller one, nine groups | dropped after its own test |
+| Muse, idea 119 | the weaker votes between two groups, twelve groups | dropped after its own test |
+| Opus, for comparison | shortest distance in units of the scatter inside the groups | **+4.1 points** |
+
+**What the local writers lack is a look at the data.** They propose from a summary of earlier results. Qwen writes in its notes "We cannot test, but
+propose". Opus tested while it was building, and took its next idea from what was still wrong. The next test: the writer may run scripts first.
+
 ## Strong and weak points
 
 | Model | Building | Real gains from its own ideas | Weak point |
 |---|---|---|---|
 | Qwen4-35B-A3B, PC | 3 of 4 ideas of Opus kept, but not in every try. Of its own ideas 70 of 90 got a score | 2 of 90 | Repeats itself: 31 of 124 ideas were earlier ones in other words. Guesses the reason in 77 of 90 |
+| Muse Glimmer 1.5 30B, PC | 47 of 49 claims, Qwen 46, with a third of the tokens. 18 of its 20 ideas got a score | 0 of 20 | Sees what is wrong and picks the wrong measure. Guesses the reason in 20 of 20 |
 | NemoChonk 95B, laptop | wrote ideas only | 0 of 60 (first night, other start) | Almost three times bigger than Qwen, but no better ideas |
 | Haiku 5.5 | 3 of 4 ideas of Opus kept | 0 of 20 | Small, careful changes: 9 of 20 moved the result by 0.1 points or less |
 | Sonnet 5.6 | 3 of 4 ideas of Opus kept | 2 small ones of 20 | Right direction, wrong detail: two of its ideas were nearly those of Opus |
@@ -115,9 +151,6 @@ takes the scatter inside the groups. All ideas side by side: [comparison.md](com
 
 ## What it does not show
 
-- **Not fair in one point (found on Dec 23): Qwen wrote its ideas without thinking first.** Step 10 switches the thinking of its idea writer
-  off to save time, only the builders think. The cloud models could think all the time. How much of the distance comes from that is open.
-  `python experiments/idea_race.py "Qwen4-35B-A3B, thinking"` repeats the 20 ideas with a Qwen that thinks. Not run yet.
 - One agent wrote the ideas and built them, and it remembered its last four ideas. In the local loop the writer and the three builders
   only share a short summary. Haiku and Sonnet had the same advantage, though.
 - Opus wrote 8 ideas, not 20. It needs much longer per idea, and all shared two processor cores.
