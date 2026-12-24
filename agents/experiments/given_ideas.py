@@ -94,7 +94,7 @@ def main():
         from llm import load_config
         from step6_ideas import make_model
         from tasks import load_task
-        mode, note = sandbox.resolve_mode(args.sandbox)
+        mode, note = sandbox.resolve_mode(args.sandbox, hide=[os.path.dirname(HERE)])            # Qwen must not find the programs of Opus
         coder = make_model(load_config(), "coder", None)
         if "error" in coder.server_info():
             raise SystemExit("Cannot reach Qwen (port 8081). Start it with ~/LLMs/servers/start_qwen.sh")

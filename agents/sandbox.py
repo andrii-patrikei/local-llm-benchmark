@@ -25,6 +25,7 @@ import sys
 import tempfile
 
 HIDDEN_DIRS = ["/home", "/root", "/mnt", "/media", "/run/user", "/srv"]
+HIDE = set()                              # folders that stay hidden although Python uses them (labels, earlier results)
 
 
 def bwrap_available():
@@ -39,8 +40,10 @@ def bwrap_available():
         return False
 
 
-def resolve_mode(mode):
-    """'auto' -> 'bwrap' if it works, else 'none'. Returns (mode, note)."""
+def resolve_mode(mode, hide=()):
+    """'auto' -> 'bwrap' if it works, else 'none'. Returns (mode, note).
+    hide: folders of this program that the scripts must not see. Without it they can read them."""
+    HIDE.update(os.path.realpath(p) for p in hide)
     if mode == "none":
         return "none", "no sandbox (scripts run as your user)"
     ok = bwrap_available()
@@ -64,7 +67,7 @@ def _paths_to_show():
         pass
     for p in cands:
         p = os.path.realpath(p)
-        if os.path.exists(p) and any(p == h or p.startswith(h + "/") for h in HIDDEN_DIRS):
+        if p not in HIDE and os.path.exists(p) and any(p == h or p.startswith(h + "/") for h in HIDDEN_DIRS):
             keep.add(p)
     # drop paths already inside another kept path
     return sorted(p for p in keep if not any(p != q and p.startswith(q + "/") for q in keep))

@@ -105,6 +105,9 @@ takes the scatter inside the groups. All ideas side by side: [comparison.md](com
 
 ## What it does not show
 
+- **Not fair in one point (found on Dec 23): Qwen wrote its ideas without thinking first.** Step 10 switches the thinking of its idea writer
+  off to save time, only the builders think. The cloud models could think all the time. How much of the distance comes from that is open.
+  `python experiments/idea_race.py "Qwen4-35B-A3B, thinking"` repeats the 20 ideas with a Qwen that thinks. Not run yet.
 - One agent wrote the ideas and built them, and it remembered its last four ideas. In the local loop the writer and the three builders
   only share a short summary. Haiku and Sonnet had the same advantage, though.
 - Opus wrote 8 ideas, not 20. It needs much longer per idea, and all shared two processor cores.
@@ -121,7 +124,7 @@ earlier results. The scripts in `engine/` have the paths of the machine they ran
 | File | What |
 |---|---|
 | [comparison.md](comparison.md) | All models side by side, local and cloud, written by [compare.py](compare.py) |
-| [models/](models) | The complete runs in the same form as the local ones: every idea, script, output and scored version |
+| [models/](models) | The complete runs in the same form as the local ones: every idea, script, output and scored version. Local models that repeat the race ([idea_race.py](../idea_race.py)) get their folder here, too |
 | [builders/](builders) | The four ideas of Opus as Sonnet and Haiku built them |
 | [ideas.jsonl](ideas.jsonl), [builds.jsonl](builds.jsonl) | The same in short |
 | [programs/](programs) | The start, every program that Opus kept, the checks with other measures |

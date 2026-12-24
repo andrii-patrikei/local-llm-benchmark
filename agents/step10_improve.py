@@ -585,7 +585,7 @@ def run(args, todo, halt):
     from llm import load_config
     from step6_ideas import make_model
     from tasks import load_task
-    mode, note = sandbox.resolve_mode(args.sandbox)
+    mode, note = sandbox.resolve_mode(args.sandbox, hide=[HERE])        # the labels, earlier ideas and their programs
     print(f"[sandbox] {note}")
     writers, coder, task = [], None, load_task(TASK)
     if args.agents:
@@ -796,7 +796,7 @@ def final(args):
     best = read_best()
     if best["name"] == "vote_links" and not args.force:
         raise SystemExit("Nothing new to test: the best method is still vote_links.")
-    mode, _ = sandbox.resolve_mode(args.sandbox)
+    mode, _ = sandbox.resolve_mode(args.sandbox, hide=[HERE])
     judge = Judge(os.path.join(args.out, "final"), mode, args.judge_threads, args.judge_timeout)
     seeds = range(301, 321)
     res = {n: judge.run(c, seeds, "locked", lab.SETS, sc) for n, c, sc in (

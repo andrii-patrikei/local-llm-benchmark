@@ -27,6 +27,18 @@ def test_bwrap_command_shape(tmp_path, monkeypatch):
     assert env["HOME"] == os.path.realpath(tmp_path) and env["MPLBACKEND"] == "Agg"
 
 
+def test_folders_of_the_program_can_be_hidden(tmp_path, monkeypatch):
+    monkeypatch.setattr(sandbox, "HIDE", set())
+    monkeypatch.setattr(sandbox, "HIDDEN_DIRS", [os.path.realpath(tmp_path)])
+    folders = [tmp_path / "agents", tmp_path / "packages"]
+    for f in folders:
+        f.mkdir()
+    monkeypatch.setattr(sys, "path", [str(f) for f in folders])
+    assert set(map(os.path.realpath, folders)) <= set(sandbox._paths_to_show())
+    sandbox.resolve_mode("none", hide=[folders[0]])
+    assert os.path.realpath(folders[0]) not in sandbox._paths_to_show() and os.path.realpath(folders[1]) in sandbox._paths_to_show()
+
+
 def test_memory_limit(tmp_path):
     if os.name != "posix":
         pytest.skip("memory limit is POSIX only")
