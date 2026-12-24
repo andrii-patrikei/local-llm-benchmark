@@ -14,8 +14,13 @@
 #   cp -r ~/.unsloth/llama.cpp ~/LLMs/llama.cpp-b13146
 #
 # EFFORT: low, medium, high or xhigh (the model's default, long). Compare at least two.
-# CTX is shared by all SLOTS. Not measured yet on this card: watch nvidia-smi on the first
-# start and lower CTX if less than about 0.8 GB stays free.
+# CTX is shared by all SLOTS. Measured on Dec 23 with SLOTS=4 CTX=131072: 14.0 of 16.4 GB used.
+#
+# EYES=ram ./start_glimmer.sh lets Muse look at pictures, for the plots of the agents (step 5 with
+# --vision) and evals/plot_exam.py. The picture part stays in the normal RAM, so the card keeps its
+# free memory. EYES=card puts it on the card (faster, 3.9 GB). One more file:
+#   hf download ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF \
+#     --include "mmproj-*BF16.gguf" --local-dir ~/LLMs/models/glimmer
 LLAMA="${LLAMA:-$HOME/.unsloth/llama.cpp}"
 DIR="${GLIMMER_DIR:-$HOME/LLMs/models/glimmer}"
 EFFORT="${EFFORT:-medium}"
@@ -29,10 +34,18 @@ DRAFT=$(ls "$DIR"/dflash-*.gguf 2>/dev/null | head -1)
 if [ -z "$MODEL" ]; then echo "No $QUANT file in $DIR (see the download command in this file)"; exit 1; fi
 SPEC=()
 if [ -n "$DRAFT" ]; then SPEC=(--model-draft "$DRAFT" -ngld 99 --spec-type draft-dflash --spec-draft-n-max 15); echo "draft model: $DRAFT"; fi
+SEE=()
+if [ "${EYES:-off}" != off ]; then
+  MMPROJ=$(ls "$DIR"/mmproj*.gguf 2>/dev/null | head -1)
+  if [ -z "$MMPROJ" ]; then echo "No picture file (mmproj) in $DIR (see the download command in this file)"; exit 1; fi
+  SEE=(--mmproj "$MMPROJ")
+  if [ "$EYES" != card ]; then SEE+=(--no-mmproj-offload); fi
+  echo "eyes: $MMPROJ, on the $([ "$EYES" = card ] && echo card || echo "processor and in the RAM")"
+fi
 echo "engine: $("$LLAMA/llama-server" --version 2>&1 | head -1)   effort: $EFFORT   slots: $SLOTS   context: $CTX"
 
 "$LLAMA/llama-server" \
-  -m "$MODEL" "${SPEC[@]}" \
+  -m "$MODEL" "${SPEC[@]}" "${SEE[@]}" \
   --host 0.0.0.0 --port 8081 --alias glimmer \
   --api-key "$KEY" \
   -ngl 99 --parallel "$SLOTS" --kv-unified -c "$CTX" \

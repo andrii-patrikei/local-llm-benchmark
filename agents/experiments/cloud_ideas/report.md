@@ -70,9 +70,11 @@ alone, each on the method that Opus had at that moment. Gain on fresh seeds in p
 |---|---|---|---|---|
 | Cut fourteen groups, then merge to seven | +1.19 (0.19), kept | +0.49 (0.16), kept | +0.49 (0.16), kept | +0.49 (0.16), kept. One hidden bug, one never ran |
 | Replay the groups into a linear discriminant | +0.88 (0.33) | +0.90 (0.28), kept | +0.90 (0.28), kept | +0.90 (0.28), kept, three times |
-| Second round of maps in fluctuation units | +0.76 (0.22), kept | +0.64 (0.24) | +0.62 (0.24) | +0.03 (0.24), +0.53 (0.25), +0.53 (0.24) |
+| Second round of maps in fluctuation units | +0.76 (0.22), kept | +0.64 (0.24) | +0.62 (0.24) | +0.03 (0.24)*, +0.53 (0.25), +0.53 (0.24) |
 | Many cuts at several scales vote | +0.25 (0.06), kept | +0.19 (0.05), kept | +0.18 (0.06), kept | +0.23 (0.06), +0.17 (0.05), +0.32 (0.07), all kept |
 | Together | +3.1 | +2.2 | +2.2 | **+1.7** with one try, **+2.2** with the best of three |
+
+\* The test stopped this one after five seeds. With all twenty it has +0.31 (0.23), so it is not a bad build.
 
 "One try" is the mean of the three, a failed one counts as 0. "The best of three" takes the try with the best score on the search seeds, so
 the choice does not see the fresh seeds. Before the run the rule was: with +1.1 or more the building can stay at home.

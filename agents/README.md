@@ -21,6 +21,7 @@ my research, children's movement recordings
 | **A forecast of forgetting** with nothing to tune: how much of its place does a class keep when it is no longer shown? | 359 settings, R² 0.993. 60 of them were forecast before they were run: R² 0.996 | [meanfield](experiments/meanfield/report.md) |
 | **The team's own "no difference" findings were wrong**, 3 out of 3 | 30 to 40 random seeds were too few, 1,000 showed small but real effects | [findings_recheck](experiments/findings_recheck/report.md) |
 | **Running code beats guessing** | Qwen guessed 9 of 13 known results, and got 13 of 13 by experiment. On 36 harder claims it got 33 right | [results/evals](results/evals) |
+| **A second model is as good a coder as the first**: Muse Glimmer 1.5 30B (3 bits, completely on the graphics card) on the same 49 claims | 47 right, Qwen 46. It needs 1,830 instead of 4,990 tokens per claim, and 3.5% instead of 12% of its scripts crash. Both of its wrong answers are also wrong with Qwen | [exam](results/lora/exam.md) |
 | **The reviewer is not worth its tokens** | On the 36 harder claims it corrected none of the 3 wrong verdicts and used as many tokens as the coder | same folder |
 | **21 expert roles are not better than a general writer** in two quick tests | 75% against 71% new ideas that can be built, 62% against 61% in judging ideas (a coin flip gets 50%). But the experts look at more parts of the method | [Step 11](#step-11-who-should-have-the-ideas) |
 | **No model could foresee results** | 11 and 9 of 36 ideas right, "always rejected" gets 23 | results page |
@@ -237,6 +238,7 @@ found; hidden in evals, because it holds answers), `api.md`, `coder_notes.md` an
 python evals/run_eval.py --set evals/hypotheses_v2.json --jobs 4 --tag qwen
 python evals/compare.py results/evals/<first> results/evals/<second>     # item by item, with a sign test
 python evals/run_reviewer_eval.py                                        # 8 planted mistakes
+python evals/plot_exam.py                                                # the eye test: 24 plots with a planted mistake, 24 without (EYES=ram servers/pc/start_glimmer.sh)
 ```
 
 - **v1 (13 iris claims) and fractals (13) are used up.** Since Dec 18 every version gets 13 of 13.
