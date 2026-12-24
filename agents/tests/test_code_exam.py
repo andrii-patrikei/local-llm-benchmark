@@ -123,6 +123,13 @@ def test_too_much_memory_is_stopped_and_measured(tmp_path, mode):
     assert rc is None and "more than 0.4 GB" in err and info["seconds"] < 8
 
 
+def test_one_wrong_measurement_does_not_stop_a_program(tmp_path, monkeypatch):
+    seen = iter([100.0, 100.0, 100.0, 2400.0, 130.0, 131.0])                     # a program with 130 MB starts four others right in the middle of the third look
+    monkeypatch.setattr(sandbox, "ram_used", lambda pid: next(seen, 90.0))
+    rc, _, _, info = Workshop(str(tmp_path), "none", ram_gb=2).command("sleep 1")
+    assert rc == 0 and info["peak_mb"] == 131.0
+
+
 def test_the_programs_cannot_see_the_answers(tmp_path, mode):
     if mode != "bwrap":
         pytest.skip("no sandbox here")

@@ -165,7 +165,9 @@ def ram_used(pid):
 def _guard(p, ram_gb, info, end):
     """Notes the largest memory of a script, and stops it when it takes more than ram_gb."""
     while not end.wait(0.1):
-        info["peak_mb"] = max(info["peak_mb"], round(ram_used(p.pid), 1))
+        mb = ram_used(p.pid)
+        if mb > info["peak_mb"]:                  # what processes share is counted twice when one of them starts or ends just now: look again
+            info["peak_mb"] = max(info["peak_mb"], round(sorted((mb, ram_used(p.pid), ram_used(p.pid)))[1], 1))
         if info["peak_mb"] > ram_gb * 1024:
             info["too_big"] = True
             return kill(p)
