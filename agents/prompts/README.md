@@ -12,7 +12,8 @@ and old runs stay repeatable. `record.json` of every run notes the file and a ha
 | Expert roles for a real method | `experts/*.md` | step 10 `--roles`, step 11 |
 | Builder of one idea | `improver_v1.md` | step 10 |
 | Checks and repairs the program of another model | `code_reviewer_v1.md` | `evals/review_exam.py` |
-| Builder of a whole program, in any language, that looks at its pictures | `builder_v1.md` | `evals/code_exam.py`, next the new pipeline |
+| The same, and it knows that `check_figure` is allowed: 5 of the 6 right programs that Muse called wrong were only about that | `code_reviewer_v2.md` | `evals/hard_exam.py` |
+| Builder of a whole program, in any language, that looks at its pictures | `builder_v1.md` | `evals/code_exam.py`, `evals/hard_exam.py`, next the new pipeline |
 | Builder for any task from the phone. Lines with `[eyes]`, `[big]` or `[small]` are only for some jobs | `builder_free_v2.md` | [phone/](../phone/README.md) |
 | Is it an earlier idea in other words? | `twins_v1.md` | step 10, step 11 |
 | What is an idea worth? (the sieve) | `rate_v1.md` | step 10, step 11 |

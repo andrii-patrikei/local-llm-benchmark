@@ -50,11 +50,11 @@ def pc(tmp_path):
     (tmp_path / "config.json").write_text(json.dumps({r: {"url": f"http://127.0.0.1:{port}/v1", "model": r} for r in ("researcher", "coder")} | {"api_key": "k"}))
     (tmp_path / "exam.py").write_text(EXAM)
 
-    def start(*args, dies="nothing", review=""):
+    def start(*args, dies="nothing", review="", hard=""):
         server = tmp_path / "engine" / "llama-server"
         server.write_text(SERVER.format(python=sys.executable, dies=dies))
         server.chmod(0o755)
-        env = dict(os.environ, HOME=str(tmp_path), PORT=str(port), LLAMA=str(tmp_path / "engine"), AGENTS_CONFIG=str(tmp_path / "config.json"), EXAM=str(tmp_path / "exam.py"), REVIEW=review,
+        env = dict(os.environ, HOME=str(tmp_path), PORT=str(port), LLAMA=str(tmp_path / "engine"), AGENTS_CONFIG=str(tmp_path / "config.json"), EXAM=str(tmp_path / "exam.py"), REVIEW=review, HARD=hard,
                    PATH=os.path.dirname(sys.executable) + os.pathsep + os.environ["PATH"], PYTHONPATH=AGENTS)
         env.pop("LLM_API_KEY", None)
         return subprocess.Popen(["bash", os.path.join(AGENTS, "exam.sh"), *args], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
@@ -90,6 +90,16 @@ def test_the_review_exam_uses_the_other_program(pc, tmp_path):
     assert "REVIEW by  ['--check']" in p.communicate(timeout=60)[0]
     out = pc("review", "qwen", "--limit", "2", review=str(tmp_path / "review.py")).communicate(timeout=60)[0]
     assert "Muse" not in out and "['--context', '85000', '--limit', '2']" in out
+
+
+def test_the_hard_exam_has_its_own_program(pc, tmp_path):
+    (tmp_path / "hard.py").write_text(EXAM.replace("EXAM of", "HARD for"))
+    p = pc("hard", hard=str(tmp_path / "hard.py"))
+    out = p.communicate(timeout=90)[0]
+    assert p.returncode == 0 and [x.split("-")[0] for x in out.splitlines() if x.startswith("HARD")] == ["HARD for Muse", "HARD for Qwen4"] and "EXAM" not in out, out      # Muse first, it writes
+    assert "HARD for  ['--check', '--tasks', 'centres']" in pc("hard", "check", "--tasks", "centres", hard=str(tmp_path / "hard.py")).communicate(timeout=60)[0]
+    out = pc("hard", "muse", hard=str(tmp_path / "hard.py")).communicate(timeout=60)[0]
+    assert "Qwen" not in out and "['--context', '60000']" in out
 
 
 def test_ctrl_c_stops_the_model_too(pc):

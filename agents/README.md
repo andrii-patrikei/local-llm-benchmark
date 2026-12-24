@@ -253,6 +253,7 @@ EXAM=evals/help_exam.py bash exam.sh muse                                # Muse 
 bash exam.sh check                                                       # the code exam: do all four languages work in the sandbox, are the right programs accepted?
 bash exam.sh both                                                        # Muse, then Qwen: a map and the Mandelbrot set in Python, R, Julia and C++, three tries each
 bash exam.sh review                                                      # the review exam: both check 57 programs, 24 of them with a hidden mistake
+bash exam.sh hard                                                        # the hard exam: Muse writes 32 hard programs, both check them. What does a second look bring?
 ```
 
 - **The code exam** repeats the first tests of this repository without a human in the loop. The model gets a folder,

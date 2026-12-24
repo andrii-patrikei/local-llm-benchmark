@@ -21,6 +21,7 @@ python -m pytest            # about 2 minutes, no GPU, no models
 | `test_plot_exam.py` | the eye test: good plots pass the code check, each planted mistake changes the picture, counting with a model that sees everything and a blind one |
 | `test_code_exam.py` | the code exam: the right programs pass in every language that is installed, 21 planted mistakes are found, also those in a picture that looks good; the tools of the builder stay in their folder; a whole exam with a fake model |
 | `test_review_exam.py` | the review exam: right programs are right, each hidden mistake runs and is wrong, nothing gives it away; counting with a good, a blind and a harmful reviewer |
+| `test_hard_exam.py` | the hard exam: the key passes, 40 planted mistakes are found (the quick half by default, `HARD=all` for all of them), the vote and the rule count right; a whole exam with a good, a blind and a harmful checker |
 | `test_exam_script.py` | `exam.sh` starts the right model, waits, stops it at the end and with Ctrl+C, and never touches one that is already running |
 | `test_phone.py` | the PC on the phone: only the owner gets an answer; a prompt becomes a program that runs again from zero; Stop, changing models, big jobs, the evals behind the buttons; files of a model cannot do anything on the page. With `standin_model.py` in the place of llama-server |
 | `test_batch.py`, `test_ideas.py`, `test_compare*.py`, `test_checker_test.py`, `test_scout.py` | steps 5b, 6, 9 and 8, comparing idea runs and eval runs |

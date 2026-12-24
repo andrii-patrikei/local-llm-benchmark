@@ -1,5 +1,6 @@
 #!/bin/bash
-# The code exam (evals/code_exam.py) and the review exam (evals/review_exam.py) with one line. Run on the PC, from the agents folder:
+# The code exam (evals/code_exam.py), the review exam (evals/review_exam.py) and the hard exam (evals/hard_exam.py) with one line. Run on the PC,
+# from the agents folder:
 #
 #   bash exam.sh check             first, about a minute, no model: do Python, R, Julia and C++ work in the sandbox?
 #   bash exam.sh muse              starts Muse with its eyes, lets it write the 24 programs, stops it again
@@ -10,12 +11,16 @@
 #   bash exam.sh review            Muse, then Qwen: each checks the same 57 programs, some with a hidden mistake
 #   bash exam.sh review muse       only one of them
 #
+#   bash exam.sh hard check        first, about 2 minutes, no model: are the right programs of the hard exam accepted?
+#   bash exam.sh hard              Muse writes 32 hard programs and checks them, then Qwen checks the same programs
+#   bash exam.sh hard muse         only the first half, bash exam.sh hard qwen only the second
+#
 # It needs the whole graphics card: stop any other model first (Ctrl+C in its window). Ctrl+C ends the exam at any
 # time and stops the model too, the same line goes on where it stopped. Everything is also written to runs/exam_*.log,
 # what the model server says to runs/muse_server.log and runs/qwen_server.log.
 cd "$(dirname "$0")" || exit 1
 [ -f ~/.venvs/agents/bin/activate ] && source ~/.venvs/agents/bin/activate
-EXAM="${EXAM:-evals/code_exam.py}" REVIEW="${REVIEW:-evals/review_exam.py}"
+EXAM="${EXAM:-evals/code_exam.py}" REVIEW="${REVIEW:-evals/review_exam.py}" HARD="${HARD:-evals/hard_exam.py}"
 mkdir -p runs
 exec > >(tee -ia "runs/exam_$(date +%Y%m%d-%H%M).log") 2>&1
 SERVER="" AWAKE=""
@@ -63,8 +68,9 @@ take_exam() {                                   # muse or qwen, then the options
 
 WHO="$1"
 [ $# -gt 0 ] && shift
-if [ "$WHO" = review ]; then
-  EXAM="$REVIEW" WHO=both
+if [ "$WHO" = review ] || [ "$WHO" = hard ]; then
+  if [ "$WHO" = hard ]; then EXAM="$HARD"; else EXAM="$REVIEW"; fi
+  WHO=both
   case "$1" in muse|qwen|both|check) WHO="$1"; shift ;; esac
 fi
 case "$WHO" in

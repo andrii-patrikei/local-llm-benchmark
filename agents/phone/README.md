@@ -71,6 +71,7 @@ clock limit before (`python machine.py --limit 4.6`), the page says when it is m
 |---|---|
 | Code exam | `evals/code_exam.py --tries 1`: 8 programs. Results that are already there stay |
 | Review exam | `evals/review_exam.py`: 57 programs to check, 24 of them with one hidden mistake |
+| Hard exam | `evals/hard_exam.py`: eight hard tasks in C++ and Julia. With Muse it writes 32 programs and checks them, after that with Qwen it only checks them |
 | Eye test | `evals/plot_exam.py`: 48 pictures, half of them with a mistake |
 
 They run as always, only with the picked model in the place of the coder. The results are in `results/evals`, save them in git on the PC.
