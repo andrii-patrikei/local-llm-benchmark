@@ -207,6 +207,12 @@ other data, plain code keeps only the good solutions, and Qwen3.5-4B learns from
 same exam before and after: 49 claims that it never sees in the training. Fixed before the first run: what
 counts as a success, and what as "not shown". How it works, and every command: [lora/](lora/README.md)
 
+## The PC on the phone
+
+`bash phone.sh` makes a page for the phone: type a prompt, pick a model, and the PC builds the program, runs it in the sandbox, runs it
+again from zero and shows pictures, numbers and code. The evals have buttons too. Another model is one entry in a list, and only the
+owner of the PC gets in, over Tailscale. How to start it: [phone/](phone/README.md)
+
 ## The other steps
 
 | Program | What it does |
@@ -303,5 +309,5 @@ so agents run on the PC only.
 
 `tasks/` problems · `prompts/` versioned instructions and expert roles · `evals/` claims with known
 answers · `experiments/` controlled experiments with reports · `lora/` [training of a small
-model](lora/README.md) · `results/` evidence in git · `runs/` everything of every run, not in git ·
+model](lora/README.md) · `phone/` [the PC on the phone](phone/README.md) · `results/` evidence in git · `runs/` everything of every run, not in git ·
 `rag/` [library search](rag/README.md) · `servers/` start scripts · `tools/` helpers · `tests/`

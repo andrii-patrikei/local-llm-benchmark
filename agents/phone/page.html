@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2fcfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000420" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="PC lab">
+<title>PC lab</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.json">
+<style>
+/* The colours are the five stops of the best known Mandelbrot palette: night #000200, deep #000764, sea #206bcb, ice #edffff, sun #ffaa00. */
+:root {
+  color-scheme: light dark;
+  --ground: #f2fcfd; --paper: #ffffff; --ink: #000764; --soft: #47518f; --line: #c3e2ea; --link: #1a5fb8;
+  --go: #000764; --on-go: #edffff; --sun: #ffaa00; --bad: #b03a00;
+  --wrote: #206bcb; --ran: #000764; --broke: #e8590c; --looked: #86cfe4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #000420; --paper: #071244; --ink: #edffff; --soft: #a9b8ea; --line: #20307a; --link: #8fc0ff;
+    --go: #ffaa00; --on-go: #000420; --bad: #ff9a5c;
+    --wrote: #2f7de0; --ran: #dff7fb; --broke: #ff6d1f; --looked: #5cb3cc;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; max-width: 42rem; background: var(--ground); color: var(--ink);
+  font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums;
+  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+}
+h1 { font-size: 30px; line-height: 1.12; letter-spacing: -0.022em; font-weight: 750; margin: 22px 0 12px; text-wrap: balance; }
+#job h1 { font-size: 24px; line-height: 1.2; margin: 14px 0 12px; }
+h2 { font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 700; margin: 34px 0 10px; }
+p { margin: 0 0 10px; }
+.soft { color: var(--soft); }
+.small { font-size: 15px; }
+.bad { color: var(--bad); }
+[hidden] { display: none !important; }
+
+button, textarea, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; padding: 6px 0; }
+.go { display: block; width: 100%; min-height: 54px; margin-top: 14px; border-radius: 6px; background: var(--go); color: var(--on-go); font-weight: 700; font-size: 18px; text-align: center; }
+.go:disabled { opacity: .38; cursor: default; }
+.go:not(:disabled):active { transform: translateY(1px); }
+.halt { background: none; color: var(--ink); border: 1.5px solid var(--ink); }
+textarea { display: block; width: 100%; min-height: 7.2em; resize: vertical; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--paper); padding: 12px 13px; line-height: 1.4; }
+textarea::placeholder { color: var(--soft); opacity: 1; }
+
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; border: 0; }
+.pick legend { padding: 0; margin-bottom: 8px; }
+.pick button { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--paper); font-weight: 600; }
+.pick button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.switch { display: flex; align-items: flex-start; gap: 11px; margin: 16px 0 0; min-height: 44px; }
+.switch input { flex: none; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--go); }
+
+details { margin-top: 18px; }
+summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+.test { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.test div { flex: 1; }
+.test b { display: block; }
+.test button { flex: none; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 6px; font-weight: 700; }
+
+/* One band for each step of the model, like the bands around the set: it wrote, it ran something, it failed, it looked at a picture. */
+.strip { display: flex; gap: 1.5px; height: 15px; margin: 8px 0; max-width: 100%; }
+.strip i { flex: 0 1 8px; min-width: 2px; background: var(--ran); }
+#part-says > .strip { height: 24px; margin: 4px 0 12px; } #part-says > .strip i { flex-basis: 15px; }
+.strip .w { background: var(--wrote); } .strip .x { background: var(--broke); } .strip .l { background: var(--looked); }
+.strip .now { background: var(--sun); animation: breathe 1.6s ease-in-out infinite; }
+.strip .todo { background: var(--line); }
+@keyframes breathe { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .strip .now { animation: none; } }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { width: 9px; height: 15px; background: var(--ran); }
+.key .w { background: var(--wrote); } .key .x { background: var(--broke); } .key .l { background: var(--looked); }
+
+.jobs { list-style: none; margin: 0; padding: 0; }
+.jobs button { display: flex; gap: 14px; width: 100%; padding: 14px 0; border-top: 1px solid var(--line); }
+.jobs div { flex: 1; min-width: 0; }
+.jobs b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
+.jobs img { flex: none; width: 74px; height: 74px; object-fit: cover; border-radius: 4px; background: var(--line); }
+.jobs p { margin: 0; }
+
+.shot { display: block; width: 100%; margin: 14px 0; }
+.shot img { display: block; width: 100%; border-radius: 4px; background: var(--paper); }
+.shot span { display: block; margin-top: 5px; }
+pre { margin: 0 0 10px; padding: 12px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; tab-size: 4; }
+#part-stop + #part-result + #part-log pre { margin-top: 14px; }
+pre.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.wide { overflow-x: auto; margin: 0 0 12px; }
+table { border-collapse: collapse; font-size: 15px; }
+td, th { min-width: 5.6em; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+td:first-child, th:first-child { min-width: 9.5em; }
+.steps { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.steps li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+.steps code { flex: 1; min-width: 0; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.steps span:last-child { flex: none; color: var(--soft); }
+.files { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.files button, .files a { padding: 9px 0; }
+.says { font-size: 18px; line-height: 1.45; white-space: pre-wrap; }
+
+dialog { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ground); color: var(--ink); }
+dialog header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 18px; padding: max(10px, env(safe-area-inset-top)) 18px 10px; background: var(--ground); border-bottom: 1px solid var(--line); }
+dialog header b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+dialog header button { min-height: 44px; }
+dialog pre { border: 0; background: none; padding: 14px 18px 60px; overflow: visible; width: max-content; min-width: 100%; }
+dialog iframe { display: block; width: 100%; height: calc(100% - 66px); border: 0; background: #fff; }
+dialog img { display: block; width: 100%; }
+dialog img.full { width: auto; max-width: none; }
+#lost { position: sticky; top: 0; z-index: 2; margin: 0 -18px 10px; padding: 10px 18px; background: var(--sun); color: #000420; font-weight: 600; }
+</style>
+</head>
+<body>
+<p id="lost" role="alert" hidden>The PC does not answer. Is it on, and is Tailscale on in this phone?</p>
+
+<main id="home">
+  <p class="soft small" id="machine" aria-live="polite">Looking for the PC ...</p>
+  <h1><label for="text">What should the PC build?</label></h1>
+  <textarea id="text" placeholder="Mandelbrot set in C++, 1200 x 1200 points. How long does it take?"></textarea>
+  <fieldset class="pick" id="models"><legend class="soft small" id="about"></legend></fieldset>
+  <label class="switch"><input type="checkbox" id="big"><span><b>Big job</b><br><span class="soft small" id="biginfo"></span></span></label>
+  <button class="go" id="build" disabled>Build it</button>
+  <details id="tests"><summary>Run a test instead</summary></details>
+  <h2 id="listhead">Jobs</h2>
+  <ul class="jobs" id="jobs"></ul>
+</main>
+
+<main id="job" hidden></main>
+<dialog id="viewer"></dialog>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const ACTIVE = ['waiting', 'loading', 'working', 'checking'];
+const EXAMPLES = [
+  ['Julia set for c = -0.8 + 0.156i in Julia, 1200 x 1200 points, fine colours. Compare 1 thread with 8.', false],
+  ['Bifurcation diagram of the logistic map in C++, r from 2.8 to 4, 1200 columns with 100,000 values each. Mark where the first three doublings happen.', false],
+  ['Buddhabrot in C++, 10,000 x 10,000 points, every thread with its own map. Save the full picture and a small one for the phone.', true],
+];
+let state = null, open = null, picked = [], timer = null, finger = false;
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat().filter(x => x != null && x !== false && x !== ''));
+  return e;
+}
+async function ask(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: 'POST', headers: {'X-Phone': '1', 'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const answer = await r.json();
+  if (!r.ok) throw Object.assign(new Error(answer.error || 'The PC said no.'), {said: true});
+  return answer;
+}
+const time = s => s < 100 ? `${s < 9.95 ? s.toFixed(1) : Math.round(s)} s` : s < 5400 ? `${(s / 60).toFixed(1)} min` : `${(s / 3600).toFixed(1)} h`;
+const memory = mb => mb >= 1000 ? `${(mb / 1024).toFixed(1)} GB` : `${Math.round(mb)} MB`;
+const fileUrl = (job, path) => `/files/${job.id}/${path.split('/').map(encodeURIComponent).join('/')}`;
+function keep(name, value) { try { if (value === undefined) return localStorage.getItem(name); localStorage.setItem(name, value); } catch { return null; } }
+
+/* What a job is doing, as a sentence. */
+function says(j, now) {
+  const since = time(Math.max(0, now - (j.started || j.created))), took = j.ended && j.started ? time(j.ended - j.started) : '';
+  const part = j.progress ? `${j.progress[0]} of ${j.progress[1]}` : '';
+  return {
+    waiting: `Waits for ${j.model_name}`,
+    loading: `${j.download != null ? 'Downloading' : 'Loading'} ${j.model_name}${j.download != null ? ', ' + j.download + ' %' : ''}, ${since}`,
+    working: j.kind === 'test' ? `${j.model_name} takes the test${part ? ', ' + part : ''}, ${since}` : `${j.model_name} works on step ${j.strip.length + 1}, ${since}`,
+    checking: j.big ? `The full size is running, ${since}` : `Running it again from zero, ${since}`,
+    done: `Done by ${j.model_name} in ${took}`,
+    failed: `Failed with ${j.model_name}${took ? ' after ' + took : ''}`,
+    stopped: `Stopped${took ? ' after ' + took : ''}`,
+  }[j.state];
+}
+function strip(j) {
+  const active = ACTIVE.includes(j.state) && j.state !== 'waiting';
+  let bands = [...j.strip].map(c => el('i', {class: c}));
+  if (j.kind === 'test') {
+    if (!j.progress) return null;
+    const [n, all] = j.progress, width = Math.min(all, 48);
+    bands = Array.from({length: width}, (_, i) => el('i', {class: i < Math.round(n / all * width) ? 'r' : 'todo'}));
+    return el('div', {class: 'strip', role: 'img', 'aria-label': `${n} of ${all}`}, bands);
+  }
+  if (active) bands.push(el('i', {class: 'now'}));
+  if (!bands.length) return null;
+  const broke = [...j.strip].filter(c => c === 'x').length;
+  return el('div', {class: 'strip', role: 'img', 'aria-label': `${j.strip.length} steps, ${broke} failed`}, bands);
+}
+
+/* The first view: what the PC is doing, a prompt, the list. */
+function drawMachine() {
+  const m = state.machine, name = k => state.models.find(x => x.key === k)?.name || k, out = [];
+  out.push(state.loading ? `Loading ${name(state.loading)}.` : state.loaded ? `${name(state.loaded)} is loaded.` : 'No model is loaded, the next job does that.');
+  const parts = [m.ram != null && `${Math.round(m.ram)} GB of memory free`, m.heat != null && `processor ${Math.round(m.heat)} °C`, m.card && `card ${Math.round(m.card.heat)} °C`].filter(Boolean);
+  if (parts.length) out.push(' ' + parts.join(', ') + '.');
+  const free = state.loaded && !state.jobs.some(j => ACTIVE.includes(j.state)) && el('button', {class: 'link small', onclick: () => act('/api/free')}, 'Free the card');
+  $('machine').replaceChildren(out.join(''), free ? ' ' : '', free || '');
+  const b = state.big;
+  $('biginfo').textContent = `The last run gets up to ${b.ram_gb} GB, ${b.threads} threads and an hour.` +
+    (m.limit > 5 ? ' No clock limit is set on the PC, so it will get hot.' : '');
+}
+function drawModels() {
+  if (!picked.length) {
+    const before = (keep('models') || '').split(',').filter(k => state.models.some(m => m.key === k));
+    picked = before.length ? before : [state.models[0].key];
+  }
+  const chips = state.models.map(m => el('button', {type: 'button', 'aria-pressed': String(picked.includes(m.key)), onclick: () => {
+    picked = picked.includes(m.key) ? picked.filter(k => k !== m.key) : [...picked, m.key];
+    if (!picked.length) picked = [m.key];
+    keep('models', picked.join(','));
+    drawModels();
+  }}, m.name));
+  const one = state.models.find(m => m.key === picked[0]);
+  $('about').textContent = picked.length > 1 ? 'One job for each model, to compare them' : one.about;
+  $('models').replaceChildren($('about'), ...chips);
+  ready();
+}
+function ready() {
+  $('build').disabled = !$('text').value.trim() || !state;
+  $('build').textContent = picked.length > 1 ? `Build it with ${picked.length} models` : 'Build it';
+}
+function drawTests() {
+  $('tests').replaceChildren(el('summary', {}, 'Run a test instead'), ...state.tests.map(t =>
+    el('div', {class: 'test'}, el('div', {}, el('b', {}, t.name), el('span', {class: 'soft small'}, t.about)),
+      el('button', {'aria-label': `Start the ${t.name}`, onclick: () => send({test: t.key, models: picked})}, 'Start'))));
+}
+function drawJobs() {
+  if (!state.jobs.length) {
+    $('listhead').textContent = 'Nothing here yet. Try one of these:';
+    return $('jobs').replaceChildren(...EXAMPLES.map(([text, big]) => el('li', {}, el('button', {onclick: () => {
+      $('text').value = text; $('big').checked = big; ready(); scrollTo({top: 0, behavior: 'smooth'});
+    }}, el('div', {}, text)))));
+  }
+  $('listhead').textContent = 'Jobs';
+  $('jobs').replaceChildren(...state.jobs.map(j => el('li', {}, el('button', {onclick: () => { location.hash = j.id; }},
+    el('div', {}, el('b', {}, j.title), strip(j), el('p', {class: 'small ' + (j.state === 'failed' ? 'bad' : 'soft')}, says(j, state.now))),
+    j.picture && el('img', {src: fileUrl(j, j.picture), alt: '', loading: 'lazy'})))));
+}
+
+/* One job. */
+function tables(text) {
+  const out = [], cell = s => s.replace(/\*\*/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trimEnd();
+  let rows = [], lines = [];
+  const flush = () => {
+    if (lines.join('').trim()) out.push(el('pre', {class: 'wrap'}, lines.join('\n').trim()));
+    if (rows.length) out.push(el('div', {class: 'wide'}, el('table', {}, rows.map((r, i) => el('tr', {}, r.map(c => el(i ? 'td' : 'th', {}, cell(c).trim())))))));
+    rows = []; lines = [];
+  };
+  for (const line of text.split('\n')) {
+    const isRow = /^\|.*\|\s*$/.test(line);
+    if (isRow !== rows.length > 0) flush();
+    if (/^#+ /.test(line)) { flush(); out.push(el('h2', {}, line.replace(/^#+ /, ''))); }
+    else if (!isRow) lines.push(cell(line));
+    else if (!/^\|[\s:|-]+\|\s*$/.test(line)) rows.push(line.trim().slice(1, -1).split('|'));
+  }
+  flush();
+  return out;
+}
+/* The view has parts, and a part is drawn again only when something in it has changed. So nobody loses a half written text. */
+function part(name, key, make) {
+  let box = $('part-' + name);
+  if (!box) $('job').append(box = el('div', {id: 'part-' + name}));
+  key = JSON.stringify(key);
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  box.replaceChildren(...[make()].flat(2).filter(Boolean));
+}
+function drawJob(j) {
+  const active = ACTIVE.includes(j.state), c = j.check, now = active ? j.now : 0, log = j.log.split('\n');
+  part('title', [j.title, j.text], () => [
+    el('button', {class: 'link', onclick: () => { location.hash = ''; }}, 'All jobs'),
+    el('h1', {}, j.title),
+    j.text && j.text !== j.title && el('details', {}, el('summary', {class: 'soft small'}, 'The whole prompt'), el('p', {class: 'says'}, j.text))]);
+  part('says', [j.state, now, j.strip, j.note, c, j.progress, j.result?.end], () => {
+    const [first, ...more] = j.note.split('\n');
+    return [strip(j),
+      el('p', {class: j.state === 'failed' ? 'bad' : ''}, el('b', {}, says(j, j.now)), '. ',
+        c?.ok && !active && `It ran again from zero in ${time(c.seconds)}${c.peak_mb >= 1 ? ' with ' + memory(c.peak_mb) : ''}.`,
+        j.result && j.result.end !== 'finish' && ` It did not end by itself (${j.result.end}).`),
+      first && el('p', {}, first), more.length > 0 && el('pre', {class: 'wrap'}, more.join('\n'))];
+  });
+  part('stop', active, () => active && el('button', {class: 'go halt', onclick: () => act(`/api/jobs/${j.id}/stop`)}, 'Stop'));
+  part('result', [active, j.files, c, j.result?.summary, j.state], () => active ? [] : [
+    j.files.filter(f => f.kind === 'picture').map(f => el('button', {class: 'shot', onclick: () => look(j, f)},
+      el('img', {src: fileUrl(j, f.path), alt: f.name, loading: 'lazy'}), el('span', {class: 'soft small'}, f.name))),
+    j.result?.summary && j.state === 'failed' && el('p', {class: 'soft small'}, `What ${j.model_name} says:`),
+    j.result?.summary && el('p', {class: 'says'}, j.result.summary),
+    c && (c.out || c.err) && [el('h2', {}, 'What it printed'), c.out && el('pre', {}, c.out), c.err && !c.ok && el('pre', {class: 'bad'}, c.err)],
+    j.files.some(f => f.kind !== 'picture') && [el('h2', {}, 'Files'), el('div', {class: 'files'}, j.files.filter(f => f.kind !== 'picture').map(f => f.kind === 'data'
+      ? el('a', {class: 'link', href: fileUrl(j, f.path), download: f.name.split('/').pop()}, f.name)
+      : el('button', {class: 'link', onclick: () => look(j, f)}, f.name)))]]);
+  part('log', [active, j.log], () => j.log && (active ? el('pre', {class: 'wrap'}, log.slice(-14).join('\n')) : [
+    tables(log.filter(line => !/^\s*\[\d+\/\d+\]/.test(line)).join('\n')),
+    el('details', {}, el('summary', {class: 'soft small'}, 'Everything it printed'), el('pre', {class: 'wrap'}, j.log))]));
+  part('change', [j.id, active], () => {
+    if (j.kind !== 'prompt' || active) return [];
+    const others = state.models.filter(m => m.key !== j.model && !j.same.some(s => s.model === m.key));
+    const box = el('textarea', {id: 'change', placeholder: j.state === 'failed' ? 'Repair the error' : 'Warmer colours, and mark the largest value', oninput: () => { go.disabled = !box.value.trim(); }});
+    const go = el('button', {class: 'go', disabled: true, onclick: () => send({text: box.value, parent: j.id, models: [j.model], big: j.big})}, 'Change it');
+    return [el('h2', {}, el('label', {for: 'change'}, 'What should change?')), box, go,
+      !j.parent && others.length > 0 && el('fieldset', {class: 'pick'}, el('legend', {class: 'soft small'}, 'Send the same prompt to'), others.map(m =>
+        el('button', {type: 'button', onclick: () => send({text: j.text, models: [m.key], big: j.big, group: j.group})}, m.name)))];
+  });
+  part('same', [j.same, j.same.some(s => ACTIVE.includes(s.state)) && j.now], () => j.same.length > 0 && [el('h2', {}, 'The same prompt'), el('ul', {class: 'jobs'}, j.same.map(s =>
+    el('li', {}, el('button', {onclick: () => { location.hash = s.id; }}, el('div', {}, el('b', {}, s.model_name), strip(s), el('p', {class: 'small soft'}, says(s, j.now))),
+      s.picture && el('img', {src: fileUrl(s, s.picture), alt: ''})))))]);
+  part('steps', [active, j.steps], () => {
+    const word = {write_file: 'wrote', edit_file: 'changed', run: 'ran', view_image: 'looked at'};
+    return j.steps.length > 0 && [el('h2', {}, active ? 'Steps, the newest first' : 'Steps'),
+      el('p', {class: 'key small soft'}, [['w', 'wrote'], ['r', 'ran'], ['x', 'failed'], ['l', 'looked at a picture']].map(([k, t]) => el('span', {}, el('i', {class: k}), t))),
+      el('ol', {class: 'steps'}, (active ? [...j.steps].reverse() : j.steps).map(s => el('li', {}, el('code', {class: s.ok ? '' : 'bad'}, `${word[s.tool] || s.tool} ${s.what}`), el('span', {}, time(s.thought + s.took)))))];
+  });
+  part('end', [active, j.transcript, j.result?.tokens], () => [
+    j.transcript && !active && el('button', {class: 'link small', onclick: () => look(j, {name: 'Everything that the model did', path: 'transcript.md', kind: 'text'})}, 'Everything that the model did'),
+    j.result && el('p', {class: 'soft small'}, `${j.result.tokens.toLocaleString('en')} tokens. ${j.server?.file || ''}`)]);
+}
+
+/* A file over the whole screen. Pages that a model has made run in a locked frame. */
+async function look(job, f) {
+  const box = $('viewer'), close = () => box.close();
+  let body, more = null;
+  if (f.kind === 'picture') body = el('img', {src: fileUrl(job, f.path), alt: f.name, onclick: e => e.target.classList.toggle('full')});
+  else if (f.kind === 'page') body = el('iframe', {src: fileUrl(job, f.path), sandbox: 'allow-scripts', title: f.name});
+  else {
+    const text = await (await fetch(fileUrl(job, f.path))).text();
+    body = el('pre', {}, text);
+    more = navigator.clipboard && el('button', {class: 'link', onclick: async e => { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied'; }}, 'Copy');
+  }
+  box.replaceChildren(el('header', {}, el('b', {}, f.name), more || '', el('button', {class: 'link', onclick: close}, 'Close')), body);
+  box.showModal();
+  box.scrollTo(0, 0);
+}
+
+/* Talking to the PC. */
+async function send(wish) {
+  try {
+    const {ids} = await ask('/api/jobs', wish);
+    if (!wish.parent && wish.text) { $('text').value = ''; ready(); }
+    if (ids.length === 1) location.hash = ids[0]; else { location.hash = ''; $('listhead').scrollIntoView({behavior: 'smooth'}); }
+    again();
+  } catch (e) { alert(e.said ? e.message : 'The PC does not answer.'); }
+}
+async function act(path) {
+  try { await ask(path, {}); } catch (e) { alert(e.said ? e.message : 'The PC does not answer.'); }
+  again();
+}
+function again() { clearTimeout(timer); tick(); }
+async function tick() {
+  try {
+    const first = !state, news = await ask('/api/state'), job = open && await ask(`/api/jobs/${open}`);
+    while (finger) await new Promise(r => setTimeout(r, 100));                   // a button that is drawn again under a finger would lose the tap
+    state = news;
+    $('lost').hidden = true;
+    drawMachine(); drawJobs();
+    if (first) { drawModels(); drawTests(); }
+    if (job && job.id === open) drawJob(job);
+  } catch (e) {
+    if (e.said && open) location.hash = '';
+    else if (!e.said) $('lost').hidden = false;
+    else { $('lost').textContent = e.message; $('lost').hidden = false; }
+  }
+  clearTimeout(timer);
+  timer = setTimeout(tick, document.hidden ? 30000 : state?.jobs.some(j => ACTIVE.includes(j.state)) ? 1500 : 8000);
+}
+function route() {
+  open = location.hash.slice(1) || null;
+  $('viewer').close();
+  $('home').hidden = !!open;
+  $('job').hidden = !open;
+  $('job').replaceChildren();
+  scrollTo(0, 0);
+  again();
+}
+$('text').addEventListener('input', ready);
+$('build').addEventListener('click', () => send({text: $('text').value, models: picked, big: $('big').checked}));
+addEventListener('hashchange', route);
+addEventListener('pointerdown', () => { finger = true; });
+for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => setTimeout(() => { finger = false; }, 60));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
+route();
+</script>
+</body>
+</html>

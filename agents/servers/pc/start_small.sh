@@ -6,6 +6,10 @@
 #   bash servers/pc/start_small.sh                 Qwen3.5-4B, 8 bit (4.5 GB), downloaded if missing
 #   SIZE=2B bash servers/pc/start_small.sh         the 2B
 #   MODEL=~/LLMs/models/small/x.gguf bash ...      any other file
+#   REPO=name/of-repository FILE=x.gguf bash ...   any other model of Hugging Face, downloaded if missing. Give it an own name with
+#                                                  ALIAS=x, and look at the free memory of the card: CTX=65536 needs less than the 262144 here
+#   EYES=ram bash ...                              it can look at pictures (one more file, EYE_FILE). ram: the picture part stays in the
+#                                                  normal memory, card: on the graphics card, faster
 #   TABLES=~/.../lora_x/tables.gguf bash ...       the same model with the small tables that we trained (LoRA)
 #   GET=1 bash servers/pc/start_small.sh           only download, do not start
 #
@@ -15,15 +19,25 @@
 SIZE="${SIZE:-4B}"
 DIR="${SMALL_DIR:-$HOME/LLMs/models/small}"
 LLAMA="${LLAMA:-$HOME/.unsloth/llama.cpp}"
+REPO="${REPO:-unsloth/Qwen3.5-$SIZE-GGUF}"
+get() {      # downloads file $1 of the repository as $2, if it is missing
+  [ -f "$2" ] && return
+  mkdir -p "$DIR"
+  echo "Downloading $1 (goes on where it stopped if you start it again) ..."
+  curl -L --fail -C - -o "$2.part" "https://huggingface.co/$REPO/resolve/main/$1" && mv "$2.part" "$2" \
+    || { echo "The download did not finish. Start it again."; exit 1; }
+}
 if [ -z "$MODEL" ]; then
-  FILE="Qwen3.5-$SIZE-Q8_0.gguf"
+  FILE="${FILE:-Qwen3.5-$SIZE-Q8_0.gguf}"
   MODEL="$DIR/$FILE"
-  if [ ! -f "$MODEL" ]; then
-    mkdir -p "$DIR"
-    echo "Downloading $FILE (goes on where it stopped if you start it again) ..."
-    curl -L --fail -C - -o "$MODEL.part" "https://huggingface.co/unsloth/Qwen3.5-$SIZE-GGUF/resolve/main/$FILE" && mv "$MODEL.part" "$MODEL" \
-      || { echo "The download did not finish. Start it again."; exit 1; }
-  fi
+  get "$FILE" "$MODEL"
+fi
+SEE=()
+if [ "${EYES:-off}" != off ]; then
+  MMPROJ="${MMPROJ:-$DIR/eyes_$(basename "$MODEL")}"
+  get "${EYE_FILE:-mmproj-BF16.gguf}" "$MMPROJ"
+  SEE=(--mmproj "$MMPROJ")
+  [ "$EYES" = card ] || SEE+=(--no-mmproj-offload)
 fi
 [ -f "$MODEL" ] || { echo "No such file: $MODEL"; exit 1; }
 [ -n "$GET" ] && { echo "$MODEL is there."; exit 0; }
@@ -35,10 +49,10 @@ LORA=()
 [ -n "$TABLES" ] && LORA=(--lora "$TABLES") && echo "with our own tables: $TABLES"
 
 exec "$LLAMA/llama-server" \
-  -m "$MODEL" "${LORA[@]}" \
-  --host 0.0.0.0 --port "${PORT:-8081}" --alias small \
+  -m "$MODEL" "${LORA[@]}" "${SEE[@]}" \
+  --host 0.0.0.0 --port "${PORT:-8081}" --alias "${ALIAS:-small}" \
   --api-key "$KEY" \
-  -ngl 99 --parallel 4 --kv-unified -c 262144 \
+  -ngl 99 --parallel 4 --kv-unified -c "${CTX:-262144}" \
   --flash-attn on --no-context-shift \
   --cache-type-k q8_0 --cache-type-v q8_0 --cache-ram 2048 \
   --jinja --reasoning on --reasoning-budget 4096 \

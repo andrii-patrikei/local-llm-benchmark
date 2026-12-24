@@ -456,8 +456,11 @@ def main():
 
     print("\nNow every program runs again, one after the other.", flush=True)
     out = os.path.join(RESULTS, f"code_v1_{who}")
-    rows = []
-    for name, task, lang, k in jobs:
+    rows, there = [], {j[0]: j for j in jobs}
+    for d in os.listdir(base):                            # tries of an earlier run with more tries or languages stay in the table
+        if d not in there and (r := load(d)):
+            there[d] = (d, r["task"], r["lang"], r["try"])
+    for name, task, lang, k in sorted(there.values(), key=lambda j: (j[3], list(LANGUAGES).index(j[2]), list(NAMES).index(j[1]))):
         r = load(name)
         if "test" not in r:
             r["test"] = test(r["sources"], os.path.join(base, name, "test"), task, lang, k, mode)
