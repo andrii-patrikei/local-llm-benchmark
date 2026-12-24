@@ -19,7 +19,8 @@ python -m pytest            # about 2 minutes, no GPU, no models
 | `test_roles.py` | expert roles: at least three per field and of the same length, fair turns, the comparison with the general writer, both quick tests of step 11, a run of step 10 in which the builder is not told who had the idea |
 | `test_evals_v2.py`, `test_evals_movement.py` | the harder claim sets; their answers are recomputed on other seeds |
 | `test_plot_exam.py` | the eye test: good plots pass the code check, each planted mistake changes the picture, counting with a model that sees everything and a blind one |
-| `test_code_exam.py` | the code exam: the right programs pass in every language that is installed, 16 planted mistakes are found; the tools of the builder stay in their folder; a whole exam with a fake model |
+| `test_code_exam.py` | the code exam: the right programs pass in every language that is installed, 21 planted mistakes are found, also those in a picture that looks good; the tools of the builder stay in their folder; a whole exam with a fake model |
+| `test_review_exam.py` | the review exam: right programs are right, each hidden mistake runs and is wrong, nothing gives it away; counting with a good, a blind and a harmful reviewer |
 | `test_exam_script.py` | `exam.sh` starts the right model, waits, stops it at the end and with Ctrl+C, and never touches one that is already running |
 | `test_batch.py`, `test_ideas.py`, `test_compare*.py`, `test_checker_test.py`, `test_scout.py` | steps 5b, 6, 9 and 8, comparing idea runs and eval runs |
 | `test_rag_hybrid.py`, `test_zim_search.py`, `test_openalex.py`, `test_notebook.py`, `test_lead_rag.py` | library search and step 7 |

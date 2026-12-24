@@ -48,12 +48,12 @@ def picture_size(data):
 class Workshop:
     """The folder of one task and the tools that work in it."""
 
-    def __init__(self, folder, mode, timeout=300, ram_gb=2, threads=4, eyes=True):
-        self.folder, self.mode, self.timeout, self.ram_gb, self.threads, self.eyes = os.path.realpath(folder), mode, timeout, ram_gb, threads, eyes
+    def __init__(self, folder, mode, timeout=300, ram_gb=2, threads=4, eyes=True, finish=TOOLS[-1]):
+        self.folder, self.mode, self.timeout, self.ram_gb, self.threads, self.eyes, self.finish = os.path.realpath(folder), mode, timeout, ram_gb, threads, eyes, finish
         self.images, self.count = [], {"runs": 0, "failed_runs": 0, "looks": 0, "script_seconds": 0.0}
 
     def tools(self):
-        return [t for t in TOOLS if self.eyes or t["function"]["name"] != "view_image"]
+        return [t for t in TOOLS[:-1] if self.eyes or t["function"]["name"] != "view_image"] + [self.finish]
 
     def path(self, name):
         """The place of a file, or None if it is outside the folder (also over a link that a program has made)."""
@@ -147,11 +147,12 @@ def _shown(name, text):
 def build(model, system, task, shop, transcript, max_steps=30, max_context=60000, max_tokens=24576):
     """The model works on one task until it calls finish or reaches a limit. Returns what it has cost.
 
-    A server that is gone raises RuntimeError: then this try does not count. Everything else is a result."""
+    A server that is gone raises RuntimeError: then this try does not count. Everything else is a result.
+    "summary" is the text of the finish tool, "said" is all that it was called with (a reviewer has its own finish tool)."""
     for k, v in (("max_steps", max_steps), ("timeout", shop.timeout), ("ram_gb", shop.ram_gb)):
         system = system.replace("{" + k + "}", str(v))
     messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
-    out = {"finished": False, "summary": "", "turns": 0, "steps": 0, "tokens": 0, "model_seconds": 0.0, "context": 0, "cut_off": 0, "end": "finish"}
+    out = {"finished": False, "summary": "", "said": {}, "turns": 0, "steps": 0, "tokens": 0, "model_seconds": 0.0, "context": 0, "cut_off": 0, "end": "finish"}
     start, silent, last = time.time(), 0, False
     with open(transcript, "w", encoding="utf-8", newline="\n") as f:
         def note(text):
@@ -188,9 +189,10 @@ def build(model, system, task, shop, transcript, max_steps=30, max_context=60000
                 out["steps"] += 1
                 if c["name"] == "finish":
                     try:
-                        out["summary"] = str(json.loads(c["arguments_text"]).get("summary", ""))
-                    except (json.JSONDecodeError, AttributeError):
-                        out["summary"] = c["arguments_text"]
+                        out["said"] = dict(json.loads(c["arguments_text"]))
+                    except (ValueError, TypeError):
+                        out["said"] = {"summary": c["arguments_text"]}
+                    out["summary"] = str(out["said"].get("summary", ""))
                     out["finished"], answer = True, "Done."
                 else:
                     answer = "The limit is reached. Only finish works now." if last else shop.call(c["name"], c["arguments_text"])

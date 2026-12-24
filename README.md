@@ -347,7 +347,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 **Research team**
 - **LoRA:** can a model of 4.5 GB learn to check claims from the big one ([agents/lora/](agents/lora/README.md))?
 - The search on the movement data has ended (96%, a simple method that sees the labels gets 97%). The next problem should have more room: better features from raw recordings, or another data set.
-- Muse Glimmer 1.5 30B, which fits on the GPU as a whole, is as good a coder as Qwen on the same claims (47 and 46 of 49) with about a third of the tokens. Its ideas are not better (no real gain in 20). It finds 22 of 24 planted mistakes in plots, Qwen 18, the code check 7. Next: the SOM and Mandelbrot tasks of this page for both models, in all four languages, checked by plain code ([code_exam.py](agents/evals/code_exam.py)).
+- Muse Glimmer 1.5 30B, which fits on the GPU as a whole, is as good a coder as Qwen on the same claims (47 and 46 of 49) with about a third of the tokens. Its ideas are not better (no real gain in 20). It finds 22 of 24 planted mistakes in plots, Qwen 18, the code check 7. In the SOM and Mandelbrot tasks of this page, again in all four languages but checked by plain code, it solved 24 of 24 and Qwen 17 ([code exam](agents/results/evals/code_v1_Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS/summary.md)). Next: does a second model find the mistakes that hide in a program that runs ([review_exam.py](agents/evals/review_exam.py))?
 
 **Benchmark**
 - Fix the scratch precision in the C++ run and repeat it.

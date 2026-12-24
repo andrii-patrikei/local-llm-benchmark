@@ -13,6 +13,9 @@ exam.sh starts the model, runs this and stops the model again. Ctrl+C ends it, t
 
 Rule fixed on Dec 23, before the first run: Muse builds in the new pipeline if it solves at least as many programs as Qwen, minus 2
 (of 24). Solved means: it runs again, all numbers are right, it stays within the memory, and the picture passes the check.
+
+Since the first run (Dec 24, Muse 24, Qwen 17) the test is stricter: read_picture.py also checks what a map picture really shows. Muse
+then has 23, Qwen 16. And the task says what to do when two species are equally frequent, one program of Qwen had read that differently.
 """
 import argparse
 import csv
@@ -152,12 +155,35 @@ def map_picture(folder, k):
     return colors > 60 or f"map.png is almost empty ({colors} colours)"
 
 
+def right_drawing(folder, k):
+    """What read_picture.py has read from the figure: every value at its number, every flower in its cell, the species by name."""
+    with open(os.path.join(folder, "drawn.json"), encoding="utf-8") as f:
+        drawn = json.load(f)
+    key, U, wrong = som_answer(k), np.zeros((8, 5)), []
+    W = key["W"].reshape(8, 5, 4)
+    for r, c in np.ndindex(8, 5):
+        near = [(r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)]
+        U[r, c] = np.mean([np.linalg.norm(W[r, c] - W[q]) for q in near if 0 <= q[0] < 8 and 0 <= q[1] < 5])
+    for name, right in (("U-matrix", U), ("petal length", W[:, :, 2])) if drawn["maps"] else ():
+        if not any(np.allclose(np.array(m, float), right, atol=1e-6) for m in drawn["maps"]):
+            wrong.append(f"{name}: wrong values, or the cells do not fit the numbers on the axes")
+    if len(drawn["flowers"]) == 150:
+        x, y = np.array(drawn["flowers"]).T
+        cell = np.where((abs(x - 2) < 2.5) & (abs(y - 3.5) < 4), np.floor(y + 0.5) * 5 + np.floor(x + 0.5), -1)
+        if sorted(cell) != sorted(key["nodes"]):
+            wrong.append("flowers are drawn at a wrong node")
+    missing = [s for s in sorted(set(flowers()[1])) if not any(s in t for t in drawn["texts"])]
+    if missing:
+        wrong.append(f"the picture does not name {', '.join(missing)}")
+    return not wrong or "; ".join(wrong)
+
+
 def right_counts(folder, k):
     c = np.fromfile(os.path.join(folder, "counts.bin"), "<u2")
     if c.size != N * N:
         return f"counts.bin has {c.size} numbers"
     same = float((c.reshape(N, N) == mandelbrot_answer()).mean())               # right programs differ in less than 0.0001 of the points, by rounding
-    return same >= 0.999 or f"{100 * (1 - same):.1f} % of the counts are wrong"
+    return same >= 0.9997 or f"{100 * (1 - same):.2f} % of the counts are wrong"
 
 
 def right_area(folder, k):
@@ -178,7 +204,7 @@ def set_picture(folder, k):
     return bool(near >= 25) or f"two of the counts 3, 10, 30 and 100 have almost the same colour (distance {near:.0f} of 442)"
 
 
-TESTS = {"som": [("map", right_map), ("nodes", right_nodes), ("numbers", right_som_numbers), ("picture", map_picture)],
+TESTS = {"som": [("map", right_map), ("nodes", right_nodes), ("numbers", right_som_numbers), ("picture", map_picture), ("drawing", right_drawing)],
          "mandelbrot": [("counts", right_counts), ("numbers", right_area), ("picture", set_picture)]}
 
 
@@ -236,10 +262,13 @@ def test(sources, folder, task, lang, k, mode):
         if step == "program":
             out["program_seconds"], out["peak_mb"] = info["seconds"], info["peak_mb"]
         if rc != 0:
-            out["checks"]["runs"] = f"{command}: {'exit code ' + str(rc) if rc is not None else 'stopped'}. {err.strip()[-300:]}"
+            out["checks"]["runs"] = f"{command}: {'exit code ' + str(rc) if rc is not None else 'stopped'}. {err.replace(folder + os.sep, '').strip()[-300:]}"
             break
     else:
         out["checks"]["runs"] = True
+        if task == "som":
+            shutil.copy(os.path.join(TASKS, "read_picture.py"), folder)
+            shop.command("python3 read_picture.py")
     if out["program_seconds"] is not None and task == "mandelbrot":
         out["checks"]["memory"] = out["peak_mb"] < 1024 or f"{out['peak_mb']:.0f} MB"
     for name, check in TESTS[task]:
@@ -265,7 +294,7 @@ def small_picture(folder, task, path):
 
 # the table -----------------------------------------------------------------------------------
 def numbers_right(r):
-    return all(v is True for name, v in r["test"]["checks"].items() if name != "picture")
+    return all(v is True for name, v in r["test"]["checks"].items() if name not in ("picture", "drawing"))
 
 
 def busy(rows):
@@ -302,7 +331,7 @@ def report(runs):
           line("Tokens per second in one chat", lambda R: middle([r["tokens"] / r["model_seconds"] for r in R if r["model_seconds"]])),
           line("Commands that failed, for each program", lambda R: f"{statistics.mean(r['failed_runs'] for r in R):.1f}"),
           line("Looks at pictures, for each program", lambda R: f"{statistics.mean(r['looks'] for r in R):.1f}"),
-          line("Did not end by itself", lambda R: sum(not r["finished"] for r in R)),
+          line("Stopped by the limit of tool calls or tokens", lambda R: sum(r["end"] != "finish" for r in R)),
           line("C++ programs with compiler warnings", lambda R: sum(r["test"]["warnings"] > 0 for r in R)),
           "", "How fast are the programs? Seconds, the middle of the programs with right numbers, each alone on the machine with "
           f"{THREADS} threads. In brackets the largest memory in MB.", "", "| Program | " + " | ".join(name for name, _ in runs) + " |", "|---|" + "---|" * len(runs)]
@@ -358,6 +387,7 @@ def main():
     ap.add_argument("--report", action="store_true", help="only the table")
     ap.add_argument("--tries", type=int, default=3, help="how often every program is written")
     ap.add_argument("--jobs", type=int, default=3, help="programs that are written at the same time")
+    ap.add_argument("--context", type=int, default=60000, help="tokens that one chat may hold before it has to end")
     ap.add_argument("--languages", nargs="+", choices=list(LANGUAGES), default=list(LANGUAGES))
     ap.add_argument("--role", default="coder", help="section of config.json")
     args = ap.parse_args()
@@ -402,8 +432,9 @@ def main():
         folder = os.path.join(base, name)
         fill(os.path.join(folder, "work"), task, k)
         started = time.time()
-        r = build(model, system, task_text(task, lang), Workshop(os.path.join(folder, "work"), mode, timeout=LIMIT, ram_gb=2, threads=THREADS), os.path.join(folder, "transcript.md"))
-        record = {"name": name, "task": task, "lang": lang, "try": k, "started": round(started, 1), "date": dt.date.today().isoformat(), **r, "sources": source_files(os.path.join(folder, "work"), task, lang),
+        r = build(model, system, task_text(task, lang), Workshop(os.path.join(folder, "work"), mode, timeout=LIMIT, ram_gb=2, threads=THREADS), os.path.join(folder, "transcript.md"),
+                  max_context=args.context)
+        record = {"name": name, "task": task, "lang": lang, "try": k, "started": round(started, 1), "date": dt.date.today().isoformat(), "max_context": args.context, **r, "sources": source_files(os.path.join(folder, "work"), task, lang),
                   "server": {k: info.get(k) for k in ("build_info", "n_ctx", "total_slots")}, "code_version": version}
         save(record)
         return record
@@ -415,7 +446,7 @@ def main():
         work = [pool.submit(write, j) for j in todo]
         for n, f in enumerate(as_completed(work), 1):
             r = f.result()
-            print(f"[{n}/{len(todo)}] {r['name']}: {'done' if r['finished'] else 'ended by the ' + r['end']}, {r['seconds'] / 60:.1f} min, {r['tokens']:,} tokens, "
+            print(f"[{n}/{len(todo)}] {r['name']}: {'done' if r['end'] == 'finish' else 'stopped by the ' + r['end']}, {r['seconds'] / 60:.1f} min, {r['tokens']:,} tokens, "
                   f"{r['runs']} commands ({r['failed_runs']} failed), {r['looks']} looks", flush=True)
     except (KeyboardInterrupt, RuntimeError) as e:
         sandbox.stop_all()

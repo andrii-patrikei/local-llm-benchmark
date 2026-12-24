@@ -20,7 +20,7 @@ The row numbers count the flowers from 0. They are fixed so that the result is t
    - qe: the mean Euclidean distance from a flower to its best node (z-scored units)
    - te: the share of flowers whose best and second best node are not neighbours. Neighbours are nodes whose rows and whose columns differ by at most 1, so the diagonal counts
    - nodes_used: the number of nodes that are the best node of at least one flower
-   - purity: the share of flowers that belong to the most frequent species of their node
+   - purity: the share of flowers that belong to the most frequent species of their node. If two species are equally frequent, only one of them counts
 6. Write these files:
    - weights.csv: header node,row,col,w1,w2,w3,w4, then node 0 to 39, at least 12 significant digits
    - nodes.csv: header flower,node, then flower 0 to 149, each with its best node
