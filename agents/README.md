@@ -240,8 +240,8 @@ python evals/run_eval.py --set evals/hypotheses_v2.json --jobs 4 --tag qwen
 python evals/compare.py results/evals/<first> results/evals/<second>     # item by item, with a sign test
 python evals/run_reviewer_eval.py                                        # 8 planted mistakes
 python evals/plot_exam.py                                                # the eye test: 24 plots with a planted mistake, 24 without (EYES=ram servers/pc/start_glimmer.sh)
-python evals/code_exam.py --check                                        # the code exam: do all four languages work in the sandbox, are the right programs accepted?
-python evals/code_exam.py                                                # a self-organizing map and the Mandelbrot set in Python, R, Julia and C++, three tries each
+bash exam.sh check                                                       # the code exam: do all four languages work in the sandbox, are the right programs accepted?
+bash exam.sh both                                                        # Muse, then Qwen: a map and the Mandelbrot set in Python, R, Julia and C++, three tries each
 ```
 
 - **The code exam** repeats the first tests of this repository without a human in the loop. The model gets a folder,

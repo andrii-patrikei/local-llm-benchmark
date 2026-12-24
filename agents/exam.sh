@@ -1,0 +1,67 @@
+#!/bin/bash
+# The code exam (evals/code_exam.py) with one line for each model. Run on the PC, from the agents folder:
+#
+#   bash exam.sh check             first, about a minute, no model: do Python, R, Julia and C++ work in the sandbox?
+#   bash exam.sh muse              starts Muse with its eyes, lets it write the 24 programs, stops it again
+#   bash exam.sh qwen              the same with Qwen
+#   bash exam.sh both              Muse, then Qwen
+#   bash exam.sh muse --tries 1    what follows goes to evals/code_exam.py, here: only 8 programs
+#
+# It needs the whole graphics card: stop any other model first (Ctrl+C in its window). Ctrl+C ends the exam at any
+# time and stops the model too, the same line goes on where it stopped. Everything is also written to runs/exam_*.log,
+# what the model server says to runs/muse_server.log and runs/qwen_server.log.
+cd "$(dirname "$0")" || exit 1
+[ -f ~/.venvs/agents/bin/activate ] && source ~/.venvs/agents/bin/activate
+EXAM="${EXAM:-evals/code_exam.py}"
+mkdir -p runs
+exec > >(tee -ia "runs/exam_$(date +%Y%m%d-%H%M).log") 2>&1
+SERVER="" AWAKE=""
+stop_model() {
+  [ -n "$SERVER" ] || return
+  kill -- "-$SERVER" 2>/dev/null
+  wait "$SERVER" 2>/dev/null
+  for _ in $(seq 60); do kill -0 -- "-$SERVER" 2>/dev/null || break; sleep 0.5; done      # only then the card is free again
+  kill -9 -- "-$SERVER" 2>/dev/null
+  SERVER=""
+}
+bye() { stop_model; [ -n "$AWAKE" ] && kill "$AWAKE" 2>/dev/null; AWAKE=""; sleep 0.3; }     # so that tee writes everything
+trap bye EXIT
+trap 'exit 130' INT TERM
+if command -v systemd-inhibit >/dev/null; then
+  systemd-inhibit --what=idle:sleep --who=agents --why="agents at work" sleep infinity &
+  AWAKE=$!
+fi
+
+take_exam() {                                   # muse or qwen, then the options of the exam
+  local who="$1" now; shift
+  now="$(python lora/server.py)"
+  if [ -n "$now" ]; then
+    echo "A model is already running: $(basename "$now")"
+    echo "Stop it first: Ctrl+C in its window. Then start this again."
+    exit 1
+  fi
+  echo; echo "== $(date +%H:%M)  Loading $who ..."
+  if [ "$who" = muse ]; then
+    EYES=ram SLOTS=3 CTX=196608 setsid bash servers/pc/start_glimmer.sh > runs/muse_server.log 2>&1 &
+  else
+    MTP=off setsid bash servers/pc/start_qwen.sh > runs/qwen_server.log 2>&1 &
+  fi
+  SERVER=$!
+  until python lora/server.py --wait 5 > /dev/null; do
+    if ! kill -0 "$SERVER" 2>/dev/null; then
+      echo "$who did not start. The end of runs/${who}_server.log:"; tail -25 "runs/${who}_server.log"
+      exit 1
+    fi
+  done
+  python "$EXAM" "$@" || exit 1
+  stop_model
+}
+
+WHO="$1"
+[ $# -gt 0 ] && shift
+case "$WHO" in
+  check) python "$EXAM" --check "$@" ;;
+  muse|qwen) take_exam "$WHO" "$@" ;;
+  both) take_exam muse "$@"; take_exam qwen "$@" ;;
+  *) awk 'NR > 1 { if (!/^#/) exit; sub(/^# ?/, ""); print }' "$0"; exit 1 ;;
+esac

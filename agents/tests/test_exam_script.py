@@ -1,0 +1,115 @@
+"""exam.sh: starts the right model, waits for it, gives it the exam, stops it again. With a stand-in for llama-server."""
+import json
+import os
+import signal
+import socket
+import subprocess
+import sys
+import time
+
+import pytest
+
+from conftest import AGENTS
+
+pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="shell script for the PC")
+SERVER = """#!{python}
+import http.server, json, sys, time
+if "--version" in sys.argv:
+    sys.exit(print("version: test", file=sys.stderr))
+print("started with", *sys.argv[1:], flush=True)
+if "{dies}" in " ".join(sys.argv):
+    sys.exit("out of memory")
+ready = time.time() + 1.5                                    # it loads for a while
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_GET(self):
+        ok = time.time() > ready
+        body = json.dumps({{"model_path": sys.argv[sys.argv.index("-m") + 1]}} if self.path == "/props" else {{}} if self.path == "/health" else []).encode()
+        self.send_response(200 if ok else 503); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[sys.argv.index("--port") + 1])), H).serve_forever()
+"""
+EXAM = """import subprocess, sys, time
+now = subprocess.run([sys.executable, "lora/server.py"], capture_output=True, text=True).stdout.strip()
+print("EXAM of", now.split("/")[-1], sys.argv[1:], flush=True)
+if "--slow" in sys.argv:
+    time.sleep(60)
+sys.exit("--fail" in sys.argv)
+"""
+
+
+@pytest.fixture
+def pc(tmp_path):
+    """A home folder with a key, the model files and a llama-server that only pretends."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    for d in ("LLMs/servers", "LLMs/models/glimmer", "engine"):
+        (tmp_path / d).mkdir(parents=True)
+    for f in ("LLMs/servers/llm_key.txt", "LLMs/models/glimmer/Muse-IQ3_XXS.gguf", "LLMs/models/glimmer/mmproj-BF16.gguf", "LLMs/models/glimmer/dflash-x.gguf"):
+        (tmp_path / f).write_text("k")
+    (tmp_path / "config.json").write_text(json.dumps({r: {"url": f"http://127.0.0.1:{port}/v1", "model": r} for r in ("researcher", "coder")} | {"api_key": "k"}))
+    (tmp_path / "exam.py").write_text(EXAM)
+
+    def start(*args, dies="nothing"):
+        server = tmp_path / "engine" / "llama-server"
+        server.write_text(SERVER.format(python=sys.executable, dies=dies))
+        server.chmod(0o755)
+        env = dict(os.environ, HOME=str(tmp_path), PORT=str(port), LLAMA=str(tmp_path / "engine"), AGENTS_CONFIG=str(tmp_path / "config.json"), EXAM=str(tmp_path / "exam.py"),
+                   PATH=os.path.dirname(sys.executable) + os.pathsep + os.environ["PATH"], PYTHONPATH=AGENTS)
+        env.pop("LLM_API_KEY", None)
+        return subprocess.Popen(["bash", os.path.join(AGENTS, "exam.sh"), *args], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+
+    def free():
+        with socket.socket() as s:
+            return s.connect_ex(("127.0.0.1", port)) != 0
+    start.free = free
+    yield start
+
+
+def log(who):
+    with open(os.path.join(AGENTS, "runs", f"{who}_server.log"), encoding="utf-8") as f:
+        return f.read()
+
+
+def test_both_models_one_after_the_other(pc):
+    p = pc("both", "--tries", "1")
+    out = p.communicate(timeout=90)[0]
+    assert p.returncode == 0 and pc.free(), out
+    muse, qwen = [x for x in out.splitlines() if x.startswith("EXAM")]
+    assert muse == "EXAM of Muse-IQ3_XXS.gguf ['--tries', '1']" and qwen.startswith("EXAM of Qwen4-35B-A3B") and qwen.endswith("['--tries', '1']")
+    assert "--mmproj" in log("muse") and "--no-mmproj-offload" in log("muse") and "--parallel 3 " in log("muse") and "-c 196608" in log("muse")
+    assert "--spec-type none" in log("qwen")
+
+
+def test_ctrl_c_stops_the_model_too(pc):
+    p = pc("both", "--slow")
+    while not p.stdout.readline().startswith("EXAM"):
+        assert p.poll() is None
+    assert not pc.free()
+    os.killpg(p.pid, signal.SIGINT)                                             # what Ctrl+C in the terminal does
+    out = p.communicate(timeout=60)[0]
+    assert p.returncode == 130 and "EXAM" not in out and pc.free(), out        # and it does not go on with Qwen
+
+
+def test_a_model_that_cannot_start_and_one_that_is_running(pc):
+    p = pc("muse", dies="--alias glimmer")
+    out = p.communicate(timeout=60)[0]
+    assert p.returncode == 1 and "muse did not start" in out and "out of memory" in out and "EXAM" not in out
+    first = pc("qwen", "--slow")
+    while not first.stdout.readline().startswith("EXAM"):
+        assert first.poll() is None
+    out = pc("muse").communicate(timeout=60)[0]
+    assert "A model is already running: Qwen4" in out and "EXAM" not in out and not pc.free()
+    os.killpg(first.pid, signal.SIGINT)
+    first.communicate(timeout=60)
+    p = pc("muse", "--fail")
+    out = p.communicate(timeout=60)[0]
+    assert p.returncode == 1 and "EXAM of Muse" in out and pc.free()
+    time.sleep(0.1)
+
+
+def test_check_needs_no_model_and_help(pc):
+    p = pc("check")
+    assert "EXAM of  ['--check']" in p.communicate(timeout=60)[0] and p.returncode == 0
+    p = pc()
+    assert "bash exam.sh both" in p.communicate(timeout=60)[0] and p.returncode == 1

@@ -9,7 +9,7 @@ of the flowers are given, so all four languages have to find the same map, to th
   python evals/code_exam.py                   # the model on port 8081. It needs its picture file (servers/pc/start_glimmer.sh)
   python evals/code_exam.py --report          # only the table
 
-Ctrl+C ends it, the same line goes on where it stopped. Results: results/evals/code_v1_<model>/
+exam.sh starts the model, runs this and stops the model again. Ctrl+C ends it, the same line goes on where it stopped. Results: results/evals/code_v1_<model>/
 
 Rule fixed on Dec 23, before the first run: Muse builds in the new pipeline if it solves at least as many programs as Qwen, minus 2
 (of 24). Solved means: it runs again, all numbers are right, it stays within the memory, and the picture passes the check.

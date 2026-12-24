@@ -602,6 +602,8 @@ def run(args, todo, halt):
         helper = make_model(cfg, "coder", False)            # finds ideas that were tried in other words
         writers = writers or [("coder", helper)]
     folder = os.path.join(args.out, dt.datetime.now().strftime("%Y%m%d-%H%M%S"))
+    while os.path.exists(folder):                           # another run has started in the same second
+        folder += "b"
     os.makedirs(folder)
     args.data = write_data(folder)
     judge = Judge(os.path.join(folder, "judge"), mode, args.judge_threads, args.judge_timeout)

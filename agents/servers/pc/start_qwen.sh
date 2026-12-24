@@ -24,7 +24,7 @@ echo "drafting (MTP) ${MTP:-on}"
 
 "$LLAMA/llama-server" \
   -m "$QWEN" "${VISION[@]}" "${DRAFT[@]}" \
-  --host 0.0.0.0 --port 8081 --alias qwen \
+  --host 0.0.0.0 --port "${PORT:-8081}" --alias qwen \
   --api-key "$KEY" \
   --parallel 4 --kv-unified -c 262144 \
   --flash-attn on --no-context-shift \
