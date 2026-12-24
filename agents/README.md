@@ -22,6 +22,7 @@ my research, children's movement recordings
 | **The team's own "no difference" findings were wrong**, 3 out of 3 | 30 to 40 random seeds were too few, 1,000 showed small but real effects | [findings_recheck](experiments/findings_recheck/report.md) |
 | **Running code beats guessing** | Qwen guessed 9 of 13 known results, and got 13 of 13 by experiment. On 36 harder claims it got 33 right | [results/evals](results/evals) |
 | **A second model is as good a coder as the first**: Muse Glimmer 1.5 30B (3 bits, completely on the graphics card) on the same 49 claims | 47 right, Qwen 46. It needs 1,830 instead of 4,990 tokens per claim, and 3.5% instead of 12% of its scripts crash. Both of its wrong answers are also wrong with Qwen | [exam](results/lora/exam.md) |
+| **It also sees mistakes in plots**: 24 plots with one planted mistake and the same 24 without it | The code check (`check_figure`) finds 7, Muse 22, Qwen 18. Each model calls one good plot wrong. Muse and the code check together find 23. Qwen thinks four times as long, and six of its answers were cut off at the limit of 8,192 tokens | [eye test](results/evals/plots_v1_20261223-223837_Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS/summary.md) |
 | **The reviewer is not worth its tokens** | On the 36 harder claims it corrected none of the 3 wrong verdicts and used as many tokens as the coder | same folder |
 | **21 expert roles are not better than a general writer** in two quick tests | 75% against 71% new ideas that can be built, 62% against 61% in judging ideas (a coin flip gets 50%). But the experts look at more parts of the method | [Step 11](#step-11-who-should-have-the-ideas) |
 | **No model could foresee results** | 11 and 9 of 36 ideas right, "always rejected" gets 23 | results page |
@@ -239,8 +240,14 @@ python evals/run_eval.py --set evals/hypotheses_v2.json --jobs 4 --tag qwen
 python evals/compare.py results/evals/<first> results/evals/<second>     # item by item, with a sign test
 python evals/run_reviewer_eval.py                                        # 8 planted mistakes
 python evals/plot_exam.py                                                # the eye test: 24 plots with a planted mistake, 24 without (EYES=ram servers/pc/start_glimmer.sh)
+bash exam.sh check                                                       # the code exam: do all four languages work in the sandbox, are the right programs accepted?
+bash exam.sh both                                                        # Muse, then Qwen: a map and the Mandelbrot set in Python, R, Julia and C++, three tries each
 ```
 
+- **The code exam** repeats the first tests of this repository without a human in the loop. The model gets a folder,
+  a shell and eyes ([builder.py](builder.py)). Then plain code runs each program again in an empty folder and compares
+  every number with the right answer. The start of the map and the order of the flowers are given, so all four
+  languages have to find the same map, to the sixth digit. It also counts time, tokens, and the speed and memory of the programs.
 - **v1 (13 iris claims) and fractals (13) are used up.** Since Dec 18 every version gets 13 of 13.
 - **v2 (24 iris claims): Qwen gets 22 right.** The set is built so that a quick look fails: with 5
   seeds about 4 of 20 claims come out wrong by bad luck alone, with 200 seeds fewer than 1. "Always

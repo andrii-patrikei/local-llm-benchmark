@@ -46,7 +46,7 @@ echo "engine: $("$LLAMA/llama-server" --version 2>&1 | head -1)   effort: $EFFOR
 
 "$LLAMA/llama-server" \
   -m "$MODEL" "${SPEC[@]}" "${SEE[@]}" \
-  --host 0.0.0.0 --port 8081 --alias glimmer \
+  --host 0.0.0.0 --port "${PORT:-8081}" --alias glimmer \
   --api-key "$KEY" \
   -ngl 99 --parallel "$SLOTS" --kv-unified -c "$CTX" \
   --flash-attn on --no-context-shift \

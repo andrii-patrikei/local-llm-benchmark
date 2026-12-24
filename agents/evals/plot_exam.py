@@ -262,7 +262,7 @@ def ask(model, n, good):
     plt.close(fig)
     user = [{"type": "text", "text": f"What the plot has to show:\n{text}"}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(png).decode()}}]
     t = time.time()
-    r = model.chat(SYSTEM, user, max_tokens=8192)
+    r = model.chat(SYSTEM, user, max_tokens=16384)                                     # it was 8192 in the first two runs: six answers of Qwen were cut off
     a = extract_json(r["answer"])
     a = a if isinstance(a, dict) else {}
     return {"n": n, "plot": EXAM[n][0].__name__, "planted": "" if good else EXAM[n][1], "says_ok": a.get("ok") if isinstance(a.get("ok"), bool) else None, "kind": str(a.get("kind", "")),
