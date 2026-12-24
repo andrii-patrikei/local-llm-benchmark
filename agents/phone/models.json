@@ -1,0 +1,38 @@
+{
+  "models": {
+    "muse": {
+      "name": "Muse 30B", "about": "The best builder so far", "alias": "glimmer", "ram_gb": 16,
+      "start": "EYES=ram SLOTS=3 CTX=196608 bash servers/pc/start_glimmer.sh"
+    },
+    "qwen": {
+      "name": "Qwen 35B", "about": "Slower, needs three times the tokens", "alias": "qwen", "ram_gb": 8, "context": 85000,
+      "start": "MTP=off bash servers/pc/start_qwen.sh"
+    },
+    "ornith": {
+      "name": "Ornith 9B", "about": "Would fit on the laptop. The first start downloads 6.7 GB", "alias": "ornith", "ram_gb": 20,
+      "start": "ALIAS=ornith REPO=ornith-ai/Ornith-1.5-9B-GGUF FILE=Ornith-1.5-9B-Q4_K_M.gguf EYE_FILE=mmproj-Ornith-1.5-9B-BF16.gguf EYES=ram CTX=131072 bash servers/pc/start_small.sh"
+    },
+    "qwen4b": {
+      "name": "Qwen 4B", "about": "The smallest. The first start downloads up to 5.2 GB", "alias": "small", "ram_gb": 20,
+      "start": "EYES=ram bash servers/pc/start_small.sh"
+    },
+    "laptop": {
+      "name": "Laptop", "about": "Whatever model runs there on port 8080. The program itself runs on the PC", "part": "researcher",
+      "help": "Start it there first, for example with start_swarm.bat."
+    }
+  },
+  "tests": {
+    "exam": {
+      "name": "Code exam", "about": "8 programs in Python, R, Julia and C++, checked by plain code",
+      "run": "python evals/code_exam.py --tries 1 --context {context}"
+    },
+    "review": {
+      "name": "Review exam", "about": "57 programs, 24 of them with one hidden mistake. Does the model find and repair it?",
+      "run": "python evals/review_exam.py --context {context}"
+    },
+    "eyes": {
+      "name": "Eye test", "about": "48 pictures, half of them with a mistake",
+      "run": "python evals/plot_exam.py"
+    }
+  }
+}

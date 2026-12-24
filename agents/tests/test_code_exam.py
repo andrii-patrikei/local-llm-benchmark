@@ -215,6 +215,9 @@ def test_a_whole_exam(monkeypatch, fake_server, config_file, tmp_path, capsys, m
     assert start("Muse-30B", 1) == 10
     assert "2 programs, 0 are there already" in capsys.readouterr().out
     assert start("Muse-30B", 2) == 10 and start("Muse-30B", 2) == 0                                          # it goes on where it stopped
+    start("Muse-30B", 1)
+    assert len((tmp_path / "results" / "code_v1_Muse-30B-IQ3_XXS" / "tries.jsonl").read_text().splitlines()) == 4       # a shorter run later does not throw away results
+    capsys.readouterr()
     assert start("Qwen-35B", 2, bad=True) == 20
     text = capsys.readouterr().out
     assert "| **Solved: everything right** | **4 of 4** | **3 of 4** |" in text and "- Qwen-35B-IQ3_XXS, som_python_2: map: the weights are off by" in text
