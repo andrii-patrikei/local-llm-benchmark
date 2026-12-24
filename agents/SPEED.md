@@ -47,6 +47,20 @@ model checks them in the same step. `bench_server.py --context 2000 --max-tokens
 - The test writes normal text. Code is easier to guess, so the difference may be smaller there. Not measured.
 - These numbers cannot be compared with the table above (1,500 instead of 400 tokens, and a clock limit).
 
+**Muse Glimmer 1.5 30B (Dec 23),** completely on the card, 131K shared context, DFlash2 drafts of up to 15 tokens. The same test:
+
+| Chats | Muse | Qwen, the better of the two settings |
+|---|---|---|
+| 1 | 82 (87) | 140 (165) |
+| 2 | 118 (66) | 183 (103) |
+| 4 | 161 (52) | 263 (76) |
+
+- Muse writes more slowly, but it needs fewer tokens: 1,830 instead of 4,990 per claim. The 20 ideas of
+  [idea_race.py](experiments/idea_race.py) took it 16 minutes, Qwen 34.
+- The test writes normal text, where few of its drafts are right. With code the server log showed 110 to 160 t/s
+  for one chat. Shorter drafts could help with four chats. Not tested.
+- It uses 14.0 of the 16.4 GB of the card.
+
 **Busy scripts on the CPU:** with 4 low-priority scripts running (`--cpu-load 4`), writing
 speed was unchanged (162 / 108 / 70 t/s for 1 / 2 / 4 chats). The GPU sets the pace; the
 16-core CPU stayed mostly idle in the system monitor.

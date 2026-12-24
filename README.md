@@ -347,7 +347,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 **Research team**
 - **LoRA:** can a model of 4.5 GB learn to check claims from the big one ([agents/lora/](agents/lora/README.md))?
 - The search on the movement data has ended (96%, a simple method that sees the labels gets 97%). The next problem should have more room: better features from raw recordings, or another data set.
-- Muse Glimmer 1.5 30B, which fits on the GPU as a whole, is as good a coder as Qwen on the same claims (47 and 46 of 49) with about a third of the tokens. Next: does it have better ideas, and does it see mistakes in plots?
+- Muse Glimmer 1.5 30B, which fits on the GPU as a whole, is as good a coder as Qwen on the same claims (47 and 46 of 49) with about a third of the tokens. Its ideas are not better (no real gain in 20). Next: does it see mistakes in plots?
 
 **Benchmark**
 - Fix the scratch precision in the C++ run and repeat it.
