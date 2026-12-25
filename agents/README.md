@@ -264,6 +264,12 @@ bash exam.sh hard                                                        # the h
 - **The review exam** asks if a second look is worth it when a bug is well hidden. The programs come from the code exam:
   24 right ones, the same 24 with one mistake that does not stop the program ([hidden_mistakes.py](evals/hidden_mistakes.py)),
   and 9 that really were wrong. Each model checks its own programs and those of the other one, and may repair them.
+- **The hard exam: Muse writes 26 of 32 hard programs right** (deep zoom, Buddhabrot, 55,641 islands, recurrence, a map with DTW
+  distance, all in C++ and Julia, 50 minutes). Of the 6 wrong ones 4 were stopped by the limit of 40 tool calls, only 2 were finished
+  and had a hidden mistake. A second look by Muse itself repaired 3 of 6 and broke none. But 2 of these 3 were simply unfinished work.
+  It missed a sum that was only half: its own program for comparison was too slow, so it left that number out and said "right".
+  Plain code sees all 6 without a model: 4 were stopped by the limit, and the other 2 differ from the three programs that agree
+  ([summary](results/evals/hard_v1_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS/summary.md)). Qwen has not checked them yet.
 - **v1 (13 iris claims) and fractals (13) are used up.** Since Dec 18 every version gets 13 of 13.
 - **v2 (24 iris claims): Qwen gets 22 right.** The set is built so that a quick look fails: with 5
   seeds about 4 of 20 claims come out wrong by bad luck alone, with 200 seeds fewer than 1. "Always
