@@ -104,9 +104,9 @@ def test_the_hard_exam_has_its_own_program(pc, tmp_path):
 
 def test_the_libraries_first_easy_then_hard(pc, tmp_path):
     (tmp_path / "libs.py").write_text(EXAM.replace("EXAM of", "LIBS for"))
-    for kind, exam in (("easy", "code"), ("hard", "hard")):
+    for kind, exam in (("easy", "'code', '--ways', 'short', 'short_library', '--steps', '80'"), ("hard", "'hard', '--ways', 'short', 'short_library', '--steps', '80', '--tasks', 'deepzoom', 'islands', 'centres', 'doubling', '--tries', '4'")):
         out = pc("libs", kind, "--jobs", "2", libs=str(tmp_path / "libs.py")).communicate(timeout=60)[0]
-        assert f"LIBS for Muse-IQ3_XXS.gguf ['--context', '60000', '--exam', '{exam}', '--ways', 'short', 'short_library', '--jobs', '2']" in out and "Qwen" not in out, out
+        assert f"LIBS for Muse-IQ3_XXS.gguf ['--context', '85000', '--exam', {exam}, '--jobs', '2']" in out and "Qwen" not in out, out
     assert "LIBS for  ['--check']" in pc("libs", "check", libs=str(tmp_path / "libs.py")).communicate(timeout=60)[0]
     p = pc("libs", libs=str(tmp_path / "libs.py"))
     assert "bash exam.sh libs easy" in p.communicate(timeout=60)[0] and p.returncode == 1

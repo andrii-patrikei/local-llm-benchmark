@@ -303,6 +303,12 @@ def test_the_hard_tasks_with_the_library(monkeypatch, fake_server, config_file, 
     assert "4 programs, 2 are there already, 2 of them from the hard exam itself" in out and "short_library, doubling_cpp_1: done" in out
     assert "| **Right programs** | **1 of 2** | **2 of 2** |" in out and "| The library | 2 of 2 | 1 of 2 | +1 | 50 in 100 |" in out and "| Searches, for each program | - | 2.0 |" in out
     assert "- short, doubling_cpp_1: limits: the limit of delta is off by" in out and "- 2 of 2 programs with a library used it, 4 searches in all" in out
+    with pytest.raises(SystemExit, match="other limits"):
+        start(h, "--exam", "hard", "--ways", "short", "short_library", "--steps", "80")
+    shutil.rmtree(tmp_path / "runs" / "help")
+    assert start(h, "--exam", "hard", "--ways", "short", "short_library", "--steps", "80") == 2 * 2 + 2 * 5      # more tool calls: the programs of the hard exam do not count
+    out = capsys.readouterr().out
+    assert "0 are there already" in out and "Deep zoom" not in out and "too easy to show a gain" in out          # a verdict also for some of the tasks
 
 
 def test_the_check_needs_no_model(monkeypatch, config_file, zim, capsys):

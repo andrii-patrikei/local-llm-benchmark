@@ -17,7 +17,7 @@
 #
 #   bash exam.sh libs check        no model: do Stack Overflow, Wikipedia and the manuals answer?
 #   bash exam.sh libs easy         Muse writes the 24 programs of the code exam without and with these libraries
-#   bash exam.sh libs hard         the 32 hard programs with the libraries. Run bash exam.sh hard first, it writes the ones without
+#   bash exam.sh libs hard         the four hardest tasks, 32 programs without and 32 with the libraries
 #
 # It needs the whole graphics card: stop any other model first (Ctrl+C in its window). Ctrl+C ends the exam at any
 # time and stops the model too, the same line goes on where it stopped. Everything is also written to runs/exam_*.log,
@@ -45,7 +45,7 @@ if command -v systemd-inhibit >/dev/null; then
 fi
 
 take_exam() {                                   # muse or qwen, then the options of the exam
-  local who="$1" now context=60000; shift
+  local who="$1" now context="$MUSE_CHAT"; shift
   now="$(python lora/server.py)"
   if [ -n "$now" ]; then
     echo "A model is already running: $(basename "$now")"
@@ -54,7 +54,7 @@ take_exam() {                                   # muse or qwen, then the options
   fi
   echo; echo "== $(date +%H:%M)  Loading $who ..."
   if [ "$who" = muse ]; then
-    EYES=ram SLOTS=3 CTX=196608 setsid bash servers/pc/start_glimmer.sh > runs/muse_server.log 2>&1 &
+    EYES=ram SLOTS=3 CTX="$MUSE_CTX" setsid bash servers/pc/start_glimmer.sh > runs/muse_server.log 2>&1 &
   else
     context=85000                               # Qwen thinks longer. Its server has 262,144 tokens for the three chats, Muse 196,608
     MTP=off setsid bash servers/pc/start_qwen.sh > runs/qwen_server.log 2>&1 &
@@ -70,6 +70,7 @@ take_exam() {                                   # muse or qwen, then the options
   stop_model
 }
 
+MUSE_CTX="${MUSE_CTX:-196608}" MUSE_CHAT=60000      # tokens for all three chats of Muse together, and for one
 WHO="$1"
 [ $# -gt 0 ] && shift
 if [ "$WHO" = review ] || [ "$WHO" = hard ]; then
@@ -78,12 +79,12 @@ if [ "$WHO" = review ] || [ "$WHO" = hard ]; then
   case "$1" in muse|qwen|both|check) WHO="$1"; shift ;; esac
 fi
 if [ "$WHO" = libs ]; then
-  EXAM="$HELP" WHO=muse KIND="$1"
+  EXAM="$HELP" WHO=muse KIND="$1" MUSE_CTX=262144 MUSE_CHAT=85000      # about half a GB more on the card
   [ $# -gt 0 ] && shift
   case "$KIND" in
     check) WHO=check ;;
-    easy) set -- --exam code --ways short short_library "$@" ;;
-    hard) set -- --exam hard --ways short short_library "$@" ;;
+    easy) set -- --exam code --ways short short_library --steps 80 "$@" ;;
+    hard) set -- --exam hard --ways short short_library --steps 80 --tasks deepzoom islands centres doubling --tries 4 "$@" ;;
     *) WHO=help ;;
   esac
 fi

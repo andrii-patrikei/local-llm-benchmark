@@ -19,7 +19,9 @@ the server and the limits are the same, so only three ways are left to do.
 First only the library, on the easy tasks and then on the hard ones (Andrii, Dec 24). exam.sh starts the model and stops it again:
   bash exam.sh libs check        # no model: does the library answer?
   bash exam.sh libs easy         # the code exam: 24 programs without the library and 24 with it
-  bash exam.sh libs hard         # the hard exam: 32 with the library. The hard exam itself has written the 32 without it
+  bash exam.sh libs hard         # the four hard tasks in which Muse made mistakes, four tries each: 32 programs without and 32 with the library
+Both runs give Muse 80 tool calls and 85,000 tokens for each chat. In the hard exam it had 40 and 60,000, and 4 of its 6 wrong programs had simply
+used up the 40 calls. All programs are new, the ones "without" too, so the tasks were not picked and judged with the same tries.
   EXAM=evals/help_exam.py bash exam.sh muse         # all four ways with the hard tasks
 Ctrl+C ends it, the same line goes on where it stopped. Results: results/evals/help_v2_<exam>_<model>/
 
@@ -217,6 +219,7 @@ def middle(values, form="{:,.0f}"):
 
 def report(who, exam, languages, names, rows, tries):
     """rows: the programs of all ways."""
+    names, languages = ({k: v for k, v in d.items() if any(r[what] == k for r in rows)} for d, what in ((names, "task"), (languages, "lang")))      # only what was started
     ways = [w for w in WAYS if any(r["way"] == w for r in rows)]
 
     def line(name, f):
@@ -296,10 +299,11 @@ def main():
     ap.add_argument("--tries", type=int, help="how often every program is written in every way, normally as often as in the exam")
     ap.add_argument("--jobs", type=int, default=3, help="programs that are written at the same time")
     ap.add_argument("--context", type=int, default=60000, help="tokens that one chat may hold before it has to end")
+    ap.add_argument("--steps", type=int, help="tool calls that one chat may make, normally as many as in the exam. With other limits than in the exam all programs are written anew")
     ap.add_argument("--role", default="coder", help="section of config.json")
     args = ap.parse_args()
     exam = EXAMS[args.exam]()
-    tries = args.tries or exam.tries
+    tries, steps = args.tries or exam.tries, args.steps or exam.steps
     for given, known, what in ((args.tasks, exam.names, "task"), (args.languages, exam.languages, "language")):
         for x in given or ():
             if x not in known:
@@ -343,7 +347,9 @@ def main():
         """The record of a program that is there already, also from the exam itself if it was written under the same conditions."""
         name, *_, way = job
         r = read_record(os.path.join(base, way, name))
-        if r is None and way == "short" and (r := read_record(os.path.join(exam.runs, who, name))):
+        if r and (r["max_context"], r.get("max_steps", exam.steps)) != (args.context, steps):
+            raise SystemExit(f"{way}, {name} was written with other limits. Use the same --context and --steps, or move {base} away.")
+        if r is None and way == "short" and steps == exam.steps and (r := read_record(os.path.join(exam.runs, who, name))):
             if r.get("max_context") != args.context or r.get("server") != server:
                 return None
             r = {**r, "files": exam.written(r), "from_the_exam": True}
@@ -355,8 +361,8 @@ def main():
         work = os.path.join(folder, "work")
         exam.fill(work, task, k)
         shop = Workshop(work, mode, eyes=eyes, library=ask if WAYS[way][1] else None, look_first=LOOK_FIRST, **exam.limits(task))
-        r = build(model, texts[way], exam.e.task_text(task, lang), shop, os.path.join(folder, "transcript.md"), max_steps=exam.steps + LOOK_FIRST * WAYS[way][1], max_context=args.context)
-        record = {"name": name, "task": task, "lang": lang, "try": k, "way": way, "started": round(started, 1), "date": dt.date.today().isoformat(), "max_context": args.context, "server": server, "code_version": version, **r,
+        r = build(model, texts[way], exam.e.task_text(task, lang), shop, os.path.join(folder, "transcript.md"), max_steps=steps + LOOK_FIRST * WAYS[way][1], max_context=args.context)
+        record = {"name": name, "task": task, "lang": lang, "try": k, "way": way, "started": round(started, 1), "date": dt.date.today().isoformat(), "max_context": args.context, "max_steps": steps, "server": server, "code_version": version, **r,
                   "files": exam.files(work, task, lang)}
         save_record(folder, record)
         return record

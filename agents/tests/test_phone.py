@@ -371,7 +371,7 @@ def test_every_model_of_the_real_list_starts(tmp_path):
                 r = subprocess.run(["bash", "-c", m["start"]], cwd=AGENTS, env=env, capture_output=True, text=True, timeout=30)
             args[key] = next(x for x in r.stdout.splitlines() if x.startswith("ARGS"))
             assert f"--alias {m['alias']} " in args[key] and "--port 8081 " in args[key] and "Downloading" not in r.stdout, r.stdout + r.stderr
-    assert "--mmproj" in args["muse"] and "--no-mmproj-offload" in args["muse"] and "-c 196608" in args["muse"]
+    assert "--mmproj" in args["muse"] and "--no-mmproj-offload" in args["muse"] and "-c 262144" in args["muse"]
     small = home / "LLMs/models/small"
     assert f"-m {small}/Ornith-1.5-9B-Q4_K_M.gguf --mmproj {small}/eyes_Ornith-1.5-9B-Q4_K_M.gguf --no-mmproj-offload " in args["ornith"] and "-c 131072 " in args["ornith"]
     assert {f.name: f.read_text().strip() for f in small.iterdir()} == {
