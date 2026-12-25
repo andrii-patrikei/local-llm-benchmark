@@ -13,7 +13,9 @@ sys.path.insert(0, AGENTS)
 
 
 class FakeServer:
-    """reply(body, server) -> assistant message dict. Every request body is kept in .requests."""
+    """reply(body, server) -> assistant message dict. Every request body is kept in .requests.
+    "_finish" in the message is the reason why it ended ("length": cut off), "_code" an error of the server with its content as the text.
+    Like llama-server it refuses a chat with a broken tool call in its history."""
 
     def __init__(self, reply):
         self.reply = reply
@@ -47,10 +49,18 @@ class FakeServer:
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 body["_auth"] = self.headers.get("Authorization")
                 outer.requests.append(body)
-                msg = outer.reply(body, outer)
+                for call in (c for m in body["messages"] for c in m.get("tool_calls") or []):
+                    try:
+                        json.loads(call["function"]["arguments"])
+                    except ValueError as e:
+                        return self._send({"error": {"code": 500, "message": f"Failed to parse tool call arguments as JSON: {e}", "type": "server_error"}}, 500)
+                msg = dict(outer.reply(body, outer))
+                finish, code = msg.pop("_finish", "stop"), msg.pop("_code", 200)
+                if code != 200:
+                    return self._send({"error": {"code": code, "message": msg["content"], "type": "server_error"}}, code)
                 self._send({"id": "x", "object": "chat.completion", "created": 0,
                             "model": body.get("model", "fake"),
-                            "choices": [{"index": 0, "finish_reason": "stop", "message": msg}],
+                            "choices": [{"index": 0, "finish_reason": finish, "message": msg}],
                             "usage": {"prompt_tokens": 11, "completion_tokens": 7,
                                       "total_tokens": 18}})
 

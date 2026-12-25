@@ -269,7 +269,8 @@ bash exam.sh hard                                                        # the h
   and had a hidden mistake. A second look by Muse itself repaired 3 of 6 and broke none. But 2 of these 3 were simply unfinished work.
   It missed a sum that was only half: its own program for comparison was too slow, so it left that number out and said "right".
   Plain code sees all 6 without a model: 4 were stopped by the limit, and the other 2 differ from the three programs that agree
-  ([summary](results/evals/hard_v1_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS/summary.md)). Qwen has not checked them yet.
+  ([summary](results/evals/hard_v1_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS/summary.md)). Qwen has checked 17 of 32 so far:
+  one of its answers was cut off in the middle of a file, and that ended the exam. This is repaired, the rest follows.
 - **v1 (13 iris claims) and fractals (13) are used up.** Since Dec 18 every version gets 13 of 13.
 - **v2 (24 iris claims): Qwen gets 22 right.** The set is built so that a quick look fails: with 5
   seeds about 4 of 20 claims come out wrong by bad luck alone, with 200 seeds fewer than 1. "Always

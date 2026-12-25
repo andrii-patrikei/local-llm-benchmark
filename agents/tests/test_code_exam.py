@@ -13,6 +13,7 @@ import sandbox  # noqa: E402
 from builder import Workshop, build  # noqa: E402
 from conftest import tool_call  # noqa: E402
 from evals import code_exam as e  # noqa: E402
+from step6_ideas import make_model  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not shutil.which("bash") or not shutil.which("taskset"), reason="needs Linux")
 NEEDS = {"python": "python3", "r": "Rscript", "julia": "julia", "cpp": "g++"}
@@ -177,6 +178,40 @@ def test_the_loop_of_the_builder(tmp_path, mode):
     assert go(Script(RuntimeError("the request exceeds the available context size")))["end"] == "context limit"
     with pytest.raises(RuntimeError, match="refused"):                                                         # the server is gone: this is no result
         go(Script(RuntimeError("connection refused")))
+
+
+def test_a_call_that_was_cut_off_does_not_end_the_exam(monkeypatch, fake_server, config_file, tmp_path):
+    """Dec 24: an answer of Qwen was cut off in the middle of a file. The half call stayed in the history, the server refused every later request of
+    this chat, and the hard exam ended after 17 of 32 checks."""
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    (tmp_path / "w").mkdir()
+
+    def go(reply, gone=False):
+        with fake_server(reply) as srv:
+            config_file(srv.url)
+            model = make_model(llm.load_config(), "coder")
+            if gone:
+                monkeypatch.setattr(llm.Model, "server_info", lambda self: {"error": "connection refused"})
+            return build(model, "", "the task", Workshop(str(tmp_path / "w"), "none"), str(tmp_path / "t.md")), srv.requests
+
+    def cut_off(body, srv):
+        turn = sum(m["role"] == "assistant" for m in body["messages"])
+        if turn == 0:
+            half = tool_call("write_file", {}, 0)
+            half["tool_calls"][0]["function"]["arguments"] = '{"name": "a.txt", "text": "one\\ntw'
+            return {**half, "_finish": "length"}
+        return tool_call("write_file", {"name": "a.txt", "text": "one\ntwo"}, 1) if turn == 1 else tool_call("finish", {"summary": "done"}, turn)
+    r, requests = go(cut_off)
+    assert (r["end"], r["summary"], r["cut_off"], r["steps"]) == ("finish", "done", 1, 3) and len(requests) == 3 and (tmp_path / "w" / "a.txt").read_text() == "one\ntwo"
+    assert requests[1]["messages"][-2]["tool_calls"][0]["function"]["arguments"] == "{}" and "cut off in the middle of this call" in requests[1]["messages"][-1]["content"]
+    assert [llm.whole_arguments(x) for x in ('{"a": 1}', '{"a": "', "[1]", "")] == ['{"a": 1}', "{}", "{}", "{}"]
+
+    def strange(body, srv):
+        return {"role": "assistant", "content": "something else is wrong", "_code": 500}
+    r, requests = go(strange)                                                              # the server answers, but not to this chat: only this chat ends
+    assert (r["end"], r["finished"], len(requests)) == ("server error", False, 3) and "something else is wrong" in (tmp_path / "t.md").read_text()
+    with pytest.raises(RuntimeError, match="something else"):
+        go(strange, gone=True)
 
 
 def test_a_whole_exam(monkeypatch, fake_server, config_file, tmp_path, capsys, mode):
