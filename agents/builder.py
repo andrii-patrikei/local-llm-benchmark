@@ -16,6 +16,7 @@ import sys
 import time
 
 import sandbox
+from llm import whole_arguments
 from step5_agent import cut
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -50,10 +51,12 @@ def picture_size(data):
 class Workshop:
     """The folder of one task and the tools that work in it."""
 
-    def __init__(self, folder, mode, timeout=300, ram_gb=2, threads=4, eyes=True, finish=TOOLS[-1], library=None):
-        """library: a function that answers (text, what was found) to a query, see reader() in rag/zim_search.py. Without it there is no search_library."""
+    def __init__(self, folder, mode, timeout=300, ram_gb=2, threads=4, eyes=True, finish=TOOLS[-1], library=None, look_first=0):
+        """library: a function that answers (text, what was found) to a query, see reader() in rag/zim_search.py. Without it there is no search_library.
+        look_first: so many searches have to come before the first write_file."""
         self.folder, self.mode, self.timeout, self.ram_gb, self.threads, self.eyes, self.finish = os.path.realpath(folder), mode, timeout, ram_gb, threads, eyes, finish
         self.images, self.count, self.library = [], {"runs": 0, "failed_runs": 0, "looks": 0, "script_seconds": 0.0}, library
+        self.look_first = look_first if library else 0
         if library:
             self.count["searches"] = []
 
@@ -69,6 +72,9 @@ class Workshop:
         p = self.path(a["name"])
         if p is None:
             return "Not allowed: only files in your folder."
+        done = len(self.count.get("searches", ()))
+        if done < self.look_first:
+            return f"Not written yet: first look into the library with search_library, at least {self.look_first} times. So far: {done}. Then send the file again."
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", encoding="utf-8", newline="\n") as f:
             f.write(str(a["text"]))
@@ -157,7 +163,8 @@ def _shown(name, text):
 def build(model, system, task, shop, transcript, max_steps=30, max_context=60000, max_tokens=24576):
     """The model works on one task until it calls finish or reaches a limit. Returns what it has cost.
 
-    A server that is gone raises RuntimeError: then this try does not count. Everything else is a result.
+    A server that is gone raises RuntimeError: then this try does not count. Everything else is a result, also a server that answers but does not
+    take the requests of this chat ("server error").
     "summary" is the text of the finish tool, "said" is all that it was called with (a reviewer has its own finish tool)."""
     for k, v in (("max_steps", max_steps), ("timeout", shop.timeout), ("ram_gb", shop.ram_gb)):
         system = system.replace("{" + k + "}", str(v))
@@ -176,9 +183,10 @@ def build(model, system, task, shop, transcript, max_steps=30, max_context=60000
             try:
                 r = model.chat_tools(messages, shop.tools(), max_tokens=max_tokens)
             except RuntimeError as e:
-                if "context" not in str(e):
-                    raise
-                out["end"] = "context limit"
+                out["end"] = "context limit" if "context" in str(e) else "server error"
+                if out["end"] == "server error" and "error" in getattr(model, "server_info", lambda: {"error": "nobody to ask"})():
+                    raise                                     # it is gone, for the other chats too
+                note(f"The server did not take this request: {str(e)[:500]}")
                 break
             messages.append(r["message"])
             out["turns"] += 1
@@ -206,6 +214,9 @@ def build(model, system, task, shop, transcript, max_steps=30, max_context=60000
                     out["finished"], answer = True, "Done."
                 else:
                     answer = "The limit is reached. Only finish works now." if last else shop.call(c["name"], c["arguments_text"])
+                    if r["finish_reason"] == "length" and whole_arguments(c["arguments_text"]) != c["arguments_text"]:
+                        answer = ("Your answer was too long and was cut off in the middle of this call, so nothing was done. Think less. Write a long file in parts: "
+                                  "the first part with write_file, the next ones with run and cat >> name << 'EOF'.")
                 messages.append({"role": "tool", "tool_call_id": c["id"], "content": answer})
                 note(f"{_shown(c['name'], c['arguments_text'])}\n\n```\n{answer}\n```")
             for name, url in shop.images:

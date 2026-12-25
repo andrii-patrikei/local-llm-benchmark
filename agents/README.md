@@ -248,8 +248,9 @@ python evals/run_eval.py --set evals/hypotheses_v2.json --jobs 4 --tag qwen
 python evals/compare.py results/evals/<first> results/evals/<second>     # item by item, with a sign test
 python evals/run_reviewer_eval.py                                        # 8 planted mistakes
 python evals/plot_exam.py                                                # the eye test: 24 plots with a planted mistake, 24 without (EYES=ram servers/pc/start_glimmer.sh)
-python evals/help_exam.py --check                                        # the help exam: does the offline library answer, and how fast? No model needed
-EXAM=evals/help_exam.py bash exam.sh muse                                # Muse writes the programs of the hard exam with a longer text, with the library, and with both
+bash exam.sh libs check                                                  # do Stack Overflow, Wikipedia and the manuals answer, and how fast? No model needed
+bash exam.sh libs easy                                                   # Muse writes the 24 easy programs without and with these libraries. libs hard: the same with the hard ones
+EXAM=evals/help_exam.py bash exam.sh muse                                # all four ways with the hard tasks: a longer text, the library, both, and neither
 bash exam.sh check                                                       # the code exam: do all four languages work in the sandbox, are the right programs accepted?
 bash exam.sh both                                                        # Muse, then Qwen: a map and the Mandelbrot set in Python, R, Julia and C++, three tries each
 bash exam.sh review                                                      # the review exam: both check 57 programs, 24 of them with a hidden mistake
@@ -263,6 +264,13 @@ bash exam.sh hard                                                        # the h
 - **The review exam** asks if a second look is worth it when a bug is well hidden. The programs come from the code exam:
   24 right ones, the same 24 with one mistake that does not stop the program ([hidden_mistakes.py](evals/hidden_mistakes.py)),
   and 9 that really were wrong. Each model checks its own programs and those of the other one, and may repair them.
+- **The hard exam: Muse writes 26 of 32 hard programs right** (deep zoom, Buddhabrot, 55,641 islands, recurrence, a map with DTW
+  distance, all in C++ and Julia, 50 minutes). Of the 6 wrong ones 4 were stopped by the limit of 40 tool calls, only 2 were finished
+  and had a hidden mistake. A second look by Muse itself repaired 3 of 6 and broke none. But 2 of these 3 were simply unfinished work.
+  It missed a sum that was only half: its own program for comparison was too slow, so it left that number out and said "right".
+  Plain code sees all 6 without a model: 4 were stopped by the limit, and the other 2 differ from the three programs that agree
+  ([summary](results/evals/hard_v1_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS/summary.md)). Qwen has checked 17 of 32 so far:
+  one of its answers was cut off in the middle of a file, and that ended the exam. This is repaired, the rest follows.
 - **v1 (13 iris claims) and fractals (13) are used up.** Since Dec 18 every version gets 13 of 13.
 - **v2 (24 iris claims): Qwen gets 22 right.** The set is built so that a quick look fails: with 5
   seeds about 4 of 20 claims come out wrong by bad luck alone, with 200 seeds fewer than 1. "Always
@@ -274,9 +282,10 @@ bash exam.sh hard                                                        # the h
 - **The reviewer has not earned its cost.** In these 36 runs and in the 120 runs of Dec 18 it changed
   no verdict, right or wrong, and used as many tokens as the coder. It did improve the wording of the
   evidence. `--no-review` leaves it out.
-- **The help exam (not run yet)** asks what the builder is missing: the long instructions of the first tests, the offline
-  Wikipedia, Stack Overflow and manuals, or nothing. The same programs are written in four ways, so each question is answered
-  with 64 programs against 64, and the rule was fixed before the first run ([help_exam.py](evals/help_exam.py)).
+- **The help exam (only a trial so far)** asks what the builder is missing: the long instructions of the first tests, the offline
+  Wikipedia, Stack Overflow and manuals, or nothing. The rule was fixed before the first run ([help_exam.py](evals/help_exam.py)).
+  In a trial with four easy programs Muse was allowed to search and never did. So now two searches come before the first file. First only
+  the libraries are compared: with the easy tasks of the code exam, then with the hard ones.
 
 `python -m pytest` runs all tests without a GPU, against a fake model. GitHub Actions does the
 same on every push.

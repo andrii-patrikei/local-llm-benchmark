@@ -1,8 +1,8 @@
 {
   "models": {
     "muse": {
-      "name": "Muse 30B", "about": "The best builder so far", "alias": "glimmer", "ram_gb": 16,
-      "start": "EYES=ram SLOTS=3 CTX=196608 bash servers/pc/start_glimmer.sh"
+      "name": "Muse 30B", "about": "The best builder so far", "alias": "glimmer", "ram_gb": 16, "context": 85000,
+      "start": "EYES=ram SLOTS=3 CTX=262144 bash servers/pc/start_glimmer.sh"
     },
     "qwen": {
       "name": "Qwen 35B", "about": "Slower, needs three times the tokens", "alias": "qwen", "ram_gb": 8, "context": 85000,
@@ -33,6 +33,14 @@
     "hard": {
       "name": "Hard exam", "about": "With Muse first: it writes 32 hard programs and checks them. Then with Qwen: it only checks them",
       "run": "python evals/hard_exam.py --context {context}"
+    },
+    "libs_easy": {
+      "name": "Libraries, easy tasks", "about": "24 easy programs without and 24 with Stack Overflow, Wikipedia and the manuals",
+      "run": "python evals/help_exam.py --exam code --ways short short_library --steps 80 --context {context}"
+    },
+    "libs_hard": {
+      "name": "Libraries, hard tasks", "about": "The four hardest tasks: 32 programs without and 32 with the libraries",
+      "run": "python evals/help_exam.py --exam hard --ways short short_library --steps 80 --tasks deepzoom islands centres doubling --tries 4 --context {context}"
     },
     "eyes": {
       "name": "Eye test", "about": "48 pictures, half of them with a mistake",

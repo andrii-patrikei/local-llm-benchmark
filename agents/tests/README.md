@@ -26,7 +26,7 @@ python -m pytest            # about 2 minutes, no GPU, no models
 | `test_phone.py` | the PC on the phone: only the owner gets an answer; a prompt becomes a program that runs again from zero; Stop, changing models, big jobs, the evals behind the buttons; files of a model cannot do anything on the page. With `standin_model.py` in the place of llama-server |
 | `test_batch.py`, `test_ideas.py`, `test_compare*.py`, `test_checker_test.py`, `test_scout.py` | steps 5b, 6, 9 and 8, comparing idea runs and eval runs |
 | `test_rag_hybrid.py`, `test_zim_search.py`, `test_openalex.py`, `test_notebook.py`, `test_lead_rag.py` | library search and step 7 |
-| `test_help_exam.py` | the help exam: the four texts name only tools that exist, the builder can search only if it has a library, a search never ends its work, the chance of luck is the same as counted by hand, the rule, a whole exam with a fake model that needs the long text |
+| `test_help_exam.py` | the help exam: the four texts name only tools that exist, the builder can search only if it has a library, its first file waits for two searches, a search never ends its work, the chance of luck is the same as counted by hand, the rule, a whole exam with a fake model that needs the long text |
 | `test_results_page.py`, `test_export_runs.py` | the results page is complete and needs no other files; exported evidence has no private addresses |
 
 `conftest.py` has the fake server: a tiny OpenAI-compatible HTTP server whose answers come

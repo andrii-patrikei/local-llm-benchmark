@@ -58,6 +58,15 @@ def split_thinking(text):
     return text.strip(), "\n".join(thinking).strip()
 
 
+def whole_arguments(text):
+    """The arguments of a tool call for the history. A call that was cut off in the middle is broken JSON, and llama-server refuses every later
+    request of a chat that has such a piece in its history (error 500, "Failed to parse tool call arguments as JSON")."""
+    try:
+        return text if isinstance(json.loads(text), dict) else "{}"
+    except ValueError:
+        return "{}"
+
+
 class Model:
     def __init__(self, name, url, key, model, sampling=None, extra_body=None,
                  timeout=600):
@@ -178,7 +187,7 @@ class Model:
         if calls:
             history_msg["tool_calls"] = [
                 {"id": c["id"], "type": "function",
-                 "function": {"name": c["name"], "arguments": c["arguments_text"]}}
+                 "function": {"name": c["name"], "arguments": whole_arguments(c["arguments_text"])}}
                 for c in calls]
         usage = r.usage
         out_tokens = usage.completion_tokens if usage else 0

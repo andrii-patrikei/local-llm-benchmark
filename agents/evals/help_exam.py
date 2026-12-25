@@ -5,7 +5,7 @@ could search Wikipedia, Stack Overflow and the manuals. Nobody has compared that
   short            the short text, as in all exams so far
   long             prompts/builder_long_v1.md, 1030 words: the rules of the first tests (docs/INSTRUCTIONS.md, v5.2), brought up to date
   short_library    the short text, and the tool search_library: the offline copies in the "library" part of config.json, without the papers but
-                   with the manuals of all languages that lie next to them
+                   with the manuals of all languages that lie next to them. Two searches have to come before the first file
   long_library     both
 Everything else is the same: tasks, limits, model, and the test by plain code. What the exam itself has written before counts as "short" if
 the server and the limits are the same, so only three ways are left to do.
@@ -16,15 +16,28 @@ the server and the limits are the same, so only three ways are left to do.
   python evals/help_exam.py --exam code         # the tasks of code_exam.py. Muse has almost all of them right, so there is nothing to gain
   python evals/help_exam.py --report            # only the table
 
-With exam.sh, which starts the model and stops it again:   EXAM=evals/help_exam.py bash exam.sh muse
-Ctrl+C ends it, the same line goes on where it stopped. Results: results/evals/help_v1_<exam>_<model>/
+First only the library, on the easy tasks and then on the hard ones (Andrii, Dec 24). exam.sh starts the model and stops it again:
+  bash exam.sh libs check        # no model: does the library answer?
+  bash exam.sh libs easy         # the code exam: 24 programs without the library and 24 with it
+  bash exam.sh libs hard         # the four hard tasks in which Muse made mistakes, four tries each: 32 programs without and 32 with the library
+Both runs give Muse 80 tool calls and 85,000 tokens for each chat. In the hard exam it had 40 and 60,000, and 4 of its 6 wrong programs had simply
+used up the 40 calls. All programs are new, the ones "without" too, so the tasks were not picked and judged with the same tries.
+  EXAM=evals/help_exam.py bash exam.sh muse         # all four ways with the hard tasks
+Ctrl+C ends it, the same line goes on where it stopped. Results: results/evals/help_v2_<exam>_<model>/
 
-Both questions are answered with all programs: 64 with the long text against 64 with the short one, half of each with the library, and the same
-way round for the library. "Luck" is the chance that a help without any effect shows such a gain or a larger one (exact test, only programs of
-the same task and language are compared). A real gain of 10 of 64 programs is seen in about 7 of 10 cases, smaller ones mostly are not.
+With all four ways both questions are answered with all programs: 64 with the long text against 64 with the short one, half of each with the
+library, and the same way round for the library. "Luck" is the chance that a help without any effect shows such a gain or a larger one (exact
+test, only programs of the same task and language are compared). A real gain of 10 of 64 programs is seen in about 7 of 10 cases, smaller ones
+mostly are not. With 32 against 32 a real gain of 8 programs is seen in about 3 of 4 cases, one of 4 programs only in 1 of 4.
 
-Rule fixed on Dec 24, before the first run:
-- With fewer than 5 wrong programs in the short way the exam is too easy, and it says nothing.
+What the trial of Dec 24 has changed (help_v1_code_..., 4 easy programs with the long text and the library): Muse was only allowed to search, and
+it never did. Then "with a library" and "without" are the same thing. So since version 2 write_file waits for two searches, they come on top of
+the limit of tool calls, and the exam asks: do the programs get better if the builder looks things up first?
+
+Rule fixed on Dec 24, before the first run of version 2:
+- The easy tasks can show harm, but hardly a gain: Muse has almost all of them right. The library goes on to the hard tasks if it costs at most 2
+  of the 24 right programs.
+- With fewer than 5 wrong programs in the short way an exam is too easy, and it says nothing about a gain.
 - A help goes into the pipeline if its luck is below 5 in 100. If not, the pipeline stays as it is: short text, no library.
 """
 import argparse
@@ -47,7 +60,8 @@ sys.path[:0] = [AGENTS, HERE]
 import sandbox  # noqa: E402
 from builder import Workshop, build  # noqa: E402
 
-RESULTS, RUNS = os.path.join(AGENTS, "results", "evals"), os.path.join(AGENTS, "runs", "help_exam")
+VERSION, LOOK_FIRST = 2, 2                                     # a new version starts with new folders, so programs with other texts never get mixed
+RESULTS, RUNS = os.path.join(AGENTS, "results", "evals"), os.path.join(AGENTS, "runs", f"help_exam_v{VERSION}")
 WAYS = {"short": (False, False), "long": (True, False), "short_library": (False, True), "long_library": (True, True)}      # (long text, library)
 HELPS = {"The longer text": 0, "The library": 1}
 MANUALS = ("cpp", "julia", "r", "python", "numpy", "matplotlib")
@@ -111,7 +125,7 @@ EXAMS = {"hard": Hard, "code": Code}
 # the texts and the library --------------------------------------------------------------------
 def instructions(way):
     text = ""
-    for name, wanted in (("builder_long_v1.md", WAYS[way][0]), ("builder_v1.md", not WAYS[way][0]), ("library_v1.md", WAYS[way][1])):
+    for name, wanted in (("builder_long_v1.md", WAYS[way][0]), ("builder_v1.md", not WAYS[way][0]), ("library_v2.md", WAYS[way][1])):
         if wanted:
             with open(os.path.join(AGENTS, "prompts", name), encoding="utf-8") as f:
                 text += f.read()
@@ -205,6 +219,7 @@ def middle(values, form="{:,.0f}"):
 
 def report(who, exam, languages, names, rows, tries):
     """rows: the programs of all ways."""
+    names, languages = ({k: v for k, v in d.items() if any(r[what] == k for r in rows)} for d, what in ((names, "task"), (languages, "lang")))      # only what was started
     ways = [w for w in WAYS if any(r["way"] == w for r in rows)]
 
     def line(name, f):
@@ -236,11 +251,15 @@ def report(who, exam, languages, names, rows, tries):
                 L.append(f"- {w}, {r['name']}: " + "; ".join(f"{k}: {v}" for k, v in r["test"]["checks"].items() if v is not True).replace("\n", " ")[:220])
     if L[-1] == "":
         L.append("- nothing")
-    L += ["", "Rule fixed before the first run: with fewer than 5 wrong programs in the short way the exam is too easy. A help goes into the pipeline if its luck is below 5 in 100. If not, the short text without a library stays."]
+    L += ["", "Rule fixed before the first run: with fewer than 5 wrong programs in the short way the exam is too easy to show a gain. The library goes on from the easy to the hard tasks if it costs at most 2 right programs. "
+          "A help goes into the pipeline if its luck is below 5 in 100. If not, the short text without a library stays."]
     size, wrong = tries * len(names) * len(languages), sum(r["way"] == "short" and not solved(r) for r in rows)
-    if len(ways) == len(WAYS) and all(sum(r["way"] == w for r in rows) >= size for w in WAYS):
+    if result and "short" in ways and all(sum(r["way"] == w for r in rows) >= size for w in ways):           # no verdict before everything is there that was started
         if wrong < 5:
-            L += ["", f"**Only {wrong} programs of the short way were wrong: too easy to say anything.**"]
+            L += ["", f"**Only {wrong} programs of the short way were wrong: too easy to show a gain.**"]
+            if exam == "code" and "The library" in result:
+                gain, n, _ = result["The library"]
+                L += ["", f"**The library: {gain:+d} right programs of {n}. {'It goes on to the hard tasks' if gain >= -2 else 'Look at the reasons before the hard tasks'}.**"]
         else:
             L += [x for name, (gain, n, chance) in result.items() for x in ("", f"**{name} {'goes into the pipeline' if chance < 0.05 else 'has no gain that can be shown, so it stays out'}: {gain:+d} right programs of {n}.**")]
     return "\n".join(L) + "\n"
@@ -280,19 +299,20 @@ def main():
     ap.add_argument("--tries", type=int, help="how often every program is written in every way, normally as often as in the exam")
     ap.add_argument("--jobs", type=int, default=3, help="programs that are written at the same time")
     ap.add_argument("--context", type=int, default=60000, help="tokens that one chat may hold before it has to end")
+    ap.add_argument("--steps", type=int, help="tool calls that one chat may make, normally as many as in the exam. With other limits than in the exam all programs are written anew")
     ap.add_argument("--role", default="coder", help="section of config.json")
     args = ap.parse_args()
     exam = EXAMS[args.exam]()
-    tries = args.tries or exam.tries
+    tries, steps = args.tries or exam.tries, args.steps or exam.steps
     for given, known, what in ((args.tasks, exam.names, "task"), (args.languages, exam.languages, "language")):
         for x in given or ():
             if x not in known:
                 ap.error(f"there is no {what} {x} in the {args.exam} exam. There are: {', '.join(known)}")
     if args.report:
-        folders = sorted(glob.glob(os.path.join(RESULTS, f"help_v1_{args.exam}_*")))
+        folders = sorted(glob.glob(os.path.join(RESULTS, f"help_v{VERSION}_{args.exam}_*")))
         for out in folders:
             with open(os.path.join(out, "tries.jsonl"), encoding="utf-8") as f:
-                print(write_report(out, os.path.basename(out).removeprefix(f"help_v1_{args.exam}_"), args.exam, exam, [json.loads(x) for x in f], tries))
+                print(write_report(out, os.path.basename(out).removeprefix(f"help_v{VERSION}_{args.exam}_"), args.exam, exam, [json.loads(x) for x in f], tries))
         return None if folders else print(f"There are no results with the {args.exam} exam yet.")
     from llm import load_config
     from rag.zim_search import reader
@@ -327,7 +347,9 @@ def main():
         """The record of a program that is there already, also from the exam itself if it was written under the same conditions."""
         name, *_, way = job
         r = read_record(os.path.join(base, way, name))
-        if r is None and way == "short" and (r := read_record(os.path.join(exam.runs, who, name))):
+        if r and (r["max_context"], r.get("max_steps", exam.steps)) != (args.context, steps):
+            raise SystemExit(f"{way}, {name} was written with other limits. Use the same --context and --steps, or move {base} away.")
+        if r is None and way == "short" and steps == exam.steps and (r := read_record(os.path.join(exam.runs, who, name))):
             if r.get("max_context") != args.context or r.get("server") != server:
                 return None
             r = {**r, "files": exam.written(r), "from_the_exam": True}
@@ -338,9 +360,9 @@ def main():
         folder, started = os.path.join(base, way, name), time.time()
         work = os.path.join(folder, "work")
         exam.fill(work, task, k)
-        shop = Workshop(work, mode, eyes=eyes, library=ask if WAYS[way][1] else None, **exam.limits(task))
-        r = build(model, texts[way], exam.e.task_text(task, lang), shop, os.path.join(folder, "transcript.md"), max_steps=exam.steps, max_context=args.context)
-        record = {"name": name, "task": task, "lang": lang, "try": k, "way": way, "started": round(started, 1), "date": dt.date.today().isoformat(), "max_context": args.context, "server": server, "code_version": version, **r,
+        shop = Workshop(work, mode, eyes=eyes, library=ask if WAYS[way][1] else None, look_first=LOOK_FIRST, **exam.limits(task))
+        r = build(model, texts[way], exam.e.task_text(task, lang), shop, os.path.join(folder, "transcript.md"), max_steps=steps + LOOK_FIRST * WAYS[way][1], max_context=args.context)
+        record = {"name": name, "task": task, "lang": lang, "try": k, "way": way, "started": round(started, 1), "date": dt.date.today().isoformat(), "max_context": args.context, "max_steps": steps, "server": server, "code_version": version, **r,
                   "files": exam.files(work, task, lang)}
         save_record(folder, record)
         return record
@@ -361,7 +383,7 @@ def main():
     pool.shutdown()
 
     print("\nNow plain code tests every program, one after the other.", flush=True)
-    out, rows = os.path.join(RESULTS, f"help_v1_{args.exam}_{who}"), []
+    out, rows = os.path.join(RESULTS, f"help_v{VERSION}_{args.exam}_{who}"), []
     there = {j[:4] for j in jobs} | {(r["name"], r["task"], r["lang"], r["try"]) for f in glob.glob(os.path.join(base, "*", "*", "record.json")) if (r := read_record(os.path.dirname(f)))}      # also those of an earlier, longer run
     order = [(name, task, lang, k, way) for name, task, lang, k in sorted(there, key=lambda j: (j[3], list(exam.languages).index(j[2]), list(exam.names).index(j[1]))) for way in WAYS]
     for job in order:

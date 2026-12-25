@@ -50,11 +50,11 @@ def pc(tmp_path):
     (tmp_path / "config.json").write_text(json.dumps({r: {"url": f"http://127.0.0.1:{port}/v1", "model": r} for r in ("researcher", "coder")} | {"api_key": "k"}))
     (tmp_path / "exam.py").write_text(EXAM)
 
-    def start(*args, dies="nothing", review="", hard=""):
+    def start(*args, dies="nothing", review="", hard="", libs=""):
         server = tmp_path / "engine" / "llama-server"
         server.write_text(SERVER.format(python=sys.executable, dies=dies))
         server.chmod(0o755)
-        env = dict(os.environ, HOME=str(tmp_path), PORT=str(port), LLAMA=str(tmp_path / "engine"), AGENTS_CONFIG=str(tmp_path / "config.json"), EXAM=str(tmp_path / "exam.py"), REVIEW=review, HARD=hard,
+        env = dict(os.environ, HOME=str(tmp_path), PORT=str(port), LLAMA=str(tmp_path / "engine"), AGENTS_CONFIG=str(tmp_path / "config.json"), EXAM=str(tmp_path / "exam.py"), REVIEW=review, HARD=hard, HELP=libs,
                    PATH=os.path.dirname(sys.executable) + os.pathsep + os.environ["PATH"], PYTHONPATH=AGENTS)
         env.pop("LLM_API_KEY", None)
         return subprocess.Popen(["bash", os.path.join(AGENTS, "exam.sh"), *args], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
@@ -100,6 +100,16 @@ def test_the_hard_exam_has_its_own_program(pc, tmp_path):
     assert "HARD for  ['--check', '--tasks', 'centres']" in pc("hard", "check", "--tasks", "centres", hard=str(tmp_path / "hard.py")).communicate(timeout=60)[0]
     out = pc("hard", "muse", hard=str(tmp_path / "hard.py")).communicate(timeout=60)[0]
     assert "Qwen" not in out and "['--context', '60000']" in out
+
+
+def test_the_libraries_first_easy_then_hard(pc, tmp_path):
+    (tmp_path / "libs.py").write_text(EXAM.replace("EXAM of", "LIBS for"))
+    for kind, exam in (("easy", "'code', '--ways', 'short', 'short_library', '--steps', '80'"), ("hard", "'hard', '--ways', 'short', 'short_library', '--steps', '80', '--tasks', 'deepzoom', 'islands', 'centres', 'doubling', '--tries', '4'")):
+        out = pc("libs", kind, "--jobs", "2", libs=str(tmp_path / "libs.py")).communicate(timeout=60)[0]
+        assert f"LIBS for Muse-IQ3_XXS.gguf ['--context', '85000', '--exam', {exam}, '--jobs', '2']" in out and "Qwen" not in out, out
+    assert "LIBS for  ['--check']" in pc("libs", "check", libs=str(tmp_path / "libs.py")).communicate(timeout=60)[0]
+    p = pc("libs", libs=str(tmp_path / "libs.py"))
+    assert "bash exam.sh libs easy" in p.communicate(timeout=60)[0] and p.returncode == 1
 
 
 def test_ctrl_c_stops_the_model_too(pc):
