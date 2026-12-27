@@ -18,6 +18,7 @@
 #   bash exam.sh libs check        no model: do Stack Overflow, Wikipedia and the manuals answer?
 #   bash exam.sh libs easy         Muse writes the 24 programs of the code exam without and with these libraries
 #   bash exam.sh libs hard         the four hardest tasks, 32 programs without and 32 with the libraries
+#   EFFORT=high bash exam.sh libs hard --ways short      the same 32 programs, but Muse thinks longer (low, medium, high, xhigh)
 #
 #   bash exam.sh lines             Muse checks its 15 wrong hard programs. What is still wrong gets three more looks of Muse and three of Qwen
 #
