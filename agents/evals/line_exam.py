@@ -42,7 +42,7 @@ STEPS, TRIES = 80, 3
 def programs():
     """Every hard program that Muse has written, as {name, task, lang, text, test}."""
     out = []
-    for path in sorted(glob.glob(os.path.join(RESULTS, "hard_v1_Muse*", "tries.jsonl")) + glob.glob(os.path.join(RESULTS, "help_v2_hard_Muse*", "tries.jsonl"))):
+    for path in sorted(glob.glob(os.path.join(RESULTS, "hard_v1_Muse*", "tries.jsonl")) + glob.glob(os.path.join(RESULTS, "help_v2_hard_Muse*XXS", "tries.jsonl"))):
         with open(path, encoding="utf-8") as f:
             for r in map(json.loads, f):
                 if r.get("from_the_exam"):                # it is in the hard exam already

@@ -23,6 +23,9 @@ First only the library, on the easy tasks and then on the hard ones (Andrii, Dec
 Both runs give Muse 80 tool calls and 85,000 tokens for each chat. In the hard exam it had 40 and 60,000, and 4 of its 6 wrong programs had simply
 used up the 40 calls. All programs are new, the ones "without" too, so the tasks were not picked and judged with the same tries.
   EXAM=evals/help_exam.py bash exam.sh muse         # all four ways with the hard tasks
+  EFFORT=high bash exam.sh libs hard --ways short   # Muse thinks longer: the same 32 hard programs without a library, in a folder of their own.
+                                                    # Rule fixed on Dec 27, before the first run: high replaces medium only with at least 31 of 32
+                                                    # right programs (medium had 27). All other runs of Muse were on medium
 Ctrl+C ends it, the same line goes on where it stopped. Results: results/evals/help_v2_<exam>_<model>/
 
 With all four ways both questions are answered with all programs: 64 with the long text against 64 with the short one, half of each with the
@@ -337,6 +340,9 @@ def main():
     if "error" in info:
         raise SystemExit("No model answers. Start one first.")
     who, eyes = re.sub(r"(-\d+-of-\d+)?\.gguf$", "", os.path.basename(str(info.get("model_path")))), bool((info.get("modalities") or {}).get("vision"))
+    effort = os.environ.get("EFFORT", "medium")            # exam.sh hands it on to servers/pc/start_glimmer.sh, the server itself does not tell it
+    if effort != "medium":
+        who += "_" + re.sub(r"\W", "", effort)
     if exam.needs_eyes and not eyes:
         raise SystemExit(f"{who} runs without its picture file, so it cannot see its pictures. For Muse: see servers/pc/start_glimmer.sh")
     server = {k: info.get(k) for k in ("build_info", "n_ctx", "total_slots")}
@@ -362,7 +368,7 @@ def main():
         exam.fill(work, task, k)
         shop = Workshop(work, mode, eyes=eyes, library=ask if WAYS[way][1] else None, look_first=LOOK_FIRST, **exam.limits(task))
         r = build(model, texts[way], exam.e.task_text(task, lang), shop, os.path.join(folder, "transcript.md"), max_steps=steps + LOOK_FIRST * WAYS[way][1], max_context=args.context)
-        record = {"name": name, "task": task, "lang": lang, "try": k, "way": way, "started": round(started, 1), "date": dt.date.today().isoformat(), "max_context": args.context, "max_steps": steps, "server": server, "code_version": version, **r,
+        record = {"name": name, "task": task, "lang": lang, "try": k, "way": way, "started": round(started, 1), "date": dt.date.today().isoformat(), "max_context": args.context, "max_steps": steps, "effort": effort, "server": server, "code_version": version, **r,
                   "files": exam.files(work, task, lang)}
         save_record(folder, record)
         return record

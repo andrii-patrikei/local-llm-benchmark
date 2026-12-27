@@ -309,6 +309,11 @@ def test_the_hard_tasks_with_the_library(monkeypatch, fake_server, config_file, 
     assert start(h, "--exam", "hard", "--ways", "short", "short_library", "--steps", "80") == 2 * 2 + 2 * 5      # more tool calls: the programs of the hard exam do not count
     out = capsys.readouterr().out
     assert "0 are there already" in out and "Deep zoom" not in out and "too easy to show a gain" in out          # a verdict also for some of the tasks
+    monkeypatch.setenv("EFFORT", "high")
+    assert start(h, "--exam", "hard", "--ways", "short", "--steps", "80") == 2 * 2 and "0 are there already" in capsys.readouterr().out         # more thinking: a folder of its own
+    assert sorted(os.listdir(tmp_path / "results")) == ["hard_v1_Muse-30B", "help_v2_hard_Muse-30B", "help_v2_hard_Muse-30B_high"]
+    monkeypatch.setenv("EFFORT", "medium")
+    assert start(h, "--exam", "hard", "--ways", "short", "--steps", "80") == 0          # medium is found again
 
 
 def test_the_check_needs_no_model(monkeypatch, config_file, zim, capsys):
