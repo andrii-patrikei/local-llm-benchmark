@@ -19,12 +19,14 @@
 #   bash exam.sh libs easy         Muse writes the 24 programs of the code exam without and with these libraries
 #   bash exam.sh libs hard         the four hardest tasks, 32 programs without and 32 with the libraries
 #
+#   bash exam.sh lines             Muse checks its 15 wrong hard programs. What is still wrong gets three more looks of Muse and three of Qwen
+#
 # It needs the whole graphics card: stop any other model first (Ctrl+C in its window). Ctrl+C ends the exam at any
 # time and stops the model too, the same line goes on where it stopped. Everything is also written to runs/exam_*.log,
 # what the model server says to runs/muse_server.log and runs/qwen_server.log.
 cd "$(dirname "$0")" || exit 1
 [ -f ~/.venvs/agents/bin/activate ] && source ~/.venvs/agents/bin/activate
-EXAM="${EXAM:-evals/code_exam.py}" REVIEW="${REVIEW:-evals/review_exam.py}" HARD="${HARD:-evals/hard_exam.py}" HELP="${HELP:-evals/help_exam.py}"
+EXAM="${EXAM:-evals/code_exam.py}" REVIEW="${REVIEW:-evals/review_exam.py}" HARD="${HARD:-evals/hard_exam.py}" HELP="${HELP:-evals/help_exam.py}" LINES_EXAM="${LINES_EXAM:-evals/line_exam.py}"
 mkdir -p runs
 exec > >(tee -ia "runs/exam_$(date +%Y%m%d-%H%M).log") 2>&1
 SERVER="" AWAKE=""
@@ -73,8 +75,12 @@ take_exam() {                                   # muse or qwen, then the options
 MUSE_CTX="${MUSE_CTX:-196608}" MUSE_CHAT=60000      # tokens for all three chats of Muse together, and for one
 WHO="$1"
 [ $# -gt 0 ] && shift
-if [ "$WHO" = review ] || [ "$WHO" = hard ]; then
-  if [ "$WHO" = hard ]; then EXAM="$HARD"; else EXAM="$REVIEW"; fi
+if [ "$WHO" = review ] || [ "$WHO" = hard ] || [ "$WHO" = lines ]; then
+  case "$WHO" in
+    hard) EXAM="$HARD" ;;
+    lines) EXAM="$LINES_EXAM" MUSE_CTX=262144 MUSE_CHAT=85000 ;;
+    *) EXAM="$REVIEW" ;;
+  esac
   WHO=both
   case "$1" in muse|qwen|both|check) WHO="$1"; shift ;; esac
 fi

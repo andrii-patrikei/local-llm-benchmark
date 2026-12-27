@@ -248,6 +248,7 @@ python evals/run_eval.py --set evals/hypotheses_v2.json --jobs 4 --tag qwen
 python evals/compare.py results/evals/<first> results/evals/<second>     # item by item, with a sign test
 python evals/run_reviewer_eval.py                                        # 8 planted mistakes
 python evals/plot_exam.py                                                # the eye test: 24 plots with a planted mistake, 24 without (EYES=ram servers/pc/start_glimmer.sh)
+bash exam.sh lines                                                       # is Qwen worth a place behind two looks of Muse? With the 15 wrong hard programs
 bash exam.sh libs check                                                  # do Stack Overflow, Wikipedia and the manuals answer, and how fast? No model needed
 bash exam.sh libs easy                                                   # Muse writes the 24 easy programs without and with these libraries. libs hard: the same with the hard ones
 EXAM=evals/help_exam.py bash exam.sh muse                                # all four ways with the hard tasks: a longer text, the library, both, and neither
