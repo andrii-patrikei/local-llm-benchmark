@@ -50,14 +50,14 @@ def pc(tmp_path):
     (tmp_path / "config.json").write_text(json.dumps({r: {"url": f"http://127.0.0.1:{port}/v1", "model": r} for r in ("researcher", "coder")} | {"api_key": "k"}))
     (tmp_path / "exam.py").write_text(EXAM)
 
-    def start(*args, dies="nothing", review="", hard="", libs=""):
+    def start(*args, dies="nothing", review="", hard="", libs="", script="exam.sh"):
         server = tmp_path / "engine" / "llama-server"
         server.write_text(SERVER.format(python=sys.executable, dies=dies))
         server.chmod(0o755)
-        env = dict(os.environ, HOME=str(tmp_path), PORT=str(port), LLAMA=str(tmp_path / "engine"), AGENTS_CONFIG=str(tmp_path / "config.json"), EXAM=str(tmp_path / "exam.py"), REVIEW=review, HARD=hard, HELP=libs,
+        env = dict(os.environ, HOME=str(tmp_path), PORT=str(port), LLAMA=str(tmp_path / "engine"), AGENTS_CONFIG=str(tmp_path / "config.json"), EXAM=str(tmp_path / "exam.py"), REVIEW=review, HARD=hard, HELP=libs, PAIR=str(tmp_path / "exam.py"), LINES_EXAM=str(tmp_path / "exam.py"),
                    PATH=os.path.dirname(sys.executable) + os.pathsep + os.environ["PATH"], PYTHONPATH=AGENTS)
         env.pop("LLM_API_KEY", None)
-        return subprocess.Popen(["bash", os.path.join(AGENTS, "exam.sh"), *args], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+        return subprocess.Popen(["bash", os.path.join(AGENTS, script), *args], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
 
     def free():
         with socket.socket() as s:
@@ -110,6 +110,15 @@ def test_the_libraries_first_easy_then_hard(pc, tmp_path):
     assert "LIBS for  ['--check']" in pc("libs", "check", libs=str(tmp_path / "libs.py")).communicate(timeout=60)[0]
     p = pc("libs", libs=str(tmp_path / "libs.py"))
     assert "bash exam.sh libs easy" in p.communicate(timeout=60)[0] and p.returncode == 1
+
+
+def test_the_three_lines_and_the_pair(pc):
+    out = pc("lines", "muse").communicate(timeout=60)[0]
+    assert "EXAM of Muse-IQ3_XXS.gguf ['--context', '85000']" in out and "-c 262144" in log("muse"), out
+    task = os.path.join(AGENTS, "examples", "precision.md")
+    p = pc(os.path.relpath(task), "--languages", "julia", "r", script="pair.sh")
+    out = p.communicate(timeout=60)[0]
+    assert p.returncode == 0 and f"EXAM of Muse-IQ3_XXS.gguf ['--context', '85000', '{task}', '--languages', 'julia', 'r']" in out and "-c 262144" in log("muse") and pc.free(), out
 
 
 def test_ctrl_c_stops_the_model_too(pc):
