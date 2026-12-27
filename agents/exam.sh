@@ -72,7 +72,7 @@ take_exam() {                                   # muse or qwen, then the options
   stop_model
 }
 
-MUSE_CTX="${MUSE_CTX:-196608}" MUSE_CHAT=60000      # tokens for all three chats of Muse together, and for one
+MUSE_CTX="${MUSE_CTX:-196608}" MUSE_CHAT="${MUSE_CHAT:-60000}"      # tokens for all three chats of Muse together, and for one
 WHO="$1"
 [ $# -gt 0 ] && shift
 if [ "$WHO" = review ] || [ "$WHO" = hard ] || [ "$WHO" = lines ]; then

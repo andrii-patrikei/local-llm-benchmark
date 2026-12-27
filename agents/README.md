@@ -209,6 +209,9 @@ counts as a success, and what as "not shown". How it works, and every command: [
 
 ## The PC on the phone
 
+`bash pair.sh examples/precision.md` solves a task in two languages, in two chats, and plain code compares the numbers. If they differ, a third program
+decides, then Muse checks. A list keeps every case in which two languages disagreed ([pair.py](pair.py)).
+
 `bash phone.sh` makes a page for the phone: type a prompt, pick a model, and the PC builds the program, runs it in the sandbox, runs it
 again from zero and shows pictures, numbers and code. The evals have buttons too. Another model is one entry in a list, and only the
 owner of the PC gets in, over Tailscale. How to start it: [phone/](phone/README.md)
