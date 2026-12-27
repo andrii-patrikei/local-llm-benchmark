@@ -4,7 +4,8 @@
   2  two programs, by default in C++ and Python, without seeing each other
   3  plain code runs both in an empty folder. The same numbers: done
   4  different: a third program, again in the first language. Two of three agree: done
-  5  still different: Muse checks the first program and is told which numbers differ, at most two new chats
+  5  still different: Muse checks a program and is told which numbers differ, at most two new chats. But if a program was too slow, a new one is
+     written instead: in the exam of Dec 27 seven looks could not save a program with a slow method, and none of them changed it
   6  still different: it says so, with a table of all numbers. This is where Qwen or you come in
 
   bash pair.sh examples/precision.md                        # starts Muse, solves the task, stops Muse
@@ -38,6 +39,8 @@ LANGUAGES = {                                                  # name, its files
 }
 SOURCES = (".sh", ".cpp", ".h", ".hpp", ".py", ".R", ".r", ".jl")
 STEPS, LIMIT, RAM, THREADS, LOOKS = 80, 300, 4, 4, 2
+TOO_SLOW = (f"\n\nAn earlier program for this task was stopped after {LIMIT} seconds: its method was too slow. Before you write yours, work out how many steps your method needs, "
+            "and choose one that is done in a quarter of the time.")
 FINISH = _tool("finish", "End the review. Call it when you have checked everything and repaired what was wrong.",
                verdict='"right" if his files did exactly what the task says before you changed anything, otherwise "wrong"', mistakes='every mistake that you found and what you changed, or "none"')
 
@@ -72,7 +75,7 @@ def plan(model, task):
     """Muse names the numbers."""
     why = ""
     for _ in range(3):
-        answer = model.chat(read(os.path.join(HERE, "prompts", "pair_results_v1.md")), task + why, max_tokens=16384)["answer"]
+        answer = model.chat(read(os.path.join(HERE, "prompts", "pair_results_v2.md")), task + why, max_tokens=16384)["answer"]
         try:
             return right_spec(json.loads(answer[answer.index("{"):answer.rindex("}") + 1]))
         except (ValueError, KeyError, TypeError, AttributeError) as e:
@@ -150,7 +153,7 @@ def test(files, lang, folder, inputs, spec, mode):
     if "run.sh" not in files or not any(n.endswith(LANGUAGES[lang][1]) for n in files):
         return {"numbers": None, "trouble": f"run.sh or the {LANGUAGES[lang][0]} program is missing", "program_seconds": None}
     rc, _, err, info = Workshop(folder, mode, timeout=LIMIT, ram_gb=RAM, threads=THREADS).command("bash run.sh")
-    out = {"numbers": None, "trouble": "", "program_seconds": info["seconds"]}
+    out = {"numbers": None, "trouble": "", "slow": rc is None, "program_seconds": info["seconds"]}
     path = os.path.join(folder, "results.json")
     if rc != 0:
         out["trouble"] = f"run.sh {'ended with exit code ' + str(rc) if rc is not None else 'was stopped'}: {err.strip()[-300:]}"
@@ -185,8 +188,12 @@ class Job:
         self.mark = hashlib.sha256(json.dumps(self.spec, sort_keys=True).encode()).hexdigest()[:8]      # programs for an older spec do not count
         files = f"\n\nInput files, already in the folder: {', '.join(os.path.basename(p) for p in inputs)}" if inputs else ""
         self.full = (task.rstrip() + files + "".join(["\n\nDecided for both programs:\n" + "\n".join(f"- {d}" for d in self.spec["decided"])] if self.spec["decided"] else [])
-                     + "\n\nresults.json has exactly these results:\n" + "\n".join(f"- {r['name']}: {r['meaning'] if 'meaning' in r else ''}" for r in self.spec["results"]))
+                     + "\n\nresults.json has exactly these results:\n" + "\n".join(f"- {r['name']}: {r.get('meaning', '')}" + (f" Small example: {r['example']}" if r.get("example") else "") for r in self.spec["results"])
+                     + ("\nIf an example and the task do not agree, the task is right." if any(r.get("example") for r in self.spec["results"]) else ""))
         print("Compared: " + ", ".join(r["name"] for r in self.spec["results"]), flush=True)
+        for r in self.spec["results"]:
+            if r.get("example"):
+                print(f"  {r['name']}, example of Muse: {r['example']}", flush=True)
 
     def version(self, name, lang, work):
         """One program, from its record or new. work(folder) lets the model work and returns its record."""
@@ -206,13 +213,13 @@ class Job:
         print(f"{name}: {r['seconds'] / 60:.1f} min, {r['tokens']:,} tokens. " + (r["trouble"] or json.dumps(r["numbers"], ensure_ascii=False)[:300]), flush=True)
         return r
 
-    def write_program(self, k, lang):
+    def write_program(self, k, lang, slow=False):
         language, _, note = LANGUAGES[lang]
         system = read(os.path.join(HERE, "prompts", "pair_builder_v1.md")).replace("{language}", language).replace("{note}", note)
 
         def work(folder, transcript):
             fresh(folder, self.inputs)
-            return build(self.model, system, self.full, Workshop(folder, self.mode, timeout=LIMIT, ram_gb=RAM, threads=THREADS), transcript, max_steps=STEPS, max_context=self.context)
+            return build(self.model, system, self.full + (TOO_SLOW if slow else ""), Workshop(folder, self.mode, timeout=LIMIT, ram_gb=RAM, threads=THREADS), transcript, max_steps=STEPS, max_context=self.context)
         return self.version(f"{k}_{lang}", lang, work)
 
     def check_program(self, k, v, others):
@@ -241,9 +248,20 @@ class Job:
         for v in versions:
             if partners(v, versions, self.spec):
                 return "two of three agree", v, versions
-        first, others = next((v for v in versions if v["numbers"]), versions[0]), list(versions)
-        others.remove(first)
+        written = list(versions)                               # without the checked ones: they have seen the numbers of the others
         for k in range(1, LOOKS + 1):
+            slow = next((v for v in written if v.get("slow")), None)
+            if slow:
+                print(f"No two agree, and {slow['name']} was too slow. Muse writes a new program.", flush=True)
+                written.append(self.write_program(3 + k, a, slow=True))
+                versions.append(written[-1])
+                if partners(written[-1], written, self.spec):
+                    return "agrees with a new program", written[-1], versions
+                continue
+            # with two results or more one of them is checked, otherwise a program that has none: it can then agree with the other one
+            some = [v for v in written if v["numbers"]]
+            first = some[0] if len(some) > 1 else next(v for v in written if not v["numbers"])
+            others = [v for v in written if v is not first]
             print(f"No two agree. Muse checks {first['name']}, look {k} of {LOOKS}.", flush=True)
             versions.append(self.check_program(k, first, others))
             if partners(versions[-1], others, self.spec):
@@ -259,6 +277,7 @@ def odd_ones(v, versions, spec):
 
 def result(job, end, v, versions):
     say = {"both agree": "Both languages give the same numbers.", "two of three agree": "Two of three programs agree.",
+           "agrees with a new program": "One program was too slow. A new one agrees with another one, and nobody has seen the numbers of the others.",
            "agrees after a check": "The programs differed. After a check two agree. This is weaker than an agreement without a check: the checker knew the other numbers.",
            "open": "**No two programs agree. Do not use these numbers.** Next: Qwen, or a look at the task: does it leave something open?"}[end]
     L = [f"# {end[0].upper() + end[1:]}", "", say, "", "| Result | " + " | ".join(o["name"] for o in versions) + " |", "|---|" + "---|" * len(versions)]
@@ -266,6 +285,7 @@ def result(job, end, v, versions):
     L += ["| **Minutes of Muse** | " + " | ".join(f"{o['seconds'] / 60:.1f}" for o in versions) + " |", "| **The program runs, seconds** | " + " | ".join(str(o["program_seconds"]) for o in versions) + " |"]
     L += [""] + [f"- {o['name']} is the odd one: {o['trouble'] or 'different in ' + ', '.join(o['different'] or [])}" for o in odd_ones(v, versions, job.spec)]
     L += [f"- Decided by Muse, not by the task: {d}" for d in job.spec["decided"]]
+    L += [f"- Example of Muse for {r['name']}, is it what you mean? {r['example']}" for r in job.spec["results"] if r.get("example")]
     if v:
         L += ["", f"The program to use is in `{v['name']}/test/`. Start it with `bash run.sh`."]
     return "\n".join(L) + "\n"
@@ -274,7 +294,7 @@ def result(job, end, v, versions):
 def show_log():
     path = os.path.join(RUNS, "log.jsonl")
     rows = {r["folder"]: r for r in map(json.loads, read(path).splitlines())} if os.path.exists(path) else {}
-    print(f"{len(rows)} tasks. " + ", ".join(f"{end}: {sum(r['end'] == end for r in rows.values())}" for end in ("both agree", "two of three agree", "agrees after a check", "open")))
+    print(f"{len(rows)} tasks. " + ", ".join(f"{end}: {sum(r['end'] == end for r in rows.values())}" for end in ("both agree", "two of three agree", "agrees with a new program", "agrees after a check", "open")))
     for r in rows.values():
         if r["end"] != "both agree":
             print(f"- {r['folder']} ({r['date']}), {r['end']}. " + "; ".join(f"odd: {o['name']}, {o['trouble'] or ', '.join(o['different'] or [])}" for o in r["odd"]))
