@@ -23,6 +23,7 @@ import shutil
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal, localcontext
 
 import sandbox
 from builder import Workshop, _tool, build
@@ -79,14 +80,35 @@ def plan(model, task):
     raise SystemExit("Muse did not name numbers that can be compared. Does the task ask for numbers at all?")
 
 
+def digits(x):
+    """How many digits a long number has that is kept as text (more than 17, a float cannot hold them), otherwise 0."""
+    m = re.fullmatch(r"-?0*\.?0*(\d*\.?\d*)([eE][-+]?\d+)?", x) if isinstance(x, str) else None
+    n = len(m[1].replace(".", "")) if m else 0
+    return n if n > 17 else 0
+
+
+def number(text):
+    """A number of results.json: a float, or the text itself if a float would lose digits."""
+    return text if digits(text) else float(text)
+
+
 def same(a, b, tolerance):
+    n, m = digits(a), digits(b)
+    if n and m:                                                # both are long: compare as far as the shorter one goes
+        with localcontext() as c:
+            c.prec = max(n, m) + 10
+            x, y = Decimal(a), Decimal(b)
+            return abs(x - y) <= max(Decimal(tolerance), Decimal(10) ** (1 - min(n, m))) * max(abs(x), abs(y))
+    if n or m:                                                 # one program has printed only a normal number
+        a, b = float(a) if n else a, float(b) if m else b
+        tolerance = max(tolerance, 1e-15)
     if isinstance(a, list) or isinstance(b, list):
         return isinstance(a, list) and isinstance(b, list) and len(a) == len(b) and all(same(x, y, tolerance) for x, y in zip(a, b))
     if isinstance(a, bool) or isinstance(b, bool) or not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
         return type(a) is type(b) and a == b
     if isinstance(a, int) and isinstance(b, int) and tolerance == 0:
         return a == b
-    return math.isfinite(a) and math.isfinite(b) and (a == b or math.isclose(a, b, rel_tol=tolerance, abs_tol=1e-12 if tolerance else 0))
+    return math.isfinite(a) and math.isfinite(b) and (a == b or math.isclose(a, b, rel_tol=tolerance, abs_tol=min(1e-12, tolerance / 1000)))
 
 
 def different(a, b, spec):
@@ -136,7 +158,7 @@ def test(files, lang, folder, inputs, spec, mode):
         out["trouble"] = "there is no results.json"
     else:
         try:
-            got = json.loads(read(path))
+            got = json.loads(read(path), parse_float=number)
             missing = [r["name"] for r in spec["results"] if r["name"] not in got]
             if missing:
                 out["trouble"] = f"results.json has no {', '.join(missing)}"

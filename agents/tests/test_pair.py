@@ -27,6 +27,15 @@ def test_the_comparison():
             pair.right_spec(bad)
 
 
+def test_long_numbers_keep_their_digits():
+    """x_128_at_10 and x_256_at_10 of the first real run part after 38 digits. As floats they looked the same."""
+    s, n = pair.same, pair.number
+    x128, x256 = n("0.1478365599132721253306695538138948998514098767941495"), n("0.1478365599132721253306695538138948998745162773190846")
+    assert not s(x128, x256, 0) and s(x128, x128 + "77", 0) and s(x128, x256, 1e-9) and s(x128, 0.14783655991327213, 0) and not s(x128, 0.1478365599132853, 0)
+    assert n("0.5") == 0.5 and n("0.00000000000000000000025") == 2.5e-22 and n("-1.25e-30") == -1.25e-30 and not s("a long word with more than 17 letters", 1.0, 0)
+    assert not s(n("1.000000000000000000001"), n("-1.000000000000000000001"), 0) and s(n("1.000000000000000000001e-5"), n("0.00001000000000000000000001"), 0)
+
+
 def test_the_example_has_one_answer():
     """The three numbers of README.md, with whole numbers only: a p bit number is m * 2^e."""
     from fractions import Fraction as F
