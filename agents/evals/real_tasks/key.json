@@ -1,0 +1,73 @@
+{
+ "own_scale": {
+  "right_common": 418,
+  "right_own": 429,
+  "children_better": 9,
+  "children_worse": 0,
+  "mixed_up": [
+   5,
+   6,
+   3
+  ]
+ },
+ "children_map": {
+  "quantization_error": 2.341070605796949,
+  "topographic_error": 0.006944444444444444,
+  "empty_nodes": 1,
+  "right_by_node": 416,
+  "right_by_group": 407
+ },
+ "short_test": {
+  "share_own": [
+   0.5522486772486772,
+   0.787147266313933,
+   0.8912037037037037,
+   0.9382275132275132,
+   0.9646164021164021,
+   0.9788359788359788,
+   0.9930555555555556
+  ],
+  "share_common": 0.9675925925925926,
+  "enough": 7,
+  "right_with_3": 7141
+ },
+ "honest_features": {
+  "right_honest": 408,
+  "right_convenient": 409,
+  "features_all": [
+   20,
+   22,
+   1,
+   5,
+   12
+  ],
+  "features_fold_0": [
+   20,
+   22,
+   1,
+   5,
+   23
+  ],
+  "always_chosen": 2
+ },
+ "iris_more_often": {
+  "setosa_nodes_a": 203,
+  "setosa_nodes_b": 417,
+  "others_nodes_a": 483,
+  "others_nodes_b": 271,
+  "quantization_error_a": 0.375653761778295,
+  "quantization_error_b": 0.42289170183940994,
+  "maps_with_more": 20
+ },
+ "growing_map": {
+  "work_normal": 6144000,
+  "error_normal": 13.473110217187902,
+  "empty_normal": 52,
+  "work_growing": 2016000,
+  "error_growing": 13.417142441085382,
+  "empty_growing": 51,
+  "work_rival": 1996800,
+  "error_rival": 14.484769736386278,
+  "empty_rival": 57
+ }
+}

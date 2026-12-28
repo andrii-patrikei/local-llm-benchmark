@@ -251,6 +251,7 @@ python evals/run_eval.py --set evals/hypotheses_v2.json --jobs 4 --tag qwen
 python evals/compare.py results/evals/<first> results/evals/<second>     # item by item, with a sign test
 python evals/run_reviewer_eval.py                                        # 8 planted mistakes
 python evals/plot_exam.py                                                # the eye test: 24 plots with a planted mistake, 24 without (EYES=ram servers/pc/start_glimmer.sh)
+bash exam.sh real                                                        # the real test: six questions about the movement data and maps, answered by the two-language pipeline
 bash exam.sh lines                                                       # is Qwen worth a place behind two looks of Muse? With the 15 wrong hard programs
 bash exam.sh libs check                                                  # do Stack Overflow, Wikipedia and the manuals answer, and how fast? No model needed
 bash exam.sh libs easy                                                   # Muse writes the 24 easy programs without and with these libraries. libs hard: the same with the hard ones
@@ -275,6 +276,9 @@ bash exam.sh hard                                                        # the h
   Plain code sees all 6 without a model: 4 were stopped by the limit, and the other 2 differ from the three programs that agree
   ([summary](results/evals/hard_v1_Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS/summary.md)). Qwen has checked 17 of 32 so far:
   one of its answers was cut off in the middle of a file, and that ended the exam. This is repaired, the rest follows.
+- **The real test (not run yet)** asks six questions as a person would write them, about the movement data of the article, maps, and one claim
+  from a search for a better map. The whole two-language pipeline answers, also the part where Muse names the numbers. Plain code then
+  counts how often it is right, how often it honestly says "open", and how often it stands behind a wrong number ([real_exam.py](evals/real_exam.py)).
 - **v1 (13 iris claims) and fractals (13) are used up.** Since Dec 18 every version gets 13 of 13.
 - **v2 (24 iris claims): Qwen gets 22 right.** The set is built so that a quick look fails: with 5
   seeds about 4 of 20 claims come out wrong by bad luck alone, with 200 seeds fewer than 1. "Always

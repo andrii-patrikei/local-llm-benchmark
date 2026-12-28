@@ -314,6 +314,7 @@ def test_the_hard_tasks_with_the_library(monkeypatch, fake_server, config_file, 
     assert sorted(os.listdir(tmp_path / "results")) == ["hard_v1_Muse-30B", "help_v2_hard_Muse-30B", "help_v2_hard_Muse-30B_high"]
     monkeypatch.setenv("EFFORT", "medium")
     assert start(h, "--exam", "hard", "--ways", "short", "--steps", "80") == 0          # medium is found again
+    assert start(h, "--exam", "hard", "--ways", "short", "--steps", "120", "--context", "120000") == 2 * 2 and "help_v2_hard_Muse-30B_room" in os.listdir(tmp_path / "results")      # more room: a folder of its own too
 
 
 def test_the_check_needs_no_model(monkeypatch, config_file, zim, capsys):
