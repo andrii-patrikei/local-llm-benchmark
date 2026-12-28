@@ -1,0 +1,66 @@
+{
+  "decided": [
+    "DFT is the unnormalized sum F(j)=sum_{i=0}^{399} y_i exp(-2*pi*i*j/400) for j=1..40; only |F(j)| is used.",
+    "Scaling is (value - mean) / standard deviation, separately for each of the 243 dimensions, using the training mean looks and the n-1 standard deviation.",
+    "After the 50 map rounds, assignments of training recordings, single looks and test recordings are recomputed with the final node values, not with the assignment from the last pre-renewal round.",
+    "Usual groups are numbered 0..6 in order of their smallest node.",
+    "For greedy joins in D and E, ties are broken by the lexicographically smaller pair of groups, with groups ordered by smallest node at that stage.",
+    "The log in the information in E.8 is the natural logarithm ln.",
+    "In E.8, group numbers from the agglomerative stage stay fixed during the local moves; groups are not renumbered after a move and an empty group is retained.",
+    "After a local move in E.8, continue with the next group for the same node; do not restart the pass.",
+    "Child names are sorted lexicographically as strings.",
+    "Eigenvalue clipping uses a symmetric eigendecomposition and reconstructs the matrix with negative eigenvalues set to 0.",
+    "The trace in E.3 is the trace of the eigenvalue-clipped T - kappa*I plus S, before the diagonal addition.",
+    "Kappa shares use unordered pairs of distinct training recordings: all different-child pairs for one share and all within-child pairs for the other share."
+  ],
+  "results": [
+    {
+      "name": "looks",
+      "meaning": "Total number of complete 400-value windows (looks) over all 432 recordings, summed over all children and activities.",
+      "tolerance": 0.0,
+      "example": "A recording of 400 values gives 1 look (start 0); 600 values gives 2 looks (starts 0 and 200); 599 values gives 1 look because the start-200 window is incomplete."
+    },
+    {
+      "name": "usual_by_node",
+      "meaning": "Number of test recordings correctly classified by task using the usual map, by node, summed over all 9 folds (432 test recordings in total).",
+      "tolerance": 0.0,
+      "example": "If two folds have 2 and 3 correct recordings, the summed total over those two folds is 5, not the mean 2.5 or a single fold's count."
+    },
+    {
+      "name": "usual_by_group",
+      "meaning": "Number of test recordings correctly classified by task using the usual map, by group, summed over all 9 folds (432 test recordings in total).",
+      "tolerance": 0.0,
+      "example": "If two folds have 2 and 3 correct recordings, the summed total over those two folds is 5, not the mean 2.5 or a single fold's count."
+    },
+    {
+      "name": "pairs_by_node",
+      "meaning": "Number of test recordings correctly classified by task using the pairs map, by node, summed over all 9 folds (432 test recordings in total).",
+      "tolerance": 0.0,
+      "example": "If two folds have 2 and 3 correct recordings, the summed total over those two folds is 5, not the mean 2.5 or a single fold's count."
+    },
+    {
+      "name": "pairs_by_group",
+      "meaning": "Number of test recordings correctly classified by task using the pairs map, by group, summed over all 9 folds (432 test recordings in total).",
+      "tolerance": 0.0,
+      "example": "If two folds have 2 and 3 correct recordings, the summed total over those two folds is 5, not the mean 2.5 or a single fold's count."
+    },
+    {
+      "name": "kappa",
+      "meaning": "Mean over the 9 folds of the last kappa for a fold; the last kappa for a fold is the mean of its kappa values after rounds 1, 2 and 3.",
+      "tolerance": 1e-09,
+      "example": "Round kappas 0.3, 0.6 and 0.9 give a last kappa of 0.6; folds with last kappas 0.4 and 0.6 give a mean of 0.5, not the sum 1.0."
+    },
+    {
+      "name": "usual_groups_fold0",
+      "meaning": "For fold 0 (child numbers i with i mod 9 = 0), the group number 0-6 for each node 0-24 after the usual map's 7-group agglomeration, listed in node order 0..24; groups are numbered by smallest node.",
+      "tolerance": 0.0,
+      "example": "If node 0 and node 1 are both in group 2 and node 2 is in group 0, the first three entries are [2, 2, 0]."
+    },
+    {
+      "name": "pairs_groups_fold0",
+      "meaning": "For fold 0, the group number 0-6 for each node 0-24 after the pairs map's round-3 grouping, listed in node order 0..24; group numbers are those from the agglomerative stage, kept fixed during local moves.",
+      "tolerance": 0.0,
+      "example": "If node 0 and node 1 are both in group 1 and node 2 is in group 3, the first three entries are [1, 1, 3]."
+    }
+  ]
+}
