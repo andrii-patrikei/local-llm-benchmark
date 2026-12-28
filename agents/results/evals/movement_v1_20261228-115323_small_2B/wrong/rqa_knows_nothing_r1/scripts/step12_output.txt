@@ -1,0 +1,18 @@
+exit code: 1
+--- stdout ---
+Testing rqa vs other methods...
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/rqa_knows_nothing_r1/20261228-115427_agent_the-rqa-features-hold-almost-no-informat/scripts/step12.py", line 10, in <module>
+    rqa_result = movement_lab.score(movement_lab.robust_map, seeds=s, k=9)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/rqa_knows_nothing_r1/20261228-115427_agent_the-rqa-features-hold-almost-no-informat/movement_lab.py", line 322, in score
+    parts = [(s, seed, te) for s in sets for seed in seeds for te in folds(data[s][2], seed, k)]
+                                                                     ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/rqa_knows_nothing_r1/20261228-115427_agent_the-rqa-features-hold-almost-no-informat/movement_lab.py", line 106, in folds
+    fold = {names[c]: i % k for i, c in enumerate(RRandom(seed).shuffled(len(names)))}
+                                                  ~~~~~~~^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/rqa_knows_nothing_r1/20261228-115427_agent_the-rqa-features-hold-almost-no-informat/movement_lab.py", line 71, in __init__
+    x, v = seed & 0xFFFFFFFF, []
+           ~~~~~^~~~~~~~~~~~
+TypeError: unsupported operand type(s) for &: 'str' and 'int'

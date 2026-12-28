@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+W85 shape: (40, 4)
+Type of W85: <class 'numpy.ndarray'>
+8x5 TE: 0.0267
+W104 shape: (40, 4)
+10x4 TE: 0.2467
+10x4 TE - 8x5 TE: 0.2200
+10x4 TE < 8x5 TE: False
+
+--- stderr ---

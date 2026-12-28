@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/te_10x4_r1/20261228-114832_agent_on-average-over-many-seeds-a-10x4-grid-h/scripts/step08.py", line 8, in <module>
+    m85 = evaluate(Xz, W85, y, 8, 5)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/te_10x4_r1/20261228-114832_agent_on-average-over-many-seeds-a-10x4-grid-h/som_lab.py", line 206, in evaluate
+    d2 = distances(Xz, W)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/te_10x4_r1/20261228-114832_agent_on-average-over-many-seeds-a-10x4-grid-h/som_lab.py", line 176, in distances
+    return ((Xz[:, None, :] - W[None, :, :]) ** 2).sum(axis=2)
+                              ~^^^^^^^^^^^^
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed

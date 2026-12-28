@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+seed 1: mean=0.8046
+seed 2: mean=0.8056
+seed 3: mean=0.8176
+seed 5: mean=0.8102
+seed 10: mean=0.8120
+
+--- stderr ---

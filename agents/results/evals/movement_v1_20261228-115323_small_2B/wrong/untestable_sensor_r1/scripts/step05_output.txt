@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+Current dir: ~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/untestable_sensor_r1/20261228-115508_agent_a-sensor-on-the-wrist-instead-of-the-low
+Files in current dir: ['scripts', 'som_core.py', 'libsom_core.so', 'movement_lab.py', 'movement_dev.npz', 'tmp', 'transcript.md']
+
+--- stderr ---

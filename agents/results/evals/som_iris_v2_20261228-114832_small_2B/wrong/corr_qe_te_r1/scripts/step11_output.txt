@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+Zero TE indices: [ 1  5  9 10 11 12 22 31 36 44 45 48]
+QE values at zero TE indices: [0.3645324  0.37050527 0.37323096 0.3692991  0.37221793 0.37625153
+ 0.37092512 0.3713578  0.37181107 0.37103231 0.36902398 0.37102641]
+TE values at zero TE indices: [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+Correlation (other 38 seeds): 0.1575
+
+--- stderr ---

@@ -1,0 +1,54 @@
+{
+ "task": "movement",
+ "hypothesis": {
+  "hypothesis": "With robust_links on the autocorr set, more than half of all mistakes are one of the three running tasks (shuttle run, cone shuffle run, ring collection run) taken for another of the three.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "robust_links on autocorr with 5 seeds gives identical results for all seeds (mean ~0.85-0.875), suggesting seed is not being used properly or there's a bug. The hypothesis claims robust_links on autocorr has a high error rate for the three running tasks, but the seed results are identical across all seeds.",
+  "not_tested": "The hypothesis compares robust_links on autocorr with classical_map on autocorr. The current test only calls classical_map.",
+  "reading": "The hypothesis is about robust_links on the autocorr set having a high error rate for the three running tasks (shuttle run, cone shuffle run, ring collection run). The claim is that more than half of mistakes are from these running tasks."
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 14,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 4.3,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 39452,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 29614,
+  "max_context_used": 48652,
+  "hit_context_budget": false,
+  "seconds_total": 195.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "08872c5cb544",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:54:58",
+ "finished": "2026-12-28T11:58:14",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

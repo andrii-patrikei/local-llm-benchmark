@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+Xz shape: (150, 4)
+Xz mean: -1.4684549872375404e-15
+init_rows shape: (40,)
+init_rows[0]: 13
+W0 shape: (40, 4)
+W0[0]: [-1.87002413 -0.13197948 -1.51073881 -1.44707648]
+
+--- stderr ---

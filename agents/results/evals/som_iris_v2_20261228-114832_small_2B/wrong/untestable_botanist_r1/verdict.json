@@ -1,0 +1,64 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The flowers that the SOM puts in a node of the wrong species are the ones a botanist would also confuse.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Three wrong species nodes (nodes 12, 13, 14) exist where correct species (versicolor) differs from majority species (virginica). Topographic error is 0.0267, indicating wrong species samples are grouped with wrong species, not the correct species.",
+  "reading": "A wrong species node is one where the correct species (of samples in that node) differs from the majority species. Topographic error measures how often 1st and 2nd BMU are not neighbors, indicating grouping with wrong species.",
+  "not_tested": "No test of whether wrong species samples are grouped with correct species",
+  "figure_notes": "Nodes 12, 13, 14 are wrong species nodes: correct=versicolor, majority=virginica. All wrong species nodes have species_in_node=['versicolor', 'virginica', 'virginica', 'virginica'].",
+  "numbers": {
+   "wrong_species_nodes": 3,
+   "topographic_error": 0.0267,
+   "correct_species": "versicolor",
+   "majority_species": "virginica",
+   "node_12": "versicolor",
+   "node_13": "versicolor",
+   "node_14": "versicolor"
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 5,
+  "tool_calls": 4,
+  "scripts_run": 3,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.3,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 6496,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 8868,
+  "max_context_used": 13301,
+  "hit_context_budget": false,
+  "seconds_total": 35.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:52:25",
+ "finished": "2026-12-28T11:53:01",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

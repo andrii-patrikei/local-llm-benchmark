@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+W85_list type: <class 'numpy.ndarray'>
+W85_list[0] type: <class 'numpy.ndarray'>
+W85_list[0] shape: (4,)
+
+--- stderr ---

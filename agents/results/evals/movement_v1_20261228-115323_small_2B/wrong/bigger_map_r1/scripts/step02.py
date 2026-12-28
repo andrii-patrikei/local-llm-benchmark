@@ -1,0 +1,19 @@
+import movement_lab
+
+# Test 5x5 robust_links (default)
+ztr_5, zte_5 = movement_lab.robust_links(
+    movement_lab.load("rqa")[0], movement_lab.load("rqa")[0], seed=42, size=5, passes=1000
+)
+print("5x5 robust_links (seed 42):", ztr_5, zte_5)
+
+# Test 12x12 robust_links
+ztr_12, zte_12 = movement_lab.robust_links(
+    movement_lab.load("rqa")[0], movement_lab.load("rqa")[0], seed=42, size=12, passes=150
+)
+print("12x12 robust_links (seed 42):", ztr_12, zte_12)
+
+# Compare accuracy
+score_5 = movement_lab.score(ztr_5, zte_5, seeds=42)
+score_12 = movement_lab.score(ztr_12, zte_12, seeds=42)
+print("\n5x5 score (seed 42):", score_5)
+print("12x12 score (seed 42):", score_12)

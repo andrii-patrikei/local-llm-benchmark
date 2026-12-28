@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+Euclidean purity: 0.9666666666666667
+Manhattan purity: 0.9666666666666667
+Purity difference: 0.0
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/manhattan_winner_r1/20261228-115202_agent_choosing-the-winner-by-manhattan-instead/scripts/step12.py", line 24, in <module>
+    nodes_euclidean = np.argmin(distances(Xz, W_euclidean), axis=1)
+                                ^^^^^^^^^
+NameError: name 'distances' is not defined

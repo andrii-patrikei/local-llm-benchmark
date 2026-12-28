@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/diminishing_r1/20261228-115041_agent_going-from-10-000-to-20-000-steps-lowers/scripts/step10.py", line 7, in <module>
+    print(f"5000 steps mean QE (10 seeds): {qs5000.mean():.6f}, std: {qs5000.std():.6f}")
+                                            ^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'mean'

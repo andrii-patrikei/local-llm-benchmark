@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+lab_100 shape: (25,)
+lab_1000 shape: (25,)
+
+--- stderr ---

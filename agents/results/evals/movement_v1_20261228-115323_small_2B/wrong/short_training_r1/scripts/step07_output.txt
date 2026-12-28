@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+W_100 shape: (25, 27)
+W_1000 shape: (25, 27)
+
+--- stderr ---

@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/bigger_map_r1/20261228-115324_agent_a-12x12-map-robust-links-with-size-12-pa/scripts/step12.py", line 19, in <module>
+    score_5 = movement_lab.score(zte_5_single, seeds=42)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/bigger_map_r1/20261228-115324_agent_a-12x12-map-robust-links-with-size-12-pa/movement_lab.py", line 322, in score
+    parts = [(s, seed, te) for s in sets for seed in seeds for te in folds(data[s][2], seed, k)]
+                                                     ^^^^^
+TypeError: 'int' object is not iterable

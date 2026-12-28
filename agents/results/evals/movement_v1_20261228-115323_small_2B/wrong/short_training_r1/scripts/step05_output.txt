@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+child names: ['s01' 's01' 's01' 's01' 's01'] ...
+X shape: (432, 27)
+
+--- stderr ---

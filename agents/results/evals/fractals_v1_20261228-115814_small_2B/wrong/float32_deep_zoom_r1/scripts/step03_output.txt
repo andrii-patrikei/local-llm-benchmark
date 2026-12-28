@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+['scripts', 'fractal_lab.py', 'tmp', 'transcript.md']
+
+--- stderr ---

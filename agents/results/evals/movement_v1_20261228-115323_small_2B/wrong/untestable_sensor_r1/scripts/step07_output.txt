@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+X_rqa shape: (432, 27)
+y shape: (432,)
+child shape: (432,)
+row shape: (432,)
+y unique values: [1 2 3 4 5 6 7]
+child unique values: ['p01' 'p02' 'p04' 'p05' 'p07' 'p09' 'p10' 'p12' 'p13' 'p14' 'p16' 'p17'
+ 'p18' 'p20' 'p21' 'p22' 'p23' 'p24' 'p27' 'p29' 'p30' 's01' 's02' 's03'
+ 's04' 's05' 's06' 's07' 's08' 's10' 's11' 'ver03' 'ver04' 'ver05' 'ver06'
+ 'ver07' 'ver08' 'ver09' 'ver11' 'ver13' 'ver14' 'ver15' 'ver19' 'ver21'
+ 'ver22' 'ver23' 'ver24' 'vy10' 'vy12' 'vy14' 'vy15' 'vy19' 'vy20' 'vy21']
+
+--- stderr ---

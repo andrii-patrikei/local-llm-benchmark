@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+Baseline (seed 42, sigma=0.5): QE=0.3706, TE=0.0267, nodes_used=35
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/sigma04_three_parts_r1/20261228-114950_agent_a-final-sigma-of-0-4-instead-of-0-5-lowe/scripts/step09.py", line 14, in <module>
+    m5["qe"].mean(), m5["te"].mean(), m5["nodes_used"].mean()))
+    ^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'mean'

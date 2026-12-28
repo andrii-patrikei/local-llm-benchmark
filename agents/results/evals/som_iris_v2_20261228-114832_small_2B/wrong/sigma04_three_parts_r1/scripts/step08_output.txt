@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+sigma=0.5 (seed 42): QE=0.3706, TE=0.0267, nodes_used=35
+sigma=0.5 (100 seeds): QE=0.3715, TE=0.0158, nodes_used=35.13
+
+--- stderr ---

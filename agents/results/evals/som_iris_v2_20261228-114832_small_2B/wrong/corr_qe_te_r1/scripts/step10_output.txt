@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+Non-zero TE count: 0.8133333333333334
+Non-zero TE mean: 0.021403508771929824
+Non-zero TE std: 0.010939268258329752
+Non-zero QE mean: 0.37266877228194095
+Non-zero QE std: 0.004495082754588441
+Correlation (non-zero): 0.1575
+Correlation > 0.1: True
+
+--- stderr ---

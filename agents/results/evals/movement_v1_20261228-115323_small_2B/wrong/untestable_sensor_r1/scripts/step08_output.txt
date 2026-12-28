@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/untestable_sensor_r1/20261228-115508_agent_a-sensor-on-the-wrist-instead-of-the-low/scripts/step08.py", line 5, in <module>
+    X, y, child = np.load("movement_dev.npz")[name], np.load("movement_dev.npz")["y"], np.load("movement_dev.npz")["child"]
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'rqa is not a file in the archive'

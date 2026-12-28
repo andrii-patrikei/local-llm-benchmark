@@ -1,0 +1,49 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "At the default settings, seeds whose map uses more nodes tend to give a lower topographic error (correlation across seeds below -0.1).",
+  "prediction": ""
+ },
+ "result": null,
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 13,
+  "scripts_run": 12,
+  "scripts_failed": 10,
+  "scripts_timed_out": 0,
+  "script_seconds": 2.4,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3958,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 12691,
+  "max_context_used": 13379,
+  "hit_context_budget": false,
+  "seconds_total": 28.2
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:49:21",
+ "finished": "2026-12-28T11:49:50",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

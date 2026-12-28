@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+_work defined: True
+work defined: False
+
+_module._work: None
+type: <class 'NoneType'>
+
+score function: <function score at 0x7367301e8e00>
+type: <class 'function'>
+
+--- stderr ---

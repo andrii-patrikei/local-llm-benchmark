@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+=== Baseline (no range limit) ===
+Baseline (seeds 0-4): {'rqa': 0.4041666666666667, 'autocorr': 0.7018518518518518, 'spectr': 0.7962962962962963, 'mix': 0.9, 'tsfresh': 0.9097222222222222, 'mean': 0.7424074074074074}
+Mean: 0.7424074074074074
+
+=== With range [-3,3] ===
+With range [-3,3]: {'rqa': 0.4041666666666667, 'autocorr': 0.7018518518518518, 'spectr': 0.7962962962962963, 'mix': 0.9, 'tsfresh': 0.9097222222222222, 'mean': 0.7424074074074074}
+Mean: 0.7424074074074074
+
+=== Difference ===
+Difference: 0.0
+Difference >= 3? False
+
+--- stderr ---

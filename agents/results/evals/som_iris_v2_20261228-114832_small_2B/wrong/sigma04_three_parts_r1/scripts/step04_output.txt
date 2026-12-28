@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+With 100 seeds (sigma=0.4):
+QE: mean=0.3456, std=0.0054
+TE: mean=0.0249, std=0.0187
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/sigma04_three_parts_r1/20261228-114950_agent_a-final-sigma-of-0-4-instead-of-0-5-lowe/scripts/step04.py", line 15, in <module>
+    print("Nodes used: mean={:.2f}, mean_{min}={:.2f}, mean_{max}={:.2f}".format(
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m4["nodes_used"].mean(), m4["nodes_used"].min(), m4["nodes_used"].max()))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'min'

@@ -1,0 +1,22 @@
+exit code: 1
+--- stdout ---
+nodes_used: [35 35 36 35 35 34 35 35 34 34 35 36 35 36 35 35 35 35 35 36 35 36 35 35
+ 35 35 36 35 34 35 35 35 35 36 35 35 34 34 36 35 35 37 35 36 36 35 35 36
+ 35 35 36 35 36 36 35 34 35 35 35 35 36 35 35 35 35 35 36 34 35 35 35 35
+ 35 36 34 35 36 34 35 35 36 34 34 35 36 35 36 35 34 36 35 35 35 35 34 36
+ 36 37 34 35 36 35 35 35 34 36 35 35 35 35 36 36 35 36 35 36 35 34 36 35
+ 36 35 35 35 35 35 35 35 35 35 34 35 35 35 35 36 35 37 36 35 35 35 36 35
+ 35 36 35 35 34 35 36 35 35 35 35 35 35 34 36 35 35 35 36 35 36 35 36 35
+ 34 35 34 35 36 35 36 34 36 35 36 35 35 35 35 35 36 35 34 36 36 36 35 35
+ 35 35 35 35 35 36 36 36]
+TE mean: 0.016533333333333334
+TE std: 0.013967581513394986
+nodes_used mean: 35.17
+nodes_used std: 0.6411708040764176
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/corr_used_te_r1/20261228-114922_agent_at-the-default-settings-seeds-whose-map/scripts/step04.py", line 14, in <module>
+    corr = np.corrcoef(node_values, te_values)[0, 1]
+           ^^
+NameError: name 'np' is not defined

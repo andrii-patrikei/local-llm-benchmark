@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+rqa: X shape=(432, 27), y=(432,), child=(432,)
+autocorr: X shape=(432, 27), y=(432,), child=(432,)
+spectr: X shape=(432, 27), y=(432,), child=(432,)
+mix: X shape=(432, 27), y=(432,), child=(432,)
+tsfresh: X shape=(432, 27), y=(432,), child=(432,)
+
+--- stderr ---

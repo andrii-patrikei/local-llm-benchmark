@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+Number of non-setosa samples: 100
+Maps shape: (40, 4)
+QE: 0.3706, TE: 0.0267, nodes_used: 35, purity: 0.9667
+
+--- stderr ---

@@ -1,0 +1,32 @@
+exit code: 1
+--- stdout ---
+Testing stability of c=-1 inside (max_iter from 100 to 10000):
+  max_iter=100: 100
+  max_iter=200: 200
+  max_iter=500: 500
+  max_iter=1000: 1000
+  max_iter=2000: 2000
+  max_iter=5000: 5000
+  max_iter=10000: 10000
+
+Testing stability of escape_count(-1, 0, 10000):
+  max_iter=10000: 10000
+  max_iter=5000: 5000
+  max_iter=2000: 2000
+  max_iter=1000: 1000
+  max_iter=500: 500
+  max_iter=100: 100
+
+Testing different precision levels:
+  digits=10: 10000
+  digits=20: 10000
+  digits=50: 10000
+
+Testing different grid sizes:
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/fractals_v1_20261228-115814_small_2B/runs/minus1_inside_r1/20261228-115814_agent_the-point-c-1-never-escapes-within-10-00/scripts/step11.py", line 24, in <module>
+    result = mandelbrot(-2.0, 0.5, -1.25, 1.25, n, n, 1000)[59, 59]
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+IndexError: index 59 is out of bounds for axis 0 with size 11

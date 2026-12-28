@@ -1,0 +1,51 @@
+exit code: 0
+--- stdout ---
+X shape: (150, 4)
+y: ['setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa'
+ 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa'
+ 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa'
+ 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa'
+ 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa'
+ 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa' 'setosa'
+ 'setosa' 'setosa' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'versicolor' 'versicolor' 'versicolor' 'versicolor'
+ 'versicolor' 'virginica' 'virginica' 'virginica' 'virginica' 'virginica'
+ 'virginica' 'virginica' 'virginica' 'virginica' 'virginica' 'virginica'
+ 'virginica' 'virginica' 'virginica' 'virginica' 'virginica' 'virginica'
+ 'virginica' 'virginica' 'virginica' 'virginica' 'virginica' 'virginica'
+ 'virginica' 'virginica' 'virginica' 'virginica' 'virginica' 'virginica'
+ 'virginica' 'virginica' 'virginica' 'virginica' 'virginica' 'virginica'
+ 'virginica' 'virginica' 'virginica' 'virginica' 'virginica' 'virginica'
+ 'virginica' 'virginica' 'virginica' 'virginica' 'virginica' 'virginica'
+ 'virginica' 'virginica' 'virginica']
+
+=== Current setup (4 features) ===
+QE: 0.37062577071350045 TE: 0.02666666666666667 Nodes used: 35
+
+=== With 3 features (Sepal.Length, Sepal.Width, Petal.Length) ===
+QE: 0.32163627697870445 TE: 0.013333333333333334 Nodes used: 36
+
+=== With 3 features (Sepal.Length, Sepal.Width, Petal.Width) ===
+QE: 0.37062577071350045 TE: 0.02666666666666667 Nodes used: 35
+
+=== Node species distribution (all 4) ===
+Species counts: [4 3 7 4 3 5 3 3 1 5 4 1 4 4 4 4 5 3 0 4 3 3 6 7 6 0 0 0 0 4 5 6 6 5 1 7 4
+ 5 5 6]
+
+=== Node species distribution (first 3 features) ===
+Species counts: [ 3  5  4  5  5  4  2  2  6  4  2  3  5  5  3  5  6  2  2  5  5  1  9  3
+  4  1  0  0  0  0 10  2  8  1  3  5  3  7  6  4]
+
+=== Node species distribution (last 3 features) ===
+Species counts: [ 0  0  0  1  0  9  0  4  0  3  1  0  2  0  2  6 15  0  0  5  0  0  2  5
+ 39 12  8  9 15 10  0  0  0  0  0  2]
+
+--- stderr ---

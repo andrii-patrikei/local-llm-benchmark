@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/untestable_sensor_r1/20261228-115508_agent_a-sensor-on-the-wrist-instead-of-the-low/scripts/step04.py", line 5, in <module>
+    for f in os.listdir("movement_dev"):
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'movement_dev'

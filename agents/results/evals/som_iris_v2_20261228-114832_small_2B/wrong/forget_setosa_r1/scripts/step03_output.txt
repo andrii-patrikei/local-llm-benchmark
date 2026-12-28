@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+Finished weights shape: (40, 4)
+Non-setosa count: 50
+New QE: 0.6408535610137879
+New TE: 0.4066666666666667
+New nodes used: 21
+New purity: 0.92
+Node indices for non-setosa: [22  0  0  0 22 17 22 22  0  0 17 22  0  0 17 17 17 22 17 17 22 17 22 21
+ 22  0 22 22 22  0  0 22 17 17  0  0 22 22  0 22 22  0  0 22 17  0 17  0
+ 17 22]
+Unique node indices for non-setosa: [ 0 17 21 22]
+
+--- stderr ---

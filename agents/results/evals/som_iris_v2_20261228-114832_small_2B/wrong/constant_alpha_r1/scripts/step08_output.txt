@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+200 seeds - QE mean (const): 0.3401931205239685
+200 seeds - QE mean (decay): 0.3713436322971864
+200 seeds - QE diff: -0.031150511773217926
+200 seeds - QE SD const: 0.005160423145034493
+200 seeds - QE SD decay: 0.005177000510610774
+
+--- stderr ---

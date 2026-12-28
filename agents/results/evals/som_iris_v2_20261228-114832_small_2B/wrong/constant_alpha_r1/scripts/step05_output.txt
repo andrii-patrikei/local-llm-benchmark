@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+Decaying alpha (0.5,0.01) - TE mean: 0.016386666666666667
+Constant alpha (0.05,0.05) - TE mean: 0.016386666666666667
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/constant_alpha_r1/20261228-115035_agent_keeping-alpha-constant-at-0-05-instead-o/scripts/step05.py", line 14, in <module>
+    m_const2 = evaluate_many(Xz, train_many(Xz, seeds=range(500)), y, 8, 5, alpha=(0.05, 0.05), sigma=(3.0, 0.5))
+TypeError: evaluate_many() got an unexpected keyword argument 'alpha'

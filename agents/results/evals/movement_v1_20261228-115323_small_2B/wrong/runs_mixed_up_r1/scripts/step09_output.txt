@@ -1,0 +1,24 @@
+exit code: 0
+--- stdout ---
+Seed 0: lab.min = 0, lab.max = 6
+  lab[0] = 0
+Score result: {'autocorr': 0.8564814814814815, 'mean': 0.8564814814814815}
+
+Seed 1: lab.min = 0, lab.max = 6
+  lab[0] = 6
+Score result: {'autocorr': 0.8564814814814815, 'mean': 0.8564814814814815}
+
+Seed 2: lab.min = 0, lab.max = 6
+  lab[0] = 0
+Score result: {'autocorr': 0.8449074074074074, 'mean': 0.8449074074074074}
+
+Seed 3: lab.min = 0, lab.max = 6
+  lab[0] = 3
+Score result: {'autocorr': 0.875, 'mean': 0.875}
+
+Seed 4: lab.min = 0, lab.max = 6
+  lab[0] = 6
+Score result: {'autocorr': 0.875, 'mean': 0.875}
+
+
+--- stderr ---

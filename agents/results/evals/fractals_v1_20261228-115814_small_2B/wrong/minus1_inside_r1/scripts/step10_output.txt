@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+Testing different grid sizes:
+  n=30: shape=(30, 30), last pixel=2
+  n=50: shape=(50, 50), last pixel=2
+  n=100: shape=(100, 100), last pixel=2
+  n=200: shape=(200, 200), last pixel=2
+  n=300: shape=(300, 300), last pixel=2
+  n=500: shape=(500, 500), last pixel=2
+  n=600: shape=(600, 600), last pixel=2
+
+--- stderr ---

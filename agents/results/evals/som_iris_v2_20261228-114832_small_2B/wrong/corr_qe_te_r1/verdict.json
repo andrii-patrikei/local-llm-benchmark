@@ -1,0 +1,61 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "At the default settings, seeds that give a lower QE also tend to give a lower topographic error (correlation across seeds above 0.1).",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Correlation between QE and TE across 50 seeds is 0.1575 > 0.1, satisfying the hypothesis. However, 12 seeds with TE=0.0 have QE values around 0.371-0.376 (higher than baseline), violating \"lower QE also lower TE\" for those seeds.",
+  "not_tested": "Other settings (grid size 8x5, steps=10000) were not directly tested as they are baseline parameters.",
+  "reading": "The hypothesis compares QE and TE across 50 seeds. Correlation is 0.1575 > 0.1, but 12 seeds with TE=0.0 have higher QE than baseline (0.3706), so they don't follow the \"lower QE also lower TE\" pattern.",
+  "figure_notes": "No figures were made during this analysis.",
+  "numbers": {
+   "correlation": 0.1575,
+   "zero_TE_count": 12,
+   "QE_std": 0.0045,
+   "TE_std": 0.0109
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 1.4,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4903,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 15097,
+  "max_context_used": 16328,
+  "hit_context_budget": false,
+  "seconds_total": 32.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:49:13",
+ "finished": "2026-12-28T11:49:45",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+Number of non-setosa samples: 100
+Maps shape: (40, 4)
+QE: 0.3847, TE: 0.1467, nodes_used: 32, purity: 0.94
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/forget_grid_r1/20261228-115135_agent_take-finished-default-maps-and-train-on/scripts/step06.py", line 18, in <module>
+    setosa_nodes = np.argmin(distances(Xz, Ws), axis=1)
+                             ^^^^^^^^^
+NameError: name 'distances' is not defined

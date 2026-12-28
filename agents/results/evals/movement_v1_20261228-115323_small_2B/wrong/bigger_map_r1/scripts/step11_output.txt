@@ -1,0 +1,34 @@
+exit code: 0
+--- stdout ---
+sets=rqa, type=<class 'tuple'>
+  data[0] type: <class 'numpy.ndarray'>
+  data[1] type: <class 'numpy.ndarray'>
+  data[2] type: <class 'numpy.ndarray'>
+  data[2] value: ['s01' 's01' 's01' 's01' 's01']
+  data[2] len: 432
+sets=autocorr, type=<class 'tuple'>
+  data[0] type: <class 'numpy.ndarray'>
+  data[1] type: <class 'numpy.ndarray'>
+  data[2] type: <class 'numpy.ndarray'>
+  data[2] value: ['s01' 's01' 's01' 's01' 's01']
+  data[2] len: 432
+sets=spectr, type=<class 'tuple'>
+  data[0] type: <class 'numpy.ndarray'>
+  data[1] type: <class 'numpy.ndarray'>
+  data[2] type: <class 'numpy.ndarray'>
+  data[2] value: ['s01' 's01' 's01' 's01' 's01']
+  data[2] len: 432
+sets=mix, type=<class 'tuple'>
+  data[0] type: <class 'numpy.ndarray'>
+  data[1] type: <class 'numpy.ndarray'>
+  data[2] type: <class 'numpy.ndarray'>
+  data[2] value: ['s01' 's01' 's01' 's01' 's01']
+  data[2] len: 432
+sets=tsfresh, type=<class 'tuple'>
+  data[0] type: <class 'numpy.ndarray'>
+  data[1] type: <class 'numpy.ndarray'>
+  data[2] type: <class 'numpy.ndarray'>
+  data[2] value: ['s01' 's01' 's01' 's01' 's01']
+  data[2] len: 432
+
+--- stderr ---

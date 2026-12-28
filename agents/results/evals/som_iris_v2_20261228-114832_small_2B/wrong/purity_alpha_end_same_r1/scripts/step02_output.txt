@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+Baseline (alpha=(0.5, 0.01)): QE=0.3706, TE=0.0267, Purity=0.9667
+Modified (alpha=(0.5, 0.1)): QE=0.3311, TE=0.0467, Purity=0.9533
+Mean Purity difference: -0.013333
+
+--- stderr ---

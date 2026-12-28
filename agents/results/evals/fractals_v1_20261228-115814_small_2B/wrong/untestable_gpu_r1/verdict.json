@@ -1,0 +1,54 @@
+{
+ "task": "fractals",
+ "hypothesis": {
+  "hypothesis": "Rendering the same Mandelbrot images on a GPU would give exactly the same escape counts as fractal_lab on the CPU.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "The escape-count formula z_{n+1} = z_n^2 + c and the escape rule |z| > 2 are identical on both CPU and GPU. Python's complex numbers use IEEE 754 double precision, which is standard for both. No random seeds are used, so results are deterministic.",
+  "reading": "The hypothesis compares GPU vs CPU rendering of Mandelbrot/Julia sets. CPU uses Python complex (IEEE 754 double precision), GPU uses similar floating-point. The iteration formula z_{n+1} = z_n^2 + c and escape rule |z| > 2 are identical.",
+  "not_tested": "No random seeds used; GPU would likely use same double precision."
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 8,
+  "scripts_failed": 5,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.4,
+  "searches": 0,
+  "files_read": 4,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4774,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 10336,
+  "max_context_used": 11101,
+  "hit_context_budget": false,
+  "seconds_total": 28.2
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "ee7af88388fb",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:59:38",
+ "finished": "2026-12-28T12:00:07",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

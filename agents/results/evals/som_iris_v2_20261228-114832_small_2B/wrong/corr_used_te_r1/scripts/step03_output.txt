@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/corr_used_te_r1/20261228-114922_agent_at-the-default-settings-seeds-whose-map/scripts/step03.py", line 5, in <module>
+    print("nodes_used:", m["nodes_used"].unique())
+                         ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'unique'

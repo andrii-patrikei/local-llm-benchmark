@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+X shape: (432, 27)
+y shape: (432,)
+child type: <class 'numpy.str_'>
+child[0] (first child): s01
+len(child): 432
+
+folds result type: <class 'list'>
+folds result length: 9
+folds result[0] shape: (48,)
+
+--- stderr ---

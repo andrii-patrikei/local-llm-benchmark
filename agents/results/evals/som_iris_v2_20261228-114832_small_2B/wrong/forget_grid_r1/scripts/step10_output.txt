@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+Sample indices for 2000 steps (first 10): [ 24 113 105  53  10 145  66 133 101 116]
+Sample indices for 10000 steps (first 10): [ 24 113 105  53  10 145  66 133 101 116]
+
+BMU assignments for 2000 steps (first 10): [22 11 14 28 17 23 29 34 33  1]
+BMU assignments for 10000 steps (first 10): [22 11 14 28 17 23 29 34 33  1]
+
+--- stderr ---

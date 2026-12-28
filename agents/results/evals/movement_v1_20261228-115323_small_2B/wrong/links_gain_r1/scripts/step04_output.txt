@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+classical_map seed 42: {'rqa': 0.38657407407407407, 'autocorr': 0.6851851851851852, 'spectr': 0.7893518518518519, 'mix': 0.8842592592592593, 'tsfresh': 0.8935185185185185, 'mean': 0.7277777777777777}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/links_gain_r1/20261228-115324_agent_reading-the-groups-of-the-robust-map-fro/scripts/step04.py", line 7, in <module>
+    print("Difference from robust_map:", robust_map_result['mean'] - classical_map_result['mean'])
+                                         ^^^^^^^^^^^^^^^^^
+NameError: name 'robust_map_result' is not defined

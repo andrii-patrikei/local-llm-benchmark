@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+(c_re, c_im, width_re, aspect=1.0)
+
+--- stderr ---

@@ -1,0 +1,1 @@
+from som_lab import load_iris

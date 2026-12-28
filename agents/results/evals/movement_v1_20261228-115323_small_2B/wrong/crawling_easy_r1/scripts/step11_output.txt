@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/crawling_easy_r1/20261228-115446_agent_with-robust-map-on-the-spectr-set-crawli
+
+--- stderr ---

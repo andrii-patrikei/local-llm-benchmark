@@ -1,0 +1,49 @@
+{
+ "task": "movement",
+ "hypothesis": {
+  "hypothesis": "The robust map (robust_map) is clearly more accurate, by at least 2 points, than the classical map (classical_map) on each of the five feature sets.",
+  "prediction": ""
+ },
+ "result": null,
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 13,
+  "scripts_run": 12,
+  "scripts_failed": 6,
+  "scripts_timed_out": 0,
+  "script_seconds": 1.1,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 10379,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 17491,
+  "max_context_used": 23976,
+  "hit_context_budget": false,
+  "seconds_total": 65.4
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "08872c5cb544",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:53:24",
+ "finished": "2026-12-28T11:54:29",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

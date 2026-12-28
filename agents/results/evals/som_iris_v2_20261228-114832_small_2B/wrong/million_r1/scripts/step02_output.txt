@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/million_r1/20261228-115057_agent_with-1-000-000-training-steps-the-mean-q/scripts/step02.py", line 4, in <module>
+    Ws = train_many(Xz, seeds=range(200), steps=100_000)
+         ^^^^^^^^^^
+NameError: name 'train_many' is not defined

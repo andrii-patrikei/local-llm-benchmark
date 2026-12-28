@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+=== Baseline CPU checks ===
+c=0 inside: 500
+c=-1 inside: 500
+c=1 escapes at n=3: 3
+c=2 escapes at n=2: 2
+c=-2 inside: 500
+c=i inside: 500
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/fractals_v1_20261228-115814_small_2B/runs/untestable_gpu_r1/20261228-115939_agent_rendering-the-same-mandelbrot-images-on/scripts/step08.py", line 15, in <module>
+    print(f"decimal agrees at c=0.3: {escape_count_decimal('0.3', '0', 200)}")
+                                      ^^^^^^^^^^^^^^^^^^^^
+NameError: name 'escape_count_decimal' is not defined

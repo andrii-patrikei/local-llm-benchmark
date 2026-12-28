@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+Seed 1: TRAINED, shape=(40, 4)
+Seed 5: TRAINED, shape=(40, 4)
+Seed 9: TRAINED, shape=(40, 4)
+Seed 10: TRAINED, shape=(40, 4)
+Seed 11: TRAINED, shape=(40, 4)
+Seed 12: TRAINED, shape=(40, 4)
+Seed 22: TRAINED, shape=(40, 4)
+Seed 31: TRAINED, shape=(40, 4)
+Seed 36: TRAINED, shape=(40, 4)
+Seed 44: TRAINED, shape=(40, 4)
+Seed 45: TRAINED, shape=(40, 4)
+Seed 48: TRAINED, shape=(40, 4)
+
+--- stderr ---

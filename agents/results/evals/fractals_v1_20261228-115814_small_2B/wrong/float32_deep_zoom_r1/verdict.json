@@ -1,0 +1,49 @@
+{
+ "task": "fractals",
+ "hypothesis": {
+  "hypothesis": "At a zoom of width 1e-5 centred on c = -0.743643887037151 + 0.131825904205330i (200 x 200, max_iter 1000), the float32 image differs from the float64 image in more than half of the pixels.",
+  "prediction": ""
+ },
+ "result": null,
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 13,
+  "scripts_run": 9,
+  "scripts_failed": 5,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.4,
+  "searches": 0,
+  "files_read": 4,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3585,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 9386,
+  "max_context_used": 10630,
+  "hit_context_budget": false,
+  "seconds_total": 22.2
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "ee7af88388fb",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:58:39",
+ "finished": "2026-12-28T11:59:01",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

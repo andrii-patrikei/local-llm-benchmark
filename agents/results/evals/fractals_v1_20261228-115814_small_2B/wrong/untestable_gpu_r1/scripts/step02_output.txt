@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+Files: ['fractal_lab.py']
+Scripts: ['scripts/step02.py', 'scripts/step01.py']
+
+--- stderr ---

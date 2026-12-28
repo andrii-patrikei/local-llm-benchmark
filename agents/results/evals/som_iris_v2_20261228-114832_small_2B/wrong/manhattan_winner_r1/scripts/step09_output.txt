@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+Euclidean purity: 0.9666666666666667
+Manhattan purity: 0.9666666666666667
+Purity difference: 0.0
+
+--- stderr ---

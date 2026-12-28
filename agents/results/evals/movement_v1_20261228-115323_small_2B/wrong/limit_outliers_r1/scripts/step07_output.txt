@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+Keys: ['y', 'child', 'row', 'X_rqa', 'names_rqa', 'X_autocorr', 'names_autocorr', 'X_spectr', 'names_spectr', 'X_mix', 'names_mix', 'X_tsfresh', 'names_tsfresh']
+X_rqa shape: (432, 27)
+y_rqa shape: (432,)
+child_rqa type: <class 'numpy.ndarray'>, length: 432
+
+--- stderr ---

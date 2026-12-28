@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+name_groups result: [1 4]
+type: <class 'numpy.ndarray'>
+
+--- stderr ---

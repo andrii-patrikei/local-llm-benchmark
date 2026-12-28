@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+Number of wrong species nodes: 3
+Node 12: correct=versicolor, majority=virginica
+Node 13: correct=versicolor, majority=virginica
+Node 14: correct=versicolor, majority=virginica
+
+Topographic error: 0.02666666666666667
+Node 12: species_in_node=['versicolor' 'virginica' 'virginica' 'virginica']
+Node 13: species_in_node=['versicolor' 'virginica' 'virginica' 'virginica']
+Node 14: species_in_node=['versicolor' 'virginica' 'virginica' 'virginica']
+
+--- stderr ---

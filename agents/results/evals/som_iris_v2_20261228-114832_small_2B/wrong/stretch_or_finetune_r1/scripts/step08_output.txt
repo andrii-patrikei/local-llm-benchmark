@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+som_lab.py files: ['som_lab.py']
+First som_lab.py has 9908 bytes
+
+--- stderr ---

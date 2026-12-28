@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+Training set: 432 children
+Test set: 432 children
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/crawling_easy_r1/20261228-115446_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step10.py", line 21, in <module>
+    crawling_hits = lab[dist(X_test, W, False).argmin(1)] == crawling_idx
+                        ^^^^
+NameError: name 'dist' is not defined. Did you mean: 'dict'?

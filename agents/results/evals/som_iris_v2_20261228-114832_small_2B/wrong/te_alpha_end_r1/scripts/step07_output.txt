@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+Baseline (alpha=(0.01,0.01)): {'qe': 0.38867855330390066, 'te': 0.02, 'nodes_used': 36, 'nodes_total': 40, 'purity': 0.98}
+New (alpha=(0.02,0.02)): {'qe': 0.37526749930858994, 'te': 0.04666666666666667, 'nodes_used': 36, 'nodes_total': 40, 'purity': 0.98}
+TE baseline: 0.02
+TE new: 0.04666666666666667
+
+--- stderr ---

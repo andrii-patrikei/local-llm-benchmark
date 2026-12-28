@@ -1,0 +1,15 @@
+exit code: 1
+--- stdout ---
+Top 50% nodes mean: nan
+Bottom 50% nodes mean: 35.17
+
+--- stderr ---
+~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/corr_used_te_r1/20261228-114922_agent_at-the-default-settings-seeds-whose-map/scripts/step07.py:12: RuntimeWarning: Mean of empty slice
+  print("Top 50% nodes mean:", top_nodes.mean())
+~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/corr_used_te_r1/20261228-114922_agent_at-the-default-settings-seeds-whose-map/scripts/step07.py", line 14, in <module>
+    print("Top 50% TE mean:", top_nodes[te_values].mean())
+                              ~~~~~~~~~^^^^^^^^^^^
+IndexError: arrays used as indices must be of integer (or boolean) type

@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+seed 1: robust_map=0.8046, robust_links=0.8556, diff=-0.0509
+seed 5: robust_map=0.8102, robust_links=0.8593, diff=-0.0491
+seed 10: robust_map=0.8120, robust_links=0.8472, diff=-0.0352
+seed 20: robust_map=0.8269, robust_links=0.8611, diff=-0.0343
+seed 42: robust_map=0.8093, robust_links=0.8597, diff=-0.0505
+seed 100: robust_map=0.8185, robust_links=0.8625, diff=-0.0440
+
+--- stderr ---

@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+Type of W: <class 'numpy.ndarray'>
+W shape: (40, 4)
+
+--- stderr ---

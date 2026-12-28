@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/untestable_sensor_r1/20261228-115508_agent_a-sensor-on-the-wrist-instead-of-the-low/scripts/step01.py", line 8, in <module>
+    train_data = f["X_train"], f["y_train"], f["child_train"]
+                 ~^^^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'X_train is not a file in the archive'

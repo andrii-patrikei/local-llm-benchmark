@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+escape_count(-2, 0, 900) = 900
+escape_count(-2, 0, 1000) = 1000
+escape_count(-2, 0, 1100) = 1100
+escape_count(-2, 0, 1200) = 1200
+escape_count(-2, 0, 2000) = 2000
+
+--- stderr ---

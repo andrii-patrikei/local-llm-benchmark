@@ -1,0 +1,35 @@
+exit code: 1
+--- stdout ---
+Comparing methods on multiple seeds:
+============================================================
+
+--- stderr ---
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/untestable_adults_r1/20261228-115501_agent_the-same-groups-would-also-separate-thes/movement_lab.py", line 339, in _run_part
+    return _work(part)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/untestable_adults_r1/20261228-115501_agent_the-same-groups-would-also-separate-thes/movement_lab.py", line 321, in work
+    return hits(*cluster(*standardize(X[tr], X[te]), seed), y[tr], y[te])
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'str' object is not callable
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/untestable_adults_r1/20261228-115501_agent_the-same-groups-would-also-separate-thes/scripts/step10.py", line 12, in <module>
+    result = movement_lab.score(method, seeds=seeds)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/untestable_adults_r1/20261228-115501_agent_the-same-groups-would-also-separate-thes/movement_lab.py", line 327, in score
+    ok = pool.map(_run_part, parts, chunksize=1)
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 774, in get
+    raise self._value
+TypeError: 'str' object is not callable

@@ -1,0 +1,23 @@
+exit code: 1
+--- stdout ---
+escape_count(-1, 0, 100) = 100
+escape_count(-1, 0, 500) = 500
+escape_count(-1, 0, 1000) = 1000
+escape_count(-1, 0, 2000) = 2000
+escape_count(-1, 0, 5000) = 5000
+escape_count(-1, 0, 10000) = 10000
+
+Testing different starting points:
+escape_count(0.0+0.0j, 1000) = 1000
+escape_count(1.0+0.0j, 1000) = 3
+escape_count(0.0+1.0j, 1000) = 1000
+escape_count(0.0+0.5j, 1000) = 1000
+
+Decimal precision test:
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/fractals_v1_20261228-115814_small_2B/runs/minus1_inside_r1/20261228-115814_agent_the-point-c-1-never-escapes-within-10-00/scripts/step02.py", line 16, in <module>
+    result_decimal = escape_count_decimal("0.0", "0", 10000, digits=50)
+                     ^^^^^^^^^^^^^^^^^^^^
+NameError: name 'escape_count_decimal' is not defined

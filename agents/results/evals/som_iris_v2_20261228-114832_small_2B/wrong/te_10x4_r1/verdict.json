@@ -1,0 +1,49 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "On average over many seeds, a 10x4 grid has a lower topographic error than the 8x5 grid.",
+  "prediction": ""
+ },
+ "result": null,
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 13,
+  "scripts_run": 11,
+  "scripts_failed": 5,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.8,
+  "searches": 0,
+  "files_read": 2,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 13449,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 14208,
+  "max_context_used": 21846,
+  "hit_context_budget": false,
+  "seconds_total": 81.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:48:32",
+ "finished": "2026-12-28T11:49:54",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

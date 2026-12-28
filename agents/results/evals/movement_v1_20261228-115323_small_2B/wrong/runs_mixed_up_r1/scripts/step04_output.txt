@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+Results for 5 seeds: {0: {'autocorr': 0.8564814814814815, 'mean': 0.8564814814814815}, 1: {'autocorr': 0.8564814814814815, 'mean': 0.8564814814814815}, 2: {'autocorr': 0.8449074074074074, 'mean': 0.8449074074074074}, 3: {'autocorr': 0.875, 'mean': 0.875}, 4: {'autocorr': 0.875, 'mean': 0.875}}
+
+
+Detailed task analysis:
+Seed 0: {'autocorr': 0.8564814814814815, 'mean': 0.8564814814814815}
+Seed 1: {'autocorr': 0.8564814814814815, 'mean': 0.8564814814814815}
+Seed 2: {'autocorr': 0.8449074074074074, 'mean': 0.8449074074074074}
+Seed 3: {'autocorr': 0.875, 'mean': 0.875}
+Seed 4: {'autocorr': 0.875, 'mean': 0.875}
+
+--- stderr ---

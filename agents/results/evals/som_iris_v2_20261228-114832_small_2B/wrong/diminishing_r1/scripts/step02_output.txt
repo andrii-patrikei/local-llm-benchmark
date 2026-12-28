@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+5000 steps QE: 0.396027
+10000 steps QE: 0.370626
+20000 steps QE: 0.347103
+QE5000 - QE10000 = 0.025401
+QE10000 - QE20000 = 0.023523
+Hypothesis: (QE10000 - QE20000) < (QE5000 - QE10000) is True
+
+--- stderr ---

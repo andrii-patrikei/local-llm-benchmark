@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+X_rqa shape: (432, 27)
+y_rqa shape: (432,)
+child_rqa length: 432
+Baseline (seed 1) result: {'rqa': 0.4212962962962963, 'autocorr': 0.7175925925925926, 'spectr': 0.8078703703703703, 'mix': 0.9050925925925926, 'tsfresh': 0.9074074074074074, 'mean': 0.7518518518518518}
+Mean: 0.7518518518518518
+
+--- stderr ---

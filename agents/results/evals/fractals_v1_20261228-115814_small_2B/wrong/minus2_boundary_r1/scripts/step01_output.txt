@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+escape_count(-2, 0, 500) = 500
+
+--- stderr ---

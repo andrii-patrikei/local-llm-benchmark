@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+Baseline info: (40, 4)
+Baseline QE: 0.37062577071350045
+Baseline TE: 0.02666666666666667
+Baseline nodes used: 35
+Baseline purity: 0.9666666666666667
+
+--- stderr ---

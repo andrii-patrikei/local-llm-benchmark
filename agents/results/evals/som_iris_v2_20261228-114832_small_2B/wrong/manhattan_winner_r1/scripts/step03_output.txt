@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+d2_euclidean.min: 0.006182221949628622
+d2_euclidean.max: 33.959498298053624
+d2_mah.min: 0.006182221949628622
+d2_mah.max: 33.959498298053624
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/manhattan_winner_r1/20261228-115202_agent_choosing-the-winner-by-manhattan-instead/scripts/step03.py", line 18, in <module>
+    print("d2_euclidean.max - d2_mah.max:", d2_euclidean.max - d2_euclidean.min)
+                                            ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for -: 'builtin_function_or_method' and 'builtin_function_or_method'

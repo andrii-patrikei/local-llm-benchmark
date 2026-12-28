@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+Baseline (seed 42): {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+
+With 25 seeds (sigma=0.4):
+QE: min=0.33559631201804535, max=0.3639911311101245, mean=0.3468, std=0.0062
+TE: min=0.0, max=0.06666666666666667, mean=0.0267, std=0.0181
+Nodes used: min=34, max=37, mean=35.172413793103445
+
+--- stderr ---

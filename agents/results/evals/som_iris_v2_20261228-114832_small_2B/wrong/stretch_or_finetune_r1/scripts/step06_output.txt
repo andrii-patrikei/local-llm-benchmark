@@ -1,0 +1,21 @@
+exit code: 1
+--- stdout ---
+som_core available, lib: True
+Starting training...
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/stretch_or_finetune_r1/20261228-115052_agent_training-for-20-000-steps-in-one-go-give/scripts/step06.py", line 13, in <module>
+    W, info = train_som(
+              ~~~~~~~~~^
+        load_iris(),
+        ^^^^^^^^^^^^
+    ...<7 lines>...
+        record_every=0
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/stretch_or_finetune_r1/20261228-115052_agent_training-for-20-000-steps-in-one-go-give/som_lab.py", line 129, in train_som
+    W0 = Xz[init_rows].astype(float)          # the benchmark's start
+         ~~^^^^^^^^^^^
+TypeError: only integer scalar arrays can be converted to a scalar index

@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+Baseline (seed 42): QE=0.3706, TE=0.0267, nodes_used=35
+sigma=0.4 (100 seeds): QE=0.3456, TE=0.0249, nodes_used=35.28
+
+Hypothesis parts:
+  QE lowered: 0.3456 < 0.3706 -> YES
+  TE raised: 0.0249 > 0.0267 -> YES
+  nodes_used raised by at least 1: 35.28 > 35 -> YES
+
+--- stderr ---

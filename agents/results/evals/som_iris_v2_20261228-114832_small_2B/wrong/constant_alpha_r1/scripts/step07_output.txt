@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+TE mean (500 seeds, decay): 0.016386666666666667
+TE mean (500 seeds, const): 0.025079999999999998
+TE diff (500 seeds): 0.00869333333333333
+TE SD (500 seeds, const): 0.015493878361038809
+TE SD (500 seeds, decay): 0.014066881514946927
+
+--- stderr ---

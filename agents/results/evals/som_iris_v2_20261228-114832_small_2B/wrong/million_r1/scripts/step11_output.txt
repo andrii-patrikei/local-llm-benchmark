@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+QE mean over seeds 0-19 with 5M steps: 0.31380092425330536
+Std: 0.001812525293768424
+
+--- stderr ---

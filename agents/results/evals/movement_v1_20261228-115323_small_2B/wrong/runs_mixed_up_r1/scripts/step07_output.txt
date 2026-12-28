@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+Seed 0: W.shape = (25, 27), W.min = 0.014432005683826625
+Seed 1: W.shape = (25, 27), W.min = 0.011067973064701976
+Seed 2: W.shape = (25, 27), W.min = 0.005989566694425169
+Seed 3: W.shape = (25, 27), W.min = 0.01250358364584503
+Seed 4: W.shape = (25, 27), W.min = 0.009465397588401252
+
+--- stderr ---

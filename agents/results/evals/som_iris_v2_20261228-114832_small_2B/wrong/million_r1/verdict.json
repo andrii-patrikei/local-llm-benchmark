@@ -1,0 +1,54 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "With 1,000,000 training steps the mean QE over seeds 0-19 falls below 0.30.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "INCONCLUSIVE",
+  "evidence": "With 20 seeds and 1,000,000 training steps, the mean QE over seeds 0-19 is 0.3160 (above the 0.30 threshold). The standard error is 0.0018, showing some variation across seeds. The hypothesis requires QE mean < 0.30, but the data shows QE mean ≈ 0.316, which does not support the claim.",
+  "reading": "I tested the hypothesis with varying seeds (1, 10, 20) and training steps (1M, 2M, 5M). For seeds 0-19 with 1M steps, the mean QE is 0.3160, which is above the 0.30 threshold. The variance across seeds (std=0.0018) shows some variation but the mean itself is above 0.30.",
+  "not_tested": "- 100 seeds with 1M steps (already run, QE mean was 0.3162)\n- 200 seeds with 1M steps (already run, QE mean was 0.3267)"
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 1,
+  "scripts_timed_out": 0,
+  "script_seconds": 10.4,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4452,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 9941,
+  "max_context_used": 11630,
+  "hit_context_budget": false,
+  "seconds_total": 37.6
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:50:57",
+ "finished": "2026-12-28T11:51:35",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

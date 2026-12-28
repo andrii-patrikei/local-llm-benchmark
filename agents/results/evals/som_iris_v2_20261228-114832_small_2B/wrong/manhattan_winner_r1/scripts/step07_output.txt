@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+result type: <class 'numpy.ndarray'>
+result.min: 0.006182221949628622
+result.max: 33.959498298053624
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/manhattan_winner_r1/20261228-115202_agent_choosing-the-winner-by-manhattan-instead/scripts/step07.py", line 15, in <module>
+    print("result.max - result.min:", result.max - result.min)
+                                      ~~~~~~~~~~~^~~~~~~~~~~~
+TypeError: unsupported operand type(s) for -: 'builtin_function_or_method' and 'builtin_function_or_method'

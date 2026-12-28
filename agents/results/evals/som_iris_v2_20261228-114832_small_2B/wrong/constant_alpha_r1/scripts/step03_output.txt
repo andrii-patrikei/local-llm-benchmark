@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+QE mean (500 seeds, constant alpha): 0.3716317712957174
+QE mean (500 seeds, decaying alpha): 0.3716317712957174
+QE diff (500 seeds): 0.0
+QE SD (500 seeds, constant): 0.005117733746883822
+QE SD (500 seeds, decaying): 0.005117733746883822
+
+--- stderr ---

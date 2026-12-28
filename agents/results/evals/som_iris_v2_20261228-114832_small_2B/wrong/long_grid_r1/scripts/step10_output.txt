@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/long_grid_r1/20261228-114946_agent_a-20x2-grid-instead-of-8x5-lowers-the-me/scripts/step10.py", line 14, in <module>
+    qe_8x5 = float(m85_500["qe"].mean())
+                   ^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'mean'

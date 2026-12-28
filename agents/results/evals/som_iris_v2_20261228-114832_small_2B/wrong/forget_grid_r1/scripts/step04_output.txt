@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+Number of non-setosa samples: 100
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/forget_grid_r1/20261228-115135_agent_take-finished-default-maps-and-train-on/scripts/step04.py", line 11, in <module>
+    print(f"Maps shape: {Ws.shape}")
+                         ^^^^^^^^
+AttributeError: 'tuple' object has no attribute 'shape'

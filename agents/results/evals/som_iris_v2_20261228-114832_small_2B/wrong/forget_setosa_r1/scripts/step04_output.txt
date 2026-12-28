@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/forget_setosa_r1/20261228-115130_agent_take-finished-default-maps-and-train-on/scripts/step04.py", line 14, in <module>
+    node_counts = np.bincount(node_indices[non_setosa_indices[0]])
+                                           ^^^^^^^^^^^^^^^^^^
+NameError: name 'non_setosa_indices' is not defined

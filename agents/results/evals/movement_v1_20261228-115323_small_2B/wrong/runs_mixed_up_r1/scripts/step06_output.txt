@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+Seed 0: W0.min=0.003965, W1.min=0.015318
+  Are they equal? False
+
+Seed 1: W0.min=0.015318, W1.min=0.003262
+  Are they equal? False
+
+Seed 2: W0.min=0.003262, W1.min=0.006480
+  Are they equal? False
+
+Seed 3: W0.min=0.006480, W1.min=0.007525
+  Are they equal? False
+
+Seed 4: W0.min=0.007525, W1.min=0.004128
+  Are they equal? False
+
+
+--- stderr ---

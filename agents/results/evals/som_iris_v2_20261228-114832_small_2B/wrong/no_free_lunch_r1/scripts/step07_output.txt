@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-114832_small_2B/runs/no_free_lunch_r1/20261228-115111_agent_there-is-a-final-sigma-between-0-5-and-1/scripts/step07.py", line 53, in <module>
+    ws, = train_many_fixed(Xz, seeds=range(200), sigma={0.5: 0.8}, rows=8, cols=5, steps=10000, alpha=(0.5, 0.01), seed=42)
+          ^^^^^^^^^^^^^^^^
+NameError: name 'train_many_fixed' is not defined. Did you mean: 'train_som_fixed'?

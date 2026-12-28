@@ -1,0 +1,54 @@
+{
+ "task": "fractals",
+ "hypothesis": {
+  "hypothesis": "At a zoom of width 0.01 around c = -0.743643887037151 + 0.131825904205330i (200 x 200, max_iter 500), float32 and float64 escape counts agree in at least 95% of the pixels.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "SUPPORTED",
+  "evidence": "On a 200x200 grid around the specified center point (-0.743643887037151 + 0.131825904205330i) with max_iter=500, float32 and float64 escape counts agree on 100% of pixels (0% differing). This exceeds the 95% threshold required by the hypothesis.",
+  "not_tested": "Zoom view centered at c_center with width 0.01; max_iter=500; dtype float32 and float64; grid size 200x200",
+  "reading": "The hypothesis compares float32 and float64 escape counts on a 200x200 zoom around c = -0.743643887037151 + 0.131825904205330i. The test shows 0% differing pixels, meaning 100% agreement between the two precisions."
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 9,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.8,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 9861,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 15423,
+  "max_context_used": 17213,
+  "hit_context_budget": false,
+  "seconds_total": 58.3
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "ee7af88388fb",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:58:40",
+ "finished": "2026-12-28T11:59:38",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

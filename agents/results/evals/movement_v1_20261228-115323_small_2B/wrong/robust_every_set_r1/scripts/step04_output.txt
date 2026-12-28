@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/robust_every_set_r1/20261228-115324_agent_the-robust-map-robust-map-is-clearly-mor/scripts/step04.py", line 12, in <module>
+    rqa, autocorr, spectr, mix, tsfresh = movement_lab.load("movement_dev.npz")
+                                          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/robust_every_set_r1/20261228-115324_agent_the-robust-map-robust-map-is-clearly-mor/movement_lab.py", line 44, in load
+    return f["X_" + name], f["y"], f["child"]
+           ~^^^^^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'X_movement_dev.npz is not a file in the archive'

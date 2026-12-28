@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+init_rows type: <class 'numpy.ndarray'>
+init_rows shape: (40,)
+init_rows dtype: int64
+init_rows[0]: 13
+np.array_equal(init_rows, init_rows): True
+Xz shape: (150, 4)
+W0 shape: (40, 4)
+
+--- stderr ---

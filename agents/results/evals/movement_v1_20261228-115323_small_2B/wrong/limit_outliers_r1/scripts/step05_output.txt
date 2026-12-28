@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+Keys: ['y', 'child', 'row', 'X_rqa', 'names_rqa', 'X_autocorr', 'names_autocorr', 'X_spectr', 'names_spectr', 'X_mix', 'names_mix', 'X_tsfresh', 'names_tsfresh']
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/limit_outliers_r1/20261228-115416_agent_limiting-the-standardized-features-to-th/scripts/step05.py", line 5, in <module>
+    print("X shape:", f['X_movement_dev.npz'].shape)
+                      ~^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'X_movement_dev.npz is not a file in the archive'

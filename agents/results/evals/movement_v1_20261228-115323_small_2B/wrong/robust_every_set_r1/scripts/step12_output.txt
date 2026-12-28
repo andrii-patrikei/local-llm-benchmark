@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+Loaded rqa: X shape = (432, 27)
+
+--- stderr ---

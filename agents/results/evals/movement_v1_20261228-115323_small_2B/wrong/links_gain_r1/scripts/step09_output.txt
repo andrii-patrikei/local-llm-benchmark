@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+classical_map mean: 0.7277777777777777
+robust_map mean: 0.8092592592592591
+robust_links mean: 0.8597222222222222
+
+classical_map - robust_map: -0.08148148148148138
+robust_map - robust_links: -0.05046296296296304
+robust_links - classical_map: 0.13194444444444442
+
+--- stderr ---

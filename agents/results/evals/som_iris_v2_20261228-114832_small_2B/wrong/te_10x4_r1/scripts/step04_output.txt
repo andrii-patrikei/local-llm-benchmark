@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+Type of W: <class 'numpy.ndarray'>
+Length of W: 40
+W[0] type: <class 'numpy.ndarray'>
+W[0] shape: (4,)
+First 5 elements of W[0]: [ 2.01503407 -0.09736719  1.48521368  1.20303001]
+
+--- stderr ---

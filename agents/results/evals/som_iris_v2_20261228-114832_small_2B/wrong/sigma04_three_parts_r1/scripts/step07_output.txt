@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+sigma=0.4 (100 seeds):
+QE: mean=0.3456, std=0.0054, min=0.3347, max=0.3640
+TE: mean=0.0249, std=0.0187, min=0.0000, max=0.0667
+Nodes used: mean=35.28, min=34.00, max=37.00
+
+--- stderr ---

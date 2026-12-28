@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+dist(W_100, W_100) shape: (25, 25)
+dist(W_100, W_1000) shape: (25, 25)
+
+--- stderr ---

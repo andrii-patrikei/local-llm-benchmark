@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+Keys in npz file:
+  y
+  child
+  row
+  X_rqa
+  names_rqa
+  X_autocorr
+  names_autocorr
+  X_spectr
+  names_spectr
+  X_mix
+  names_mix
+  X_tsfresh
+  names_tsfresh
+
+--- stderr ---

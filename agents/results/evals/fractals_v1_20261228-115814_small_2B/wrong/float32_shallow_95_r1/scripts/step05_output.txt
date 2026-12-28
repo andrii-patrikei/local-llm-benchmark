@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+Zoom view: re=-100.7436438870 to 99.2563561130, im=-99.8681740958 to 100.1318259042
+Width: 200, Height: 200
+float64 counts shape: (200, 200), dtype: int32
+float32 counts shape: (200, 200), dtype: int32
+Number of differing pixels: 0
+Percentage of differing pixels: 0.0
+Percentage of agreeing pixels: 100.0
+
+--- stderr ---

@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-115323_small_2B/runs/links_gain_r1/20261228-115324_agent_reading-the-groups-of-the-robust-map-fro/scripts/step01.py", line 6, in <module>
+    result = score(robust_map, seeds=(42,))
+                   ^^^^^^^^^^
+NameError: name 'robust_map' is not defined

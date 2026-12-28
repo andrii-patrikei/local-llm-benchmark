@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+Baseline (seed 42, sigma=0.5): QE=0.3706, TE=0.0267, nodes_used=35
+sigma=0.5 (100 seeds): QE=0.3715, TE=0.0158, nodes_used=35.13
+sigma=0.4 (100 seeds): QE=0.3456, TE=0.0249, nodes_used=35.28
+
+--- stderr ---

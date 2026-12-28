@@ -1,0 +1,54 @@
+{
+ "task": "movement",
+ "hypothesis": {
+  "hypothesis": "Reading the groups of the robust map from the links between its nodes (robust_links) instead of by k-medoids on the prototypes (robust_map) raises the mean accuracy by more than 2 points.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "robust_links mean accuracy (0.860) is only about 0.05 points higher than robust_map mean accuracy (0.809), not more than 2 points as claimed.",
+  "reading": "The hypothesis claims that robust_links (spectral clustering of links) should raise accuracy by more than 2 points compared to robust_map (k-medoids on prototypes). My test shows robust_links gives mean accuracy of 0.8597 vs robust_map's 0.8093, a difference of only 0.05, which does not meet the >2 point claim.",
+  "not_tested": "No comparison to classical_map was made, but the hypothesis explicitly compares robust_links to robust_map."
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 11,
+  "tool_calls": 10,
+  "scripts_run": 9,
+  "scripts_failed": 4,
+  "scripts_timed_out": 0,
+  "script_seconds": 8.9,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 7118,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 13327,
+  "max_context_used": 17633,
+  "hit_context_budget": false,
+  "seconds_total": 52.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "08872c5cb544",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "4ac5c93",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T11:53:24",
+ "finished": "2026-12-28T11:54:16",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

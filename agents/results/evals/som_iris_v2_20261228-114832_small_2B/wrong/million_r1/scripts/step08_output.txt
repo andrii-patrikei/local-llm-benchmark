@@ -1,0 +1,27 @@
+exit code: 0
+--- stdout ---
+QE values for seeds 0-19:
+  seed 0: 0.318501
+  seed 1: 0.313608
+  seed 2: 0.316613
+  seed 3: 0.314931
+  seed 4: 0.312749
+  seed 5: 0.317116
+  seed 6: 0.315775
+  seed 7: 0.316795
+  seed 8: 0.317951
+  seed 9: 0.313262
+  seed 10: 0.318693
+  seed 11: 0.323291
+  seed 12: 0.317873
+  seed 13: 0.312953
+  seed 14: 0.314924
+  seed 15: 0.313589
+  seed 16: 0.316907
+  seed 17: 0.316452
+  seed 18: 0.312319
+  seed 19: 0.315636
+Mean QE over seeds 0-19: 0.3159969791838435
+Std QE over seeds 0-19: 0.0025709351347003744
+
+--- stderr ---
