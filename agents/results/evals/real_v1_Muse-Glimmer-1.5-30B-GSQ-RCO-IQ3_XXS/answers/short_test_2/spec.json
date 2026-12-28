@@ -1,0 +1,35 @@
+{
+  "decided": [
+    "Child names are sorted in plain lexicographic ascending order and numbered from 0; fold is i mod 9, with that fold's children as test and the other 48 children as training.",
+    "CSV is parsed according to RFC 4180; the columns are child, task, then the 27 feature columns in header order.",
+    "For each scaling, the prototype for a task is the mean over all scaled training recordings whose true task is that task, not an average of per-child means.",
+    "For the common scale, the training fold's global mean and sample standard deviation (n-1) over its 384 recordings are used to scale both training recordings (for prototypes) and test recordings, and all 8 recordings of each test child are classified; a zero standard deviation gives scaled value 0.",
+    "Standard deviations use the sample denominator n-1 (k-1 for a test child with k recordings), and a zero standard deviation gives scaled value 0.",
+    "A tie in Euclidean distance is resolved by choosing the smaller task number.",
+    "'enough' is the smallest k such that share_own for k and for every larger k up to 8 is strictly greater than share_common."
+  ],
+  "results": [
+    {
+      "name": "share_own",
+      "meaning": "List of 7 shares for k = 2, 3, 4, 5, 6, 7, 8, using the own scale, each share being right answers divided by all answers over all choices of k recordings and all 54 children",
+      "tolerance": 1e-09,
+      "example": "The list is in k order starting at k=2, so the first entry is the k=2 share and the last entry is the k=8 share."
+    },
+    {
+      "name": "share_common",
+      "meaning": "Share of all 432 recordings classified correctly using the common scale, averaged over the 9 folds",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "enough",
+      "meaning": "Smallest k from which share_own is strictly better than share_common for this k and for all larger k up to 8",
+      "tolerance": 0.0
+    },
+    {
+      "name": "right_with_3",
+      "meaning": "Total number of correct classifications for k=3 using the own scale, over all C(8,3) choices per child and all 54 children",
+      "tolerance": 0.0,
+      "example": "This is a count of correct answers, not a share; e.g. 9072 total answers for k=3 would correspond to share_own for k=3 = right_with_3 / 9072."
+    }
+  ]
+}

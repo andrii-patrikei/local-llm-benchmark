@@ -1,0 +1,50 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "work_normal",
+      "meaning": "Total number of picture-node distance calculations during training of the normal 16x16 map",
+      "tolerance": 0.0
+    },
+    {
+      "name": "work_growing",
+      "meaning": "Total number of picture-node distance calculations during training of the growing map across its 4x4, 8x8, and 16x16 stages",
+      "tolerance": 0.0
+    },
+    {
+      "name": "work_rival",
+      "meaning": "Total number of picture-node distance calculations during training of the fair rival 16x16 map",
+      "tolerance": 0.0
+    },
+    {
+      "name": "error_normal",
+      "meaning": "Quantization error of the finished normal 16x16 map: mean Euclidean distance between each of the 600 pictures and its winner",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "error_growing",
+      "meaning": "Quantization error of the finished growing 16x16 map: mean Euclidean distance between each of the 600 pictures and its winner",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "error_rival",
+      "meaning": "Quantization error of the finished fair rival 16x16 map: mean Euclidean distance between each of the 600 pictures and its winner",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "empty_normal",
+      "meaning": "Number of nodes among the 256 nodes of the finished normal map that win no picture",
+      "tolerance": 0.0
+    },
+    {
+      "name": "empty_growing",
+      "meaning": "Number of nodes among the 256 nodes of the finished growing map that win no picture",
+      "tolerance": 0.0
+    },
+    {
+      "name": "empty_rival",
+      "meaning": "Number of nodes among the 256 nodes of the finished fair rival map that win no picture",
+      "tolerance": 0.0
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "setosa_nodes_a",
+      "meaning": "Total number of nodes belonging to setosa, summed over the 20 seeds using list A",
+      "tolerance": 0.0,
+      "example": "If three maps have 5, 6 and 4 setosa nodes, the total is 15, not the average 5."
+    },
+    {
+      "name": "setosa_nodes_b",
+      "meaning": "Total number of nodes belonging to setosa, summed over the 20 seeds using list B",
+      "tolerance": 0.0,
+      "example": "If three maps have 5, 6 and 4 setosa nodes, the total is 15, not the average 5."
+    },
+    {
+      "name": "others_nodes_a",
+      "meaning": "Total number of nodes belonging to versicolor or virginica, summed over the 20 seeds using list A",
+      "tolerance": 0.0,
+      "example": "If three maps have 10, 12 and 9 other-species nodes, the total is 31, not the average."
+    },
+    {
+      "name": "others_nodes_b",
+      "meaning": "Total number of nodes belonging to versicolor or virginica, summed over the 20 seeds using list B",
+      "tolerance": 0.0,
+      "example": "If three maps have 10, 12 and 9 other-species nodes, the total is 31, not the average."
+    },
+    {
+      "name": "quantization_error_a",
+      "meaning": "Mean over the 20 maps of the mean Euclidean distance from each of the 150 flowers to its winner on the finished map using list A, in scaled measurement units",
+      "tolerance": 1e-09,
+      "example": "If three maps have mean errors 0.5, 0.6 and 0.7, the handed-in value is 0.6, the mean of the map means, not their sum."
+    },
+    {
+      "name": "quantization_error_b",
+      "meaning": "Mean over the 20 maps of the mean Euclidean distance from each of the 150 flowers to its winner on the finished map using list B, in scaled measurement units",
+      "tolerance": 1e-09,
+      "example": "If three maps have mean errors 0.5, 0.6 and 0.7, the handed-in value is 0.6, the mean of the map means, not their sum."
+    },
+    {
+      "name": "maps_with_more",
+      "meaning": "Number of the 20 seeds for which the number of setosa nodes with list B is strictly greater than with list A",
+      "tolerance": 0.0,
+      "example": "If for three seeds the B minus A differences are +1, 0 and -2, the count is 1, because only a strict increase counts."
+    }
+  ]
+}

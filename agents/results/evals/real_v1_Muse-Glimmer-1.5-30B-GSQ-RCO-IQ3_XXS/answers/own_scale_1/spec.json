@@ -1,0 +1,31 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "right_common",
+      "meaning": "Number of the 432 test recordings correctly classified with the common scale, across all 9 folds.",
+      "tolerance": 0.0
+    },
+    {
+      "name": "right_own",
+      "meaning": "Number of the 432 test recordings correctly classified with the own scale, across all 9 folds.",
+      "tolerance": 0.0
+    },
+    {
+      "name": "children_better",
+      "meaning": "Number of children (out of 54) with more correct recordings under the own scale than under the common scale.",
+      "tolerance": 0.0
+    },
+    {
+      "name": "children_worse",
+      "meaning": "Number of children (out of 54) with fewer correct recordings under the own scale than under the common scale.",
+      "tolerance": 0.0
+    },
+    {
+      "name": "mixed_up",
+      "meaning": "With the common scale, the unordered pair of distinct tasks most often confused, as [smaller task, larger task, total confusion count across both directions].",
+      "tolerance": 0.0,
+      "example": "If task 1 is predicted as 2 twice and task 2 is predicted as 1 once, the pair is [1, 2, 3]; correct predictions do not count."
+    }
+  ]
+}

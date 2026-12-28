@@ -1,0 +1,39 @@
+{
+  "decided": [
+    "Training recording numbers are 0-based in the order given in the file, preserving file order after filtering for a fold.",
+    "Second-best node is the next node after the winner when nodes are ordered by Euclidean distance ascending, then by node number ascending.",
+    "Hierarchical grouping uses average linkage; on ties for the smallest average distance, merge the pair whose groups have the smallest smallest-node numbers, compared lexicographically.",
+    "Scaling for every child uses that child's 8 recordings in the file, with standard deviation using denominator n-1 = 7; a zero standard deviation gives scaled value 0."
+  ],
+  "results": [
+    {
+      "name": "quantization_error",
+      "meaning": "Mean Euclidean distance over all 432 scaled recordings in part 1 between each recording and its winner on the finished map",
+      "tolerance": 1e-09,
+      "example": "If two recordings have distances 2 and 4 to their winners, the quantization error is (2+4)/2 = 3.0, not 6."
+    },
+    {
+      "name": "topographic_error",
+      "meaning": "Share of all 432 recordings in part 1 whose best and second-best nodes are not neighbours (side or corner neighbours only)",
+      "tolerance": 1e-09,
+      "example": "If 4 recordings are evaluated and 1 has best and second-best nodes that are not neighbours, the topographic error is 1/4 = 0.25, not 1."
+    },
+    {
+      "name": "empty_nodes",
+      "meaning": "Number of the 25 nodes in part 1 that win no recording",
+      "tolerance": 0.0
+    },
+    {
+      "name": "right_by_node",
+      "meaning": "Count of all 432 recordings in part 2 correctly assigned by winner-node task, summed over the 9 folds",
+      "tolerance": 0.0,
+      "example": "This is a count out of 432, not a share: 10 correct recordings gives 10, not 10/432."
+    },
+    {
+      "name": "right_by_group",
+      "meaning": "Count of all 432 recordings in part 2 correctly assigned by winner-node's group task, summed over the 9 folds",
+      "tolerance": 0.0,
+      "example": "This is a count out of 432, not a share: 10 correct recordings gives 10, not 10/432."
+    }
+  ]
+}

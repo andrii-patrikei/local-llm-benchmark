@@ -1,0 +1,47 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "setosa_nodes_a",
+      "meaning": "Total number of nodes belonging to setosa, summed over the 20 seeds using list A",
+      "tolerance": 0.0,
+      "example": "If three maps have 4, 5 and 6 setosa nodes, the summed result is 15, not 3 maps or a mean of 5."
+    },
+    {
+      "name": "setosa_nodes_b",
+      "meaning": "Total number of nodes belonging to setosa, summed over the 20 seeds using list B",
+      "tolerance": 0.0,
+      "example": "If three maps have 4, 5 and 6 setosa nodes, the summed result is 15, not 3 maps or a mean of 5."
+    },
+    {
+      "name": "others_nodes_a",
+      "meaning": "Total number of nodes belonging to either of the two non-setosa species, summed over the 20 seeds using list A",
+      "tolerance": 0.0,
+      "example": "If three maps have 20, 22 and 21 nodes belonging to either non-setosa species, the summed result is 63, counting both other species together."
+    },
+    {
+      "name": "others_nodes_b",
+      "meaning": "Total number of nodes belonging to either of the two non-setosa species, summed over the 20 seeds using list B",
+      "tolerance": 0.0,
+      "example": "If three maps have 20, 22 and 21 nodes belonging to either non-setosa species, the summed result is 63, counting both other species together."
+    },
+    {
+      "name": "quantization_error_a",
+      "meaning": "Mean Euclidean distance in scaled measurement units from each of the 150 flowers to its winner, averaged first within each map and then over the 20 seeds using list A",
+      "tolerance": 1e-09,
+      "example": "If one map has distances 1, 2 and 3, its mean is 2; averaging map means of 2 and 4 gives 3."
+    },
+    {
+      "name": "quantization_error_b",
+      "meaning": "Mean Euclidean distance in scaled measurement units from each of the 150 flowers to its winner, averaged first within each map and then over the 20 seeds using list B",
+      "tolerance": 1e-09,
+      "example": "If one map has distances 1, 2 and 3, its mean is 2; averaging map means of 2 and 4 gives 3."
+    },
+    {
+      "name": "maps_with_more",
+      "meaning": "Number of the 20 seeds for which the setosa node count with list B is strictly greater than with list A",
+      "tolerance": 0.0,
+      "example": "For four seeds with (A,B) pairs (5,6), (3,3), (7,4) and (2,5), the count is 2, counting only strictly greater cases."
+    }
+  ]
+}

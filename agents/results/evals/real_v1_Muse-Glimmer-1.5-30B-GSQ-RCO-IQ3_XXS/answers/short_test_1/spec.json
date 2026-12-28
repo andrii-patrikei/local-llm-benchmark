@@ -1,0 +1,28 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "share_own",
+      "meaning": "List of 7 shares for k = 2, 3, 4, 5, 6, 7, 8, each being the number of correct task predictions divided by the total number of predictions over all subsets of size k and all 54 children, using own scaling",
+      "tolerance": 1e-09,
+      "example": "If there are 2 correct answers out of 4 predictions, the share is 0.5, not 2."
+    },
+    {
+      "name": "share_common",
+      "meaning": "Share of correct task predictions among all 432 recordings using the common training-fold scaling",
+      "tolerance": 1e-09,
+      "example": "If 216 of 432 recordings are correct, the share is 0.5, not 216."
+    },
+    {
+      "name": "enough",
+      "meaning": "Smallest k in 2..8 such that share_own for k and for every larger k is strictly greater than share_common",
+      "tolerance": 0.0
+    },
+    {
+      "name": "right_with_3",
+      "meaning": "Total number of correct task predictions for k = 3, over all subsets of 3 recordings and all 54 children, using own scaling",
+      "tolerance": 0.0,
+      "example": "One child has C(8, 3) = 56 subsets of 3 recordings, each subset gives 3 predictions, so one child contributes 168 predictions in total."
+    }
+  ]
+}

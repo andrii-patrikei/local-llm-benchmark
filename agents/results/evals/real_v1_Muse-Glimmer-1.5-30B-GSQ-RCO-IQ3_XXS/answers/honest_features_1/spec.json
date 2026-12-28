@@ -1,0 +1,38 @@
+{
+  "decided": [
+    "Child names are sorted lexicographically ascending by their string value and then numbered from 0.",
+    "Feature numbers are 0-based in the order of the feature columns in movement.csv, after child and task."
+  ],
+  "results": [
+    {
+      "name": "right_honest",
+      "meaning": "Number of correct predictions among all 432 recordings in the honest nested-fold procedure",
+      "tolerance": 0.0,
+      "example": "If 3 recordings are tested and 2 are correct, the value is 2 recordings, not 1 child or 2 tasks."
+    },
+    {
+      "name": "right_convenient",
+      "meaning": "Number of correct predictions among all 432 recordings in the convenient procedure using features selected from all 54 children",
+      "tolerance": 0.0,
+      "example": "If 3 recordings are tested and 2 are correct, the value is 2 recordings, not 1 child or 2 tasks."
+    },
+    {
+      "name": "features_all",
+      "meaning": "The five feature numbers selected once using all 54 children, in the order in which they were greedily chosen",
+      "tolerance": 0.0,
+      "example": "If features are chosen in order 5, then 2, then 9, the list is [5, 2, 9], not the sorted list [2, 5, 9]."
+    },
+    {
+      "name": "features_fold_0",
+      "meaning": "The five feature numbers selected for honest fold 0 using only the other 48 children, in the order in which they were greedily chosen",
+      "tolerance": 0.0,
+      "example": "If features are chosen in order 5, then 2, then 9, the list is [5, 2, 9], not the sorted list [2, 5, 9]."
+    },
+    {
+      "name": "always_chosen",
+      "meaning": "Number of distinct features that appear in the five-feature set for every one of the 9 honest folds",
+      "tolerance": 0.0,
+      "example": "If two fold sets are {0, 1, 2, 3, 4} and {0, 1, 5, 6, 7}, their intersection has size 2, so the count is 2."
+    }
+  ]
+}

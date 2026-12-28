@@ -1,0 +1,35 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "right_honest",
+      "meaning": "Number of correctly classified recordings out of 432 in the honest way, with per-fold feature selection",
+      "tolerance": 0.0,
+      "example": "If 1 of 3 recordings is correct, the value is 1, not 0.333"
+    },
+    {
+      "name": "right_convenient",
+      "meaning": "Number of correctly classified recordings out of 432 in the convenient way, with the same five features selected once from all children",
+      "tolerance": 0.0,
+      "example": "If 1 of 3 recordings is correct, the value is 1, not 0.333"
+    },
+    {
+      "name": "features_all",
+      "meaning": "The five feature numbers (0-based in file order) chosen once using all 54 children, in the order they were greedily chosen",
+      "tolerance": 0.0,
+      "example": "[2, 5, 1, 4, 3] means feature 2 was chosen first and feature 5 second; it is not sorted ascending"
+    },
+    {
+      "name": "features_fold_0",
+      "meaning": "The five feature numbers (0-based in file order) chosen for honest fold 0 (sorted child index i with i mod 9 = 0 held out), in the order they were greedily chosen",
+      "tolerance": 0.0,
+      "example": "[2, 5, 1, 4, 3] means feature 2 was chosen first and feature 5 second; it is not sorted ascending"
+    },
+    {
+      "name": "always_chosen",
+      "meaning": "Number of distinct feature numbers that appear in the five-feature set of all 9 honest folds, i.e. the size of the intersection of the 9 fold feature sets",
+      "tolerance": 0.0,
+      "example": "If the three fold sets are {1,2,3}, {2,3,4} and {2,4,5}, only feature 2 is in all of them, so the value is 1"
+    }
+  ]
+}

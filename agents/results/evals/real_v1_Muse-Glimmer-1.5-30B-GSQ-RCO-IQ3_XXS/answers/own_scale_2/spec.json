@@ -1,0 +1,34 @@
+{
+  "decided": [
+    "mixed_up counts only incorrect predictions, using the unordered pair of true and predicted tasks, with both directions summed",
+    "own scaling is applied to each child separately, using that child's 8 recordings, for both training and test recordings"
+  ],
+  "results": [
+    {
+      "name": "right_common",
+      "meaning": "Number of the 432 test recordings correctly classified with the common scale, across all 9 folds",
+      "tolerance": 0.0
+    },
+    {
+      "name": "right_own",
+      "meaning": "Number of the 432 test recordings correctly classified with the own scale, across all 9 folds",
+      "tolerance": 0.0
+    },
+    {
+      "name": "children_better",
+      "meaning": "Number of children with more correct recordings out of 8 with the own scale than with the common scale",
+      "tolerance": 0.0
+    },
+    {
+      "name": "children_worse",
+      "meaning": "Number of children with fewer correct recordings out of 8 with the own scale than with the common scale",
+      "tolerance": 0.0
+    },
+    {
+      "name": "mixed_up",
+      "meaning": "Most frequent unordered pair of distinct tasks confused with the common scale, as a list [smaller task, larger task, total count in both directions]",
+      "tolerance": 0.0,
+      "example": "If one recording has true task 1 predicted as 3 and another has true task 3 predicted as 1, they contribute 2 to pair [1, 3]; correct predictions are not counted."
+    }
+  ]
+}
