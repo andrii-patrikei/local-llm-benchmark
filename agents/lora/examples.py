@@ -1,4 +1,4 @@
-"""Step 2: the big Qwen solves the training claims. Only right and clean solutions become examples.
+"""Step 2: a big model solves the training claims. Only right and clean solutions become examples.
 
   python lora/examples.py --hours 2      # goes on where the last block stopped; Ctrl+C ends it early
   python lora/examples.py --show         # only count what is there
@@ -140,7 +140,7 @@ def report(rows, total, max_tokens):
     good = [r for r in rows if not r[1]]
     model = Counter(os.path.basename(str(((r.get("coder") or {}).get("server") or {}).get("model_path"))) for _, _, r, _ in rows)
     L = ["# Examples for the small model", "",
-         f"**{len(good)} examples** from {len(rows)} solved claims (there are {total}). The big Qwen was right in {right} of {len(rows)}"
+         f"**{len(good)} examples** from {len(rows)} solved claims (there are {total}). The teacher was right in {right} of {len(rows)}"
          + (f" ({right / len(rows):.0%})." if rows else "."), "", f"Solved by: {', '.join(model)}. An example has at most {max_tokens:,} tokens.", "",
          "| Why a solution was not used | Claims |", "|---|---|"]
     L += [f"| {w} | {n} |" for w, n in Counter(w for _, w, _, _ in rows if w).most_common()]

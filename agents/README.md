@@ -15,6 +15,7 @@ my research, children's movement recordings
 | Result | Numbers | Check it |
 |---|---|---|
 | **Compare every child with itself.** One step before the map: scale each feature over the child's own recordings, not over all children | The published map puts 92.4% instead of 73.4% of the recordings of unseen children into the right group. On 27 children set aside first: +19.4 points, better for all 27 | [child_zscore](experiments/child_zscore/report.md) |
+| **A map for raw recordings (pairs map)**, which learns its distance from pairs of recordings, without task names and without hand-picked features. Program and rule were in git before the test | 95.8% of the recordings of the 27 locked children are in the right group. A standard map on the same raw signals gets 60.2%, a method that sees the labels 98.1%. The published map on its best feature set gets 92.3%, with other splits of the children | [look 7](results/locked_log.md), [program](experiments/locked_pairs_map/run.py) |
 | **A better way to read a trained map**: from the links between its nodes, and with ten small maps that vote | 86.6% and 88.1% with the old scale, 93.8% and 95.1% with the new one. Clustering without any map gets 94.0%, so the map is worth it as a picture, not for the accuracy | [movement_reading](experiments/movement_reading/report.md) |
 | **The local models search for improvements**: 481 ideas in 12 hours, with 640 random settings as the control | They found the last 1.5 points: 94.7% became 96.2% on the 27 children set aside, a method that sees the labels gets 97.4%. About half of it is one idea, features that do not repeat each other (whitening). And the ideas that could not be built led to the first row | [whitening](experiments/whitening/report.md), [Step 10](#step-10-the-team-improves-a-real-method) |
 | **The ideas are the bottleneck, not the building.** Haiku, Sonnet and Opus took the place of Qwen in the same loop | Opus: 5 real gains in 8 ideas, its method gets 97.5% on the 27 children set aside. Qwen: 2 in 90 and 96.1%. Haiku and Sonnet: 2 small ones in 40. But from the text alone small models, the local Qwen included, got about 70% of the gain of the first four ideas of Opus. Thinking before it writes does not help Qwen (1 real gain in 20 ideas), and Muse Glimmer 1.5 30B had none in 20 | [cloud_ideas](experiments/cloud_ideas/report.md) |
@@ -24,6 +25,7 @@ my research, children's movement recordings
 | **A second model is as good a coder as the first**: Muse Glimmer 1.5 30B (3 bits, completely on the graphics card) on the same 49 claims | 47 right, Qwen 46. It needs 1,830 instead of 4,990 tokens per claim, and 3.5% instead of 12% of its scripts crash. Both of its wrong answers are also wrong with Qwen | [exam](results/lora/exam.md) |
 | **It also sees mistakes in plots**: 24 plots with one planted mistake and the same 24 without it | The code check (`check_figure`) finds 7, Muse 22, Qwen 18. Each model calls one good plot wrong. Muse and the code check together find 23. Qwen thinks four times as long, and six of its answers were cut off at the limit of 8,192 tokens | [eye test](results/evals/plots_v1_20261223-223837_Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS/summary.md) |
 | **And it is the better programmer**: a self-organizing map and the Mandelbrot set in Python, R, Julia and C++, three tries each, checked by plain code | Muse solved 24 of 24, Qwen 17. It needed 17 instead of 47 minutes and a quarter of the tokens. Not completely fair: six of Qwen's seven failures were stopped by the limit of 30 tool calls. A stricter look at the pictures afterwards gives 23 and 16 | [code exam](results/evals/code_v1_Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS/summary.md) |
+| **Fine-tuning made small models shorter, not better** (LoRA): Qwen3.5 2B and 4B learned from 256 checked solutions of Muse | About half the tokens. Right answers on the 49 claims: 2B 17 before and 17 after, 4B 44 before and 32 after. The loss had halved in both | [lora](lora/README.md#the-result-dec-28-2026), [exam](results/lora/exam.md) |
 | **The reviewer is not worth its tokens** | On the 36 harder claims it corrected none of the 3 wrong verdicts and used as many tokens as the coder | same folder |
 | **21 expert roles are not better than a general writer** in two quick tests | 75% against 71% new ideas that can be built, 62% against 61% in judging ideas (a coin flip gets 50%). But the experts look at more parts of the method | [Step 11](#step-11-who-should-have-the-ideas) |
 | **No model could foresee results** | 11 and 9 of 36 ideas right, "always rejected" gets 23 | results page |
@@ -200,12 +202,13 @@ and the agent that builds an idea is not told who had it. The rules were fixed b
 none in 23. That says nothing: with equal luck both hits would fall on the experts in more than half of
 all cases. An answer takes another problem with more room.
 
-## Next: a small model learns from the big one
+## A small model learns from a big one
 
-Can a model of 4.5 GB learn to check claims like the big one? The big Qwen solves 285 new claims about
-other data, plain code keeps only the good solutions, and Qwen3.5-4B learns from them (LoRA). It takes the
-same exam before and after: 49 claims that it never sees in the training. Fixed before the first run: what
-counts as a success, and what as "not shown". How it works, and every command: [lora/](lora/README.md)
+Can a small model learn to check claims like a big one? Muse solved 285 new claims about other data, plain
+code kept 256 good solutions, and Qwen3.5 2B and 4B learned from them (LoRA). Both took the same exam
+before and after: 49 claims that they never saw in the training. The answer is no: they write about half as
+much, but the 2B is not better (17 and 17 right) and the 4B is worse (44 and 32). The numbers, the likely
+reason and every command: [lora/](lora/README.md)
 
 ## The PC on the phone
 

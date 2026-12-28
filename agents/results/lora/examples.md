@@ -1,6 +1,6 @@
 # Examples for the small model
 
-**256 examples** from 285 solved claims (there are 285). The big Qwen was right in 272 of 285 (95%).
+**256 examples** from 285 solved claims (there are 285). The teacher was right in 272 of 285 (95%).
 
 Solved by: Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS.gguf. An example has at most 14,000 tokens.
 

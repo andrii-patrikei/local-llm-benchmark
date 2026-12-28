@@ -338,14 +338,14 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 - **Scientific computing:** SOMs, fractals, OpenMP, arbitrary-precision arithmetic (MPFR), numerical error analysis, Python/C++/R/Julia.
 - **Systems debugging:** OOM kills, swap pressure, symlinked model splits, server flags, and tool connectivity issues.
 
-*The benchmark uses the models as they are. Fine-tuning has its own experiment, without a result yet: a small Qwen learns from the solved claims of the big one and takes the same exam before and after ([agents/lora/](agents/lora/README.md)).*
+- **Fine-tuning (LoRA):** Qwen3.5 2B and 4B trained with Unsloth on 256 automatically checked solutions of a 30B model, with the same 49-claim exam before and after. The tokens fell by about half, the right answers did not go up (2B 17 and 17, 4B 44 and 32), although the training loss halved ([agents/lora/](agents/lora/README.md)).
 
 ---
 
 ## Next steps
 
 **Research team**
-- **LoRA:** can a model of 4.5 GB learn to check claims from the big one ([agents/lora/](agents/lora/README.md))?
+- **LoRA:** learning from a large model made the small ones shorter, not better ([result](agents/lora/README.md#the-result-dec-28-2026)). Open: does the 4B gain more from its own right solutions?
 - The search on the movement data has ended (96%, a simple method that sees the labels gets 97%). The next problem should have more room: better features from raw recordings, or another data set.
 - Muse Glimmer 1.5 30B, which fits on the GPU as a whole, is as good a coder as Qwen on the same claims (47 and 46 of 49) with about a third of the tokens. Its ideas are not better (no real gain in 20). It finds 22 of 24 planted mistakes in plots, Qwen 18, the code check 7. In the SOM and Mandelbrot tasks of this page, again in all four languages but checked by plain code, it solved 24 of 24 and Qwen 17 ([code exam](agents/results/evals/code_v1_Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS/summary.md)). Next: does a second model find the mistakes that hide in a program that runs ([review_exam.py](agents/evals/review_exam.py))?
 

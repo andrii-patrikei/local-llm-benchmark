@@ -216,7 +216,7 @@ def main():
     longest = len(data[-1]["ids"])
     aside = [d for d in aside if len(d["ids"]) <= longest] or data[:1]
     own = sum(y != SKIP for d in data for y in d["labels"]) / sum(len(d["ids"]) for d in data)
-    print(f"{len(data)} examples to learn from, {len(aside)} put aside, {sum(len(d['ids']) for d in data):,} tokens, {own:.0%} of them written by the big Qwen.", flush=True)
+    print(f"{len(data)} examples to learn from, {len(aside)} put aside, {sum(len(d['ids']) for d in data):,} tokens, {own:.0%} of them written by the teacher.", flush=True)
     if a.try_only:
         return
     steps = max(1, math.ceil(a.epochs * len(data) / a.batch))
