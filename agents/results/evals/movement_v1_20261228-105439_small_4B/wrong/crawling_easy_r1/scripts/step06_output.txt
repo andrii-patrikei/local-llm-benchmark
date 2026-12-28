@@ -1,0 +1,58 @@
+exit code: 0
+--- stdout ---
+Crawling segments: 108 / 432
+Seed 0, fold 0: 100.0%
+Seed 0, fold 1: 100.0%
+Seed 0, fold 2: 83.3%
+Seed 0, fold 3: 100.0%
+Seed 0, fold 4: 100.0%
+Seed 0, fold 5: 100.0%
+Seed 0, fold 6: 100.0%
+Seed 0, fold 7: 100.0%
+Seed 0, fold 8: 100.0%
+Seed 0 (mean over folds): 98.1%
+Seed 1, fold 0: 58.3%
+Seed 1, fold 1: 100.0%
+Seed 1, fold 2: 100.0%
+Seed 1, fold 3: 100.0%
+Seed 1, fold 4: 91.7%
+Seed 1, fold 5: 100.0%
+Seed 1, fold 6: 100.0%
+Seed 1, fold 7: 100.0%
+Seed 1, fold 8: 100.0%
+Seed 1 (mean over folds): 96.4%
+Seed 2, fold 0: 100.0%
+Seed 2, fold 1: 100.0%
+Seed 2, fold 2: 75.0%
+Seed 2, fold 3: 91.7%
+Seed 2, fold 4: 100.0%
+Seed 2, fold 5: 83.3%
+Seed 2, fold 6: 100.0%
+Seed 2, fold 7: 100.0%
+Seed 2, fold 8: 100.0%
+Seed 2 (mean over folds): 95.8%
+Seed 3, fold 0: 100.0%
+Seed 3, fold 1: 100.0%
+Seed 3, fold 2: 91.7%
+Seed 3, fold 3: 91.7%
+Seed 3, fold 4: 100.0%
+Seed 3, fold 5: 100.0%
+Seed 3, fold 6: 100.0%
+Seed 3, fold 7: 100.0%
+Seed 3, fold 8: 100.0%
+Seed 3 (mean over folds): 96.3%
+Seed 4, fold 0: 100.0%
+Seed 4, fold 1: 100.0%
+Seed 4, fold 2: 100.0%
+Seed 4, fold 3: 100.0%
+Seed 4, fold 4: 100.0%
+Seed 4, fold 5: 100.0%
+Seed 4, fold 6: 91.7%
+Seed 4, fold 7: 100.0%
+Seed 4, fold 8: 100.0%
+Seed 4 (mean over folds): 96.8%
+
+Overall mean crawling rate: 96.8%
+Std: 7.5%
+
+--- stderr ---

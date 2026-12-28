@@ -1,0 +1,75 @@
+exit code: 0
+--- stdout ---
+Number of rows: 432
+Unique children: ['p01' 'p02' 'p04' 'p05' 'p07' 'p09' 'p10' 'p12' 'p13' 'p14' 'p16' 'p17'
+ 'p18' 'p20' 'p21' 'p22' 'p23' 'p24' 'p27' 'p29' 'p30' 's01' 's02' 's03'
+ 's04' 's05' 's06' 's07' 's08' 's10' 's11' 'ver03' 'ver04' 'ver05' 'ver06'
+ 'ver07' 'ver08' 'ver09' 'ver11' 'ver13' 'ver14' 'ver15' 'ver19' 'ver21'
+ 'ver22' 'ver23' 'ver24' 'vy10' 'vy12' 'vy14' 'vy15' 'vy19' 'vy20' 'vy21']
+Child counts per child:
+  p01: 8
+  p02: 8
+  p04: 8
+  p05: 8
+  p07: 8
+  p09: 8
+  p10: 8
+  p12: 8
+  p13: 8
+  p14: 8
+  p16: 8
+  p17: 8
+  p18: 8
+  p20: 8
+  p21: 8
+  p22: 8
+  p23: 8
+  p24: 8
+  p27: 8
+  p29: 8
+  p30: 8
+  s01: 8
+  s02: 8
+  s03: 8
+  s04: 8
+  s05: 8
+  s06: 8
+  s07: 8
+  s08: 8
+  s10: 8
+  s11: 8
+  ver03: 8
+  ver04: 8
+  ver05: 8
+  ver06: 8
+  ver07: 8
+  ver08: 8
+  ver09: 8
+  ver11: 8
+  ver13: 8
+  ver14: 8
+  ver15: 8
+  ver19: 8
+  ver21: 8
+  ver22: 8
+  ver23: 8
+  ver24: 8
+  vy10: 8
+  vy12: 8
+  vy14: 8
+  vy15: 8
+  vy19: 8
+  vy20: 8
+  vy21: 8
+
+Unique tasks: [1 2 3 4 5 6 7]
+Task counts:
+  1: 54
+  2: 108
+  3: 54
+  4: 54
+  5: 54
+  6: 54
+  7: 54
+
+--- stderr ---

@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+Baseline robust_map result: {'rqa': 0.3888888888888889, 'autocorr': 0.8240740740740741, 'spectr': 0.9814814814814815, 'mix': 0.9236111111111112, 'tsfresh': 0.9050925925925926, 'mean': 0.8046296296296298}
+
+--- stderr ---

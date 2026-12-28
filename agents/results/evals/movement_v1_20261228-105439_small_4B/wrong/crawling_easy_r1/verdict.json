@@ -1,0 +1,62 @@
+{
+ "task": "movement",
+ "hypothesis": {
+  "hypothesis": "With robust_map on the spectr set, crawling is recognised in more than 95% of the segments of new children.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Mean crawling recognition rate with robust_map on spectr: 96.8% across 5 seeds (seeds 0-4). However, individual fold rates vary widely (75%-100%), with seed 1 having a fold at 58.3% and seed 2 at 75%. The hypothesis requires >95% but the 7.5% std shows inconsistency.",
+  "reading": "The hypothesis claims crawling is recognized in >95% of new children's segments. I interpreted this as the mean accuracy across all test folds and seeds.",
+  "not_tested": "Other feature sets, other methods (classical_map, etc.), and per-child recognition rates",
+  "figure_notes": "No figures generated",
+  "numbers": {
+   "mean_crawling_rate": 96.8,
+   "std": 7.5,
+   "seeds_tested": 5,
+   "folds_per_seed": 9,
+   "individual_fold_range": "75%-100%"
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 3,
+  "scripts_timed_out": 0,
+  "script_seconds": 3.1,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 7321,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 15065,
+  "max_context_used": 17805,
+  "hit_context_budget": false,
+  "seconds_total": 88.2
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "08872c5cb544",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "67f7771",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T10:57:04",
+ "finished": "2026-12-28T10:58:32",
+ "model": {
+  "file": "Qwen3.5-4B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

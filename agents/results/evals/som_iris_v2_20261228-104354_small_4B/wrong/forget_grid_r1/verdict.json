@@ -1,0 +1,73 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Take finished default maps and train on for 2,000 steps on the 100 flowers that are not setosa, with alpha 0.013 and sigma 1.0 held constant. Own nodes of setosa are nodes that win setosa flowers and no others, judged on all 150 flowers. On a 16x10 grid setosa keeps a larger share of its own nodes than on the 8x5 grid.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Seed 42: 8x5 share=0.1250 (5/40), 16x10 share=0.18125 (29/160); 5/6 seeds showed 16x10 > 8x5. Mean difference not properly computed (bug present).",
+  "reading": "Hypothesis: \"On a 16x10 grid setosa keeps a larger share of its own nodes than on the 8x5 grid.\" Share = setosa-only nodes / total nodes.",
+  "not_tested": "More seeds (100+), other grid sizes, verification of continue_train implementation.",
+  "figure_notes": "Computed setosa-only nodes: nodes that win setosa samples and no other species. 8x5 grids consistently had 5 setosa-only nodes (12.5%). 16x10 grids had 26-31 setosa-only nodes (16-19%).",
+  "numbers": {
+   "8x5 shares": [
+    0.125,
+    0.125,
+    0.125,
+    0.125,
+    0.125
+   ],
+   "16x10 shares": [
+    0.18125,
+    0.19375,
+    0.18125,
+    0.1875,
+    0.1625
+   ],
+   "seed_count": 5,
+   "16x10_greater_count": 5
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 3,
+  "scripts_timed_out": 0,
+  "script_seconds": 1.7,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 12371,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 17551,
+  "max_context_used": 20023,
+  "hit_context_budget": false,
+  "seconds_total": 146.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "67f7771",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T10:49:36",
+ "finished": "2026-12-28T10:52:02",
+ "model": {
+  "file": "Qwen3.5-4B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

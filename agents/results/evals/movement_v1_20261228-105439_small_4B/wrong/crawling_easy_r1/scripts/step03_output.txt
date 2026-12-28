@@ -1,0 +1,19 @@
+exit code: 1
+--- stdout ---
+Shape: (432, 27), unique tasks: [1 2 3 4 5 6 7], children: ['p01' 'p02' 'p04' 'p05' 'p07' 'p09' 'p10' 'p12' 'p13' 'p14' 'p16' 'p17'
+ 'p18' 'p20' 'p21' 'p22' 'p23' 'p24' 'p27' 'p29' 'p30' 's01' 's02' 's03'
+ 's04' 's05' 's06' 's07' 's08' 's10' 's11' 'ver03' 'ver04' 'ver05' 'ver06'
+ 'ver07' 'ver08' 'ver09' 'ver11' 'ver13' 'ver14' 'ver15' 'ver19' 'ver21'
+ 'ver22' 'ver23' 'ver24' 'vy10' 'vy12' 'vy14' 'vy15' 'vy19' 'vy20' 'vy21']
+Crawling segments: 108 / 432
+Number of folds: 9, fold sizes: [48, 48, 48, 48, 48, 48, 48, 48, 48]
+Train size: 384, Test size: 48
+Task names assigned to groups: [0 1 1 1 1 1 1 1]
+Overall hits: 43 / 48 = 89.6%
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-105439_small_4B/runs/crawling_easy_r1/20261228-105704_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step03.py", line 36, in <module>
+    crawling_correct = (task_names[crawling_test] == 2)
+                        ~~~~~~~~~~^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 7 but size of corresponding boolean axis is 48

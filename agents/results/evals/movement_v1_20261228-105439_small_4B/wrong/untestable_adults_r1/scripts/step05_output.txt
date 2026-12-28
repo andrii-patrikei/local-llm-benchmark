@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+No data folder
+
+Files in module folder:
+  scripts
+  som_core.py
+  libsom_core.so
+  movement_lab.py
+  movement_dev.npz
+  tmp
+  transcript.md
+
+--- stderr ---

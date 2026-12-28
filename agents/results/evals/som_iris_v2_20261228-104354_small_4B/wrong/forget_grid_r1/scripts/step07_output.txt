@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-104354_small_4B/runs/forget_grid_r1/20261228-104936_agent_take-finished-default-maps-and-train-on/scripts/step07.py", line 73, in <module>
+    setosa_only_16x10 = find_setosa_only_nodes(W_16x10_new, Xz, y, 16, 10)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-104354_small_4B/runs/forget_grid_r1/20261228-104936_agent_take-finished-default-maps-and-train-on/scripts/step07.py", line 44, in find_setosa_only_nodes
+    species = y[bmu[i]]
+              ~^^^^^^^^
+IndexError: index 152 is out of bounds for axis 0 with size 150

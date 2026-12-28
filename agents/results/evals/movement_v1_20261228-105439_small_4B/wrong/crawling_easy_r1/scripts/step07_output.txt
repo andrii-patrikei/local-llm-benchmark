@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+Shape: (432, 27), children: 54
+Train size: 384, Test size: 48
+Train crawling: 96, Test crawling: 12
+Overall hits: 43 / 48 = 89.6%
+Task distribution in test: [ 0  6 12  6  6  6  6  6]
+Task distribution in classification: [ 0  6  7  6  6  6  6 11]
+
+--- stderr ---

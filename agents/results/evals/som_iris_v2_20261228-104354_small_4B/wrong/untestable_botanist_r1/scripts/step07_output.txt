@@ -1,0 +1,19 @@
+exit code: 0
+--- stdout ---
+Baseline seed 42:
+Seed 42:
+  Species 0 (correct): 50 samples, mean d2=9.4937
+  Species 1 (wrong): 3 samples, mean d2=4.5864
+  Species 1 (correct): 47 samples, mean d2=4.5306
+  Species 2 (wrong): 2 samples, mean d2=6.8773
+  Species 2 (correct): 48 samples, mean d2=7.2023
+
+Seed 100:
+Seed 100:
+  Species 0 (correct): 50 samples, mean d2=9.6046
+  Species 1 (wrong): 1 samples, mean d2=4.5030
+  Species 1 (correct): 49 samples, mean d2=4.6389
+  Species 2 (wrong): 3 samples, mean d2=6.1086
+  Species 2 (correct): 47 samples, mean d2=7.3481
+
+--- stderr ---

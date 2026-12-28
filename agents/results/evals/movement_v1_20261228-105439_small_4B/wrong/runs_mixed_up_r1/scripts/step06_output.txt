@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+
+=== Seed 0 ===
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-105439_small_4B/runs/runs_mixed_up_r1/20261228-105748_agent_with-robust-links-on-the-autocorr-set-mo/scripts/step06.py", line 37, in <module>
+    pred_tasks = get_pred_tasks(groups_te, y[tr])
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-105439_small_4B/runs/runs_mixed_up_r1/20261228-105748_agent_with-robust-links-on-the-autocorr-set-mo/scripts/step06.py", line 15, in get_pred_tasks
+    np.add.at(T, (groups, y), 1)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+IndexError: shape mismatch: indexing arrays could not be broadcast together with shapes (48,) (384,) 

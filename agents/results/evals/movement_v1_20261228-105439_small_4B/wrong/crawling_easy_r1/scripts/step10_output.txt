@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+rqa: 432 children, unique: 54
+  First 10: ['s01' 's01' 's01' 's01' 's01' 's01' 's01' 's01' 's04' 's04']
+autocorr: 432 children, unique: 54
+  First 10: ['s01' 's01' 's01' 's01' 's01' 's01' 's01' 's01' 's04' 's04']
+spectr: 432 children, unique: 54
+  First 10: ['s01' 's01' 's01' 's01' 's01' 's01' 's01' 's01' 's04' 's04']
+mix: 432 children, unique: 54
+  First 10: ['s01' 's01' 's01' 's01' 's01' 's01' 's01' 's01' 's04' 's04']
+tsfresh: 432 children, unique: 54
+  First 10: ['s01' 's01' 's01' 's01' 's01' 's01' 's01' 's01' 's04' 's04']
+
+--- stderr ---

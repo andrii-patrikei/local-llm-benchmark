@@ -1,0 +1,28 @@
+exit code: 0
+--- stdout ---
+Available functions in som_lab:
+  FEATURES
+  HERE
+  ThreadPoolExecutor
+  csv
+  distances
+  evaluate
+  evaluate_many
+  initial_weights
+  inspect
+  load_iris
+  node_species
+  np
+  os
+  purity
+  quantisation_error
+  schedule
+  som_core
+  topographic_error
+  train_many
+  train_som
+
+Checking train_som signature:
+(Xz, rows=8, cols=5, steps=10000, alpha=(0.5, 0.01), sigma=(3.0, 0.5), seed=42, record_every=0, init='data', init_scale=0.05)
+
+--- stderr ---

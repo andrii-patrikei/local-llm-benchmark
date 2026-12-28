@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+8x5 baseline: {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+16x10 baseline: {'qe': 0.2074, 'te': 0.0067, 'nodes_used': 96, 'nodes_total': 160, 'purity': 0.9867}
+Expected 8x5: qe=0.3706, te=0.0267
+
+--- stderr ---

@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+Checking wrong assignment features (20 seeds):
+Seed 0:
+  Wrong: 5, Correct: 145
+  Wrong samples features (Xz):
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-104354_small_4B/runs/untestable_botanist_r1/20261228-105202_agent_the-flowers-that-the-som-puts-in-a-node/scripts/step08.py", line 55, in <module>
+    check_wrong_assignment_features(Xz, W, y_num, 8, 5, seed)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-104354_small_4B/runs/untestable_botanist_r1/20261228-105202_agent_the-flowers-that-the-som-puts-in-a-node/scripts/step08.py", line 43, in check_wrong_assignment_features
+    print(f"    Mean: {Xz[wrong_samples].mean(axis=0):.4f}")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to numpy.ndarray.__format__

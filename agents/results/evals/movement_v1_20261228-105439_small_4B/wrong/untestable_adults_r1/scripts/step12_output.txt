@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+Testing vy children -> non-vy children:
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-105439_small_4B/runs/untestable_adults_r1/20261228-105754_agent_the-same-groups-would-also-separate-thes/scripts/step12.py", line 29, in <module>
+    X_vy, y_vy, _ = ml.load("rqa")[vy_indices]
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^
+TypeError: only integer scalar arrays can be converted to a scalar index

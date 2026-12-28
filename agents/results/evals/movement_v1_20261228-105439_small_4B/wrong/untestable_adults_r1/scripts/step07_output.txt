@@ -1,0 +1,20 @@
+exit code: 0
+--- stdout ---
+Children by first character:
+  p: 21
+  s: 10
+  v: 23
+
+Children by last character:
+  0: 6
+  1: 7
+  2: 6
+  3: 6
+  4: 8
+  5: 5
+  6: 3
+  7: 5
+  8: 3
+  9: 5
+
+--- stderr ---

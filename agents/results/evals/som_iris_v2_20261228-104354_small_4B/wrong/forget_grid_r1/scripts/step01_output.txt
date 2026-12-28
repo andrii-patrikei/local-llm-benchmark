@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+X shape: (150, 4)
+y unique: ['setosa' 'versicolor' 'virginica']
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-104354_small_4B/runs/forget_grid_r1/20261228-104936_agent_take-finished-default-maps-and-train-on/scripts/step01.py", line 8, in <module>
+    print("y counts:", np.bincount([y.index("setosa"), y.index("versicolor"), y.index("virginica")]))
+                                    ^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'index'

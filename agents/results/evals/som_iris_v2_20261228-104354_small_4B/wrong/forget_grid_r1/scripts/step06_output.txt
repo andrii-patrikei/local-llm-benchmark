@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+8x5 baseline W shape: (40, 4)
+16x10 baseline W shape: (160, 4)
+8x5 new W shape: (40, 4)
+16x10 new W shape: (160, 4)
+
+--- stderr ---

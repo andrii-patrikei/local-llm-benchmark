@@ -1,0 +1,21 @@
+exit code: 0
+--- stdout ---
+X shape: (432, 27)
+y shape: (432,)
+child shape: (432,)
+Number of children: 54
+Number of segments: 432
+
+Folds lengths: [48, 48, 48, 48, 48, 48, 48, 48, 48]
+Total: 432
+
+Fold 0: tr=384, te=48
+X_tr shape: (384, 27), X_te shape: (48, 27)
+W shape: (25, 27)
+lab shape: (25,)
+d shape: (384, 25)
+d argmin shape: (384,)
+d argmin sum: 4555
+groups_tr shape: (384,), groups_te shape: (48,)
+
+--- stderr ---

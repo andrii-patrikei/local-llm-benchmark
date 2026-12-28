@@ -1,0 +1,110 @@
+exit code: 0
+--- stdout ---
+Testing hypothesis with 20 seeds:
+Seed 0:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean QE: 5.6269
+  Correct mean QE: 7.1175
+  Wrong > Correct: False
+Seed 1:
+  Wrong assignments: 4, Correct assignments: 146
+  Wrong mean QE: 6.5651
+  Correct mean QE: 7.1596
+  Wrong > Correct: False
+Seed 2:
+  Wrong assignments: 6, Correct assignments: 144
+  Wrong mean QE: 5.6819
+  Correct mean QE: 7.0643
+  Wrong > Correct: False
+Seed 3:
+  Wrong assignments: 4, Correct assignments: 146
+  Wrong mean QE: 5.8053
+  Correct mean QE: 7.0835
+  Wrong > Correct: False
+Seed 4:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean QE: 7.3052
+  Correct mean QE: 7.1821
+  Wrong > Correct: True
+Seed 5:
+  Wrong assignments: 8, Correct assignments: 142
+  Wrong mean QE: 5.3461
+  Correct mean QE: 7.2636
+  Wrong > Correct: False
+Seed 6:
+  Wrong assignments: 8, Correct assignments: 142
+  Wrong mean QE: 5.0932
+  Correct mean QE: 7.2120
+  Wrong > Correct: False
+Seed 7:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean QE: 6.0946
+  Correct mean QE: 7.1044
+  Wrong > Correct: False
+Seed 8:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean QE: 5.5658
+  Correct mean QE: 7.1901
+  Wrong > Correct: False
+Seed 9:
+  Wrong assignments: 8, Correct assignments: 142
+  Wrong mean QE: 5.1650
+  Correct mean QE: 7.2498
+  Wrong > Correct: False
+Seed 10:
+  Wrong assignments: 6, Correct assignments: 144
+  Wrong mean QE: 5.2919
+  Correct mean QE: 7.1791
+  Wrong > Correct: False
+Seed 11:
+  Wrong assignments: 9, Correct assignments: 141
+  Wrong mean QE: 5.1147
+  Correct mean QE: 7.1708
+  Wrong > Correct: False
+Seed 12:
+  Wrong assignments: 7, Correct assignments: 143
+  Wrong mean QE: 5.4210
+  Correct mean QE: 7.1811
+  Wrong > Correct: False
+Seed 13:
+  Wrong assignments: 6, Correct assignments: 144
+  Wrong mean QE: 5.6258
+  Correct mean QE: 7.0912
+  Wrong > Correct: False
+Seed 14:
+  Wrong assignments: 4, Correct assignments: 146
+  Wrong mean QE: 5.7372
+  Correct mean QE: 7.0617
+  Wrong > Correct: False
+Seed 15:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean QE: 6.0678
+  Correct mean QE: 7.1019
+  Wrong > Correct: False
+Seed 16:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean QE: 5.6774
+  Correct mean QE: 7.1291
+  Wrong > Correct: False
+Seed 17:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean QE: 6.0561
+  Correct mean QE: 7.1017
+  Wrong > Correct: False
+Seed 18:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean QE: 5.4738
+  Correct mean QE: 7.0353
+  Wrong > Correct: False
+Seed 19:
+  Wrong assignments: 9, Correct assignments: 141
+  Wrong mean QE: 4.9820
+  Correct mean QE: 7.2161
+  Wrong > Correct: False
+
+Summary (20 seeds):
+Mean wrong QE: 5.6848 ± 0.5345
+Mean correct QE: 7.1447 ± 0.0632
+Wrong > Correct in 1/20 seeds
+
+--- stderr ---

@@ -1,0 +1,113 @@
+exit code: 0
+--- stdout ---
+Testing with 20 seeds:
+Seed 0:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean d2: 5.6269, Correct mean d2: 7.1175
+  Wrong mean d2_2nd: 0.5341, Correct mean d2_2nd: 0.3911
+  Wrong d2 > Correct d2: False
+Seed 1:
+  Wrong assignments: 4, Correct assignments: 146
+  Wrong mean d2: 6.5651, Correct mean d2: 7.1596
+  Wrong mean d2_2nd: 0.7241, Correct mean d2_2nd: 0.3906
+  Wrong d2 > Correct d2: False
+Seed 2:
+  Wrong assignments: 6, Correct assignments: 144
+  Wrong mean d2: 5.6819, Correct mean d2: 7.0643
+  Wrong mean d2_2nd: 0.4838, Correct mean d2_2nd: 0.3922
+  Wrong d2 > Correct d2: False
+Seed 3:
+  Wrong assignments: 4, Correct assignments: 146
+  Wrong mean d2: 5.8053, Correct mean d2: 7.0835
+  Wrong mean d2_2nd: 0.6292, Correct mean d2_2nd: 0.3895
+  Wrong d2 > Correct d2: False
+Seed 4:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean d2: 7.3052, Correct mean d2: 7.1821
+  Wrong mean d2_2nd: 1.0342, Correct mean d2_2nd: 0.3577
+  Wrong d2 > Correct d2: True
+Seed 5:
+  Wrong assignments: 8, Correct assignments: 142
+  Wrong mean d2: 5.3461, Correct mean d2: 7.2636
+  Wrong mean d2_2nd: 0.4669, Correct mean d2_2nd: 0.3948
+  Wrong d2 > Correct d2: False
+Seed 6:
+  Wrong assignments: 8, Correct assignments: 142
+  Wrong mean d2: 5.0932, Correct mean d2: 7.2120
+  Wrong mean d2_2nd: 0.4426, Correct mean d2_2nd: 0.4014
+  Wrong d2 > Correct d2: False
+Seed 7:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean d2: 6.0946, Correct mean d2: 7.1044
+  Wrong mean d2_2nd: 0.5744, Correct mean d2_2nd: 0.4129
+  Wrong d2 > Correct d2: False
+Seed 8:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean d2: 5.5658, Correct mean d2: 7.1901
+  Wrong mean d2_2nd: 0.5537, Correct mean d2_2nd: 0.4023
+  Wrong d2 > Correct d2: False
+Seed 9:
+  Wrong assignments: 8, Correct assignments: 142
+  Wrong mean d2: 5.1650, Correct mean d2: 7.2498
+  Wrong mean d2_2nd: 0.4515, Correct mean d2_2nd: 0.3835
+  Wrong d2 > Correct d2: False
+Seed 10:
+  Wrong assignments: 6, Correct assignments: 144
+  Wrong mean d2: 5.2919, Correct mean d2: 7.1791
+  Wrong mean d2_2nd: 0.4598, Correct mean d2_2nd: 0.3780
+  Wrong d2 > Correct d2: False
+Seed 11:
+  Wrong assignments: 9, Correct assignments: 141
+  Wrong mean d2: 5.1147, Correct mean d2: 7.1708
+  Wrong mean d2_2nd: 0.4130, Correct mean d2_2nd: 0.3800
+  Wrong d2 > Correct d2: False
+Seed 12:
+  Wrong assignments: 7, Correct assignments: 143
+  Wrong mean d2: 5.4210, Correct mean d2: 7.1811
+  Wrong mean d2_2nd: 0.5360, Correct mean d2_2nd: 0.3930
+  Wrong d2 > Correct d2: False
+Seed 13:
+  Wrong assignments: 6, Correct assignments: 144
+  Wrong mean d2: 5.6258, Correct mean d2: 7.0912
+  Wrong mean d2_2nd: 0.5390, Correct mean d2_2nd: 0.4041
+  Wrong d2 > Correct d2: False
+Seed 14:
+  Wrong assignments: 4, Correct assignments: 146
+  Wrong mean d2: 5.7372, Correct mean d2: 7.0617
+  Wrong mean d2_2nd: 0.6521, Correct mean d2_2nd: 0.3941
+  Wrong d2 > Correct d2: False
+Seed 15:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean d2: 6.0678, Correct mean d2: 7.1019
+  Wrong mean d2_2nd: 0.6019, Correct mean d2_2nd: 0.4070
+  Wrong d2 > Correct d2: False
+Seed 16:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean d2: 5.6774, Correct mean d2: 7.1291
+  Wrong mean d2_2nd: 0.5282, Correct mean d2_2nd: 0.3853
+  Wrong d2 > Correct d2: False
+Seed 17:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean d2: 6.0561, Correct mean d2: 7.1017
+  Wrong mean d2_2nd: 0.5800, Correct mean d2_2nd: 0.4066
+  Wrong d2 > Correct d2: False
+Seed 18:
+  Wrong assignments: 5, Correct assignments: 145
+  Wrong mean d2: 5.4738, Correct mean d2: 7.0353
+  Wrong mean d2_2nd: 0.5407, Correct mean d2_2nd: 0.3830
+  Wrong d2 > Correct d2: False
+Seed 19:
+  Wrong assignments: 9, Correct assignments: 141
+  Wrong mean d2: 4.9820, Correct mean d2: 7.2161
+  Wrong mean d2_2nd: 0.3821, Correct mean d2_2nd: 0.3892
+  Wrong d2 > Correct d2: False
+
+Summary (20 seeds):
+Wrong mean d2: 5.6848 ± 0.5345
+Correct mean d2: 7.1447 ± 0.0632
+Wrong d2 > Correct d2 in 1/20 seeds
+Wrong mean d2_2nd: 0.5564 ± 0.1367
+Correct mean d2_2nd: 0.3918 ± 0.0122
+Wrong d2_2nd > Correct d2_2nd in 19/20 seeds
+
+--- stderr ---

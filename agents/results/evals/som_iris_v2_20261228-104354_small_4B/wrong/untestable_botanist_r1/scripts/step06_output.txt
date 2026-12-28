@@ -1,0 +1,55 @@
+exit code: 0
+--- stdout ---
+Testing node purity with 10 seeds:
+Seed 0:
+  Pure nodes: 29, Mixed nodes: 121
+  Pure samples: 29, Mixed samples: 121
+  Mixed samples mean d2: 7.4060
+  Pure samples mean d2: 5.6568
+Seed 1:
+  Pure nodes: 28, Mixed nodes: 122
+  Pure samples: 28, Mixed samples: 122
+  Mixed samples mean d2: 7.1911
+  Pure samples mean d2: 6.9373
+Seed 2:
+  Pure nodes: 27, Mixed nodes: 123
+  Pure samples: 27, Mixed samples: 123
+  Mixed samples mean d2: 7.1344
+  Pure samples mean d2: 6.4379
+Seed 3:
+  Pure nodes: 35, Mixed nodes: 115
+  Pure samples: 35, Mixed samples: 115
+  Mixed samples mean d2: 7.4383
+  Pure samples mean d2: 5.7714
+Seed 4:
+  Pure nodes: 29, Mixed nodes: 121
+  Pure samples: 29, Mixed samples: 121
+  Mixed samples mean d2: 7.0549
+  Pure samples mean d2: 7.7339
+Seed 5:
+  Pure nodes: 22, Mixed nodes: 128
+  Pure samples: 22, Mixed samples: 128
+  Mixed samples mean d2: 7.1852
+  Pure samples mean d2: 7.0220
+Seed 6:
+  Pure nodes: 30, Mixed nodes: 120
+  Pure samples: 30, Mixed samples: 120
+  Mixed samples mean d2: 7.1074
+  Pure samples mean d2: 7.0654
+Seed 7:
+  Pure nodes: 42, Mixed nodes: 108
+  Pure samples: 42, Mixed samples: 108
+  Mixed samples mean d2: 7.1784
+  Pure samples mean d2: 6.7938
+Seed 8:
+  Pure nodes: 24, Mixed nodes: 126
+  Pure samples: 24, Mixed samples: 126
+  Mixed samples mean d2: 7.1992
+  Pure samples mean d2: 6.8037
+Seed 9:
+  Pure nodes: 24, Mixed nodes: 126
+  Pure samples: 24, Mixed samples: 126
+  Mixed samples mean d2: 7.0562
+  Pure samples mean d2: 7.5711
+
+--- stderr ---

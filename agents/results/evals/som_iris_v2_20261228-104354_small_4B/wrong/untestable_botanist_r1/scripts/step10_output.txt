@@ -1,0 +1,65 @@
+exit code: 0
+--- stdout ---
+Checking topographic error (10 seeds):
+Seed 0:
+  Wrong: 5, Correct: 145
+  Wrong adjacent (1st & 2nd BMU neighbours): 5/5
+  Correct adjacent: 141/145
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.027586206896551724
+Seed 1:
+  Wrong: 4, Correct: 146
+  Wrong adjacent (1st & 2nd BMU neighbours): 4/4
+  Correct adjacent: 146/146
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.0
+Seed 2:
+  Wrong: 6, Correct: 144
+  Wrong adjacent (1st & 2nd BMU neighbours): 6/6
+  Correct adjacent: 142/144
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.013888888888888888
+Seed 3:
+  Wrong: 4, Correct: 146
+  Wrong adjacent (1st & 2nd BMU neighbours): 4/4
+  Correct adjacent: 140/146
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.0410958904109589
+Seed 4:
+  Wrong: 5, Correct: 145
+  Wrong adjacent (1st & 2nd BMU neighbours): 5/5
+  Correct adjacent: 144/145
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.006896551724137931
+Seed 5:
+  Wrong: 8, Correct: 142
+  Wrong adjacent (1st & 2nd BMU neighbours): 8/8
+  Correct adjacent: 142/142
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.0
+Seed 6:
+  Wrong: 8, Correct: 142
+  Wrong adjacent (1st & 2nd BMU neighbours): 8/8
+  Correct adjacent: 141/142
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.007042253521126761
+Seed 7:
+  Wrong: 5, Correct: 145
+  Wrong adjacent (1st & 2nd BMU neighbours): 5/5
+  Correct adjacent: 142/145
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.020689655172413793
+Seed 8:
+  Wrong: 5, Correct: 145
+  Wrong adjacent (1st & 2nd BMU neighbours): 5/5
+  Correct adjacent: 138/145
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.04827586206896552
+Seed 9:
+  Wrong: 8, Correct: 142
+  Wrong adjacent (1st & 2nd BMU neighbours): 8/8
+  Correct adjacent: 142/142
+  Wrong not adjacent: 0.0
+  Correct not adjacent: 0.0
+
+--- stderr ---

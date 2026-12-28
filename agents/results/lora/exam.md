@@ -6,7 +6,14 @@ A model gets a claim, writes and runs scripts, and gives a verdict. No reviewer.
 |---|---|---|---|---|---|---|
 | The big one: Qwen4-35B-A3B | 22 of 24 | 11 of 12 | 13 of 13 | **46 of 49** | 4,990 | 217 |
 | Small: Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS | 23 of 24 | 11 of 12 | 13 of 13 | **47 of 49** | 1,827 | 33 |
+| Small: 4B | 22 of 24 | 9 of 12 | 13 of 13 | **44 of 49** | 6,405 | 84 |
 | No work at all: always SUPPORTED | 8 of 24 | 5 of 12 | 8 of 13 | 21 of 49 | | |
+
+Claim by claim:
+
+| Model | Against | Better | Worse | p (luck alone) |
+|---|---|---|---|---|
+| 4B | Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS | 0 | 3 | 0.250 |
 
 What the wrong answers look like:
 
@@ -14,3 +21,4 @@ What the wrong answers look like:
 |---|---|---|---|---|---|
 | The big one | 0 | 1 | 1 | 0 | 1 |
 | Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS | 0 | 0 | 1 | 0 | 1 |
+| 4B | 2 | 0 | 2 | 0 | 1 |

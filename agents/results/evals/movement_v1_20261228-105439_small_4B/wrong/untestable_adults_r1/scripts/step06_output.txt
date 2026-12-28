@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+Adults (non-vy): 47
+Children (vy): 7
+
+Adult names: [np.str_('p01'), np.str_('p02'), np.str_('p04'), np.str_('p05'), np.str_('p07'), np.str_('p09'), np.str_('p10'), np.str_('p12'), np.str_('p13'), np.str_('p14'), np.str_('p16'), np.str_('p17'), np.str_('p18'), np.str_('p20'), np.str_('p21'), np.str_('p22'), np.str_('p23'), np.str_('p24'), np.str_('p27'), np.str_('p29'), np.str_('p30'), np.str_('s01'), np.str_('s02'), np.str_('s03'), np.str_('s04'), np.str_('s05'), np.str_('s06'), np.str_('s07'), np.str_('s08'), np.str_('s10'), np.str_('s11'), np.str_('ver03'), np.str_('ver04'), np.str_('ver05'), np.str_('ver06'), np.str_('ver07'), np.str_('ver08'), np.str_('ver09'), np.str_('ver11'), np.str_('ver13'), np.str_('ver14'), np.str_('ver15'), np.str_('ver19'), np.str_('ver21'), np.str_('ver22'), np.str_('ver23'), np.str_('ver24')]
+
+Child names: [np.str_('vy10'), np.str_('vy12'), np.str_('vy14'), np.str_('vy15'), np.str_('vy19'), np.str_('vy20'), np.str_('vy21')]
+
+--- stderr ---

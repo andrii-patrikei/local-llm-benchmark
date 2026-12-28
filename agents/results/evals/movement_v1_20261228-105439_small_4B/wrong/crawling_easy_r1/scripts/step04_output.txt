@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+task_names shape: (7,), groups_te shape: (48,), y[te] shape: (48,)
+task_names: [3 5 1 2 7 4 6]
+y[te][:10]: [1 2 3 4 5 6 7 2 1 2]
+
+--- stderr ---

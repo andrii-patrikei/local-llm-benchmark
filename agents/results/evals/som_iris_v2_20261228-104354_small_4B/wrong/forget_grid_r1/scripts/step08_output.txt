@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+8x5 setosa-only nodes: [35, 36, 37, 38, 39]
+8x5 setosa-only count: 5
+8x5 total nodes: 40
+8x5 setosa-only share: 0.125
+16x10 setosa-only nodes: [120, 122, 124, 126, 127, 129, 130, 131, 132, 133, 134, 135, 136, 138, 141, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 157, 159]
+16x10 setosa-only count: 29
+16x10 total nodes: 160
+16x10 setosa-only share: 0.18125
+
+--- stderr ---

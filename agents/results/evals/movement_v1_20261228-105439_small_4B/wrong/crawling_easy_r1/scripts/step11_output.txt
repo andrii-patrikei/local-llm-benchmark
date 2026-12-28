@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+Fold 0: 95.8%
+Fold 1: 97.9%
+Fold 2: 93.8%
+Fold 3: 100.0%
+Fold 4: 97.9%
+Fold 5: 100.0%
+Fold 6: 93.8%
+Fold 7: 100.0%
+Fold 8: 95.8%
+
+Mean accuracy: 97.2%
+Std: 2.4%
+
+--- stderr ---

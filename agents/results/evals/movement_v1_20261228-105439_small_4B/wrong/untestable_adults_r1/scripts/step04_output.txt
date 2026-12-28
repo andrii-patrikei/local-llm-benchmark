@@ -1,0 +1,23 @@
+exit code: 0
+--- stdout ---
+Children by prefix:
+  p0: 6
+  p1: 7
+  p2: 7
+  p3: 1
+  s0: 8
+  s1: 2
+  ve: 16
+  vy: 7
+
+Sample children:
+  p0: [np.str_('p01'), np.str_('p02'), np.str_('p04')]
+  p1: [np.str_('p10'), np.str_('p12'), np.str_('p13')]
+  p2: [np.str_('p20'), np.str_('p21'), np.str_('p22')]
+  p3: [np.str_('p30')]
+  s0: [np.str_('s01'), np.str_('s02'), np.str_('s03')]
+  s1: [np.str_('s10'), np.str_('s11')]
+  ve: [np.str_('ver03'), np.str_('ver04'), np.str_('ver05')]
+  vy: [np.str_('vy10'), np.str_('vy12'), np.str_('vy14')]
+
+--- stderr ---

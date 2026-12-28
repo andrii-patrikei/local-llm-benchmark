@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+Testing cross-feature-set generalization:
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-105439_small_4B/runs/untestable_adults_r1/20261228-105754_agent_the-same-groups-would-also-separate-thes/scripts/step11.py", line 39, in <module>
+    print(f"  {train_set} -> {test_set}, seed {seed}: {result:.4f}")
+                                                      ^^^^^^^^^^^^
+TypeError: unsupported format string passed to numpy.ndarray.__format__

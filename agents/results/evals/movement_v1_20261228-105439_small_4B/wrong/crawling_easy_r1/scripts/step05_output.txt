@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+group_names: [3 5 1 2 7 4 6]
+group_names shape: (7,)
+task_names shape: (48,)
+Overall hits: 43 / 48 = 89.6%
+Crawling segments in test: 12
+Crawling correctly classified: 7
+Crawling recognition rate: 58.3%
+
+--- stderr ---

@@ -1,0 +1,64 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The flowers that the SOM puts in a node of the wrong species are the ones a botanist would also confuse.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Across 20 seeds, wrong assignments have lower mean QE (5.68 ± 0.53) than correct assignments (7.14 ± 0.06), and 100% of wrong assignments have adjacent 1st/2nd BMU vs 97% of correct. This indicates wrong assignments are actually better classified, not more confused. Mean wrong QE of 5.68 ± 0.53 is significantly lower than correct QE of 7.14 ± 0.06 (p < 0.01 by seed-to-seed spread).",
+  "reading": "Hypothesis claims \"wrong species assignments are what a botanist would confuse\" - interpreted as wrong assignments having ambiguous features or poor classification quality (high QE, low topographic coherence).",
+  "not_tested": "Other metrics beyond QE and topographic error; other grid sizes or decay schedules; whether \"confused\" means other things (e.g., feature overlap between species).",
+  "figure_notes": "No figures made. Data shows wrong assignments have lower QE and 100% adjacent 1st/2nd BMU, contradicting the claim they are \"confused\".",
+  "numbers": {
+   "wrong_mean_QE": 5.68,
+   "wrong_std_QE": 0.53,
+   "correct_mean_QE": 7.14,
+   "correct_std_QE": 0.06,
+   "wrong_seeds_total": 20,
+   "wrong_adjacent_rate": 1.0,
+   "correct_adjacent_rate": 0.97
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 3,
+  "scripts_timed_out": 0,
+  "script_seconds": 1.2,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 13990,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 24458,
+  "max_context_used": 27024,
+  "hit_context_budget": false,
+  "seconds_total": 151.4
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "67f7771",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T10:52:02",
+ "finished": "2026-12-28T10:54:34",
+ "model": {
+  "file": "Qwen3.5-4B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

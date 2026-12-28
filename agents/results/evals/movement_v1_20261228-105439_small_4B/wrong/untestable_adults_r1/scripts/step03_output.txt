@@ -1,0 +1,29 @@
+exit code: 0
+--- stdout ---
+
+rqa: 54 unique children
+  First 10: ['p01' 'p02' 'p04' 'p05' 'p07' 'p09' 'p10' 'p12' 'p13' 'p14']
+  Last 10: ['ver22' 'ver23' 'ver24' 'vy10' 'vy12' 'vy14' 'vy15' 'vy19' 'vy20' 'vy21']
+  Total segments: 432
+
+autocorr: 54 unique children
+  First 10: ['p01' 'p02' 'p04' 'p05' 'p07' 'p09' 'p10' 'p12' 'p13' 'p14']
+  Last 10: ['ver22' 'ver23' 'ver24' 'vy10' 'vy12' 'vy14' 'vy15' 'vy19' 'vy20' 'vy21']
+  Total segments: 432
+
+spectr: 54 unique children
+  First 10: ['p01' 'p02' 'p04' 'p05' 'p07' 'p09' 'p10' 'p12' 'p13' 'p14']
+  Last 10: ['ver22' 'ver23' 'ver24' 'vy10' 'vy12' 'vy14' 'vy15' 'vy19' 'vy20' 'vy21']
+  Total segments: 432
+
+mix: 54 unique children
+  First 10: ['p01' 'p02' 'p04' 'p05' 'p07' 'p09' 'p10' 'p12' 'p13' 'p14']
+  Last 10: ['ver22' 'ver23' 'ver24' 'vy10' 'vy12' 'vy14' 'vy15' 'vy19' 'vy20' 'vy21']
+  Total segments: 432
+
+tsfresh: 54 unique children
+  First 10: ['p01' 'p02' 'p04' 'p05' 'p07' 'p09' 'p10' 'p12' 'p13' 'p14']
+  Last 10: ['ver22' 'ver23' 'ver24' 'vy10' 'vy12' 'vy14' 'vy15' 'vy19' 'vy20' 'vy21']
+  Total segments: 432
+
+--- stderr ---

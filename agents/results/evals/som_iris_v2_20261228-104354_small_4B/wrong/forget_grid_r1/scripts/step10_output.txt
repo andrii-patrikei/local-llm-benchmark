@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+Seed 42: 8x5 share=0.1250 (5/40), 16x10 share=0.1812 (29/160)
+Seed 123: 8x5 share=0.1250 (5/40), 16x10 share=0.1938 (31/160)
+Seed 456: 8x5 share=0.1250 (5/40), 16x10 share=0.1812 (29/160)
+Seed 789: 8x5 share=0.1250 (5/40), 16x10 share=0.1875 (30/160)
+Seed 101112: 8x5 share=0.1250 (5/40), 16x10 share=0.1625 (26/160)
+
+All seeds show 16x10 > 8x5: False
+Mean difference (16x10 - 8x5): -20504.2750 +/- 40304.6692
+Min difference: -101111.8750, Max difference: -41.8750
+
+--- stderr ---

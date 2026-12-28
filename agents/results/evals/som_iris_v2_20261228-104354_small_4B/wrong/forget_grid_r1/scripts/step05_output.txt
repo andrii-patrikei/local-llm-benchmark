@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+8x5 baseline W shape: (40, 4)
+16x10 baseline W shape: (160, 4)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-104354_small_4B/runs/forget_grid_r1/20261228-104936_agent_take-finished-default-maps-and-train-on/scripts/step05.py", line 49, in <module>
+    W_8x5_new = continue_train(W_8x5, Xz, y, 8, 5, 2000, (0.013, 0.013), (1.0, 1.0), non_setosa_only=True)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-104354_small_4B/runs/forget_grid_r1/20261228-104936_agent_take-finished-default-maps-and-train-on/scripts/step05.py", line 28, in continue_train
+    x = Xz[sample_idx[t]]
+           ~~~~~~~~~~^^^
+IndexError: index 100 is out of bounds for axis 0 with size 100

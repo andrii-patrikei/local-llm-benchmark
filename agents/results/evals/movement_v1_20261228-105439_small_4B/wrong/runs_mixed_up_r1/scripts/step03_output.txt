@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+
+=== Seed 0 ===
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-105439_small_4B/runs/runs_mixed_up_r1/20261228-105748_agent_with-robust-links-on-the-autocorr-set-mo/scripts/step03.py", line 31, in <module>
+    accuracy = hits(groups_te, groups_te, y[tr], y[te]).mean() if len(groups_te) > 0 else 0
+               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-105439_small_4B/runs/runs_mixed_up_r1/20261228-105748_agent_with-robust-links-on-the-autocorr-set-mo/movement_lab.py", line 302, in hits
+    raise ValueError("cluster() must return one group for every row")
+ValueError: cluster() must return one group for every row
