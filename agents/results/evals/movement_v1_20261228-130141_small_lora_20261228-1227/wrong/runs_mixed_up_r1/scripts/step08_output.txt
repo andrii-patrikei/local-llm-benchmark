@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+gtr[1] 1 gte[1] 1
+gtr[1]==gte[1] True
+y[1] 2
+gtr==gte all True
+
+--- stderr ---

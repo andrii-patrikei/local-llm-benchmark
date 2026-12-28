@@ -1,0 +1,20 @@
+exit code: 1
+--- stdout ---
+W first 5 [[-2.19848969 -0.11992099 -1.82271013 -1.70727668]
+ [ 0.46720346 -0.11992099  0.67813665  0.53047046]
+ [-1.22914673 -1.27090482 -0.74279902 -0.39095483]
+ [ 0.7095392   0.11027578  0.05292496  0.00394172]
+ [-0.62330738 -0.35011775 -0.40177446 -0.12769046]]
+som_lab first 5 [[ 2.01503407 -0.09736719  1.48521368  1.20303001]
+ [ 1.65809399  0.70371509  1.31256413  1.34225215]
+ [ 0.94308716  0.49307408  1.08334957  1.43203052]
+ [ 0.71346599  0.01516273  0.97821455  1.35298112]
+ [ 0.43149981 -0.55752835  0.91543985  1.22132346]]
+equal False
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/scripts/step03.py", line 32, in <module>
+    print("W mean QE",np.mean(np.sqrt(np.sum((X-W)**2,axis=1))))
+                                              ~^~
+ValueError: operands could not be broadcast together with shapes (150,4) (200,40,4) 

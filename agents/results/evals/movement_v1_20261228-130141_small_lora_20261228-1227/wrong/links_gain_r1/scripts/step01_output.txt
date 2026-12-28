@@ -1,0 +1,52 @@
+exit code: 0
+--- stdout ---
+['GROUPS', 'HERE', 'METHODS', 'RRandom', 'SETS', 'TASKS', 'classical_map', 'dist', 'folds', 'hits', 'kmeans', 'kmeans_7', 'lattice', 'links', 'load', 'multiprocessing', 'name_groups', 'np', 'os', 'own_scale', 'pam', 'read_links', 'read_prototypes', 'robust_links', 'robust_map', 'score', 'som_core', 'spectral_7', 'standardize', 'top_vectors', 'train_map', 'unit_rows', 'vote_links']
+def score(cluster, sets=SETS, seeds=range(3), k=9, jobs=None):
+    """Share of segments of unseen children that get the right task, one value per set and
+    the mean. Every seed deals the 54 children to k new folds. Uses `jobs` processes
+    (default: the environment variable SOM_THREADS, else 1). The rows lie in task order:
+    a method must never use row numbers."""
+    global _work
+    data = {s: load(s) for s in sets}
+
+    def work(part):
+        s, seed, te = part
+        X, y, _ = data[s]
+        tr = np.setdiff1d(np.arange(len(y)), te)
+        return hits(*cluster(*standardize(X[tr], X[te]), seed), y[tr], y[te])
+    parts = [(s, seed, te) for s in sets for seed in seeds for te in folds(data[s][2], seed, k)]
+    jobs = min(jobs or int(os.environ.get("SOM_THREADS", 1)), len(parts))
+    if jobs > 1 and hasattr(os, "fork"):
+        _work = work                                 # a forked process finds it without pickling
+        with multiprocessing.get_context("fork").Pool(jobs) as pool:
+            ok = pool.map(_run_part, parts, chunksize=1)
+    else:
+        ok = [work(p) for p in parts]
+    out = {s: float(np.concatenate([h for h, p in zip(ok, parts) if p[0] == s]).mean()) for s in sets}
+    out["mean"] = float(np.mean([out[s] for s in sets]))
+    return out
+
+def train_map(Z, seed, size=5, robust=True, passes=1000, alpha=(0.05, 0.01)):
+    """Prototypes (size^2 x 27) of an online SOM on a hexagonal grid, the article's schedule.
+    robust: Manhattan winner and a pull clipped at one sd (Patrikei 2026, after Allende et al.
+    2004). Otherwise the article's classical map: Euclidean winner, full pull."""
+    G, r = lattice(size), RRandom(seed)
+    W = Z[[r.below(len(Z)) for _ in range(len(G))]].copy()
+    pick = (len(Z) * r.runif(passes * len(Z))).astype(np.int32)
+    clip = float(np.sqrt(Z.var(0, ddof=1).mean())) if robust else 0.0
+    if som_core.lib() is not None:
+        return som_core.robust(W, np.ascontiguousarray(Z), G, pick, alpha, float(np.quantile(G, 2 / 3)), robust, clip)
+    r0, S = float(np.quantile(G, 2 / 3)), len(pick)                   # same loop without a compiler
+    for s, i in enumerate(pick):
+        f = s / S
+        rad, a, e = r0 * (1 - f), alpha[0] - (alpha[0] - alpha[1]) * f, Z[i] - W
+        b = (np.abs(e) if robust else e * e).sum(1).argmin()
+        near = G[b] <= (rad if rad >= 1 else 0.5)
+        W[near] += a * (np.clip(e[near], -clip, clip) if robust else e[near])
+    return W
+
+(432, 27) [1 2 3 4 5]
+{'rqa': 0.4020061728395062, 'autocorr': 0.8256172839506173, 'spectr': 0.9652777777777778, 'mix': 0.9305555555555556, 'tsfresh': 0.8858024691358025, 'mean': 0.8018518518518517}
+{'rqa': 0.3888888888888889, 'autocorr': 0.8240740740740741, 'spectr': 0.9814814814814815, 'mix': 0.9236111111111112, 'tsfresh': 0.9050925925925926, 'mean': 0.8046296296296298}
+
+--- stderr ---

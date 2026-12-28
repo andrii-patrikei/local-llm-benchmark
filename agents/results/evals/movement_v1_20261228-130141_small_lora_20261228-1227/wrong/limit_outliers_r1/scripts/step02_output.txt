@@ -1,0 +1,28 @@
+exit code: 1
+--- stdout ---
+seed 0 clipped mean=0.8083 unclipped=0.7398 diff=0.0685
+seed 1 clipped mean=0.8023 unclipped=0.7519 diff=0.0505
+seed 2 clipped mean=0.7741 unclipped=0.7338 diff=0.0403
+seed 3 clipped mean=0.7977 unclipped=0.7546 diff=0.0431
+seed 4 clipped mean=0.8130 unclipped=0.7319 diff=0.0810
+seed 5 clipped mean=0.8153 unclipped=0.7273 diff=0.0880
+seed 6 clipped mean=0.8236 unclipped=0.7389 diff=0.0847
+seed 7 clipped mean=0.8167 unclipped=0.7343 diff=0.0824
+seed 8 clipped mean=0.7981 unclipped=0.7431 diff=0.0551
+seed 9 clipped mean=0.8176 unclipped=0.7398 diff=0.0778
+diffs: {0: 0.06851851851851831, 1: 0.05046296296296293, 2: 0.040277777777777635, 3: 0.043055555555555625, 4: 0.08101851851851849, 5: 0.08796296296296313, 6: 0.08472222222222237, 7: 0.08240740740740737, 8: 0.05509259259259258, 9: 0.07777777777777783}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/limit_outliers_r1/20261228-130224_agent_limiting-the-standardized-features-to-th/scripts/step02.py", line 17, in <module>
+    print("mean diff", np.mean(d), "sd diff", np.std(d, ddof=1), "frac >=3", np.mean([x>=3 for x in d]), "count >=3", np.sum([x>=3 for x in d]), "frac >=0", np.mean([x>=0 for x in d]))
+                       ~~~~~~~^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 3862, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          out=out, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/_methods.py", line 144, in _mean
+    ret = ret / rcount
+          ~~~~^~~~~~~~
+TypeError: unsupported operand type(s) for /: 'dict' and 'int'

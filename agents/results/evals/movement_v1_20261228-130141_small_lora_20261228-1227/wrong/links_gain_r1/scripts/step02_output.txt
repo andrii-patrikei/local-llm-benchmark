@@ -1,0 +1,31 @@
+exit code: 0
+--- stdout ---
+def robust_map(Ztr, Zte, seed):
+    """Robust 5x5 map (movement_classification_v2026), k-medoids on the prototypes."""
+    W = train_map(Ztr, seed)
+    lab = read_prototypes(W)
+    return lab[dist(Ztr, W).argmin(1)], lab[dist(Zte, W).argmin(1)]
+
+def robust_links(Ztr, Zte, seed, size=5, passes=1000):
+    """The same robust map, read through the links between its nodes."""
+    W = train_map(Ztr, seed, size, passes=passes)
+    lab = read_links(Ztr, W, seed)
+    return lab[dist(Ztr, W).argmin(1)], lab[dist(Zte, W).argmin(1)]
+
+def read_prototypes(W, manhattan=True):
+    """The article's reading: k-medoids on the prototypes. Every node counts the same."""
+    return pam(dist(W, W, manhattan))
+
+def read_links(Z, W, seed, manhattan=True):
+    """Groups of nodes that are strongly linked by the data (spectral clustering of links())."""
+    used = np.unique(dist(Z, W, manhattan).argmin(1))
+    U = top_vectors(links(Z, W, manhattan)[np.ix_(used, used)] + 1e-9, GROUPS)[1]
+    lab = np.zeros(len(W), int)
+    lab[used] = kmeans(unit_rows(U), GROUPS, seed)[0]
+    empty = np.setdiff1d(np.arange(len(W)), used)
+    if len(empty):
+        lab[empty] = lab[used[dist(W[empty], W[used], manhattan).argmin(1)]]
+    return lab
+
+
+--- stderr ---

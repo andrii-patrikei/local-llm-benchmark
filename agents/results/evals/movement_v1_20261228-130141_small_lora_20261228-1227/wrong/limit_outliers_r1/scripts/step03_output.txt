@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+mean diff 0.06712962962969907 sd diff 0.01828296693770079 frac >=3 0.0 count >=3 0 frac >=0 1.0
+max diff 0.08796296296296313 min diff 0.040277777777777635
+
+--- stderr ---

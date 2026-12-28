@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+a shape (40,) b shape (150,)
+a|=(b==0) ???
+err operands could not be broadcast together with shapes (40,) (150,) (40,) 
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/forget_grid_r1/20261228-125521_agent_take-finished-default-maps-and-train-on/scripts/step08.py", line 10, in <module>
+    c |= (b==s)
+ValueError: operands could not be broadcast together with shapes (40,) (150,) (40,) 

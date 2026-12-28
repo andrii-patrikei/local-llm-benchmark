@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+equal True diff 0 frac 1.0
+inside shares 0.0 0.0
+
+--- stderr ---

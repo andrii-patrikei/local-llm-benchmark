@@ -1,0 +1,49 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "If petal colour had been measured too, the same SOM would separate versicolor and virginica better.",
+  "prediction": ""
+ },
+ "result": null,
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 13,
+  "scripts_run": 13,
+  "scripts_failed": 10,
+  "scripts_timed_out": 0,
+  "script_seconds": 2.7,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 32738,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 15493,
+  "max_context_used": 41489,
+  "hit_context_budget": false,
+  "seconds_total": 359.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "424137f",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:55:42",
+ "finished": "2026-12-28T13:01:41",
+ "model": {
+  "file": "Qwen3.5-4B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

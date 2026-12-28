@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+(Xz, rows=8, cols=5, steps=10000, alpha=(0.5, 0.01), sigma=(3.0, 0.5), seed=42, record_every=0, init='data', init_scale=0.05)
+(Xz, W, y, rows, cols)
+(150, 4) (150, 4) ['setosa' 'setosa' 'setosa' 'setosa' 'setosa']
+W (40, 4)
+{'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+{'qe': 5.655016996745173, 'te': 0.0, 'nodes_used': 2, 'nodes_total': 40, 'purity': 0.5733333333333334}
+
+--- stderr ---

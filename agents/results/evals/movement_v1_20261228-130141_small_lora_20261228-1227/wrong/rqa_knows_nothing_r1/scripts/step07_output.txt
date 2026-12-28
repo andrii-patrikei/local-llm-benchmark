@@ -1,0 +1,15 @@
+exit code: 1
+--- stdout ---
+baseline mean 0.8018518518518517
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step07.py", line 19, in <module>
+    print("seed", s, nn_hits(X, X, s))
+                     ~~~~~~~^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step07.py", line 16, in nn_hits
+    return manual_hits(nn_cluster(Ztr, Zte, seed).tolist(), Zte, y, y)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step07.py", line 10, in manual_hits
+    return name[np.minimum(gte, len(name) - 1)] == yte
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: operands could not be broadcast together with shapes (432,27) (432,) 

@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+owners mean 10.11 min 9 max 11 median 10.0 se 0.023285425812649033
+frac_to mean 0.9998 min 0.98 max 1.0 se 0.00014106557867685945
+qe mean 0.3713436322971864 te mean 0.016533333333333334
+
+--- stderr ---

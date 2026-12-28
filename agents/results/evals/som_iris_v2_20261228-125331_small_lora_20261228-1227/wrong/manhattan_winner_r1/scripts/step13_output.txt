@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+som_core.schedule sig ('steps', 'alpha', 'sigma')
+error 4args schedule() takes 3 positional arguments but 4 were given
+error schedule() takes 3 positional arguments but 4 were given
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/scripts/step13.py", line 12, in <module>
+    a,s=som_core.schedule(t,10,(0.5,0.01),(3.0,0.5))
+        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: schedule() takes 3 positional arguments but 4 were given

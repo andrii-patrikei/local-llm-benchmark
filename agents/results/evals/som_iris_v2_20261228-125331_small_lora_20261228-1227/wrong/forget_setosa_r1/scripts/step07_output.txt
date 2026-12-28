@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+<class 'numpy.ndarray'> <class 'list'>
+[ True  True  True  True  True  True  True  True  True  True] [ True  True  True  True  True  True  True  True  True  True]
+[ True  True  True  True  True  True  True  True  True  True] [ True  True  True  True  True  True  True  True  True  True]
+True
+
+--- stderr ---

@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/stretch_or_finetune_r1/20261228-125501_agent_training-for-20-000-steps-in-one-go-give/scripts/step03.py", line 7, in <module>
+    W,info=sl.train_som(Xz, seed=s, steps=10000, alpha=(0.01,0.01), sigma=(0.5,0.5), init=Ws20k[s])
+                                                                                          ~~~~~^^^
+IndexError: index 200 is out of bounds for axis 0 with size 200

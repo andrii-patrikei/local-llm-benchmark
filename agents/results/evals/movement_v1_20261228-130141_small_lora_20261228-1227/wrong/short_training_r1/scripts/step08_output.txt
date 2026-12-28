@@ -1,0 +1,15 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/short_training_r1/20261228-130220_agent_training-the-map-for-100-instead-of-1-00/scripts/step08.py", line 21, in <module>
+    r2 = {s: float(hits(g2, y, ytr, yte).mean()) for s, ytr, yte in [(s, y[ml.folds(child, seed, 9)[0]], y[ml.folds(child, seed, 9)[1]]) for s in range(1)]}
+                   ~~~~^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/short_training_r1/20261228-130220_agent_training-the-map-for-100-instead-of-1-00/scripts/step08.py", line 19, in hits
+    name = np.append(ml.name_groups(gtr, ytr), np.zeros(7, int))
+                     ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/short_training_r1/20261228-130220_agent_training-the-map-for-100-instead-of-1-00/movement_lab.py", line 293, in name_groups
+    T = np.zeros((int(max(groups)) + 1, 8), int)
+                      ~~~^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()

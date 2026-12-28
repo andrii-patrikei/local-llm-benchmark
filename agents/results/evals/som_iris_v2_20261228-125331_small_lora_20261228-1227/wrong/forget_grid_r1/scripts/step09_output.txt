@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/forget_grid_r1/20261228-125521_agent_take-finished-default-maps-and-train-on/scripts/step09.py", line 2, in <module>
+    a=np.zeros(40, dtype=bool); b=np.array([True]*150); print(np.logical_or(a, b==0))
+                                                              ~~~~~~~~~~~~~^^^^^^^^^
+ValueError: operands could not be broadcast together with shapes (40,) (150,) 

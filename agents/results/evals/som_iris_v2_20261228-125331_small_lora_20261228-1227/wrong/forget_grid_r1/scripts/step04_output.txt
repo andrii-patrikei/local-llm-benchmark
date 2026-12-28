@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/forget_grid_r1/20261228-125521_agent_take-finished-default-maps-and-train-on/scripts/step04.py", line 8, in <module>
+    W16_c = np.stack([cont(W) for W in Ws16])
+                      ~~~~^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/forget_grid_r1/20261228-125521_agent_take-finished-default-maps-and-train-on/scripts/step04.py", line 6, in cont
+    def cont(W): return sl.train_som(Xz, steps=2000, alpha=(0.013, 0.013), sigma=(1.0, 1.0), init=W)[0]
+                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/forget_grid_r1/20261228-125521_agent_take-finished-default-maps-and-train-on/som_lab.py", line 131, in train_som
+    W0 = initial_weights(Xz, rows, cols, init, seed, init_scale)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/forget_grid_r1/20261228-125521_agent_take-finished-default-maps-and-train-on/som_lab.py", line 89, in initial_weights
+    raise ValueError(f"init array must have shape {(n_nodes, p)}, got {init.shape}")
+ValueError: init array must have shape (40, 4), got (160, 4)

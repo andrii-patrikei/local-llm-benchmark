@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+mandelbrot inside 0.116225 escape_grid inside 0.0
+mandelbrot unique 26 500
+escape_grid unique 4 4
+equal False diff count 40000
+
+--- stderr ---

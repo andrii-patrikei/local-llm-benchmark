@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/scripts/step09.py", line 14, in <module>
+    WsE_loop=np.array([train_one(Xz,s,(0.5,0.01),(3.0,0.5)) for s in seeds])
+                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/scripts/step09.py", line 11, in train_one
+    W+=a*(Xz[idx]-W[bm])
+                  ~^^^^
+IndexError: index 60 is out of bounds for axis 0 with size 40

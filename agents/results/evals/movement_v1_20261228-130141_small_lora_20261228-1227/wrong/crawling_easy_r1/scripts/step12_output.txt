@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/crawling_easy_r1/20261228-130327_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step12.py", line 13, in <module>
+    results=[prop_fold(seed) for seed in range(10)]
+             ~~~~~~~~~^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/crawling_easy_r1/20261228-130327_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step12.py", line 4, in prop_fold
+    tr = np.setdiff1d(np.arange(len(y)), ml.folds(_,0,9)[0])
+                                                  ^
+UnboundLocalError: cannot access local variable '_' where it is not associated with a value

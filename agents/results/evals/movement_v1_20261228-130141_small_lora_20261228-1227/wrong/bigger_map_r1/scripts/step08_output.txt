@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+
+  File "/tmp/comp.py", line 6
+    means12[seed] = ml.score(ml.robust_links, seeds=(seed, size=12, passes=150), sets=ml.SETS)["mean"]
+                                                           ^^^^^^^
+SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
+
+
+--- stderr ---

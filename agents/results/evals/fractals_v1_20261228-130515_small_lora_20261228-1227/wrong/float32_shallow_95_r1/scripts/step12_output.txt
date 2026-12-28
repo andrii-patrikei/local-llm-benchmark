@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+mandelbrot inside 0.116225 escape_grid_inside 0.0
+mandelbrot unique 26 500 [26 27 28 29 30] [496 497 498 499 500]
+escape_grid unique 5 6 [5 6] [5 6]
+mandelbrot[0,0] 27 escape_grid[0,0] 6
+equal False diff 40000
+zeros escape_grid equal to mandelbrot False diff 40000
+float32 mandelbrot inside 0.116525 float32 escape_grid inside 0.0
+float32 mandelbrot unique 26 500 [26 27 28 29 30] [496 497 498 499 500]
+float32 escape_grid unique 5 6 [5 6] [5 6]
+float32 mandelbrot vs escape_grid equal False diff 40000
+float32 mandelbrot vs zeros escape_grid equal False diff 40000
+float32 mandelbrot vs float64 zeros escape_grid equal False diff 40000
+float32 mandelbrot vs float64 mandelbrot equal False diff 4899
+
+--- stderr ---

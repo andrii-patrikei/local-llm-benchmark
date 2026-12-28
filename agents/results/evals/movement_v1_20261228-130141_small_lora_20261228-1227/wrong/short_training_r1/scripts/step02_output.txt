@@ -1,0 +1,8 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/short_training_r1/20261228-130220_agent_training-the-map-for-100-instead-of-1-00/scripts/step02.py", line 6
+    r2 = ml.score(ml.robust_links, seeds=(seed, passes=100))
+                                                ^^^^^^^^^^
+SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?

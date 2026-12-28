@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+200-399 QE 20k mean 0.3541 cont mean 0.3255
+diff mean -0.0286 se 0.0003 lower 200 higher 0
+TE diff mean 0.0079 purity diff mean 0.0019
+
+--- stderr ---

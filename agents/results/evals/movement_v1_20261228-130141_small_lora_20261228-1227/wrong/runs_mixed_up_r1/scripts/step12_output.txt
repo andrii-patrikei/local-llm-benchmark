@@ -1,0 +1,24 @@
+exit code: 0
+--- stdout ---
+{'seed': 0, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 1, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 2, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 3, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 4, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 5, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 6, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 7, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 8, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 9, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 10, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 11, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 12, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 13, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 14, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 15, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 16, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 17, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 18, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+{'seed': 19, 'tot_err': 0, 'cond_err': 0, 'prop': nan, 'gtr_equal': True}
+
+--- stderr ---

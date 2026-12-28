@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+setosa count 50 non-setosa 100
+shapes (200, 40, 4) (200, 160, 4)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/forget_grid_r1/20261228-125521_agent_take-finished-default-maps-and-train-on/scripts/step02.py", line 13, in <module>
+    W8_c = np.stack([continue_train(W) for W in Ws8])
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/shape_base.py", line 452, in stack
+    arrays = [asanyarray(arr) for arr in arrays]
+              ~~~~~~~~~~^^^^^
+ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.

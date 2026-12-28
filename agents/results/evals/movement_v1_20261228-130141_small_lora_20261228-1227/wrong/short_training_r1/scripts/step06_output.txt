@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+score sig: (cluster, sets=('rqa', 'autocorr', 'spectr', 'mix', 'tsfresh'), seeds=range(0, 3), k=9, jobs=None)
+robust_links sig: (Ztr, Zte, seed, size=5, passes=1000)
+train_map sig: (Z, seed, size=5, robust=True, passes=1000, alpha=(0.05, 0.01))
+X shape (432, 27)
+W1 shape (25, 27) W2 shape (25, 27)
+W1==W2 False
+
+--- stderr ---

@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+baseline mean 0.8018518518518517
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step02.py", line 19, in <module>
+    print("rqa 1-NN seeds 0-9", np.mean([nn_score(s) for s in range(10)]))
+                                         ~~~~~~~~^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step02.py", line 10, in nn_score
+    return float(nn_hits(X, X, seed))
+                         ^
+NameError: name 'X' is not defined

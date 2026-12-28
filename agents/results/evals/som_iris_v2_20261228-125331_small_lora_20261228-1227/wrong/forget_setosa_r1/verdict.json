@@ -1,0 +1,74 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Take finished default maps and train on for 2,000 steps on the 100 flowers that are not setosa, with alpha 0.01 and sigma 1.0 held constant. Own nodes of setosa are nodes that win setosa flowers and no others, judged on all 150 flowers. On average setosa keeps at least three quarters of its own nodes.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Over 200 seeds (0-199), finished default maps retrained 2000 steps on 100 non-setosa flowers with constant alpha 0.01 and sigma 1.0: mean setosa-owners = 10.11 (min 9, max 11, median 10, SE 0.0233), so mean share = 0.25275, below 0.75; however mean fraction of setosa samples assigned to owner nodes = 0.9998 (min 0.98, max 1.0).",
+  "parts": [
+   {
+    "part": "Mean setosa owns at least 3 quarters of its nodes (>=0.75 share)",
+    "holds": "no",
+    "evidence": "Mean share over 200 seeds is 0.25275 (10.11/40 nodes), min 0.225, max 0.275; 0/200 seeds >=0.75."
+   },
+   {
+    "part": "Mean fraction of setosa samples assigned to owner nodes is high",
+    "holds": "yes",
+    "evidence": "Mean 0.9998, min 0.98, max 1.0 over 200 seeds."
+   }
+  ],
+  "reading": "Setosa-owning nodes are those that win at least one setosa flower but no non-setosa flower, judged on all 150 flowers after 2000 constant-step fine-tuning from default 8x5 maps; 'at least three quarters' is the mean share over seeds.",
+  "not_tested": "Other grid sizes, step counts, decays, or init settings; also non-unique owner definitions (e.g. requiring >1 setosa winner) were not tested.",
+  "numbers": {
+   "n_seeds": 200,
+   "mean_setosa_owners": 10.11,
+   "mean_share": 0.25275,
+   "mean_frac_to_owners": 0.9998,
+   "mean_qe": 0.3713436322971864,
+   "mean_te": 0.0165333333333333
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 11,
+  "scripts_failed": 4,
+  "scripts_timed_out": 0,
+  "script_seconds": 1.9,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 6264,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 17541,
+  "max_context_used": 19195,
+  "hit_context_budget": false,
+  "seconds_total": 83.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "424137f",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:55:15",
+ "finished": "2026-12-28T12:56:39",
+ "model": {
+  "file": "Qwen3.5-4B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

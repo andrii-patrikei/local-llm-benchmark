@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+equal False diff 4899 frac 0.877525
+inside 0.116225 0.116525
+d32 min/max 26 500
+
+--- stderr ---

@@ -1,0 +1,58 @@
+exit code: 0
+--- stdout ---
+def evaluate(Xz, W, y, rows, cols):
+    """All four benchmark metrics in one dict."""
+    d2 = distances(Xz, W)
+    assign = np.argmin(d2, axis=1)
+    return {
+        "qe": quantisation_error(d2),
+        "te": topographic_error(d2, cols),
+        "nodes_used": int(len(np.unique(assign))),
+        "nodes_total": int(rows * cols),
+        "purity": purity(d2, y),
+    }
+
+def train_som(Xz, rows=8, cols=5, steps=10_000, alpha=(0.5, 0.01),
+              sigma=(3.0, 0.5), seed=42, record_every=0, init="data",
+              init_scale=0.05):
+    """Train a SOM. Same random draws and update rule as the benchmark script.
+
+    Random draws (in this order, from numpy.random.default_rng(seed)):
+      1. rows*cols initial weight rows (random data rows)
+      2. one sample index per step
+    Draw 1 happens for every init, so the sample order depends only on the
+    seed. init="data" (default) is the benchmark start; "uniform", "normal",
+    "pca" or an array use initial_weights() instead.
+
+    Returns (W, info). W has shape (rows*cols, n_features), node k sits at
+    grid row k // cols, column k % cols. info holds W0, the sample order, the
+    BMU per step and, if record_every > 0, the QE every record_every steps.
+    """
+    n = len(Xz)
+    rng = np.random.default_rng(seed)
+    init_rows = rng.integers(0, n, size=rows * cols)
+    sample_idx = rng.integers(0, n, size=steps)
+    if isinstance(init, str) and init == "data":
+        W0 = Xz[init_rows].astype(float)          # the benchmark's start
+    else:
+        W0 = initial_weights(Xz, rows, cols, init, seed, init_scale)
+
+    W = W0.copy()
+    bmus = np.empty(steps, dtype=int)
+    qe_trace = []
+    fast = som_core is not None and som_core.lib() is not None and alpha[0] and sigma[0]
+    if fast:                              # compiled loop, in pieces that end at every QE record
+        a, s2 = som_core.schedule(steps, alpha, sigma)
+        ends = list(range(record_every, steps + 1, record_every)) if record_every else []
+        t0 = 0
+        for t1 in ends + [steps] * (not ends or ends[-1] != steps):
+            bmus[t0:t1] = som_core.steps(W, Xz, sample_idx[t0:t1], a[t0:t1], s2[t0:t1], rows, cols)
+            if record_every and t1 % record_every == 0:
+                qe_trace.append((t1, quantisation_error(distances(Xz, W))))
+            t0 = t1
+    r = np.repeat(np.arange(rows), cols).astyp
+(150, 4) (150, 4) 150
+info keys dict_keys(['W0', 'sample_idx', 'bmus', 'qe_trace', 'rows', 'cols', 'init'])
+{'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+
+--- stderr ---

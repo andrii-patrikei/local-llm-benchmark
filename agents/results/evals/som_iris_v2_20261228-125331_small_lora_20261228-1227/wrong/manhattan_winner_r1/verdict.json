@@ -1,0 +1,49 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Choosing the winner by Manhattan instead of Euclidean distance (everything else as in train_som, purity judged with the same distance) lowers the mean purity by at least 0.01.",
+  "prediction": ""
+ },
+ "result": null,
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 13,
+  "scripts_run": 13,
+  "scripts_failed": 8,
+  "scripts_timed_out": 0,
+  "script_seconds": 33.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 7155,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 17445,
+  "max_context_used": 19038,
+  "hit_context_budget": false,
+  "seconds_total": 127.6
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "424137f",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:55:37",
+ "finished": "2026-12-28T12:57:45",
+ "model": {
+  "file": "Qwen3.5-4B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

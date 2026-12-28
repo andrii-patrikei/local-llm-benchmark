@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/scripts/step08.py", line 6, in <module>
+    d2=np.sum((np.array([0,0,0,0])-W[idx])**2,axis=1)
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 2463, in sum
+    return _wrapreduction(
+        a, np.add, 'sum', axis, dtype, out,
+        keepdims=keepdims, initial=initial, where=where
+    )
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 83, in _wrapreduction
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy.exceptions.AxisError: axis 1 is out of bounds for array of dimension 1

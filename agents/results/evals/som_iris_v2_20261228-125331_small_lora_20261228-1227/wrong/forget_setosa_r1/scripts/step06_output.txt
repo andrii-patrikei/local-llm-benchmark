@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+owner_nodes [np.int64(30), np.int64(31), np.int64(32), np.int64(33), np.int64(34), np.int64(35), np.int64(36), np.int64(37), np.int64(38), np.int64(39)]
+isins [False False False False False False False False False False] mean 0.0
+setosa bmus [np.int64(30), np.int64(31), np.int64(31), np.int64(31), np.int64(31), np.int64(31), np.int64(31), np.int64(32), np.int64(32), np.int64(32), np.int64(32), np.int64(32), np.int64(32), np.int64(32), np.int64(33), np.int64(33), np.int64(33), np.int64(33), np.int64(33), np.int64(33), np.int64(34), np.int64(34), np.int64(34), np.int64(34), np.int64(34), np.int64(35), np.int64(35), np.int64(35), np.int64(35), np.int64(35), np.int64(36), np.int64(36), np.int64(36), np.int64(36), np.int64(36), np.int64(37), np.int64(37), np.int64(37), np.int64(37), np.int64(38), np.int64(38), np.int64(38), np.int64(38), np.int64(39), np.int64(39), np.int64(39), np.int64(39), np.int64(39), np.int64(39), np.int64(39)]
+non bmus min 0 max 25
+
+--- stderr ---

@@ -1,0 +1,72 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Training on the raw measurements in cm (X) instead of the z-scored data (Xz) gives a higher mean purity.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Baseline seed 42 matched (QE 0.3706, TE 0.0267, purity 0.9667). Over seeds 0-199, raw training purity mean 0.973300 vs z-scored 0.962433; paired difference z minus raw mean -0.010867, SE 0.000690, raw lower in 150 of 200 seeds. Seeds 200-299 replicated: -0.010533, SE 0.001138.",
+  "parts": [
+   {
+    "part": "Training on raw measurements X (instead of z-scored Xz) gives higher mean purity",
+    "holds": "no",
+    "evidence": "Paired seeds 0-199: raw purity 0.973300 vs z-scored 0.962433, difference -0.010867 (SE 0.000690), raw lower in 150/200 seeds; independent seeds 200-299 gave -0.010533."
+   }
+  ],
+  "reading": "Purity evaluated on the training data used for that setting (X for raw-trained, Xz for z-scored-trained), all other defaults unchanged, same seeds paired.",
+  "not_tested": "Other grid sizes, step counts, or decay settings; purity evaluated on the other dataset (e.g., raw-trained evaluated on Xz) was not tested.",
+  "numbers": {
+   "baseline_qe": 0.3706,
+   "baseline_te": 0.0267,
+   "baseline_purity": 0.9667,
+   "raw_purity_mean_0_199": 0.9733,
+   "z_purity_mean_0_199": 0.962433,
+   "paired_diff_mean": -0.010867,
+   "paired_diff_se": 0.00069,
+   "seeds_raw_lower": 150,
+   "seeds_200_299_diff": -0.010533
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.7,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 1809,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 5314,
+  "max_context_used": 5898,
+  "hit_context_budget": false,
+  "seconds_total": 23.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "424137f",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:54:43",
+ "finished": "2026-12-28T12:55:06",
+ "model": {
+  "file": "Qwen3.5-4B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

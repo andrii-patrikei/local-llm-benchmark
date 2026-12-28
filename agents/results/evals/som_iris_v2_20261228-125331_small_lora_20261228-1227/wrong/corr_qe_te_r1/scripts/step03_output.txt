@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+n 200
+qe mean 0.3713436322971864 std 0.005189991749382412 min 0.3571144614495802 max 0.38542178712826436
+te mean 0.016533333333333334 std 0.014002631961261641 min 0.0 max 0.05333333333333334
+Pearson r 0.23984199037188805
+Spearman rho 0.0229940748518713
+share lower QE->lower TE 0.0
+share lower TE->lower QE 1.0
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/corr_qe_te_r1/20261228-125353_agent_at-the-default-settings-seeds-that-give/scripts/step03.py", line 15, in <module>
+    print("share both lower (below median)", np.mean(qe < np.median(qe) & te < np.median(te)))
+                                                          ~~~~~~~~~~~~~~^~~~
+TypeError: ufunc 'bitwise_and' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''

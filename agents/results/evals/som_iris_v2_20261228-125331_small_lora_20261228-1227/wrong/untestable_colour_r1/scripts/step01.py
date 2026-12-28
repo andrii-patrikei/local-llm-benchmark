@@ -1,0 +1,11 @@
+import som_lab as sl, inspect
+print(inspect.getsource(sl.evaluate))
+print(inspect.getsource(sl.train_som)[:2000])
+X,Xz,y=sl.load_iris()
+print("X",X.shape, "Xz",Xz.shape, "y",y)
+print("unique y", sorted(set(y)))
+print("first 10 raw", X[:10])
+W,info=sl.train_som(Xz, seed=42)
+print("W",W.shape, "info keys", info.keys())
+print("qe_trace", info["qe_trace"][:5])
+print("evaluate", sl.evaluate(Xz,W,y,8,5))

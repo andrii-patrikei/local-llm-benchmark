@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+['GROUPS', 'HERE', 'METHODS', 'RRandom', 'SETS', 'TASKS', 'classical_map', 'dist', 'folds', 'hits', 'kmeans', 'kmeans_7', 'lattice', 'links', 'load', 'multiprocessing', 'name_groups', 'np', 'os', 'own_scale', 'pam', 'read_links', 'read_prototypes', 'robust_links', 'robust_map', 'score', 'som_core', 'spectral_7', 'standardize', 'top_vectors', 'train_map', 'unit_rows', 'vote_links']
+TASKS {1: 'shuttle run', 2: 'crawling', 3: 'cone shuffle run', 4: 'ring collection run', 5: 'position change drill', 6: 'hoops passing', 7: 'bench jumping'}
+shape (432, 27) y min/max 1 7 unique [1 2 3 4 5 6 7]
+robust_map baseline {'rqa': 0.4020061728395062, 'autocorr': 0.8256172839506173, 'spectr': 0.9652777777777778, 'mix': 0.9305555555555556, 'tsfresh': 0.8858024691358025, 'mean': 0.8018518518518517}
+robust_links signature (Ztr, Zte, seed, size=5, passes=1000)
+
+--- stderr ---

@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+seed 0: rm mean=0.79537 rl mean=0.85509 diff=0.05972
+seed 1: rm mean=0.80463 rl mean=0.85556 diff=0.05093
+seed 2: rm mean=0.80556 rl mean=0.84769 diff=0.04213
+seed 3: rm mean=0.81759 rl mean=0.86250 diff=0.04491
+seed 4: rm mean=0.80787 rl mean=0.86667 diff=0.05880
+seed 5: rm mean=0.81019 rl mean=0.85926 diff=0.04907
+seed 6: rm mean=0.79769 rl mean=0.84722 diff=0.04954
+seed 7: rm mean=0.79769 rl mean=0.84583 diff=0.04815
+seed 8: rm mean=0.81389 rl mean=0.85509 diff=0.04120
+seed 9: rm mean=0.82407 rl mean=0.85972 diff=0.03565
+n=10 robust_links>robust_map: 10/10
+mean diff=0.04801 sd diff=0.00752 min=0.03565 max=0.05972
+mean diff >2.0 ? False  mean-rm>rl: False
+per-set means rm/rl: {'rqa': (0.4027777777777778, 0.5486111111111112), 'autocorr': (0.8402777777777778, 0.8726851851851852), 'spectr': (0.9583333333333334, 0.9814814814814815), 'mix': (0.9652777777777778, 0.9629629629629629), 'tsfresh': (0.9537037037037037, 0.9328703703703703)}
+
+--- stderr ---

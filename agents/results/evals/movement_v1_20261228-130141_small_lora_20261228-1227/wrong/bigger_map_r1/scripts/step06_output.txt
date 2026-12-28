@@ -1,0 +1,17 @@
+exit code: 0
+--- stdout ---
+cwd ~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/bigger_map_r1/20261228-130141_agent_a-12x12-map-robust-links-with-size-12-pa
+~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/bigger_map_r1/20261228-130141_agent_a-12x12-map-robust-links-with-size-12-pa/movement_lab.py
+score source def score(cluster, sets=SETS, seeds=range(3), k=9, jobs=None):
+    """Share of segments of unseen children that get the right task, one value per set and
+    the mean. Every seed deals the 54 children to k new folds. Uses `jobs` processes
+    (default: the environment variable SOM_THREADS, else 1). The rows lie in task order:
+    a method must never use row numbers."""
+    global _work
+    data = {s: load(s) for s in sets}
+
+    def work(part):
+        s, seed, te = part
+        X, y, _ = data[s]
+
+--- stderr ---

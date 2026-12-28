@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+seed 10: rm=0.81204 rl=0.84722 diff=0.03519
+seed 11: rm=0.81296 rl=0.84491 diff=0.03194
+seed 12: rm=0.77963 rl=0.85972 diff=0.08009
+seed 13: rm=0.79769 rl=0.85370 diff=0.05602
+seed 14: rm=0.81343 rl=0.84444 diff=0.03102
+seed 15: rm=0.80370 rl=0.86157 diff=0.05787
+seed 16: rm=0.80556 rl=0.85787 diff=0.05231
+seed 17: rm=0.80926 rl=0.85417 diff=0.04491
+seed 18: rm=0.81204 rl=0.85370 diff=0.04167
+seed 19: rm=0.81806 rl=0.85139 diff=0.03333
+mean diff=0.04644 sd=0.01550 max=0.08009
+
+--- stderr ---

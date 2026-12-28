@@ -1,0 +1,13 @@
+exit code: 0
+--- stdout ---
+qe 20k mean 0.3542 cont mean 0.3258
+te 20k mean 0.0229 cont mean 0.0298
+purity 20k mean 0.9638 cont mean 0.9654
+nodes_used 20k mean 35.105 cont mean 35.17
+QE diff cont-20k mean -0.0284 se 0.0003 n_cont_lower 200 n_cont_higher 0 n_equal 0
+TE diff mean 0.0069 Purity diff mean 0.0015
+20k QE median 0.354 cont QE median 0.3262
+20k QE min/max 0.341191655909456 0.3709256304218835
+cont QE min/max 0.31541594862543404 0.34178364334965605
+
+--- stderr ---

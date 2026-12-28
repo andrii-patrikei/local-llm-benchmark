@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+SETS ('rqa', 'autocorr', 'spectr', 'mix', 'tsfresh')
+baseline robust_map {'rqa': 0.4020061728395062, 'autocorr': 0.8256172839506173, 'spectr': 0.9652777777777778, 'mix': 0.9305555555555556, 'tsfresh': 0.8858024691358025, 'mean': 0.8018518518518517}
+baseline classical_map {'rqa': 0.41203703703703703, 'autocorr': 0.7052469135802469, 'spectr': 0.7955246913580247, 'mix': 0.9012345679012346, 'tsfresh': 0.8950617283950617, 'mean': 0.741820987654321}
+
+--- stderr ---

@@ -1,0 +1,9 @@
+exit code: 0
+--- stdout ---
+n 200
+owners mean 10.11 min 9 max 11 median 10.0 se 0.023285425812649033
+share owners >=0.75 0.0 count 0 mean share 0.25275
+frac setosa to owners mean 0.0 min 0.0 max 0.0 se 0.0
+qe mean 0.3713436322971864 te mean 0.016533333333333334
+
+--- stderr ---

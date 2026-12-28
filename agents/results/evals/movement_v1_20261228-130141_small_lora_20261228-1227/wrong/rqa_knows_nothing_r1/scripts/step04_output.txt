@@ -1,0 +1,17 @@
+exit code: 1
+--- stdout ---
+baseline mean 0.8018518518518517
+g type <class 'numpy.ndarray'> min 0 max 431
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step04.py", line 13, in <module>
+    print(s, nn_hits_debug(X, X, s))
+             ~~~~~~~~~~~~~^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step04.py", line 10, in nn_hits_debug
+    return ml.hits(g.tolist(), Zte, y, y)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/movement_lab.py", line 303, in hits
+    if len(set(gtr) | set(gte)) > GROUPS or min(gtr.min(), gte.min()) < 0:
+                      ~~~^^^^^
+TypeError: cannot use 'numpy.ndarray' as a set element (unhashable type: 'numpy.ndarray')

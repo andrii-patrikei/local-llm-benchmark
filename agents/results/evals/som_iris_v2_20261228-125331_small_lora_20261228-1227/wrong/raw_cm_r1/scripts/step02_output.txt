@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+qe raw mean 0.293724 sd 0.003050 | z mean 0.371344 sd 0.005190
+te raw mean 0.019667 sd 0.014189 | z mean 0.016533 sd 0.014003
+nodes_used raw mean 34.990000 sd 0.808187 | z mean 35.170000 sd 0.642780
+nodes_total raw mean 40.000000 sd 0.000000 | z mean 40.000000 sd 0.000000
+purity raw mean 0.973300 sd 0.002796 | z mean 0.962433 sd 0.009620
+purity diff z - raw: mean -0.010867 se 0.000690 n_higher=8 n_lower=150 n_equal=42
+raw purity mean 0.973300 z purity mean 0.962433
+raw QE mean 0.293724 z QE mean 0.371344
+raw TE mean 0.019667 z TE mean 0.016533
+raw nodes_used mean 34.99 z nodes_used mean 35.17
+
+--- stderr ---

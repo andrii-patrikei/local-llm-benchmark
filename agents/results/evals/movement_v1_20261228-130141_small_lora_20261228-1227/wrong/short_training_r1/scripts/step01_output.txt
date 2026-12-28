@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+baseline robust_map seeds (1): {'rqa': 0.3888888888888889, 'autocorr': 0.8240740740740741, 'spectr': 0.9814814814814815, 'mix': 0.9236111111111112, 'tsfresh': 0.9050925925925926, 'mean': 0.8046296296296298}
+baseline robust_links seeds (1): {'rqa': 0.5486111111111112, 'autocorr': 0.8564814814814815, 'spectr': 0.9837962962962963, 'mix': 0.9513888888888888, 'tsfresh': 0.9375, 'mean': 0.8555555555555555}
+
+--- stderr ---

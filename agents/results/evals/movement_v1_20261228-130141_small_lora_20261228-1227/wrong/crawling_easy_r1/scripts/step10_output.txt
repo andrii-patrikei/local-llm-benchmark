@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+te 48 tr 384
+lab (384,)
+name (7,) y[te] (48,)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/crawling_easy_r1/20261228-130327_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step10.py", line 9, in <module>
+    print("hits all", (name==y[te]).sum(), "hits craw", (name==2).sum(), "name unique", np.unique(name))
+                       ^^^^^^^^^^^
+ValueError: operands could not be broadcast together with shapes (7,) (48,) 

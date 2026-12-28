@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+equal True diff 0 frac 1.0
+inside 0.0 0.0
+d64 unique min/max 4 4 [4] [4]
+d32 unique min/max 4 4 [4] [4]
+
+--- stderr ---

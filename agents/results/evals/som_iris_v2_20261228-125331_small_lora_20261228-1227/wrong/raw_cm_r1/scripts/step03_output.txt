@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+seeds 200-299 purity raw 0.973400 z 0.962867 diff mean -0.010533 se 0.001138 higher=8 lower=72
+
+--- stderr ---

@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/bigger_map_r1/20261228-130141_agent_a-12x12-map-robust-links-with-size-12-pa/scripts/step09.py", line 2, in <module>
+    print(open('/tmp/comp.py').read())
+          ~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/comp.py'

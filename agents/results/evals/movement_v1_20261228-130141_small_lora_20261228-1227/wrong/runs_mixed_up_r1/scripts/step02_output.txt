@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+y counts {0: 0, 1: 54, 2: 108, 3: 54, 4: 54, 5: 54, 6: 54, 7: 54}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/runs_mixed_up_r1/20261228-130339_agent_with-robust-links-on-the-autocorr-set-mo/scripts/step02.py", line 24, in <module>
+    res = run_seeds(range(10))
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/runs_mixed_up_r1/20261228-130339_agent_with-robust-links-on-the-autocorr-set-mo/scripts/step02.py", line 17, in run_seeds
+    mask = true_run.in_(running) & pred_run.in_(running) & (pred_run != true_run)
+           ^^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'in_'

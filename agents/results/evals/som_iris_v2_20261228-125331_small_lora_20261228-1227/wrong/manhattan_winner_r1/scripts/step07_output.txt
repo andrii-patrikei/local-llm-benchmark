@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+som_lab.schedule(0,10000,(0.5,0.01),(3.0,0.5)) (0.5, 3.0)
+som_lab.schedule(9999,10000,(0.5,0.01),(3.0,0.5)) (0.01, 0.5)
+0 a 0.5 s 3.0
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/scripts/step07.py", line 10, in <module>
+    d2=np.sum((np.array(X0)-W[idx])**2,axis=1)
+                        ^^
+NameError: name 'X0' is not defined

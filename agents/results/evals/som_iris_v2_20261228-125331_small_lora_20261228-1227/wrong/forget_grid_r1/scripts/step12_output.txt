@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+8x5 mean 0.0 sd 0.0 min/max 0.0 0.0
+16x10 mean 0.0 sd 0.0 min/max 0.0 0.0
+diff mean 0.0 SE 0.0 median 0.0
+16>8 0 equal 200 16<8 0
+QE 8x5 0.45788149117260046 TE 0.5702666666666667
+QE 16x10 0.2337967558815519 TE 0.009
+purity 8x5 0.9619333333333333 purity 16x10 0.9892666666666666
+
+--- stderr ---

@@ -1,0 +1,74 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "At the default settings, seeds that give a lower QE also tend to give a lower topographic error (correlation across seeds above 0.1).",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "PARTLY_SUPPORTED",
+  "evidence": "Baseline seed 42 reproduced (QE 0.3706, TE 0.0267). Across 1000 seeds at defaults, Pearson QE-TE correlation was 0.322, above 0.1, but only 0.0 of seeds with lower QE also had lower TE (all TE-lower seeds were also QE-lower), and Spearman rho was 0.005.",
+  "parts": [
+   {
+    "part": "Pearson correlation across seeds above 0.1",
+    "holds": "yes",
+    "evidence": "1000 seeds: Pearson r = 0.32225884478201794"
+   },
+   {
+    "part": "Lower-QE seeds tend to give lower TE",
+    "holds": "no",
+    "evidence": "Share lower QE->lower TE = 0.0 / 1000; Spearman rho = 0.005344625344625345"
+   }
+  ],
+  "reading": "Default 8x5, 10000 steps, alpha 0.5->0.01, sigma 3.0->0.5, init=data; correlation interpreted as Pearson across seeds, with 'tend' also checked by the share of seeds where lower QE implies lower TE and by Spearman.",
+  "not_tested": "Other grid sizes, step counts, decay settings, and other init types were not tested.",
+  "numbers": {
+   "n_seeds": 1000,
+   "pearson_r": 0.3222588447820179,
+   "spearman_rho": 0.0053446253446253,
+   "share_lower_qe_lower_te": 0.0,
+   "qe_mean": 0.3717901631394675,
+   "te_mean": 0.0169333333333333
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 7,
+  "tool_calls": 6,
+  "scripts_run": 5,
+  "scripts_failed": 3,
+  "scripts_timed_out": 0,
+  "script_seconds": 1.6,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3015,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 10635,
+  "max_context_used": 11317,
+  "hit_context_budget": false,
+  "seconds_total": 39.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "424137f",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:53:53",
+ "finished": "2026-12-28T12:54:32",
+ "model": {
+  "file": "Qwen3.5-4B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

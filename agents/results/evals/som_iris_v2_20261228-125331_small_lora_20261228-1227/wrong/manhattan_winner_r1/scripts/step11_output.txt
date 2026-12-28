@@ -1,0 +1,32 @@
+exit code: 0
+--- stdout ---
+som_core <module 'som_core' from '~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/som_core.py'>
+lib <CDLL '~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/libsom_core.so', handle 17a657c0 at 0x7bb84335d400>
+has schedule
+def schedule(steps, alpha, sigma):
+    """alpha and sigma^2 of every step, exactly as som_lab.schedule gives them."""
+    a, s2 = np.empty(steps), np.empty(steps)
+    lib().som_schedule(steps, float(alpha[0]), float(alpha[1]), float(sigma[0]), float(sigma[1]), a, s2)
+    return a, s2
+
+has steps
+def steps(W, X, idx, alpha, sigma2, rows, cols, block=5000):
+    """Online training steps on a rows x cols grid with a Gaussian neighbourhood. Changes W;
+    returns the winner of every step. alpha and sigma2 hold one value per step."""
+    r, c = np.repeat(np.arange(rows), cols), np.tile(np.arange(cols), rows)
+    d2 = ((r[:, None] - r) ** 2 + (c[:, None] - c) ** 2).astype(float)
+    u, which = np.unique(d2, return_inverse=True)
+    which = which.reshape(d2.shape).astype(np.int32)
+    X, idx = np.ascontiguousarray(X, np.float64), np.ascontiguousarray(idx, np.int64)
+    bmus = np.empty(len(idx), np.int64)
+    for t in range(0, len(idx), block):
+        i, a = idx[t:t + block], np.ascontiguousarray(alpha[t:t + block])
+        table = np.exp(-u[None, :] / (2.0 * sigma2[t:t + block])[:, None])
+        out = np.empty(len(i), np.int64)
+        if lib().som_steps(X, W, W.shape[0], W.shape[1], i, len(i), a, table, len(u), which, out):
+            raise MemoryError("som_steps")
+        bmus[t:t + block] = out
+    return bmus
+
+
+--- stderr ---

@@ -1,0 +1,15 @@
+import movement_lab as ml, numpy as np
+X, y, child = ml.load('autocorr')
+running = np.array([1,3,4])
+seed=0
+gtr, gte = ml.robust_links(X, X, seed)
+print('gtr==gte', np.array_equal(gtr, gte))
+print('acc', ml.hits(gtr, gte, y, y))
+names = ml.name_groups(gte, y)
+print('names unique', np.unique(names))
+print('pred_run', names[running], 'true_run', y[running])
+print('pred==true', np.array_equal(pred_run:=names[running], y[running]))
+mask = np.isin(y[running], running) & np.isin(pred_run, running) & (pred_run != y[running])
+print('mask sum', int(np.sum(mask)), 'tot_err', int(np.sum(gte != gtr)))
+print('seed1', int(np.sum(gte!=gte)), 'acc', float(ml.hits(gtr,gte,y,y).mean()))
+print('score', ml.score(ml.robust_links, seeds=[0], sets=('autocorr',))['autocorr'])

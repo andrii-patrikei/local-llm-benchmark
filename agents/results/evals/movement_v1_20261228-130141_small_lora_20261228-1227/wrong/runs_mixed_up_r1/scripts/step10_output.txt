@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+{'seed': 0, 'acc': 0.8819444444444444, 'tot_err': 0, 'cond_err': 0, 'prop': nan}
+{'seed': 1, 'acc': 0.7430555555555556, 'tot_err': 0, 'cond_err': 0, 'prop': nan}
+{'seed': 2, 'acc': 0.8865740740740741, 'tot_err': 0, 'cond_err': 54, 'prop': nan}
+{'seed': 3, 'acc': 0.7824074074074074, 'tot_err': 0, 'cond_err': 108, 'prop': nan}
+{'seed': 4, 'acc': 0.9027777777777778, 'tot_err': 0, 'cond_err': 0, 'prop': nan}
+{'seed': 5, 'acc': 0.7893518518518519, 'tot_err': 0, 'cond_err': 108, 'prop': nan}
+{'seed': 6, 'acc': 0.8912037037037037, 'tot_err': 0, 'cond_err': 108, 'prop': nan}
+{'seed': 7, 'acc': 0.7129629629629629, 'tot_err': 0, 'cond_err': 108, 'prop': nan}
+{'seed': 8, 'acc': 0.8680555555555556, 'tot_err': 0, 'cond_err': 54, 'prop': nan}
+{'seed': 9, 'acc': 0.8865740740740741, 'tot_err': 0, 'cond_err': 54, 'prop': nan}
+mean prop nan sd nan
+frac seeds>0.5 0.0 seeds> []
+mean cond_err 59.4 mean tot_err 0.0
+score mean 0.8488425925925928
+
+--- stderr ---

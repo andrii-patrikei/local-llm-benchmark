@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/forget_setosa_r1/20261228-125516_agent_take-finished-default-maps-and-train-on/scripts/step03.py", line 13, in <module>
+    owners.append(int(np.sum(is_owner)))
+                  ~~~^^^^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'set'

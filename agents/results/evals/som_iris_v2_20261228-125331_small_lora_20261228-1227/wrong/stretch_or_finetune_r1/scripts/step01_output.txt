@@ -1,0 +1,35 @@
+exit code: 1
+--- stdout ---
+shape (150, 4)
+{'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/stretch_or_finetune_r1/20261228-125501_agent_training-for-20-000-steps-in-one-go-give/scripts/step01.py", line 10, in <module>
+    Wscont=sl.train_many(Xz, seeds, steps=10000, alpha=(0.01,0.01), sigma=(0.5,0.5), init=lambda W: W)  # init not allowed kwarg, need wrap
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/stretch_or_finetune_r1/20261228-125501_agent_training-for-20-000-steps-in-one-go-give/som_lab.py", line 170, in train_many
+    return np.stack(list(pool.map(lambda s: train_som(Xz, seed=int(s), **settings)[0], seeds)))
+                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/stretch_or_finetune_r1/20261228-125501_agent_training-for-20-000-steps-in-one-go-give/som_lab.py", line 170, in <lambda>
+    return np.stack(list(pool.map(lambda s: train_som(Xz, seed=int(s), **settings)[0], seeds)))
+                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/stretch_or_finetune_r1/20261228-125501_agent_training-for-20-000-steps-in-one-go-give/som_lab.py", line 131, in train_som
+    W0 = initial_weights(Xz, rows, cols, init, seed, init_scale)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/stretch_or_finetune_r1/20261228-125501_agent_training-for-20-000-steps-in-one-go-give/som_lab.py", line 105, in initial_weights
+    raise ValueError(f"unknown init {init!r}: use 'data', 'uniform', 'normal', 'pca' or an array")
+ValueError: unknown init <function <lambda> at 0x7bb24c9757a0>: use 'data', 'uniform', 'normal', 'pca' or an array

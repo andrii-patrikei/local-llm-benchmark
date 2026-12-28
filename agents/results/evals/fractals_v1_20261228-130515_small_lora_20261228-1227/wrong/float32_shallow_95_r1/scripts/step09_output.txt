@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+mandelbrot[0,:5] [27 27 27 27 27]
+escape[0,:5] [4 4 4 4 4]
+mandelbrot[199,:5] [26 26 26 26 26] escape[199,:5] [4 4 4 4 4]
+mandelbrot inside 0.116225 escape inside 0.0
+
+--- stderr ---

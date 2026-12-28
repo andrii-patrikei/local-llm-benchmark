@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+shape (150, 4) (150, 4) (array(['setosa', 'versicolor', 'virginica'], dtype='<U10'), array([50, 50, 50]))
+baseline {'qe': 0.37062577071350045, 'te': 0.02666666666666667, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9666666666666667}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/forget_setosa_r1/20261228-125516_agent_take-finished-default-maps-and-train-on/scripts/step01.py", line 10, in <module>
+    Ws = train_many(Xz, seeds)  # defaults 8x5, 10000 steps
+         ^^^^^^^^^^
+NameError: name 'train_many' is not defined

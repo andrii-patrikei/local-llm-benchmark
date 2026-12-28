@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+equal True diff 0
+pred_run[:10] [2 3 4] true_run[:10] [2 4 5]
+mask sum 1 mask bool sum 1
+where mask true (array([1]),)
+
+--- stderr ---

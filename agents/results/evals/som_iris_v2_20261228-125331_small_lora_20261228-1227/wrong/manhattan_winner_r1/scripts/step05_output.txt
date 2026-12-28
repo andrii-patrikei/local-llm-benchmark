@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/scripts/step05.py", line 2, in <module>
+    print(inspect.getsource(som_lab.steps))
+                            ^^^^^^^^^^^^^
+AttributeError: module 'som_lab' has no attribute 'steps'

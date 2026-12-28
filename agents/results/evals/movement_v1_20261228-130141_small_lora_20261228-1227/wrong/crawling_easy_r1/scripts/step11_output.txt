@@ -1,0 +1,8 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/crawling_easy_r1/20261228-130327_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step11.py", line 5
+    lab,_ = ml.robust_map(X[np.setdiff1d(np.arange(len(y)), ml.folds(_,0,9)[0])), X[ml.folds(_,0,9)[0]], 0)
+                                                                               ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '['

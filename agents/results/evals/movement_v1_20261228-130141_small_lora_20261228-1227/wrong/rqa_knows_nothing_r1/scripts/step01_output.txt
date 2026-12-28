@@ -1,0 +1,22 @@
+exit code: 1
+--- stdout ---
+baseline robust_map {'rqa': 0.3888888888888889, 'autocorr': 0.8240740740740741, 'spectr': 0.9814814814814815, 'mix': 0.9236111111111112, 'tsfresh': 0.9050925925925926, 'mean': 0.8046296296296298}
+SETS ('rqa', 'autocorr', 'spectr', 'mix', 'tsfresh')
+shape (432, 27) unique tasks [1 2 3 4 5 6 7] counts {np.int8(1): 54, np.int8(2): 108, np.int8(3): 54, np.int8(4): 54, np.int8(5): 54, np.int8(6): 54, np.int8(7): 54}
+means range -0.06725467812233658 0.03598457291374767 sd range 0.7871102439961706 1.1038402501185514 zero sd count 0
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step01.py", line 19, in <module>
+    print(s, nn_score(s))
+             ~~~~~~~~^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step01.py", line 17, in nn_score
+    return float(nn_hits(X, X, seed))
+                 ~~~~~~~^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step01.py", line 15, in nn_hits
+    return ml.hits(g, Zte, y, y)
+           ~~~~~~~^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/movement_lab.py", line 303, in hits
+    if len(set(gtr) | set(gte)) > GROUPS or min(gtr.min(), gte.min()) < 0:
+                      ~~~^^^^^
+TypeError: cannot use 'numpy.ndarray' as a set element (unhashable type: 'numpy.ndarray')

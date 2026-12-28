@@ -1,0 +1,6 @@
+exit code: 0
+--- stdout ---
+point 1 escape_count 100
+area 1.5052430555555554
+
+--- stderr ---

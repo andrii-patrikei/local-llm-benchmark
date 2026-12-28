@@ -1,0 +1,8 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-130141_small_lora_20261228-1227/runs/rqa_knows_nothing_r1/20261228-130233_agent_the-rqa-features-hold-almost-no-informat/scripts/step05.py", line 30
+    (np.setdiff1d(np.arange(len(y)),np.where(ml.folds(child,2))[0]),np.where(ml.folds(child,2))[0])]])
+                                                                                                     ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '[' on line 28

@@ -1,0 +1,405 @@
+exit code: 0
+--- stdout ---
+Ws (200, 40, 4)
+seed 0 mis: 0/150, purity=0.9667
+  mis indices []
+seed 1 mis: 0/150, purity=0.9733
+  mis indices []
+seed 2 mis: 0/150, purity=0.9600
+  mis indices []
+seed 3 mis: 0/150, purity=0.9733
+  mis indices []
+seed 4 mis: 0/150, purity=0.9667
+  mis indices []
+seed 5 mis: 0/150, purity=0.9467
+  mis indices []
+seed 6 mis: 0/150, purity=0.9467
+  mis indices []
+seed 7 mis: 0/150, purity=0.9667
+  mis indices []
+seed 8 mis: 0/150, purity=0.9667
+  mis indices []
+seed 9 mis: 0/150, purity=0.9467
+  mis indices []
+seed 10 mis: 0/150, purity=0.9600
+  mis indices []
+seed 11 mis: 0/150, purity=0.9400
+  mis indices []
+seed 12 mis: 0/150, purity=0.9533
+  mis indices []
+seed 13 mis: 0/150, purity=0.9600
+  mis indices []
+seed 14 mis: 0/150, purity=0.9733
+  mis indices []
+seed 15 mis: 0/150, purity=0.9667
+  mis indices []
+seed 16 mis: 0/150, purity=0.9667
+  mis indices []
+seed 17 mis: 0/150, purity=0.9667
+  mis indices []
+seed 18 mis: 0/150, purity=0.9667
+  mis indices []
+seed 19 mis: 0/150, purity=0.9400
+  mis indices []
+seed 20 mis: 0/150, purity=0.9733
+  mis indices []
+seed 21 mis: 0/150, purity=0.9667
+  mis indices []
+seed 22 mis: 0/150, purity=0.9533
+  mis indices []
+seed 23 mis: 0/150, purity=0.9667
+  mis indices []
+seed 24 mis: 0/150, purity=0.9667
+  mis indices []
+seed 25 mis: 0/150, purity=0.9733
+  mis indices []
+seed 26 mis: 0/150, purity=0.9800
+  mis indices []
+seed 27 mis: 0/150, purity=0.9667
+  mis indices []
+seed 28 mis: 0/150, purity=0.9600
+  mis indices []
+seed 29 mis: 0/150, purity=0.9400
+  mis indices []
+seed 30 mis: 0/150, purity=0.9733
+  mis indices []
+seed 31 mis: 0/150, purity=0.9600
+  mis indices []
+seed 32 mis: 0/150, purity=0.9667
+  mis indices []
+seed 33 mis: 0/150, purity=0.9733
+  mis indices []
+seed 34 mis: 0/150, purity=0.9600
+  mis indices []
+seed 35 mis: 0/150, purity=0.9600
+  mis indices []
+seed 36 mis: 0/150, purity=0.9467
+  mis indices []
+seed 37 mis: 0/150, purity=0.9467
+  mis indices []
+seed 38 mis: 0/150, purity=0.9600
+  mis indices []
+seed 39 mis: 0/150, purity=0.9467
+  mis indices []
+seed 40 mis: 0/150, purity=0.9600
+  mis indices []
+seed 41 mis: 0/150, purity=0.9667
+  mis indices []
+seed 42 mis: 0/150, purity=0.9667
+  mis indices []
+seed 43 mis: 0/150, purity=0.9733
+  mis indices []
+seed 44 mis: 0/150, purity=0.9733
+  mis indices []
+seed 45 mis: 0/150, purity=0.9467
+  mis indices []
+seed 46 mis: 0/150, purity=0.9667
+  mis indices []
+seed 47 mis: 0/150, purity=0.9600
+  mis indices []
+seed 48 mis: 0/150, purity=0.9533
+  mis indices []
+seed 49 mis: 0/150, purity=0.9533
+  mis indices []
+seed 50 mis: 0/150, purity=0.9600
+  mis indices []
+seed 51 mis: 0/150, purity=0.9733
+  mis indices []
+seed 52 mis: 0/150, purity=0.9667
+  mis indices []
+seed 53 mis: 0/150, purity=0.9733
+  mis indices []
+seed 54 mis: 0/150, purity=0.9667
+  mis indices []
+seed 55 mis: 0/150, purity=0.9533
+  mis indices []
+seed 56 mis: 0/150, purity=0.9600
+  mis indices []
+seed 57 mis: 0/150, purity=0.9600
+  mis indices []
+seed 58 mis: 0/150, purity=0.9533
+  mis indices []
+seed 59 mis: 0/150, purity=0.9667
+  mis indices []
+seed 60 mis: 0/150, purity=0.9667
+  mis indices []
+seed 61 mis: 0/150, purity=0.9733
+  mis indices []
+seed 62 mis: 0/150, purity=0.9533
+  mis indices []
+seed 63 mis: 0/150, purity=0.9533
+  mis indices []
+seed 64 mis: 0/150, purity=0.9667
+  mis indices []
+seed 65 mis: 0/150, purity=0.9733
+  mis indices []
+seed 66 mis: 0/150, purity=0.9600
+  mis indices []
+seed 67 mis: 0/150, purity=0.9600
+  mis indices []
+seed 68 mis: 0/150, purity=0.9667
+  mis indices []
+seed 69 mis: 0/150, purity=0.9600
+  mis indices []
+seed 70 mis: 0/150, purity=0.9667
+  mis indices []
+seed 71 mis: 0/150, purity=0.9467
+  mis indices []
+seed 72 mis: 0/150, purity=0.9667
+  mis indices []
+seed 73 mis: 0/150, purity=0.9667
+  mis indices []
+seed 74 mis: 0/150, purity=0.9600
+  mis indices []
+seed 75 mis: 0/150, purity=0.9733
+  mis indices []
+seed 76 mis: 0/150, purity=0.9533
+  mis indices []
+seed 77 mis: 0/150, purity=0.9600
+  mis indices []
+seed 78 mis: 0/150, purity=0.9733
+  mis indices []
+seed 79 mis: 0/150, purity=0.9667
+  mis indices []
+seed 80 mis: 0/150, purity=0.9533
+  mis indices []
+seed 81 mis: 0/150, purity=0.9533
+  mis indices []
+seed 82 mis: 0/150, purity=0.9400
+  mis indices []
+seed 83 mis: 0/150, purity=0.9733
+  mis indices []
+seed 84 mis: 0/150, purity=0.9667
+  mis indices []
+seed 85 mis: 0/150, purity=0.9533
+  mis indices []
+seed 86 mis: 0/150, purity=0.9667
+  mis indices []
+seed 87 mis: 0/150, purity=0.9667
+  mis indices []
+seed 88 mis: 0/150, purity=0.9533
+  mis indices []
+seed 89 mis: 0/150, purity=0.9733
+  mis indices []
+seed 90 mis: 0/150, purity=0.9667
+  mis indices []
+seed 91 mis: 0/150, purity=0.9733
+  mis indices []
+seed 92 mis: 0/150, purity=0.9600
+  mis indices []
+seed 93 mis: 0/150, purity=0.9467
+  mis indices []
+seed 94 mis: 0/150, purity=0.9400
+  mis indices []
+seed 95 mis: 0/150, purity=0.9533
+  mis indices []
+seed 96 mis: 0/150, purity=0.9800
+  mis indices []
+seed 97 mis: 0/150, purity=0.9467
+  mis indices []
+seed 98 mis: 0/150, purity=0.9533
+  mis indices []
+seed 99 mis: 0/150, purity=0.9667
+  mis indices []
+seed 100 mis: 0/150, purity=0.9733
+  mis indices []
+seed 101 mis: 0/150, purity=0.9733
+  mis indices []
+seed 102 mis: 0/150, purity=0.9667
+  mis indices []
+seed 103 mis: 0/150, purity=0.9600
+  mis indices []
+seed 104 mis: 0/150, purity=0.9533
+  mis indices []
+seed 105 mis: 0/150, purity=0.9667
+  mis indices []
+seed 106 mis: 0/150, purity=0.9467
+  mis indices []
+seed 107 mis: 0/150, purity=0.9533
+  mis indices []
+seed 108 mis: 0/150, purity=0.9600
+  mis indices []
+seed 109 mis: 0/150, purity=0.9733
+  mis indices []
+seed 110 mis: 0/150, purity=0.9667
+  mis indices []
+seed 111 mis: 0/150, purity=0.9667
+  mis indices []
+seed 112 mis: 0/150, purity=0.9733
+  mis indices []
+seed 113 mis: 0/150, purity=0.9600
+  mis indices []
+seed 114 mis: 0/150, purity=0.9600
+  mis indices []
+seed 115 mis: 0/150, purity=0.9600
+  mis indices []
+seed 116 mis: 0/150, purity=0.9667
+  mis indices []
+seed 117 mis: 0/150, purity=0.9467
+  mis indices []
+seed 118 mis: 0/150, purity=0.9467
+  mis indices []
+seed 119 mis: 0/150, purity=0.9400
+  mis indices []
+seed 120 mis: 0/150, purity=0.9733
+  mis indices []
+seed 121 mis: 0/150, purity=0.9667
+  mis indices []
+seed 122 mis: 0/150, purity=0.9600
+  mis indices []
+seed 123 mis: 0/150, purity=0.9733
+  mis indices []
+seed 124 mis: 0/150, purity=0.9733
+  mis indices []
+seed 125 mis: 0/150, purity=0.9733
+  mis indices []
+seed 126 mis: 0/150, purity=0.9667
+  mis indices []
+seed 127 mis: 0/150, purity=0.9600
+  mis indices []
+seed 128 mis: 0/150, purity=0.9800
+  mis indices []
+seed 129 mis: 0/150, purity=0.9733
+  mis indices []
+seed 130 mis: 0/150, purity=0.9533
+  mis indices []
+seed 131 mis: 0/150, purity=0.9600
+  mis indices []
+seed 132 mis: 0/150, purity=0.9733
+  mis indices []
+seed 133 mis: 0/150, purity=0.9733
+  mis indices []
+seed 134 mis: 0/150, purity=0.9600
+  mis indices []
+seed 135 mis: 0/150, purity=0.9667
+  mis indices []
+seed 136 mis: 0/150, purity=0.9667
+  mis indices []
+seed 137 mis: 0/150, purity=0.9600
+  mis indices []
+seed 138 mis: 0/150, purity=0.9800
+  mis indices []
+seed 139 mis: 0/150, purity=0.9733
+  mis indices []
+seed 140 mis: 0/150, purity=0.9733
+  mis indices []
+seed 141 mis: 0/150, purity=0.9533
+  mis indices []
+seed 142 mis: 0/150, purity=0.9733
+  mis indices []
+seed 143 mis: 0/150, purity=0.9667
+  mis indices []
+seed 144 mis: 0/150, purity=0.9667
+  mis indices []
+seed 145 mis: 0/150, purity=0.9733
+  mis indices []
+seed 146 mis: 0/150, purity=0.9600
+  mis indices []
+seed 147 mis: 0/150, purity=0.9800
+  mis indices []
+seed 148 mis: 0/150, purity=0.9533
+  mis indices []
+seed 149 mis: 0/150, purity=0.9600
+  mis indices []
+seed 150 mis: 0/150, purity=0.9533
+  mis indices []
+seed 151 mis: 0/150, purity=0.9533
+  mis indices []
+seed 152 mis: 0/150, purity=0.9533
+  mis indices []
+seed 153 mis: 0/150, purity=0.9533
+  mis indices []
+seed 154 mis: 0/150, purity=0.9600
+  mis indices []
+seed 155 mis: 0/150, purity=0.9667
+  mis indices []
+seed 156 mis: 0/150, purity=0.9733
+  mis indices []
+seed 157 mis: 0/150, purity=0.9533
+  mis indices []
+seed 158 mis: 0/150, purity=0.9600
+  mis indices []
+seed 159 mis: 0/150, purity=0.9467
+  mis indices []
+seed 160 mis: 0/150, purity=0.9600
+  mis indices []
+seed 161 mis: 0/150, purity=0.9600
+  mis indices []
+seed 162 mis: 0/150, purity=0.9600
+  mis indices []
+seed 163 mis: 0/150, purity=0.9467
+  mis indices []
+seed 164 mis: 0/150, purity=0.9467
+  mis indices []
+seed 165 mis: 0/150, purity=0.9733
+  mis indices []
+seed 166 mis: 0/150, purity=0.9733
+  mis indices []
+seed 167 mis: 0/150, purity=0.9533
+  mis indices []
+seed 168 mis: 0/150, purity=0.9533
+  mis indices []
+seed 169 mis: 0/150, purity=0.9733
+  mis indices []
+seed 170 mis: 0/150, purity=0.9467
+  mis indices []
+seed 171 mis: 0/150, purity=0.9667
+  mis indices []
+seed 172 mis: 0/150, purity=0.9800
+  mis indices []
+seed 173 mis: 0/150, purity=0.9600
+  mis indices []
+seed 174 mis: 0/150, purity=0.9733
+  mis indices []
+seed 175 mis: 0/150, purity=0.9533
+  mis indices []
+seed 176 mis: 0/150, purity=0.9667
+  mis indices []
+seed 177 mis: 0/150, purity=0.9667
+  mis indices []
+seed 178 mis: 0/150, purity=0.9733
+  mis indices []
+seed 179 mis: 0/150, purity=0.9600
+  mis indices []
+seed 180 mis: 0/150, purity=0.9600
+  mis indices []
+seed 181 mis: 0/150, purity=0.9733
+  mis indices []
+seed 182 mis: 0/150, purity=0.9733
+  mis indices []
+seed 183 mis: 0/150, purity=0.9667
+  mis indices []
+seed 184 mis: 0/150, purity=0.9600
+  mis indices []
+seed 185 mis: 0/150, purity=0.9667
+  mis indices []
+seed 186 mis: 0/150, purity=0.9467
+  mis indices []
+seed 187 mis: 0/150, purity=0.9667
+  mis indices []
+seed 188 mis: 0/150, purity=0.9600
+  mis indices []
+seed 189 mis: 0/150, purity=0.9533
+  mis indices []
+seed 190 mis: 0/150, purity=0.9733
+  mis indices []
+seed 191 mis: 0/150, purity=0.9667
+  mis indices []
+seed 192 mis: 0/150, purity=0.9733
+  mis indices []
+seed 193 mis: 0/150, purity=0.9533
+  mis indices []
+seed 194 mis: 0/150, purity=0.9600
+  mis indices []
+seed 195 mis: 0/150, purity=0.9600
+  mis indices []
+seed 196 mis: 0/150, purity=0.9600
+  mis indices []
+seed 197 mis: 0/150, purity=0.9800
+  mis indices []
+seed 198 mis: 0/150, purity=0.9600
+  mis indices []
+seed 199 mis: 0/150, purity=0.9600
+  mis indices []
+
+--- stderr ---

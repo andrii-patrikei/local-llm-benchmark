@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/scripts/step12.py", line 23, in <module>
+    WsE=np.array([train_one_Euclidean(s) for s in seeds])
+                  ~~~~~~~~~~~~~~~~~~~^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-125331_small_lora_20261228-1227/runs/manhattan_winner_r1/20261228-125537_agent_choosing-the-winner-by-manhattan-instead/scripts/step12.py", line 8, in train_one_Euclidean
+    a,s=som_core.schedule(t,10000,(0.5,0.01),(3.0,0.5))
+        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: schedule() takes 3 positional arguments but 4 were given
