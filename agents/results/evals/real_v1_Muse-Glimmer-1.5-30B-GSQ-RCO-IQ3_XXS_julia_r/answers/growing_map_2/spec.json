@@ -1,0 +1,59 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "work_normal",
+      "meaning": "Total number of picture-to-node distance calculations in training of the normal 16x16 map, in counts",
+      "tolerance": 0.0,
+      "example": "40 rounds x 600 pictures x 256 nodes = 6144000, not 40 or 256"
+    },
+    {
+      "name": "work_growing",
+      "meaning": "Total number of picture-to-node distance calculations in training of the growing map, summed over its 4x4, 8x8 and 16x16 stages, in counts",
+      "tolerance": 0.0,
+      "example": "10x600x16 + 10x600x64 + 10x600x256 = 2016000, not the last stage alone"
+    },
+    {
+      "name": "work_rival",
+      "meaning": "Total number of picture-to-node distance calculations in training of the fair rival 16x16 map with 13 rounds, in counts",
+      "tolerance": 0.0,
+      "example": "13 rounds x 600 pictures x 256 nodes = 1996800, not 13 or 256"
+    },
+    {
+      "name": "error_normal",
+      "meaning": "Quantization error of the finished normal 16x16 map: mean Euclidean distance between each of the 600 pictures and its winner, in pixel units",
+      "tolerance": 1e-09,
+      "example": "If three distances are 2, 3 and 4, the mean is 3, not the sum 9"
+    },
+    {
+      "name": "error_growing",
+      "meaning": "Quantization error of the finished growing 16x16 map: mean Euclidean distance between each of the 600 pictures and its winner, in pixel units",
+      "tolerance": 1e-09,
+      "example": "If three distances are 2, 3 and 4, the mean is 3, not the sum 9"
+    },
+    {
+      "name": "error_rival",
+      "meaning": "Quantization error of the finished fair rival 16x16 map: mean Euclidean distance between each of the 600 pictures and its winner, in pixel units",
+      "tolerance": 1e-09,
+      "example": "If three distances are 2, 3 and 4, the mean is 3, not the sum 9"
+    },
+    {
+      "name": "empty_normal",
+      "meaning": "Number of the 256 nodes of the finished normal map that win no picture, in counts",
+      "tolerance": 0.0,
+      "example": "If only nodes 0, 1 and 2 win pictures among 5 nodes, the empty count is 2, not 3"
+    },
+    {
+      "name": "empty_growing",
+      "meaning": "Number of the 256 nodes of the finished growing 16x16 map that win no picture, in counts",
+      "tolerance": 0.0,
+      "example": "If only nodes 0, 1 and 2 win pictures among 5 nodes, the empty count is 2, not 3"
+    },
+    {
+      "name": "empty_rival",
+      "meaning": "Number of the 256 nodes of the finished fair rival 16x16 map that win no picture, in counts",
+      "tolerance": 0.0,
+      "example": "If only nodes 0, 1 and 2 win pictures among 5 nodes, the empty count is 2, not 3"
+    }
+  ]
+}

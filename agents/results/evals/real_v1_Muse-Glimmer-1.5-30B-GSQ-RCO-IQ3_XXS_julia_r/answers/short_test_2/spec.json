@@ -1,0 +1,35 @@
+{
+  "decided": [
+    "Scaling is (x - mean) / standard deviation, using the sample standard deviation with denominator n - 1, except that a standard deviation of 0 gives a scaled value of 0.",
+    "For the own scale, each training child is scaled separately from its own 8 recordings, and each task prototype is the pooled mean of all scaled training recordings with that task.",
+    "For the common scale, all recordings are scaled with the fold training mean and standard deviation, and each task prototype is the pooled mean of all scaled training recordings with that task.",
+    "Child names are sorted in ascending lexicographic order, numbered from 0, and fold is number mod 9.",
+    "For each test child and each k, every unordered combination of k of its 8 recordings is used once, and each recording in the combination is classified using the scaling based only on that combination.",
+    "If no k in 2 to 8 satisfies the 'enough' condition for that k and all larger k, report 9.",
+    "The CSV file is parsed according to RFC 4180, including quoted field names containing commas or quotation marks."
+  ],
+  "results": [
+    {
+      "name": "share_own",
+      "meaning": "List of 7 shares, in the order k = 2, 3, 4, 5, 6, 7, 8, for the own scale: number of correct classifications divided by all classifications over all folds, all 54 test children, and all combinations of k recordings.",
+      "tolerance": 1e-09,
+      "example": "The first list entry is for k = 2 and the last entry is for k = 8, not for k = 1 or k = 9."
+    },
+    {
+      "name": "share_common",
+      "meaning": "Share, as a fraction between 0 and 1, of all 432 recordings classified correctly with the common scale over all 9 folds.",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "enough",
+      "meaning": "Smallest integer k in 2 to 8 such that the own-scale share for k is strictly greater than share_common and the own-scale share is strictly greater than share_common for every larger k up to 8; 9 if no such k exists.",
+      "tolerance": 0.0
+    },
+    {
+      "name": "right_with_3",
+      "meaning": "Integer number of correct classifications for k = 3 with the own scale, over all 54 children and all C(8, 3) = 56 combinations per child, i.e. out of 3024 classifications.",
+      "tolerance": 0.0,
+      "example": "This is a count, not a share: if 2 out of 4 classifications were correct, the share would be 0.5 but the corresponding count would be 2."
+    }
+  ]
+}

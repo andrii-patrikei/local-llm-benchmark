@@ -1,0 +1,44 @@
+{
+  "decided": [
+    "Second-best node is the distinct node with the smallest Euclidean distance; ties are broken by the smaller node number.",
+    "For hierarchical grouping, average distance is recomputed after each join as the mean Euclidean distance over all node pairs across the two groups, using the finished map node values.",
+    "Grouping tie-break: when several group pairs have exactly equal average distance, join the pair with the smallest smallest-node number first, then the smallest smallest-node number of the other group.",
+    "Child names are sorted lexicographically by Unicode code point, numbered from 0, and assigned to fold i mod 9.",
+    "Grouping stops after 18 joins, leaving exactly 7 groups."
+  ],
+  "results": [
+    {
+      "name": "quantization_error",
+      "meaning": "Mean Euclidean distance in scaled feature space between each of the 432 recordings and its winner on the finished part 1 map",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "topographic_error",
+      "meaning": "Share (between 0 and 1) of the 432 recordings whose best and second-best nodes are not neighbours (side or corner neighbours)",
+      "tolerance": 1e-09,
+      "example": "If 2 of 4 recordings have non-neighbour best and second-best nodes, the topographic error is 0.5, not 2 and not 50."
+    },
+    {
+      "name": "empty_nodes",
+      "meaning": "Number of the 25 nodes in part 1 that win no recording",
+      "tolerance": 0.0
+    },
+    {
+      "name": "fold0_quantization_error",
+      "meaning": "Mean Euclidean distance in scaled feature space between the training recordings of the fold 0 map (the 48 children not in fold 0) and their winners on the finished fold 0 map",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "right_by_node",
+      "meaning": "Total count (out of all 432 test recordings across the 9 folds) whose predicted task by winner node equals the true task in part 2",
+      "tolerance": 0.0,
+      "example": "If 3 of 4 test recordings get the right task by node, the count is 3, not the share 0.75."
+    },
+    {
+      "name": "right_by_group",
+      "meaning": "Total count (out of all 432 test recordings across the 9 folds) whose predicted task by winner group equals the true task in part 2",
+      "tolerance": 0.0,
+      "example": "If 3 of 4 test recordings get the right task by group, the count is 3, not the share 0.75."
+    }
+  ]
+}

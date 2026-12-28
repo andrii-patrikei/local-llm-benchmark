@@ -1,0 +1,35 @@
+{
+  "decided": [
+    "Child names are sorted lexicographically as strings, then numbered from 0; fold is child_number mod 9.",
+    "Task prototypes are the pooled mean over all scaled training recordings with that task, not a mean of per-child means.",
+    "For the common scale, each fold's training recordings are scaled with the training mean and sample standard deviation (denominator 383), prototypes are computed from those scaled training recordings, and each test child's 8 recordings are scaled with the same training mean and standard deviation.",
+    "A standard deviation of 0 gives scaled value 0 for both training and test recordings.",
+    "Ties in Euclidean distance are resolved by choosing the smaller task number.",
+    "'enough' requires share_own[k] > share_common strictly for k and for every larger k up to 8."
+  ],
+  "results": [
+    {
+      "name": "share_own",
+      "meaning": "List of 7 accuracy shares for k = 2, 3, 4, 5, 6, 7, 8, in that order, using the own scale over all combinations of k recordings and all 54 children.",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "share_common",
+      "meaning": "Accuracy share over all 432 recordings using the common scale, i.e. number correct divided by 432.",
+      "tolerance": 1e-09,
+      "example": "There are 432 recordings in total, one per line. If 200 are classified correctly, share_common is 200/432, not a count."
+    },
+    {
+      "name": "enough",
+      "meaning": "Smallest k in 2..8 such that share_own[k] is strictly greater than share_common and share_own[j] is strictly greater than share_common for every j > k.",
+      "tolerance": 0.0,
+      "example": "If share_common is 0.50 and share_own for k=2..8 is 0.60, 0.40, 0.60, 0.60, 0.60, 0.60, 0.60, then enough is 3, not 2, because k=2 is followed by a k that is not better."
+    },
+    {
+      "name": "right_with_3",
+      "meaning": "Total number of correct classifications for k = 3, over all combinations of 3 of the 8 recordings and all 54 children, using the own scale.",
+      "tolerance": 0.0,
+      "example": "For one child there are C(8,3)=56 choices, each with 3 recordings, so 54*56*3=9072 total answers. right_with_3 is the number correct among those 9072 answers, not the share."
+    }
+  ]
+}

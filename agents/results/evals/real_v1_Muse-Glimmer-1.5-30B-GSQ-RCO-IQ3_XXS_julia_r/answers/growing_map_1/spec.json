@@ -1,0 +1,57 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "work_normal",
+      "meaning": "Total number of picture-to-node distance calculations during training of the normal 16 x 16 map, excluding final error calculations",
+      "tolerance": 0.0,
+      "example": "One round with 600 pictures and 256 nodes counts 600 * 256 = 153600 distances, not 600 + 256."
+    },
+    {
+      "name": "work_growing",
+      "meaning": "Total number of picture-to-node distance calculations during training of the growing map across its 4 x 4, 8 x 8, and 16 x 16 stages, excluding final error calculations",
+      "tolerance": 0.0
+    },
+    {
+      "name": "work_rival",
+      "meaning": "Total number of picture-to-node distance calculations during training of the fair rival 16 x 16 map, excluding final error calculations",
+      "tolerance": 0.0
+    },
+    {
+      "name": "error_normal",
+      "meaning": "Quantization error of the finished normal 16 x 16 map: mean Euclidean distance between each of the 600 pictures and its winner node, in pixel-value distance units",
+      "tolerance": 1e-09,
+      "example": "If three pictures have winner distances 2, 5 and 5, the mean error is (2 + 5 + 5) / 3 = 4, not the sum 12 and not squared distances."
+    },
+    {
+      "name": "error_growing",
+      "meaning": "Quantization error of the finished growing 16 x 16 map: mean Euclidean distance between each of the 600 pictures and its winner node, in pixel-value distance units",
+      "tolerance": 1e-09,
+      "example": "If three pictures have winner distances 2, 5 and 5, the mean error is (2 + 5 + 5) / 3 = 4, not the sum 12 and not squared distances."
+    },
+    {
+      "name": "error_rival",
+      "meaning": "Quantization error of the finished fair rival 16 x 16 map: mean Euclidean distance between each of the 600 pictures and its winner node, in pixel-value distance units",
+      "tolerance": 1e-09,
+      "example": "If three pictures have winner distances 2, 5 and 5, the mean error is (2 + 5 + 5) / 3 = 4, not the sum 12 and not squared distances."
+    },
+    {
+      "name": "empty_normal",
+      "meaning": "Number of the 256 nodes of the finished normal map that win no picture",
+      "tolerance": 0.0,
+      "example": "Among 4 nodes, if only nodes 0 and 2 win pictures, the empty count is 2, not the number of winning nodes."
+    },
+    {
+      "name": "empty_growing",
+      "meaning": "Number of the 256 nodes of the finished growing 16 x 16 map that win no picture",
+      "tolerance": 0.0,
+      "example": "Among 4 nodes, if only nodes 0 and 2 win pictures, the empty count is 2, not the number of winning nodes."
+    },
+    {
+      "name": "empty_rival",
+      "meaning": "Number of the 256 nodes of the finished fair rival map that win no picture",
+      "tolerance": 0.0,
+      "example": "Among 4 nodes, if only nodes 0 and 2 win pictures, the empty count is 2, not the number of winning nodes."
+    }
+  ]
+}

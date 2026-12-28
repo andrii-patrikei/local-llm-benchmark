@@ -1,0 +1,45 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "setosa_nodes_a",
+      "meaning": "Total number of nodes belonging to setosa, summed over the 20 seeds with list A; unit: nodes summed over maps",
+      "tolerance": 0.0,
+      "example": "If three maps have 5, 6 and 4 setosa nodes, the summed result for those three maps is 15, not the mean 5."
+    },
+    {
+      "name": "setosa_nodes_b",
+      "meaning": "Total number of nodes belonging to setosa, summed over the 20 seeds with list B; unit: nodes summed over maps",
+      "tolerance": 0.0,
+      "example": "If three maps have 5, 6 and 4 setosa nodes, the summed result for those three maps is 15, not the mean 5."
+    },
+    {
+      "name": "others_nodes_a",
+      "meaning": "Total number of nodes belonging to versicolor or virginica, summed over the 20 seeds with list A; unit: nodes summed over maps",
+      "tolerance": 0.0,
+      "example": "If three maps have 10, 12 and 9 non-setosa species nodes, the summed result for those three maps is 31, not the mean 10.333."
+    },
+    {
+      "name": "others_nodes_b",
+      "meaning": "Total number of nodes belonging to versicolor or virginica, summed over the 20 seeds with list B; unit: nodes summed over maps",
+      "tolerance": 0.0,
+      "example": "If three maps have 10, 12 and 9 non-setosa species nodes, the summed result for those three maps is 31, not the mean 10.333."
+    },
+    {
+      "name": "quantization_error_a",
+      "meaning": "Mean over the 20 maps of the mean Euclidean distance from each of the 150 flowers to its winner on the finished map with list A; unit: scaled Euclidean distance",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "quantization_error_b",
+      "meaning": "Mean over the 20 maps of the mean Euclidean distance from each of the 150 flowers to its winner on the finished map with list B; unit: scaled Euclidean distance",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "maps_with_more",
+      "meaning": "Number of seeds among 1 to 20 for which the setosa node count with list B is strictly greater than the setosa node count with list A; unit: seeds",
+      "tolerance": 0.0,
+      "example": "For seed pairs (A,B) = (5,6), (6,6), (7,5), only the first seed counts, so the result for those three seeds is 1."
+    }
+  ]
+}

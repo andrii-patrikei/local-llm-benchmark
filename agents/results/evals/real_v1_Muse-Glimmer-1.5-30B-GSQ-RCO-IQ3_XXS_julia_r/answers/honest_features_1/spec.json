@@ -1,0 +1,38 @@
+{
+  "decided": [
+    "Child names are sorted lexicographically ascending as plain strings.",
+    "Scaling for a child uses all 8 recordings of that child, irrespective of the train/test split."
+  ],
+  "results": [
+    {
+      "name": "right_honest",
+      "meaning": "Total number of correctly classified recordings out of 432 in the honest way, summed over all 9 folds.",
+      "tolerance": 0.0,
+      "example": "This counts individual recordings, not children; there are 432 recordings in total."
+    },
+    {
+      "name": "right_convenient",
+      "meaning": "Total number of correctly classified recordings out of 432 in the convenient way, summed over all 9 folds using the single feature set chosen from all 54 children.",
+      "tolerance": 0.0,
+      "example": "This counts individual recordings, not children; there are 432 recordings in total."
+    },
+    {
+      "name": "features_all",
+      "meaning": "The five feature numbers (0-based, in file order) chosen once from all 54 children, listed in the order they were selected by the greedy procedure.",
+      "tolerance": 0.0,
+      "example": "If features are selected in order 5, 2, 9, 1, 4, the result is [5, 2, 9, 1, 4], not the sorted list [1, 2, 4, 5, 9]."
+    },
+    {
+      "name": "features_fold_0",
+      "meaning": "The five feature numbers (0-based, in file order) chosen for fold 0 in the honest way using only the other 48 children, listed in the order they were selected by the greedy procedure.",
+      "tolerance": 0.0,
+      "example": "If features are selected in order 5, 2, 9, 1, 4, the result is [5, 2, 9, 1, 4], not the sorted list [1, 2, 4, 5, 9]."
+    },
+    {
+      "name": "always_chosen",
+      "meaning": "Number of distinct feature numbers that appear in the five chosen features for every one of the 9 folds in the honest way (size of the intersection of the 9 sets).",
+      "tolerance": 0.0,
+      "example": "If all nine fold sets contain features 3 and 7 and no other feature appears in all nine, the value is 2, counting distinct features, not occurrences."
+    }
+  ]
+}

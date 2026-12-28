@@ -1,0 +1,33 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "right_common",
+      "meaning": "Number of all 432 test recordings classified correctly with the common training scale, summed over the 9 folds",
+      "tolerance": 0.0
+    },
+    {
+      "name": "right_own",
+      "meaning": "Number of all 432 test recordings classified correctly with the own-child scale, summed over the 9 folds",
+      "tolerance": 0.0
+    },
+    {
+      "name": "children_better",
+      "meaning": "Number of the 54 children whose number of correct recordings out of their 8 recordings is higher with the own scale than with the common scale",
+      "tolerance": 0.0,
+      "example": "A child with 5 correct with the common scale and 6 correct with the own scale counts once as better, regardless of the size of the difference"
+    },
+    {
+      "name": "children_worse",
+      "meaning": "Number of the 54 children whose number of correct recordings out of their 8 recordings is lower with the own scale than with the common scale",
+      "tolerance": 0.0,
+      "example": "A child with 6 correct with the common scale and 5 correct with the own scale counts once as worse"
+    },
+    {
+      "name": "mixed_up",
+      "meaning": "With the common scale, the most frequent unordered pair of distinct tasks [smaller task, larger task, total number of misclassifications between them], counting both true-to-predicted directions together; ties broken by smaller first task, then smaller second task",
+      "tolerance": 0.0,
+      "example": "One recording with true task 2 predicted as 5 and one with true task 5 predicted as 2 together make pair [2, 5, 2]; correct predictions do not count"
+    }
+  ]
+}

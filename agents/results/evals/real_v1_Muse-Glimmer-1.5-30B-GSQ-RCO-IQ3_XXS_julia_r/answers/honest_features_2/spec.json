@@ -1,0 +1,36 @@
+{
+  "decided": [
+    "Child names are sorted lexicographically in ascending order, and numbering restarts for each subgroup used in feature selection.",
+    "Scaling for a child uses all 8 of that child's recordings, even when the child is in the test fold.",
+    "Feature numbers are the file order, 0 to 26; ties when choosing a feature use the smaller feature number, and prediction ties use the smaller task number."
+  ],
+  "results": [
+    {
+      "name": "right_honest",
+      "meaning": "Number of correctly classified recordings out of 432 in the honest fold-wise feature-selection procedure, as a count",
+      "tolerance": 0.0
+    },
+    {
+      "name": "right_convenient",
+      "meaning": "Number of correctly classified recordings out of 432 in the convenient procedure using one feature set selected from all 54 children, as a count",
+      "tolerance": 0.0
+    },
+    {
+      "name": "features_all",
+      "meaning": "The five feature numbers selected once with all 54 children, in the order in which they were chosen, as a list of integers",
+      "tolerance": 0.0,
+      "example": "If features are picked 10 then 3, the list is [10, 3], not the sorted list [3, 10]."
+    },
+    {
+      "name": "features_fold_0",
+      "meaning": "The five feature numbers selected for fold 0 in the honest procedure, in the order in which they were chosen, as a list of integers",
+      "tolerance": 0.0
+    },
+    {
+      "name": "always_chosen",
+      "meaning": "Number of distinct feature numbers that appear in the selected five features for every one of the 9 honest folds, as a count",
+      "tolerance": 0.0,
+      "example": "If two fold sets are {0, 1, 2, 3, 4} and {0, 1, 2, 5, 6}, the shared features are 0, 1 and 2, so the count is 3, not 5."
+    }
+  ]
+}

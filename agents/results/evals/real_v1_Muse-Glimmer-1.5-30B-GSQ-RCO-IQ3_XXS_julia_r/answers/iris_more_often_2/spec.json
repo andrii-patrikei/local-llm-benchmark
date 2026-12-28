@@ -1,0 +1,44 @@
+{
+  "decided": [],
+  "results": [
+    {
+      "name": "setosa_nodes_a",
+      "meaning": "Total number of nodes belonging to setosa, summed over all 20 seeds using list A (dimensionless count)",
+      "tolerance": 0.0,
+      "example": "If three maps have 2, 3 and 4 setosa nodes, the summed result is 9, not the number of maps or the mean."
+    },
+    {
+      "name": "setosa_nodes_b",
+      "meaning": "Total number of nodes belonging to setosa, summed over all 20 seeds using list B (dimensionless count)",
+      "tolerance": 0.0,
+      "example": "If three maps have 2, 3 and 4 setosa nodes, the summed result is 9, not the number of maps or the mean."
+    },
+    {
+      "name": "others_nodes_a",
+      "meaning": "Total number of nodes belonging to versicolor or virginica, summed over all 20 seeds using list A (dimensionless count)",
+      "tolerance": 0.0,
+      "example": "If three maps have 5, 6 and 7 non-setosa nodes, the summed result is 18, not the number of maps or the mean."
+    },
+    {
+      "name": "others_nodes_b",
+      "meaning": "Total number of nodes belonging to versicolor or virginica, summed over all 20 seeds using list B (dimensionless count)",
+      "tolerance": 0.0,
+      "example": "If three maps have 5, 6 and 7 non-setosa nodes, the summed result is 18, not the number of maps or the mean."
+    },
+    {
+      "name": "quantization_error_a",
+      "meaning": "Mean Euclidean distance in scaled measurement units from each of the 150 flowers to its winner, first averaged over the 150 flowers per map and then averaged over the 20 seeds using list A",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "quantization_error_b",
+      "meaning": "Mean Euclidean distance in scaled measurement units from each of the 150 flowers to its winner, first averaged over the 150 flowers per map and then averaged over the 20 seeds using list B",
+      "tolerance": 1e-09
+    },
+    {
+      "name": "maps_with_more",
+      "meaning": "Number of seeds (out of 20) for which the number of setosa nodes with list B is strictly greater than with list A (dimensionless count)",
+      "tolerance": 0.0
+    }
+  ]
+}

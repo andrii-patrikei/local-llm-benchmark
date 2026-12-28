@@ -1,0 +1,39 @@
+{
+  "decided": [
+    "For topographic_error, the second-best node is the distinct node with the smallest Euclidean distance; ties are broken by the smaller node number.",
+    "For the group clustering, ties in average inter-group distance are broken by the lexicographically smallest pair of group minimum node numbers, with groups ordered by their smallest node number.",
+    "Child names are sorted in ascending lexicographic order before assigning folds i mod 9."
+  ],
+  "results": [
+    {
+      "name": "quantization_error",
+      "meaning": "Part 1: mean Euclidean distance over all 432 recordings between each recording and its winner on the finished 5x5 map",
+      "tolerance": 1e-09,
+      "example": "If two recordings have winner distances 2 and 4, the mean is 3, not 6."
+    },
+    {
+      "name": "topographic_error",
+      "meaning": "Part 1: share of all 432 recordings whose best and second-best nodes are not neighbours (side or corner neighbours count as neighbours)",
+      "tolerance": 1e-09,
+      "example": "If 3 of 10 recordings have non-neighbour best and second-best nodes, the value is 0.3, not 3."
+    },
+    {
+      "name": "empty_nodes",
+      "meaning": "Part 1: number of the 25 nodes that win no recording on the finished map",
+      "tolerance": 0.0,
+      "example": "If exactly nodes 0, 3 and 24 win no recording, the value is 3."
+    },
+    {
+      "name": "right_by_node",
+      "meaning": "Part 2: total number of correct task predictions over all 432 test recordings across all 9 folds, using the winner node's majority training task",
+      "tolerance": 0.0,
+      "example": "If folds give 1 and 2 correct predictions, the total is 3, not the per-fold average 1.5."
+    },
+    {
+      "name": "right_by_group",
+      "meaning": "Part 2: total number of correct task predictions over all 432 test recordings across all 9 folds, using the winner node's final 7-group majority training task",
+      "tolerance": 0.0,
+      "example": "If folds give 1 and 2 correct predictions, the total is 3, not the per-fold average 1.5."
+    }
+  ]
+}
