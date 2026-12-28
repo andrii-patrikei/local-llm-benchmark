@@ -1,0 +1,286 @@
+claim,task,kind,true,said,used,why_not,tokens,context,seconds
+digits_099,som_digits,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,1508,6119,40.5
+cells_019,som_cells,no change,REJECTED,REJECTED,1,,1791,6112,29.8
+wine_087,som_wine,exact,REJECTED,REJECTED,1,,2204,8286,52.0
+digits_036,som_digits,share of seeds,SUPPORTED,SUPPORTED,1,,1585,5524,33.1
+wine_022,som_wine,at least,SUPPORTED,SUPPORTED,1,,1726,7536,25.4
+wine_041,som_wine,share of seeds,REJECTED,REJECTED,1,,1648,5661,28.7
+wine_062,som_wine,which is larger,SUPPORTED,SUPPORTED,1,,1563,5276,25.7
+cells_055,som_cells,which is larger,REJECTED,REJECTED,1,,1910,6115,28.2
+digits_004,som_digits,direction,REJECTED,REJECTED,1,,1527,6291,28.3
+cells_062,som_cells,classes,REJECTED,REJECTED,1,,2317,7005,39.0
+cells_023,som_cells,at least,REJECTED,REJECTED,1,,1634,5997,24.4
+cells_008,som_cells,direction,REJECTED,REJECTED,1,,1433,5639,20.3
+wine_050,som_wine,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1597,5630,20.1
+digits_028,som_digits,at least,SUPPORTED,SUPPORTED,1,,1725,6143,24.0
+cells_068,som_cells,scan,REJECTED,REJECTED,1,,1536,5949,24.4
+digits_005,som_digits,direction,SUPPORTED,SUPPORTED,1,,2148,6899,37.5
+wine_025,som_wine,at least,REJECTED,REJECTED,1,,1825,6214,23.9
+digits_073,som_digits,classes,SUPPORTED,SUPPORTED,1,,2159,6572,38.6
+wine_002,som_wine,direction,REJECTED,REJECTED,0,number not in the outputs,1683,7528,21.2
+cells_071,som_cells,scan,REJECTED,REJECTED,1,,1746,5663,26.5
+wine_008,som_wine,direction,REJECTED,REJECTED,1,,1290,7024,16.4
+wine_048,som_wine,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,0,number not in the outputs,1874,5918,26.2
+cells_033,som_cells,at least,REJECTED,REJECTED,1,,1683,5891,32.0
+wine_083,som_wine,scan,REJECTED,REJECTED,1,,1248,7043,18.2
+cells_081,som_cells,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,2086,6436,43.8
+cells_043,som_cells,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1828,6713,29.3
+cells_048,som_cells,3 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1769,6204,27.5
+digits_001,som_digits,direction,SUPPORTED,SUPPORTED,1,,1906,6303,33.5
+wine_057,som_wine,3 parts,REJECTED,REJECTED,1,,2147,6328,34.7
+wine_014,som_wine,direction,REJECTED,REJECTED,1,,1633,5497,17.8
+cells_056,som_cells,relation,REJECTED,REJECTED,1,,1682,5476,28.1
+wine_079,som_wine,own code,REJECTED,REJECTED,1,,2618,9850,40.6
+cells_085,som_cells,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,1288,5991,29.0
+digits_012,som_digits,direction,REJECTED,REJECTED,1,,1820,6348,28.8
+wine_012,som_wine,direction,REJECTED,REJECTED,1,,1416,7066,21.6
+digits_066,som_digits,relation,REJECTED,REJECTED,1,,1441,5892,25.1
+cells_083,som_cells,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,1613,6457,31.6
+wine_024,som_wine,at least,SUPPORTED,SUPPORTED,1,,1110,4911,14.3
+digits_071,som_digits,share of seeds,REJECTED,REJECTED,1,,1342,5157,26.1
+cells_084,som_cells,untestable,INCONCLUSIVE,REJECTED,0,wrong,3158,7541,55.1
+wine_059,som_wine,which is larger,REJECTED,REJECTED,1,,2007,6048,30.4
+wine_010,som_wine,direction,REJECTED,REJECTED,1,,1794,7764,24.1
+wine_027,som_wine,at least,REJECTED,REJECTED,1,,1440,7367,20.8
+digits_053,som_digits,3 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1751,6250,30.5
+digits_061,som_digits,which is larger,REJECTED,PARTLY_SUPPORTED,0,wrong,1931,6359,40.4
+wine_013,som_wine,direction,SUPPORTED,SUPPORTED,1,,1199,4941,15.2
+wine_006,som_wine,direction,REJECTED,REJECTED,1,,1896,6404,29.5
+digits_079,som_digits,own code,SUPPORTED,SUPPORTED,1,,2345,6938,80.3
+digits_072,som_digits,classes,REJECTED,REJECTED,1,,2460,7182,38.9
+digits_021,som_digits,no change,REJECTED,REJECTED,1,,1671,5799,24.8
+wine_023,som_wine,at least,REJECTED,REJECTED,1,,1784,7645,22.4
+digits_088,som_digits,exact,REJECTED,REJECTED,1,,1745,9019,36.8
+digits_010,som_digits,direction,REJECTED,REJECTED,1,,1546,5870,24.9
+cells_036,som_cells,share of seeds,SUPPORTED,SUPPORTED,1,,1398,5676,19.1
+cells_005,som_cells,direction,SUPPORTED,SUPPORTED,1,,1549,5716,23.0
+cells_078,som_cells,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,1822,6345,37.1
+cells_044,som_cells,2 parts,SUPPORTED,SUPPORTED,1,,2105,6761,30.4
+cells_015,som_cells,direction,SUPPORTED,SUPPORTED,0,number not in the outputs,1698,5708,22.3
+cells_072,som_cells,scan,REJECTED,REJECTED,1,,1806,6187,28.5
+wine_047,som_wine,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1808,5937,27.5
+wine_094,som_wine,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,2149,8488,44.3
+digits_006,som_digits,direction,REJECTED,REJECTED,1,,1490,5648,27.6
+cells_028,som_cells,at least,SUPPORTED,SUPPORTED,1,,1655,5610,27.1
+wine_019,som_wine,no change,REJECTED,REJECTED,0,number not in the outputs,2138,8355,27.3
+digits_002,som_digits,direction,REJECTED,REJECTED,1,,1494,5261,23.7
+digits_065,som_digits,relation,REJECTED,REJECTED,1,,1539,5849,24.6
+cells_060,som_cells,share of seeds,SUPPORTED,SUPPORTED,1,,1221,5027,20.9
+wine_084,som_wine,scan,SUPPORTED,SUPPORTED,1,,1733,6205,26.2
+cells_016,som_cells,direction,REJECTED,REJECTED,1,,1348,5105,22.6
+cells_073,som_cells,exact,SUPPORTED,SUPPORTED,1,,1501,8808,29.8
+wine_026,som_wine,at least,SUPPORTED,SUPPORTED,1,,1616,7585,22.7
+digits_100,som_digits,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,3757,10035,84.5
+wine_088,som_wine,exact,REJECTED,REJECTED,1,,2076,7908,38.1
+digits_019,som_digits,no change,REJECTED,REJECTED,1,,1350,6210,23.1
+cells_066,som_cells,own code,SUPPORTED,SUPPORTED,1,,2090,7365,43.5
+wine_038,som_wine,share of seeds,SUPPORTED,SUPPORTED,1,,1913,7797,23.9
+digits_050,som_digits,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1433,5851,21.4
+digits_076,som_digits,classes,REJECTED,REJECTED,1,,1864,7005,30.4
+cells_045,som_cells,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1498,5369,19.3
+wine_028,som_wine,at least,SUPPORTED,SUPPORTED,1,,1724,6203,21.3
+cells_010,som_cells,direction,REJECTED,REJECTED,1,,1572,5339,24.4
+digits_015,som_digits,direction,SUPPORTED,SUPPORTED,0,number not in the outputs,1748,6217,26.0
+cells_014,som_cells,direction,REJECTED,REJECTED,0,number not in the outputs,1604,5896,23.4
+wine_089,som_wine,exact,SUPPORTED,SUPPORTED,1,,1630,7791,22.5
+cells_049,som_cells,3 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1773,6276,24.4
+digits_084,som_digits,scan,SUPPORTED,SUPPORTED,1,,1425,5393,23.3
+wine_051,som_wine,2 parts,REJECTED,REJECTED,1,,1715,7691,24.3
+wine_056,som_wine,3 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1458,7296,20.9
+wine_004,som_wine,direction,REJECTED,REJECTED,1,,1189,7031,18.0
+wine_095,som_wine,untestable,INCONCLUSIVE,REJECTED,0,wrong,3743,10486,85.3
+digits_014,som_digits,direction,REJECTED,REJECTED,1,,1578,6022,26.9
+wine_074,som_wine,classes,SUPPORTED,SUPPORTED,1,,2419,7105,40.4
+digits_018,som_digits,no change,REJECTED,REJECTED,1,,1771,6070,29.9
+wine_034,som_wine,share of seeds,SUPPORTED,SUPPORTED,1,,1637,7429,21.2
+cells_021,som_cells,no change,REJECTED,REJECTED,1,,2066,6632,37.2
+wine_093,som_wine,untestable,INCONCLUSIVE,SUPPORTED,0,wrong,2358,7417,37.9
+cells_054,som_cells,which is larger,SUPPORTED,SUPPORTED,1,,2569,7383,32.4
+cells_011,som_cells,direction,SUPPORTED,SUPPORTED,1,,1288,5406,20.8
+digits_052,som_digits,3 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1954,6532,34.6
+wine_003,som_wine,direction,SUPPORTED,SUPPORTED,1,,1101,5355,15.1
+wine_016,som_wine,direction,REJECTED,REJECTED,1,,1427,5238,18.6
+cells_077,som_cells,untestable,INCONCLUSIVE,PARTLY_SUPPORTED,0,wrong,3673,8412,68.2
+wine_033,som_wine,at least,REJECTED,REJECTED,1,,2230,8382,29.7
+digits_090,som_digits,exact,SUPPORTED,SUPPORTED,1,,1436,5980,21.9
+wine_099,som_wine,untestable,INCONCLUSIVE,SUPPORTED,0,wrong,3588,10134,50.2
+cells_029,som_cells,at least,REJECTED,REJECTED,1,,1812,6425,25.2
+digits_081,som_digits,scan,SUPPORTED,SUPPORTED,1,,1601,5949,26.0
+cells_018,som_cells,no change,REJECTED,REJECTED,1,,1574,5912,24.8
+wine_005,som_wine,direction,SUPPORTED,SUPPORTED,1,,2213,6906,32.3
+digits_003,som_digits,direction,SUPPORTED,SUPPORTED,1,,1811,6333,31.3
+cells_063,som_cells,classes,SUPPORTED,SUPPORTED,1,,1963,6451,31.4
+digits_092,som_digits,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,2241,8649,52.3
+digits_013,som_digits,direction,SUPPORTED,SUPPORTED,1,,1368,5561,21.0
+cells_074,som_cells,exact,REJECTED,REJECTED,1,,1576,6853,26.9
+digits_070,som_digits,share of seeds,SUPPORTED,SUPPORTED,0,number not in the outputs,1302,5501,23.8
+digits_077,som_digits,unseen data,SUPPORTED,SUPPORTED,1,,1809,6414,24.1
+cells_041,som_cells,share of seeds,REJECTED,REJECTED,1,,1650,5980,25.0
+digits_085,som_digits,scan,REJECTED,REJECTED,1,,1545,5416,25.9
+cells_020,som_cells,no change,REJECTED,REJECTED,1,,1804,6247,25.0
+wine_097,som_wine,untestable,INCONCLUSIVE,PARTLY_SUPPORTED,0,wrong,2311,8828,43.1
+digits_069,som_digits,share of seeds,REJECTED,REJECTED,1,,1191,4895,17.7
+digits_041,som_digits,share of seeds,REJECTED,REJECTED,1,,1799,6560,37.6
+cells_086,som_cells,untestable,INCONCLUSIVE,REJECTED,0,wrong,2688,7327,42.1
+cells_035,som_cells,share of seeds,REJECTED,REJECTED,1,,1739,6048,24.1
+digits_060,som_digits,which is larger,SUPPORTED,SUPPORTED,1,,1939,6732,28.3
+cells_070,som_cells,scan,REJECTED,REJECTED,1,,1552,5857,20.8
+digits_011,som_digits,direction,SUPPORTED,SUPPORTED,1,,1204,5431,20.9
+cells_012,som_cells,direction,REJECTED,REJECTED,1,,1746,6089,22.6
+cells_031,som_cells,at least,REJECTED,PARTLY_SUPPORTED,0,wrong,2256,6760,32.8
+cells_064,som_cells,unseen data,SUPPORTED,SUPPORTED,1,,2023,6591,32.3
+wine_085,som_wine,scan,SUPPORTED,SUPPORTED,1,,1648,5613,24.7
+cells_022,som_cells,at least,SUPPORTED,SUPPORTED,1,,1584,5949,24.0
+digits_051,som_digits,2 parts,REJECTED,REJECTED,1,,1930,6315,34.4
+cells_001,som_cells,direction,SUPPORTED,SUPPORTED,1,,1766,5642,28.4
+wine_054,som_wine,3 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1454,7441,20.3
+cells_004,som_cells,direction,REJECTED,REJECTED,1,,1058,5129,16.1
+digits_063,som_digits,which is larger,REJECTED,REJECTED,1,,2215,6654,39.8
+cells_038,som_cells,share of seeds,SUPPORTED,SUPPORTED,0,number not in the outputs,1623,5921,21.3
+digits_020,som_digits,no change,REJECTED,REJECTED,0,number not in the outputs,2406,7155,44.9
+cells_050,som_cells,which is larger,SUPPORTED,SUPPORTED,1,,1656,5830,24.3
+cells_025,som_cells,at least,REJECTED,REJECTED,0,number not in the outputs,1711,5769,24.7
+wine_058,som_wine,which is larger,SUPPORTED,SUPPORTED,1,,2192,6569,29.4
+wine_017,som_wine,no change,REJECTED,REJECTED,1,,1804,7593,26.3
+wine_073,som_wine,classes,REJECTED,REJECTED,1,,2391,6901,43.0
+cells_017,som_cells,no change,REJECTED,REJECTED,1,,1507,5895,20.0
+wine_009,som_wine,direction,SUPPORTED,SUPPORTED,1,,1230,6979,16.9
+wine_046,som_wine,2 parts,REJECTED,REJECTED,1,,1766,5794,22.1
+cells_047,som_cells,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1550,5825,21.0
+digits_030,som_digits,at least,SUPPORTED,SUPPORTED,1,,1766,5985,27.3
+wine_098,som_wine,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,1470,6561,28.1
+wine_035,som_wine,share of seeds,REJECTED,REJECTED,1,,1969,6523,34.1
+digits_027,som_digits,at least,REJECTED,REJECTED,1,,1595,5948,27.0
+cells_026,som_cells,at least,SUPPORTED,SUPPORTED,1,,1856,6324,24.9
+digits_083,som_digits,scan,REJECTED,REJECTED,1,,1536,6240,26.3
+cells_082,som_cells,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,3616,9787,72.5
+cells_075,som_cells,exact,REJECTED,REJECTED,1,,1710,6132,29.3
+wine_052,som_wine,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1676,7603,23.7
+digits_057,som_digits,3 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1557,5784,24.9
+digits_026,som_digits,at least,SUPPORTED,SUPPORTED,1,,1583,5441,22.6
+wine_049,som_wine,2 parts,SUPPORTED,SUPPORTED,1,,2137,6274,22.9
+digits_045,som_digits,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1793,6141,27.3
+digits_034,som_digits,share of seeds,SUPPORTED,SUPPORTED,1,,1637,6062,27.4
+digits_039,som_digits,share of seeds,REJECTED,REJECTED,1,,1830,6099,29.7
+wine_042,som_wine,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1547,5539,18.9
+digits_091,som_digits,untestable,INCONCLUSIVE,PARTLY_SUPPORTED,0,wrong,4656,10665,76.3
+digits_007,som_digits,direction,SUPPORTED,SUPPORTED,1,,1828,6304,34.0
+wine_091,som_wine,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,2379,7105,46.5
+wine_029,som_wine,at least,REJECTED,REJECTED,1,,1395,7097,20.0
+wine_069,som_wine,share of seeds,SUPPORTED,SUPPORTED,1,,1436,7255,21.1
+digits_067,som_digits,share of seeds,SUPPORTED,SUPPORTED,1,,1946,6264,42.6
+digits_082,som_digits,scan,SUPPORTED,SUPPORTED,1,,1702,6106,27.3
+cells_039,som_cells,share of seeds,REJECTED,REJECTED,1,,1615,5628,18.5
+cells_009,som_cells,direction,SUPPORTED,SUPPORTED,1,,1702,5897,31.1
+cells_003,som_cells,direction,SUPPORTED,SUPPORTED,1,,1485,6340,29.2
+cells_069,som_cells,scan,SUPPORTED,SUPPORTED,1,,1255,7314,21.1
+cells_076,som_cells,exact,SUPPORTED,SUPPORTED,1,,1395,6367,24.8
+cells_052,som_cells,which is larger,SUPPORTED,SUPPORTED,1,,2713,7552,44.4
+digits_025,som_digits,at least,REJECTED,REJECTED,1,,1395,5638,26.2
+wine_001,som_wine,direction,SUPPORTED,SUPPORTED,1,,1602,7427,18.8
+wine_060,som_wine,which is larger,SUPPORTED,SUPPORTED,1,,2464,7088,38.4
+wine_096,som_wine,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,2083,9277,43.8
+wine_078,som_wine,own code,SUPPORTED,SUPPORTED,1,,2253,7458,37.8
+wine_082,som_wine,scan,REJECTED,REJECTED,0,number not in the outputs,1625,5576,20.0
+digits_055,som_digits,3 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1817,6079,26.4
+cells_079,som_cells,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,2140,8172,43.7
+wine_044,som_wine,2 parts,SUPPORTED,SUPPORTED,1,,1929,5922,24.4
+wine_053,som_wine,3 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1794,6485,25.0
+digits_058,som_digits,which is larger,SUPPORTED,SUPPORTED,0,number not in the outputs,2605,7098,49.1
+cells_065,som_cells,unseen data,REJECTED,REJECTED,1,,2155,6744,32.6
+digits_054,som_digits,3 parts,SUPPORTED,SUPPORTED,1,,1764,6601,32.5
+wine_076,som_wine,unseen data,SUPPORTED,SUPPORTED,1,,1988,6637,31.1
+wine_015,som_wine,direction,SUPPORTED,SUPPORTED,1,,1410,5709,21.9
+digits_087,som_digits,exact,SUPPORTED,SUPPORTED,1,,1779,7195,33.0
+digits_031,som_digits,at least,REJECTED,REJECTED,1,,1453,5863,22.1
+digits_094,som_digits,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,1816,7977,43.5
+wine_081,som_wine,scan,REJECTED,REJECTED,1,,1701,6085,25.2
+cells_032,som_cells,at least,SUPPORTED,SUPPORTED,1,,1626,5890,25.2
+cells_059,som_cells,share of seeds,REJECTED,REJECTED,1,,1256,5412,22.4
+digits_038,som_digits,share of seeds,SUPPORTED,SUPPORTED,1,,1682,6014,26.9
+wine_068,som_wine,share of seeds,REJECTED,REJECTED,1,,1419,7365,19.2
+digits_035,som_digits,share of seeds,REJECTED,REJECTED,0,number not in the outputs,1514,5278,26.9
+digits_024,som_digits,at least,SUPPORTED,SUPPORTED,1,,1782,6165,32.2
+digits_074,som_digits,classes,REJECTED,REJECTED,1,,2033,6727,31.5
+wine_064,som_wine,relation,REJECTED,REJECTED,1,,1385,7132,19.0
+cells_027,som_cells,at least,REJECTED,REJECTED,1,,1770,6179,26.1
+digits_086,som_digits,scan,SUPPORTED,SUPPORTED,1,,1656,6037,27.4
+digits_048,som_digits,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1671,6058,25.5
+wine_065,som_wine,relation,REJECTED,REJECTED,1,,1704,5804,21.1
+cells_013,som_cells,direction,SUPPORTED,SUPPORTED,1,,1595,5342,23.8
+cells_034,som_cells,share of seeds,SUPPORTED,SUPPORTED,1,,1872,6303,29.3
+wine_011,som_wine,direction,SUPPORTED,SUPPORTED,1,,2000,6034,37.0
+cells_058,som_cells,share of seeds,SUPPORTED,SUPPORTED,1,,1118,4864,19.4
+wine_063,som_wine,which is larger,REJECTED,REJECTED,1,,2013,5980,27.4
+wine_061,som_wine,which is larger,REJECTED,REJECTED,1,,1937,7914,27.0
+wine_021,som_wine,no change,REJECTED,REJECTED,1,,1748,7589,24.5
+digits_047,som_digits,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1763,6255,29.3
+digits_046,som_digits,2 parts,REJECTED,REJECTED,1,,1792,5966,30.5
+wine_090,som_wine,untestable,INCONCLUSIVE,PARTLY_SUPPORTED,0,wrong,3767,9651,65.3
+digits_059,som_digits,which is larger,REJECTED,REJECTED,1,,1824,6520,31.9
+wine_080,som_wine,scan,REJECTED,REJECTED,1,,1503,7503,20.6
+wine_031,som_wine,at least,REJECTED,REJECTED,1,,1617,5846,20.1
+cells_067,som_cells,own code,REJECTED,REJECTED,1,,2126,7419,44.7
+digits_049,som_digits,2 parts,SUPPORTED,SUPPORTED,1,,2060,6894,30.3
+digits_016,som_digits,direction,REJECTED,REJECTED,1,,1390,5682,20.9
+digits_040,som_digits,share of seeds,SUPPORTED,SUPPORTED,1,,1466,5226,23.5
+wine_067,som_wine,share of seeds,SUPPORTED,SUPPORTED,1,,1385,7156,18.4
+digits_068,som_digits,share of seeds,SUPPORTED,SUPPORTED,1,,1159,5277,21.2
+wine_036,som_wine,share of seeds,SUPPORTED,SUPPORTED,1,,1770,6219,28.0
+wine_075,som_wine,classes,REJECTED,REJECTED,1,,2208,8267,34.3
+wine_020,som_wine,no change,REJECTED,REJECTED,1,,1841,7727,27.3
+digits_044,som_digits,2 parts,SUPPORTED,SUPPORTED,1,,1811,6291,28.4
+wine_055,som_wine,3 parts,SUPPORTED,SUPPORTED,1,,1727,7835,24.0
+cells_030,som_cells,at least,SUPPORTED,SUPPORTED,1,,1572,5952,29.7
+wine_037,som_wine,share of seeds,REJECTED,REJECTED,1,,1383,7311,19.5
+digits_042,som_digits,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1871,6158,27.2
+digits_056,som_digits,3 parts,REJECTED,REJECTED,1,,1816,6344,26.9
+wine_071,som_wine,classes,REJECTED,REJECTED,1,,1821,6506,29.3
+wine_043,som_wine,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1204,7773,15.8
+digits_017,som_digits,no change,REJECTED,REJECTED,1,,1808,6033,30.7
+cells_024,som_cells,at least,SUPPORTED,SUPPORTED,1,,1600,5811,20.8
+digits_023,som_digits,at least,REJECTED,REJECTED,1,,1316,6028,19.7
+digits_033,som_digits,at least,REJECTED,REJECTED,1,,1640,5470,30.5
+digits_008,som_digits,direction,REJECTED,REJECTED,1,,1662,6056,26.6
+digits_009,som_digits,direction,SUPPORTED,SUPPORTED,1,,2049,6510,40.0
+digits_096,som_digits,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,2074,7859,50.0
+wine_032,som_wine,at least,SUPPORTED,SUPPORTED,1,,1151,7156,13.6
+cells_007,som_cells,direction,SUPPORTED,SUPPORTED,1,,1575,5583,29.8
+cells_080,som_cells,untestable,INCONCLUSIVE,PARTLY_SUPPORTED,0,wrong,3795,9164,76.4
+wine_070,som_wine,share of seeds,REJECTED,REJECTED,1,,1388,5262,18.2
+digits_098,som_digits,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,1679,8207,35.6
+digits_095,som_digits,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,2765,11358,56.2
+digits_080,som_digits,own code,REJECTED,REJECTED,1,,2356,6865,55.8
+wine_039,som_wine,share of seeds,REJECTED,REJECTED,1,,1865,6467,23.5
+cells_037,som_cells,share of seeds,REJECTED,REJECTED,1,,1910,7825,30.5
+digits_032,som_digits,at least,SUPPORTED,SUPPORTED,1,,1801,6418,34.0
+wine_086,som_wine,exact,SUPPORTED,SUPPORTED,1,,1384,5692,19.5
+digits_064,som_digits,relation,REJECTED,REJECTED,1,,1442,5822,26.8
+cells_046,som_cells,2 parts,REJECTED,REJECTED,1,,1549,5945,25.8
+digits_089,som_digits,exact,REJECTED,REJECTED,1,,1438,6656,26.0
+cells_040,som_cells,share of seeds,SUPPORTED,SUPPORTED,1,,1880,6435,29.8
+wine_007,som_wine,direction,SUPPORTED,SUPPORTED,1,,1317,6869,18.4
+digits_097,som_digits,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,1685,7768,36.7
+digits_093,som_digits,untestable,INCONCLUSIVE,REJECTED,0,wrong,3025,7510,123.2
+digits_043,som_digits,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1641,6764,26.9
+wine_018,som_wine,no change,REJECTED,REJECTED,1,,1761,7652,23.4
+digits_022,som_digits,at least,SUPPORTED,SUPPORTED,1,,1750,6192,27.9
+digits_075,som_digits,classes,SUPPORTED,SUPPORTED,1,,2272,7506,39.8
+wine_092,som_wine,untestable,INCONCLUSIVE,INCONCLUSIVE,1,,3105,7778,48.7
+cells_006,som_cells,direction,REJECTED,REJECTED,1,,1614,6170,21.9
+wine_045,som_wine,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,1800,6213,20.8
+cells_051,som_cells,which is larger,REJECTED,REJECTED,1,,2073,6321,30.2
+digits_062,som_digits,which is larger,SUPPORTED,SUPPORTED,1,,2415,6845,42.4
+cells_057,som_cells,share of seeds,SUPPORTED,SUPPORTED,0,number not in the outputs,1400,5647,17.1
+cells_042,som_cells,2 parts,PARTLY_SUPPORTED,PARTLY_SUPPORTED,1,,2509,6711,30.2
+cells_002,som_cells,direction,REJECTED,REJECTED,1,,1220,5328,15.4
+digits_037,som_digits,share of seeds,REJECTED,REJECTED,1,,2433,7100,48.0
+wine_040,som_wine,share of seeds,SUPPORTED,SUPPORTED,0,number not in the outputs,1672,7652,24.4
+wine_066,som_wine,share of seeds,SUPPORTED,SUPPORTED,0,number not in the outputs,1200,6874,17.7
+wine_030,som_wine,at least,SUPPORTED,SUPPORTED,1,,1815,7632,22.9
+digits_029,som_digits,at least,REJECTED,REJECTED,1,,1630,5933,30.0
+cells_053,som_cells,which is larger,REJECTED,REJECTED,1,,2392,6913,36.1
+wine_077,som_wine,unseen data,REJECTED,REJECTED,1,,2143,6679,31.9
+wine_072,som_wine,classes,SUPPORTED,SUPPORTED,1,,2735,8588,39.5
+digits_078,som_digits,unseen data,REJECTED,REJECTED,1,,2058,6665,28.7
+cells_061,som_cells,share of seeds,REJECTED,REJECTED,1,,1444,5760,19.3
