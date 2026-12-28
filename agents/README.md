@@ -226,6 +226,7 @@ owner of the PC gets in, over Tailscale. How to start it: [phone/](phone/README.
 | `step8_scout.py --match "..."` | Is this finding already known? Searches the paper library; quotes are checked by code |
 | `step9_checker_test.py` | Can a model foresee results? (No.) |
 | `tools/export_runs.py --write` | Copies the evidence of finished runs into `results/`, without private addresses |
+| `tools/movement_raw.py physical_exercise.csv` | Cuts the raw signals of the 54 children for development out of the published file, for [examples/pairs_map.md](examples/pairs_map.md) |
 | `tools/build_results_page.py` | Rebuilds the results page from the files in this repository |
 | `step2_one_hypothesis.py`, `step7_lead_rag.py` | Earlier stages, kept because results refer to them |
 
