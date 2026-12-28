@@ -115,6 +115,14 @@ def test_the_libraries_first_easy_then_hard(pc, tmp_path, monkeypatch):
     assert "bash exam.sh libs easy" in p.communicate(timeout=60)[0] and p.returncode == 1
 
 
+def test_the_real_test(pc, tmp_path, monkeypatch):
+    (tmp_path / "real.py").write_text(EXAM.replace("EXAM of", "REAL for"))
+    monkeypatch.setenv("REAL", str(tmp_path / "real.py"))
+    out = pc("real", "--tries", "1").communicate(timeout=60)[0]
+    assert "REAL for Muse-IQ3_XXS.gguf ['--context', '85000', '--tries', '1']" in out and "Qwen" not in out and "-c 262144" in log("muse"), out
+    assert "REAL for  ['--check']" in pc("real", "check").communicate(timeout=60)[0]
+
+
 def test_the_three_lines_and_the_pair(pc):
     out = pc("lines", "muse").communicate(timeout=60)[0]
     assert "EXAM of Muse-IQ3_XXS.gguf ['--context', '85000']" in out and "-c 262144" in log("muse"), out

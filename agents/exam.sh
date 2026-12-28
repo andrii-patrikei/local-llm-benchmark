@@ -22,12 +22,15 @@
 #
 #   bash exam.sh lines             Muse checks its 15 wrong hard programs. What is still wrong gets three more looks of Muse and three of Qwen
 #
+#   bash exam.sh real check        no model: do the right answers of the real test come out?
+#   bash exam.sh real              the real test: Muse answers six questions about your own data with the two-language pipeline, each two times
+#
 # It needs the whole graphics card: stop any other model first (Ctrl+C in its window). Ctrl+C ends the exam at any
 # time and stops the model too, the same line goes on where it stopped. Everything is also written to runs/exam_*.log,
 # what the model server says to runs/muse_server.log and runs/qwen_server.log.
 cd "$(dirname "$0")" || exit 1
 [ -f ~/.venvs/agents/bin/activate ] && source ~/.venvs/agents/bin/activate
-EXAM="${EXAM:-evals/code_exam.py}" REVIEW="${REVIEW:-evals/review_exam.py}" HARD="${HARD:-evals/hard_exam.py}" HELP="${HELP:-evals/help_exam.py}" LINES_EXAM="${LINES_EXAM:-evals/line_exam.py}"
+EXAM="${EXAM:-evals/code_exam.py}" REVIEW="${REVIEW:-evals/review_exam.py}" HARD="${HARD:-evals/hard_exam.py}" HELP="${HELP:-evals/help_exam.py}" LINES_EXAM="${LINES_EXAM:-evals/line_exam.py}" REAL="${REAL:-evals/real_exam.py}"
 mkdir -p runs
 exec > >(tee -ia "runs/exam_$(date +%Y%m%d-%H%M).log") 2>&1
 SERVER="" AWAKE=""
@@ -84,6 +87,10 @@ if [ "$WHO" = review ] || [ "$WHO" = hard ] || [ "$WHO" = lines ]; then
   esac
   WHO=both
   case "$1" in muse|qwen|both|check) WHO="$1"; shift ;; esac
+fi
+if [ "$WHO" = real ]; then
+  EXAM="$REAL" WHO=muse MUSE_CTX=262144 MUSE_CHAT=85000
+  case "$1" in check) WHO=check; shift ;; muse) shift ;; esac
 fi
 if [ "$WHO" = libs ]; then
   EXAM="$HELP" WHO=muse KIND="$1" MUSE_CTX=262144 MUSE_CHAT=85000      # about half a GB more on the card
