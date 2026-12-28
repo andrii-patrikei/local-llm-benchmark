@@ -26,6 +26,10 @@ used up the 40 calls. All programs are new, the ones "without" too, so the tasks
   EFFORT=high bash exam.sh libs hard --ways short   # Muse thinks longer: the same 32 hard programs without a library, in a folder of their own.
                                                     # Rule fixed on Dec 27, before the first run: high replaces medium only with at least 31 of 32
                                                     # right programs (medium had 27). All other runs of Muse were on medium
+  EFFORT=xhigh MUSE_CTX=360448 MUSE_CHAT=120000 EXAM=evals/help_exam.py bash exam.sh muse --exam hard --ways short --steps 120 --tasks deepzoom islands centres doubling --tries 4
+                                                    # Results of Dec 27: medium 27, high 30, xhigh with this larger room 31 of 32. Without EFFORT=xhigh:
+                                                    # medium with the same room. Rule fixed before that run: with 30 or more medium stays, it needs a
+                                                    # third of the time. With fewer xhigh takes over the hard tasks
 Ctrl+C ends it, the same line goes on where it stopped. Results: results/evals/help_v2_<exam>_<model>/
 
 With all four ways both questions are answered with all programs: 64 with the long text against 64 with the short one, half of each with the
@@ -343,6 +347,8 @@ def main():
     effort = os.environ.get("EFFORT", "medium")            # exam.sh hands it on to servers/pc/start_glimmer.sh, the server itself does not tell it
     if effort != "medium":
         who += "_" + re.sub(r"\W", "", effort)
+    elif args.context > 85000:                             # medium with the room of xhigh. The first medium run (85,000) keeps its folder
+        who += "_room"
     if exam.needs_eyes and not eyes:
         raise SystemExit(f"{who} runs without its picture file, so it cannot see its pictures. For Muse: see servers/pc/start_glimmer.sh")
     server = {k: info.get(k) for k in ("build_info", "n_ctx", "total_slots")}
