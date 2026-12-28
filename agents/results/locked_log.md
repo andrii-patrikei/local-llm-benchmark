@@ -74,3 +74,22 @@ local loop (the same as in look 5). Haiku and Sonnet kept nothing, so their prog
 Opus against the start: +2.5 points (95% interval +1.3 to +3.7), children better / worse 20 / 5.
 Opus against the local loop: +1.4 points (+0.3 to +2.4). [Report](../experiments/cloud_ideas/report.md),
 [the program](../experiments/cloud_ideas/programs/)
+
+## Look 7: 2026-12-28 10:15, experiments/locked_pairs_map
+
+The pairs map on raw signals, learned from the 54 children, each of the 216 recordings placed alone. Methods and rule fixed in
+advance ([the program](../experiments/locked_pairs_map/run.py)).
+
+| Method | By node | By group |
+|---|---|---|
+| usual map | 182 of 216 (84.3%) | 130 of 216 (60.2%) |
+| simple trick | 191 of 216 (88.4%) | 168 of 216 (77.8%) |
+| trick and walks | 191 of 216 (88.4%) | 168 of 216 (77.8%) |
+| pairs map | 208 of 216 (96.3%) | 207 of 216 (95.8%) |
+| with labels | 212 of 216 (98.1%) | 212 of 216 (98.1%) |
+
+Pairs map against usual map, by group: 27 children better, 0 worse, p = 1.5e-08
+Pairs map against simple trick, by group: 25 children better, 0 worse, p = 6e-08
+Pairs map against trick and walks, by group: 25 children better, 0 worse, p = 6e-08
+
+By the rule: **confirmed**
