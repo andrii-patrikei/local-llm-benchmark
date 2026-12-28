@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+n 432 tasks {1: 'shuttle run', 2: 'crawling', 3: 'cone shuffle run', 4: 'ring collection run', 5: 'position change drill', 6: 'hoops passing', 7: 'bench jumping'}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/runs_mixed_up_r1/20261228-122229_agent_with-robust-links-on-the-autocorr-set-mo/scripts/step06.py", line 17, in <module>
+    print(f"seed {s}: train_frac={frac_train[s]:.4f} test_frac={frac_test[s]:.4f} both={frac_both[s]:.4f} n_mistakes={len(gte)}")
+                                  ^^^^^^^^^^
+NameError: name 'frac_train' is not defined

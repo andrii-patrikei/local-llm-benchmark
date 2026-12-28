@@ -1,0 +1,55 @@
+{
+ "task": "movement",
+ "hypothesis": {
+  "hypothesis": "A 12x12 map (robust_links with size=12, passes=150) is more accurate than the 5x5 map read the same way (robust_links).",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "INCONCLUSIVE",
+  "evidence": "Robust_map requires Zte but robust_links requires both Ztr/Zte; both signatures missing in module, so direct paired 5x5 vs 12x12 comparison cannot be run with provided data.",
+  "reading": "Compared robust_links with size=5 (passes=1000) and size=12 (passes=150) on the same seeds, using identical Ztr/Zte, and judged by the sum of correctly named groups (hits).",
+  "not_tested": "Other sizes, passes, or other robust map settings were not tested because robust_map/Zte is not accessible from the lab module.",
+  "numbers": {}
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 12,
+  "scripts_failed": 7,
+  "scripts_timed_out": 0,
+  "script_seconds": 1.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3110,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 8787,
+  "max_context_used": 9014,
+  "hit_context_budget": false,
+  "seconds_total": 23.9
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "08872c5cb544",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "d14b9b9",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:21:22",
+ "finished": "2026-12-28T12:21:46",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

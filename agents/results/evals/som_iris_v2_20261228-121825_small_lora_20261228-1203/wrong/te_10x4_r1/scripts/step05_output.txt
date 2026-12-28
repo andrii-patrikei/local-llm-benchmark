@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+TE diff mean -0.0037 se 0.0012447073882692512 median 0.0
+TE diff count lower 96 /200
+qe diff mean 0.003429757794161708
+nodes_used diff mean 0.95
+
+--- stderr ---

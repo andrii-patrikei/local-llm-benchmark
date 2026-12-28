@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+['scripts', 'som_core.py', 'libsom_core.so', 'movement_lab.py', 'movement_dev.npz', 'tmp', 'transcript.md']
+
+--- stderr ---

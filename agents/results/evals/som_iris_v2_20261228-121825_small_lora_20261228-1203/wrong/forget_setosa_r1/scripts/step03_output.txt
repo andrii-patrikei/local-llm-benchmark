@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+y counts {np.str_('setosa'): 50, np.str_('versicolor'): 50, np.str_('virginica'): 50}
+seed42 assign setosa (array([0]), array([4]))
+seed42 nodes_used [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 19 20 21 22 23 24
+ 29 30 31 32 33 34 35 36 37 38 39]
+setosa node unique winners {np.int64(0): np.int64(1), np.int64(1): np.int64(1), np.int64(2): np.int64(1), np.int64(3): np.int64(1), np.int64(4): np.int64(1), np.int64(5): np.int64(1), np.int64(6): np.int64(1), np.int64(7): np.int64(1), np.int64(8): np.int64(1), np.int64(9): np.int64(1), np.int64(10): np.int64(1), np.int64(11): np.int64(1), np.int64(12): np.int64(1), np.int64(13): np.int64(1), np.int64(14): np.int64(1), np.int64(15): np.int64(1), np.int64(16): np.int64(1), np.int64(17): np.int64(1), np.int64(19): np.int64(1), np.int64(20): np.int64(1), np.int64(21): np.int64(1), np.int64(22): np.int64(1), np.int64(23): np.int64(1), np.int64(24): np.int64(1), np.int64(29): np.int64(1), np.int64(30): np.int64(1), np.int64(31): np.int64(1), np.int64(32): np.int64(1), np.int64(33): np.int64(1), np.int64(34): np.int64(1), np.int64(35): np.int64(1), np.int64(36): np.int64(1), np.int64(37): np.int64(1), np.int64(38): np.int64(1), np.int64(39): np.int64(1)}
+W0 equal True
+info W0 equal True
+
+--- stderr ---

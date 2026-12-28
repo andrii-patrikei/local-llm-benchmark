@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+n 432
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/crawling_easy_r1/20261228-122226_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step10.py", line 15, in <module>
+    print("seed", s, "mean", crawl_frac(s), "frac", np.mean([crawl_frac(s) for s in range(5)]))
+                             ~~~~~~~~~~^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/crawling_easy_r1/20261228-122226_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step10.py", line 5, in crawl_frac
+    Z, W = ml.train_map(X, seed)
+    ^^^^
+ValueError: too many values to unpack (expected 2)

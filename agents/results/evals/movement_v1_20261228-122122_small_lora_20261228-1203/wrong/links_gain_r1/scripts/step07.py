@@ -1,0 +1,15 @@
+import movement_lab as ml
+print(type(ml.score))
+print(type(ml.score))
+print([x for x in dir(ml) if not x.startswith('_')])
+print([x for x in dir(ml) if 'score' in x])
+import numpy as np
+print(np.__version__)
+X, y, child = ml.load('rqa')
+print(X.shape, y.shape, child)
+seeds = list(range(5))
+print("baseline mean", np.mean(ml.score(ml.robust_map, seeds=(seeds[0])), k=9))
+print("robust_map mean", np.mean(ml.score(ml.robust_map, seeds=(seeds[0])), k=9))
+print("robust_links mean", np.mean(ml.score(ml.robust_links, seeds=(seeds[0])), k=9))
+print("baseline first", ml.score(ml.robust_map, seeds=(seeds[0]))[0])
+print("robust_links first", ml.score(ml.robust_links, seeds=(seeds[0]))[0])

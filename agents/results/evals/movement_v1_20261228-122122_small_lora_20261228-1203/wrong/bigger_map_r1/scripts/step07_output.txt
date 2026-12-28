@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+def robust_map(Ztr, Zte, seed):
+    """Robust 5x5 map (movement_classification_v2026), k-medoids on the prototypes."""
+    W = train_map(Ztr, seed)
+    lab = read_prototypes(W)
+    return lab[dist(Ztr, W).argmin(1)], lab[dist(Zte, W).argmin(1)]
+
+def robust_links(Ztr, Zte, seed, size=5, passes=1000):
+    """The same robust map, read through the links between its nodes."""
+    W = train_map(Ztr, seed, size, passes=passes)
+    lab = read_links(Ztr, W, seed)
+    return lab[dist(Ztr, W).argmin(1)], lab[dist(Zte, W).argmin(1)]
+
+
+--- stderr ---

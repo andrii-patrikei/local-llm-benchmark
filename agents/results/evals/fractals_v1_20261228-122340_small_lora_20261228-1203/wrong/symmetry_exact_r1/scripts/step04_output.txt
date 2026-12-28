@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+(re_min, re_max, im_min, im_max, width, height, dtype=<class 'numpy.float64'>)
+(re_min, re_max, im_min, im_max, width, height, max_iter, dtype=<class 'numpy.float64'>)
+(c_re, c_im, max_iter)
+(c_re, c_im, max_iter, digits=50)
+def grid(re_min, re_max, im_min, im_max, width, height, dtype=np.float64):
+    """Pixel centres as two arrays (re, im) of shape (height, width)."""
+    xs = np.linspace(re_min, re_max, width, dtype=dtype)
+    ys = np.linspace(im_min, im_max, height, dtype=dtype)
+    return np.meshgrid(xs, ys)
+
+
+--- stderr ---

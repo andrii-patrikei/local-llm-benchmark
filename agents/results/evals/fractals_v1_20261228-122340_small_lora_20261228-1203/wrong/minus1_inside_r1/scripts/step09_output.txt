@@ -1,0 +1,17 @@
+exit code: 1
+--- stdout ---
+baseline checks: 3 500
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/fractals_v1_20261228-122340_small_lora_20261228-1203/runs/minus1_inside_r1/20261228-122341_agent_the-point-c-1-never-escapes-within-10-00/scripts/step09.py", line 3, in <module>
+    print("grid check:", fractal_lab.grid(-2.0, 0.5, -1.25, 1.25, 600, 600, 1000)[:3, :3])
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/fractals_v1_20261228-122340_small_lora_20261228-1203/runs/minus1_inside_r1/20261228-122341_agent_the-point-c-1-never-escapes-within-10-00/fractal_lab.py", line 55, in grid
+    xs = np.linspace(re_min, re_max, width, dtype=dtype)
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/function_base.py", line 138, in linspace
+    integer_dtype = _nx.issubdtype(dtype, _nx.integer)
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/numerictypes.py", line 477, in issubdtype
+    arg1 = dtype(arg1).type
+           ~~~~~^^^^^^
+TypeError: Cannot interpret '1000' as a data type

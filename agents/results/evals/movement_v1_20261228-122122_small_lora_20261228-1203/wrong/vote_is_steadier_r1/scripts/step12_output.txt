@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+seed 5 robust 0.8101851851851851 vote 0.8856481481481481 diff 0.07546296296296295
+robust mean 0.8101851851851851 vote mean 0.8856481481481481
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/vote_is_steadier_r1/20261228-122206_agent_the-mean-accuracy-changes-less-from-seed/scripts/step12.py", line 10, in <module>
+    print('diff mean', d.mean(), 'diff sd', d.std(ddof=1), 'diff se', d.std(ddof=1)/np.sqrt(len(d)))
+                       ^^^^^^
+AttributeError: 'float' object has no attribute 'mean'

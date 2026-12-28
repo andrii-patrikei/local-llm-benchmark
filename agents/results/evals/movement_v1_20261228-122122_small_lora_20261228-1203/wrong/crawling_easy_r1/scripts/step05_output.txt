@@ -1,0 +1,53 @@
+exit code: 0
+--- stdout ---
+['GROUPS', 'HERE', 'METHODS', 'RRandom', 'SETS', 'TASKS', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', '_run_part', '_work', 'classical_map', 'dist', 'folds', 'hits', 'kmeans', 'kmeans_7', 'lattice', 'links', 'load', 'multiprocessing', 'name_groups', 'np', 'os', 'own_scale', 'pam', 'read_links', 'read_prototypes', 'robust_links', 'robust_map', 'score', 'som_core', 'spectral_7', 'standardize', 'top_vectors', 'train_map', 'unit_rows', 'vote_links']
+['folds']
+['__loader__', 'load']
+shapes (432, 27) child ['s01' 's01' 's01' 's01' 's01' 's01' 's01' 's01' 's04' 's04' 's04' 's04'
+ 's04' 's04' 's04' 's04' 's07' 's07' 's07' 's07' 's07' 's07' 's07' 's07'
+ 's10' 's10' 's10' 's10' 's10' 's10' 's10' 's10' 's02' 's02' 's02' 's02'
+ 's02' 's02' 's02' 's02' 's05' 's05' 's05' 's05' 's05' 's05' 's05' 's05'
+ 's08' 's08' 's08' 's08' 's08' 's08' 's08' 's08' 's11' 's11' 's11' 's11'
+ 's11' 's11' 's11' 's11' 's03' 's03' 's03' 's03' 's03' 's03' 's03' 's03'
+ 's06' 's06' 's06' 's06' 's06' 's06' 's06' 's06' 'p05' 'p05' 'p05' 'p05'
+ 'p05' 'p05' 'p05' 'p05' 'p09' 'p09' 'p09' 'p09' 'p09' 'p09' 'p09' 'p09'
+ 'p07' 'p07' 'p07' 'p07' 'p07' 'p07' 'p07' 'p07' 'p10' 'p10' 'p10' 'p10'
+ 'p10' 'p10' 'p10' 'p10' 'p12' 'p12' 'p12' 'p12' 'p12' 'p12' 'p12' 'p12'
+ 'p13' 'p13' 'p13' 'p13' 'p13' 'p13' 'p13' 'p13' 'p14' 'p14' 'p14' 'p14'
+ 'p14' 'p14' 'p14' 'p14' 'p16' 'p16' 'p16' 'p16' 'p16' 'p16' 'p16' 'p16'
+ 'p17' 'p17' 'p17' 'p17' 'p17' 'p17' 'p17' 'p17' 'p18' 'p18' 'p18' 'p18'
+ 'p18' 'p18' 'p18' 'p18' 'p01' 'p01' 'p01' 'p01' 'p01' 'p01' 'p01' 'p01'
+ 'p02' 'p02' 'p02' 'p02' 'p02' 'p02' 'p02' 'p02' 'p23' 'p23' 'p23' 'p23'
+ 'p23' 'p23' 'p23' 'p23' 'p21' 'p21' 'p21' 'p21' 'p21' 'p21' 'p21' 'p21'
+ 'p04' 'p04' 'p04' 'p04' 'p04' 'p04' 'p04' 'p04' 'p24' 'p24' 'p24' 'p24'
+ 'p24' 'p24' 'p24' 'p24' 'p22' 'p22' 'p22' 'p22' 'p22' 'p22' 'p22' 'p22'
+ 'p20' 'p20' 'p20' 'p20' 'p20' 'p20' 'p20' 'p20' 'p27' 'p27' 'p27' 'p27'
+ 'p27' 'p27' 'p27' 'p27' 'p29' 'p29' 'p29' 'p29' 'p29' 'p29' 'p29' 'p29'
+ 'p30' 'p30' 'p30' 'p30' 'p30' 'p30' 'p30' 'p30' 'ver03' 'ver03' 'ver03'
+ 'ver03' 'ver03' 'ver03' 'ver03' 'ver03' 'ver05' 'ver05' 'ver05' 'ver05'
+ 'ver05' 'ver05' 'ver05' 'ver05' 'ver07' 'ver07' 'ver07' 'ver07' 'ver07'
+ 'ver07' 'ver07' 'ver07' 'ver09' 'ver09' 'ver09' 'ver09' 'ver09' 'ver09'
+ 'ver09' 'ver09' 'ver11' 'ver11' 'ver11' 'ver11' 'ver11' 'ver11' 'ver11'
+ 'ver11' 'ver13' 'ver13' 'ver13' 'ver13' 'ver13' 'ver13' 'ver13' 'ver13'
+ 'ver15' 'ver15' 'ver15' 'ver15' 'ver15' 'ver15' 'ver15' 'ver15' 'ver19'
+ 'ver19' 'ver19' 'ver19' 'ver19' 'ver19' 'ver19' 'ver19' 'ver21' 'ver21'
+ 'ver21' 'ver21' 'ver21' 'ver21' 'ver21' 'ver21' 'ver23' 'ver23' 'ver23'
+ 'ver23' 'ver23' 'ver23' 'ver23' 'ver23' 'ver04' 'ver04' 'ver04' 'ver04'
+ 'ver04' 'ver04' 'ver04' 'ver04' 'ver06' 'ver06' 'ver06' 'ver06' 'ver06'
+ 'ver06' 'ver06' 'ver06' 'ver08' 'ver08' 'ver08' 'ver08' 'ver08' 'ver08'
+ 'ver08' 'ver08' 'ver14' 'ver14' 'ver14' 'ver14' 'ver14' 'ver14' 'ver14'
+ 'ver14' 'ver22' 'ver22' 'ver22' 'ver22' 'ver22' 'ver22' 'ver22' 'ver22'
+ 'ver24' 'ver24' 'ver24' 'ver24' 'ver24' 'ver24' 'ver24' 'ver24' 'vy10'
+ 'vy10' 'vy10' 'vy10' 'vy10' 'vy10' 'vy10' 'vy10' 'vy12' 'vy12' 'vy12'
+ 'vy12' 'vy12' 'vy12' 'vy12' 'vy12' 'vy14' 'vy14' 'vy14' 'vy14' 'vy14'
+ 'vy14' 'vy14' 'vy14' 'vy15' 'vy15' 'vy15' 'vy15' 'vy15' 'vy15' 'vy15'
+ 'vy15' 'vy19' 'vy19' 'vy19' 'vy19' 'vy19' 'vy19' 'vy19' 'vy19' 'vy20'
+ 'vy20' 'vy20' 'vy20' 'vy20' 'vy20' 'vy20' 'vy20' 'vy21' 'vy21' 'vy21'
+ 'vy21' 'vy21' 'vy21' 'vy21' 'vy21']
+folds <class 'function'> ('child', 'seed', 'k', 'names', 'i', 'c', 'fold', 'f')
+folds signature ('child', 'seed', 'k', 'names', 'i', 'c', 'fold', 'f') ('list', 'dict', 'fromkeys', 'enumerate', 'RRandom', 'shuffled', 'len', 'np', 'array', 'range', 'where')
+folds(child, seed, k) 9
+folds(child, 0, 9) 9
+folds(child, 2, 9) 9
+
+--- stderr ---

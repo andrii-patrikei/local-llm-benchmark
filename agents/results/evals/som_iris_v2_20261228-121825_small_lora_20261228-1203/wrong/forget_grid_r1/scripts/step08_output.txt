@@ -1,0 +1,22 @@
+exit code: 0
+--- stdout ---
+SOM_THREADS 4
+def train_many(Xz, seeds, threads=None, **settings):
+    """One map per seed, trained in parallel. settings: the options of train_som.
+    Returns the weights as one array of shape (n_seeds, rows*cols, n_features)."""
+    threads = threads or int(os.environ.get("SOM_THREADS", 2))
+    with ThreadPoolExecutor(threads) as pool:
+        return np.stack(list(pool.map(lambda s: train_som(Xz, seed=int(s), **settings)[0], seeds)))
+
+def train_som(Xz, rows=8, cols=5, steps=10_000, alpha=(0.5, 0.01),
+              sigma=(3.0, 0.5), seed=42, record_every=0, init="data",
+              init_scale=0.05):
+    """Train a SOM. Same random draws and update rule as the benchmark script.
+
+    Random draws (in this order, from numpy.random.default_rng(seed)):
+      1. rows*cols initial weight rows (random data rows)
+      2. one sample index per step
+    Draw 1 happens for every init, so the sample order depends only on the
+    seed. in
+
+--- stderr ---

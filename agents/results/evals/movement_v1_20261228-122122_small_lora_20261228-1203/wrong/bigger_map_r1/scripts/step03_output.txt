@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+Robust 5x5 map (movement_classification_v2026), k-medoids on the prototypes.
+('Ztr', 'Zte', 'seed', 'W', 'lab')
+Share of segments of unseen children that get the right task, one value per set and
+the mean. Every seed deals the 54 children to k new folds. Uses `jobs` processes
+(default: the environment variable SOM_THREADS, else 1). The rows lie in task order:
+a method must never use row numbers.
+
+--- stderr ---

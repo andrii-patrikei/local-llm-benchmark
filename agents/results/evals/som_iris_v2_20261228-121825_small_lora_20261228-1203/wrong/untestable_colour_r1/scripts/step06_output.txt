@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+(path=None)
+shape (150, 4)
+columns (150, 4)
+petal length 0.1 2.5 1.1993333333333336
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/untestable_colour_r1/20261228-122015_agent_if-petal-colour-had-been-measured-too-th/scripts/step06.py", line 7, in <module>
+    print("petal width", X[:,4].min(), X[:,4].max(), X[:,4].mean())
+                         ~^^^^^
+IndexError: index 4 is out of bounds for axis 1 with size 4

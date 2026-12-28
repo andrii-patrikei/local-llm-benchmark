@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+['FEATURES', 'HERE', 'ThreadPoolExecutor', 'csv', 'distances', 'evaluate', 'evaluate_many', 'initial_weights', 'load_iris', 'node_species', 'np', 'os', 'purity', 'quantisation_error', 'schedule', 'som_core', 'topographic_error', 'train_many', 'train_som']
+(Xz, W, y, rows, cols)
+(Xz, Ws, y, rows, cols)
+shapes (150, 4) (150,)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/diminishing_r1/20261228-121922_agent_going-from-10-000-to-20-000-steps-lowers/scripts/step04.py", line 9, in <module>
+    print("baseline", {k: round(float(v),4) if isinstance(v,(float,np.floating)) else v for k,v in (evaluate(Xz,W,y,8,5)).items()})
+                                                                                                    ^^^^^^^^
+NameError: name 'evaluate' is not defined

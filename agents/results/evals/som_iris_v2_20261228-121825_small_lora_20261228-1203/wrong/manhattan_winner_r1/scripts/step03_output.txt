@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+eu purity mean 0.9624333333333334 std 0.009619854306238502 min 0.94 max 0.98
+man purity mean 0.9624333333333334 std 0.009619854306238502 min 0.94 max 0.98
+paired diff mean 0.0 se 0.0 median 0.0
+seeds diff>0 0 /200 diff>0 mean 0.0 diff>0 count 0
+qe diff mean 0.0
+te diff mean 0.0
+seeds1-200 paired diff mean 0.0 se 0.0 seeds diff>0 0
+
+--- stderr ---

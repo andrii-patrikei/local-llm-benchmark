@@ -1,0 +1,15 @@
+import numpy as np, som_lab
+X, Xz, y = som_lab.load_iris()
+print("Xz", Xz.shape)
+print("y counts", {v:int((y==v).sum()) for v in sorted(y)})
+Ws = som_lab.train_many(Xz, range(10000), alpha=(0.013,0.013), sigma=(1.0,1.0))
+ev = som_lab.evaluate_many(Xz, Ws, y, 16, 10)
+print("16x10 purity mean", ev["purity"].mean(), "std", ev["purity"].std(ddof=1), "median", np.median(ev["purity"]))
+print("16x10 nodes_used mean", ev["nodes_used"].mean())
+print("8x5 purity mean", ev["purity"][0].mean())
+# check 8x5 also
+Ws2 = som_lab.train_many(Xz, range(10000), alpha=(0.013,0.013), sigma=(1.0,1.0))
+ev2 = som_lab.evaluate_many(Xz, Ws2, y, 8, 5)
+print("8x5 purity mean", ev2["purity"].mean())
+print("W0==W0", np.array_equal(Ws[0], Ws[0]))
+print("Ws2[0]==Ws2[0]", np.array_equal(Ws2[0], Ws2[0]))

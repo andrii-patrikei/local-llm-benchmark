@@ -1,0 +1,15 @@
+exit code: 1
+--- stdout ---
+train_map Prototypes (size^2 x 27) of an online SOM on a hexagonal grid, the article's schedule.
+robust: Manhattan winner and a pull clipped at one sd (Patrikei 2026, after Allende et al.
+2004). Otherwise the article's classical map: Euclidean winner, full pull.
+robust_links The same robust map, read through the links between its nodes.
+X (432, 27) y (432,)
+folds 9
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/bigger_map_r1/20261228-122122_agent_a-12x12-map-robust-links-with-size-12-pa/scripts/step02.py", line 8, in <module>
+    Z, W = ml.robust_map(X, seed=1)
+           ~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: robust_map() missing 1 required positional argument: 'Zte'

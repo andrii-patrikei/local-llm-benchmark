@@ -1,0 +1,11 @@
+import movement_lab as ml
+print('module files', ml.__file__)
+print('robust_map', ml.robust_map)
+print('type', type(ml.robust_map))
+print('score signature', ml.score.__code__.co_varnames[:3])
+print('seed', 0)
+print('robust', ml.score(ml.robust_map, seeds=(0,)))
+print('vote', ml.score(ml.vote_links, seeds=(0,)))
+print('robust keys', ml.score(ml.robust_map, seeds=(0,)).keys())
+print('robust values', [type(k) for k in ml.score(ml.robust_map, seeds=(0,)).keys()])
+print('robust mean value', ml.score(ml.robust_map, seeds=(0,)).get('mean', None))

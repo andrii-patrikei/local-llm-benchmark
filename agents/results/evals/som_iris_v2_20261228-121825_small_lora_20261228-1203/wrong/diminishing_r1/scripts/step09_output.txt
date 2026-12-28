@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+<function evaluate at 0x70231496d4e0>
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/diminishing_r1/20261228-121922_agent_going-from-10-000-to-20-000-steps-lowers/scripts/step09.py", line 2, in <module>
+    print("eval", evaluate(Xz,W,y,8,5))
+                           ^^
+NameError: name 'Xz' is not defined

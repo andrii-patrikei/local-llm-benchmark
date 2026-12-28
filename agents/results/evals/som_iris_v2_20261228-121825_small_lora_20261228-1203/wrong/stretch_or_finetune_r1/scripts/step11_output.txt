@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/stretch_or_finetune_r1/20261228-121928_agent_training-for-20-000-steps-in-one-go-give/scripts/step11.py", line 10, in <module>
+    print("W",som_lab.train_som(Xz,seed=42)["W"].shape)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+TypeError: tuple indices must be integers or slices, not str

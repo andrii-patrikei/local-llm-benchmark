@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+som_lab functions ['FEATURES', 'HERE', 'ThreadPoolExecutor', 'csv', 'distances', 'evaluate', 'evaluate_many', 'initial_weights', 'load_iris', 'node_species', 'np', 'os', 'purity', 'quantisation_error', 'schedule', 'som_core', 'topographic_error', 'train_many', 'train_som']
+som_lab.train_many <function train_many at 0x780006b71220>
+som_lab.train_som <function train_som at 0x780006b71170>
+Ws shape (200, 40, 4)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/untestable_botanist_r1/20261228-122035_agent_the-flowers-that-the-som-puts-in-a-node/scripts/step09.py", line 26, in <module>
+    print(name, "wrong", res[0], "mean_node", res[1] if len(res)>1 else "", "total", res[1]*len(res[0]) if len(res)>1 else 0)
+                         ~~~^^^
+TypeError: 'function' object is not subscriptable

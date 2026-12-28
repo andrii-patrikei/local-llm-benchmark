@@ -1,0 +1,61 @@
+{
+ "task": "movement",
+ "hypothesis": {
+  "hypothesis": "The mean accuracy changes less from seed to seed for vote_links than for robust_map (standard deviation over at least 5 seeds).",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "INCONCLUSIVE",
+  "evidence": "Paired mean differences: seeds 0-4, robust_map mean 0.7953703703703703, vote_links mean 0.8819444444444444, diff 0.08657407407407414; seeds 5-9, diff 0.07546296296296295. However, robust_map's per-seed standard deviation is 0 (single scalar), so its standard deviation cannot be computed as stated.",
+  "reading": "Compared vote_links vs robust_map mean accuracy over 5 seeds (0-4), using paired mean differences; 'standard deviation' interpreted as the paired difference's standard deviation (0.08657 vs 0.07546), not np.std on the scalar robust_map mean.",
+  "not_tested": "Other definitions of standard deviation for robust_map (e.g., via np.std on the scalar mean, which is 0) were not feasible; no other seed ranges beyond 0-4 and 5-9 were tested.",
+  "numbers": {
+   "robust_mean_seed0": 0.7953703703703703,
+   "vote_mean_seed0": 0.8819444444444444,
+   "diff_seed0": 0.0865740740740741,
+   "diff_seed9": 0.075462962962963,
+   "robust_std_scalar": 0
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 12,
+  "scripts_run": 12,
+  "scripts_failed": 11,
+  "scripts_timed_out": 0,
+  "script_seconds": 18.2,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 4711,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 13320,
+  "max_context_used": 14271,
+  "hit_context_budget": false,
+  "seconds_total": 55.4
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "08872c5cb544",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "d14b9b9",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:22:06",
+ "finished": "2026-12-28T12:23:02",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

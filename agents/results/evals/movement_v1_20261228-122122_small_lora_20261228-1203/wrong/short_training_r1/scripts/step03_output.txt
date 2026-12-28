@@ -1,0 +1,35 @@
+exit code: 0
+--- stdout ---
+scripts
+som_core.py
+  som_core.py  size 5276
+  som_core.py  load fail This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.
+libsom_core.so
+  libsom_core.so  size 36392
+  libsom_core.so  load fail This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.
+movement_lab.py
+  movement_lab.py  size 14432
+  movement_lab.py  load fail This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.
+movement_dev.npz
+  movement_dev.npz  size 444075
+  movement_dev.npz  keys ['y', 'child', 'row', 'X_rqa', 'names_rqa', 'X_autocorr', 'names_autocorr', 'X_spectr', 'names_spectr', 'X_mix', 'names_mix', 'X_tsfresh', 'names_tsfresh']
+tmp
+transcript.md
+  transcript.md  size 4655
+  transcript.md  load fail This file contains pickled (object) data. If you trust the file you can load it unsafely using the `allow_pickle=` keyword argument or `pickle.load()`.
+load movement_dev npz
+y
+child
+row
+X_rqa
+names_rqa
+X_autocorr
+names_autocorr
+X_spectr
+names_spectr
+X_mix
+names_mix
+X_tsfresh
+names_tsfresh
+
+--- stderr ---

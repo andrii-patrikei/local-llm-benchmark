@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+Ws shape (200, 40, 4)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/untestable_botanist_r1/20261228-122035_agent_the-flowers-that-the-som-puts-in-a-node/scripts/step05.py", line 25, in <module>
+    print(name, "wrong", res[0], "mean_node", res[1] if len(res)>1 else "", "total", res[1]*len(res[0]) if len(res)>1 else 0)
+                         ~~~^^^
+TypeError: 'function' object is not subscriptable

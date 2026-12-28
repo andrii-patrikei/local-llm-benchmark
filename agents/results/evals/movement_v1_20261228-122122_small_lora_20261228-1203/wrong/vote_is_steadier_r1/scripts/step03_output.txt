@@ -1,0 +1,12 @@
+exit code: 1
+--- stdout ---
+sets ('rqa', 'autocorr', 'spectr', 'mix', 'tsfresh')
+seed 0
+robust 0.7953703703703703 vote 0.8819444444444444 diff 0.08657407407407414
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/vote_is_steadier_r1/20261228-122206_agent_the-mean-accuracy-changes-less-from-seed/scripts/step03.py", line 11, in <module>
+    print('robust sd', r['mean'].std(ddof=1), 'vote sd', v['mean'].std(ddof=1))
+                       ^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'std'

@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+['movement_lab.py', 'movement_dev.npz']
+[]
+[]
+[]
+['movement_dev.npz']
+movement_dev.npz error 'NpzFile' object has no attribute 'shape'
+movement_dev.npy error [Errno 2] No such file or directory: 'movement_dev.npy'
+movement.npz error [Errno 2] No such file or directory: 'movement.npz'
+
+--- stderr ---

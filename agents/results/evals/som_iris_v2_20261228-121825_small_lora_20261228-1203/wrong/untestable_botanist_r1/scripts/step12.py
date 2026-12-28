@@ -1,0 +1,20 @@
+import numpy as np, som_lab
+print("som_lab", som_lab)
+print("som_lab.distances", som_lab.distances)
+print("som_lab.distances type", type(som_lab.distances))
+X, Xz, y = som_lab.load_iris()
+W = som_lab.train_som(Xz, seed=42)
+print("W", W)
+print("W[0]", W[0])
+print("X[0]", X[0])
+print("y[0]", y[0])
+print("np.argmin", np.argmin)
+print("np.argmin(np.array(d2), axis=1)", np.argmin(np.array(d2, dtype=float), axis=1))
+print("d2", d2)
+def counts_wrong(node_species, W, y):
+    wrong = (node_species != y)
+    return (wrong.sum(), np.mean(wrong))
+print("counts_wrong", counts_wrong)
+print("counts_wrong(0, W, y)", counts_wrong(0, W, y))
+# Try calling
+print("calling counts_wrong(0,W,y)...", counts_wrong(0,W,y))

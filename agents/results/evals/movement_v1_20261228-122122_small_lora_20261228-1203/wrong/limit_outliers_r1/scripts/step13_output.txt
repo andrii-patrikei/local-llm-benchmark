@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+['__loader__', 'load', 'loadtxt']
+['scripts', 'som_core.py', 'libsom_core.so', 'movement_lab.py', 'movement_dev.npz', 'tmp', 'transcript.md']
+True
+False
+KeysView(NpzFile 'movement_dev.npz' with keys: y, child, row, X_rqa, names_rqa...)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/limit_outliers_r1/20261228-122157_agent_limiting-the-standardized-features-to-th/scripts/step13.py", line 8, in <module>
+    print(f"X keys", f["X"].keys())
+                     ~^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'X is not a file in the archive'

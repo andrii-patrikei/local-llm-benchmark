@@ -1,0 +1,64 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "A 20x2 grid instead of 8x5 lowers the mean QE and lowers the mean topographic error.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "On 200 paired seeds, mean QE fell from 0.3713436 to 0.3586717 (diff -0.012672, SE 0.0005208, 95% of seeds lower) but mean TE fell from 0.0165333 to 0.0270667 (diff +0.0105333, SE 0.0014569, only 29% of seeds lower).",
+  "reading": "Compared 20x2 vs 8x5 on the same 200 seeds with all other defaults unchanged (10,000 steps, alpha 0.5->0.01, sigma 3.0->0.5, init=data), and judged each setting by its mean QE and mean TE.",
+  "not_tested": "Other grid sizes, step counts, alpha/sigma schedules, or initialisations were not tested.",
+  "numbers": {
+   "qe_8x5_mean": 0.3713436322971864,
+   "qe_20x2_mean": 0.3586717192491572,
+   "qe_diff": -0.0126719130480292,
+   "qe_diff_se": 0.0005207869387711,
+   "te_8x5_mean": 0.0165333333333333,
+   "te_20x2_mean": 0.0270666666666667,
+   "te_diff": 0.0105333333333333,
+   "te_diff_se": 0.0014568883724431
+  }
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 3,
+  "tool_calls": 2,
+  "scripts_run": 2,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 1324,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 6759,
+  "max_context_used": 7405,
+  "hit_context_budget": false,
+  "seconds_total": 9.4
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "d14b9b9",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:19:06",
+ "finished": "2026-12-28T12:19:16",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

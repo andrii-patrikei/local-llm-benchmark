@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/bigger_map_r1/20261228-122122_agent_a-12x12-map-robust-links-with-size-12-pa/scripts/step09.py", line 3, in <module>
+    Z, W = ml.robust_map(X, seed=1)
+           ~~~~~~~~~~~~~^^^^^^^^^^^
+TypeError: robust_map() missing 1 required positional argument: 'Zte'

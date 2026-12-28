@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+Robust 5x5 map (movement_classification_v2026), k-medoids on the prototypes.
+('Ztr', 'Zte', 'seed', 'W', 'lab')
+('train_map', 'read_prototypes', 'dist', 'argmin')
+
+--- stderr ---

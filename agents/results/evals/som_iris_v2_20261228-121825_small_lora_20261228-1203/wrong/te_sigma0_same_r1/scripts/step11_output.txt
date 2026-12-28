@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+['FEATURES', 'HERE', 'ThreadPoolExecutor', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'csv', 'distances', 'evaluate', 'evaluate_many', 'initial_weights', 'load_iris', 'node_species', 'np', 'os', 'purity', 'quantisation_error', 'schedule', 'som_core', 'topographic_error', 'train_many', 'train_som']
+type Ws_small <class 'numpy.ndarray'>
+shape (200, 40, 4)
+
+--- stderr ---

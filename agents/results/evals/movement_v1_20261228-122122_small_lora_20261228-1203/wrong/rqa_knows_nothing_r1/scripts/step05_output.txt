@@ -1,0 +1,18 @@
+exit code: 0
+--- stdout ---
+. som_core.py
+. libsom_core.so
+. movement_lab.py
+. movement_dev.npz
+. transcript.md
+./scripts step05.py
+./scripts step03_output.txt
+./scripts step01_output.txt
+./scripts step02.py
+./scripts step02_output.txt
+./scripts step01.py
+./scripts step04.py
+./scripts step04_output.txt
+./scripts step03.py
+
+--- stderr ---

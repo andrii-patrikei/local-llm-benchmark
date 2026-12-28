@@ -1,0 +1,39 @@
+exit code: 1
+--- stdout ---
+grid2 (array([[-2.        , -1.99582638, -1.99165275, ...,  0.49165275,
+         0.49582638,  0.5       ],
+       [-2.        , -1.99582638, -1.99165275, ...,  0.49165275,
+         0.49582638,  0.5       ],
+       [-2.        , -1.99582638, -1.99165275, ...,  0.49165275,
+         0.49582638,  0.5       ],
+       ...,
+       [-2.        , -1.99582638, -1.99165275, ...,  0.49165275,
+         0.49582638,  0.5       ],
+       [-2.        , -1.99582638, -1.99165275, ...,  0.49165275,
+         0.49582638,  0.5       ],
+       [-2.        , -1.99582638, -1.99165275, ...,  0.49165275,
+         0.49582638,  0.5       ]], shape=(600, 600)), array([[-1.25      , -1.25      , -1.25      , ..., -1.25      ,
+        -1.25      , -1.25      ],
+       [-1.24582638, -1.24582638, -1.24582638, ..., -1.24582638,
+        -1.24582638, -1.24582638],
+       [-1.24165275, -1.24165275, -1.24165275, ..., -1.24165275,
+        -1.24165275, -1.24165275],
+       ...,
+       [ 1.24165275,  1.24165275,  1.24165275, ...,  1.24165275,
+         1.24165275,  1.24165275],
+       [ 1.24582638,  1.24582638,  1.24582638, ...,  1.24582638,
+         1.24582638,  1.24582638],
+       [ 1.25      ,  1.25      ,  1.25      , ...,  1.25      ,
+         1.25      ,  1.25      ]], shape=(600, 600)))
+baseline 3 500
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/fractals_v1_20261228-122340_small_lora_20261228-1203/runs/float32_shallow_95_r1/20261228-122408_agent_at-a-zoom-of-width-0-01-around-c-0-74364/scripts/step11.py", line 9, in <module>
+    print(f'c={c} count', grid2(float(c).real, float(c).imag, -2.0, 0.5, -1.25, 1.25, 500))
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/fractals_v1_20261228-122340_small_lora_20261228-1203/runs/float32_shallow_95_r1/20261228-122408_agent_at-a-zoom-of-width-0-01-around-c-0-74364/scripts/step11.py", line 3, in grid2
+    xs = np.linspace(re_min, re_max, width, dtype)
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/function_base.py", line 123, in linspace
+    num = operator.index(num)
+TypeError: 'float' object cannot be interpreted as an integer

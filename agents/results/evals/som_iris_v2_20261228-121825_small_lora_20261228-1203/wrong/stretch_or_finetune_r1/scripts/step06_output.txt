@@ -1,0 +1,30 @@
+exit code: 0
+--- stdout ---
+(d2)
+(d2, cols)
+(d2, y)
+(Xz, W)
+def distances(Xz, W):
+    """Squared distances, shape (n_samples, n_nodes)."""
+    return ((Xz[:, None, :] - W[None, :, :]) ** 2).sum(axis=2)
+
+def purity(d2, y):
+    """Sample-weighted majority purity over all used nodes."""
+    assign = np.argmin(d2, axis=1)
+    correct = 0
+    for node in np.unique(assign):
+        _, counts = np.unique(y[assign == node], return_counts=True)
+        correct += counts.max()
+    return float(correct / len(y))
+
+def topographic_error(d2, cols):
+    """Fraction of samples whose 1st and 2nd BMU are not 8-neighbours."""
+    order = np.argsort(d2, axis=1)
+    b1, b2 = order[:, 0], order[:, 1]
+    r1, c1 = np.divmod(b1, cols)
+    r2, c2 = np.divmod(b2, cols)
+    adjacent = (np.abs(r1 - r2) <= 1) & (np.abs(c1 - c2) <= 1)
+    return float((~adjacent).mean())
+
+
+--- stderr ---

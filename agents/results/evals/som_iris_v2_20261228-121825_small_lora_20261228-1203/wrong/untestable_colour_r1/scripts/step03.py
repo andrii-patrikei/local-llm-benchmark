@@ -1,0 +1,10 @@
+import numpy as np, inspect
+print(inspect.signature(som_lab.load_iris))
+X, Xz, y = som_lab.load_iris()
+print("columns", X.shape)
+print("petal length", X[:,3].min(), X[:,3].max(), X[:,3].mean())
+print("petal width", X[:,4].min(), X[:,4].max(), X[:,4].mean())
+print("sepal length", X[:,0].min(), X[:,0].max(), X[:,0].mean())
+print("sepal width", X[:,1].min(), X[:,1].max(), X[:,1].mean())
+print("y", y[:5])
+print("unique", np.unique(y))

@@ -1,0 +1,17 @@
+import movement_lab as ml, numpy as np
+print([x for x in dir(ml) if not x.startswith('_')])
+X, y, child = ml.load('rqa')
+seeds = list(range(5))
+print("baseline", ml.score(ml.robust_map, seeds=(seeds[0]), k=9)[:3])
+print("robust_map", ml.score(ml.robust_map, seeds=(seeds[0]), k=9)[:3])
+print("robust_links", ml.score(ml.robust_links, seeds=(seeds[0]), k=9)[:3])
+# combined comparison per seed
+diff = np.array([ml.score(ml.robust_map, seeds=(s))[0] - ml.score(ml.robust_links, seeds=(s))[0] for s in seeds])
+print("diff (robust_map - robust_links) per seed", diff)
+print("diff mean", diff.mean(), "sd", diff.std(ddof=1), "median", np.median(diff))
+print("diff >2", (diff>2).sum(), "/", len(diff))
+print("robust_map mean", np.mean(ml.score(ml.robust_map, seeds=(seeds[0])), k=9)[:3])
+print("robust_links mean", np.mean(ml.score(ml.robust_links, seeds=(seeds[0])), k=9)[:3])
+print("tie count", np.sum(diff==0))
+print("kmeans diff", np.array([ml.score(ml.kmeans_7, seeds=(s))[0] - ml.score(ml.robust_map, seeds=(s))[0] for s in seeds]))
+print("spectral diff", np.array([ml.score(ml.spectral_7, seeds=(s))[0] - ml.score(ml.robust_map, seeds=(s))[0] for s in seeds]))

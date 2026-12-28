@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+Xz (150, 4)
+Ws shape (10000, 40, 4)
+Ws[0] == Ws[0]  True
+
+--- stderr ---

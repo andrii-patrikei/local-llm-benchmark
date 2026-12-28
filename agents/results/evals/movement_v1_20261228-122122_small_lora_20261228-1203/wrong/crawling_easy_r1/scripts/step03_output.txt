@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+baseline {'rqa': 0.3888888888888889, 'autocorr': 0.8240740740740741, 'spectr': 0.9814814814814815, 'mix': 0.9236111111111112, 'tsfresh': 0.9050925925925926, 'mean': 0.8046296296296298}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/crawling_easy_r1/20261228-122226_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step03.py", line 3, in <module>
+    print("folds 1", len(ml.folds(ml.load("spectr"))[2], 1))
+                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+TypeError: folds() missing 1 required positional argument: 'seed'

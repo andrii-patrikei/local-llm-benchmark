@@ -1,0 +1,11 @@
+import inspect, som_lab as sl
+print([x for x in dir(sl) if not x.startswith('_')])
+print(inspect.signature(sl.train_som))
+print(inspect.signature(sl.train_many))
+print(inspect.signature(sl.evaluate))
+print(inspect.signature(sl.evaluate_many))
+X, Xz, y = sl.load_iris()
+print(X.shape, Xz.shape, y.shape)
+W, info = sl.train_som(Xz, seed=42)
+print("W", W.shape, info["qe_trace"][:3] if info["qe_trace"] else None)
+print(sl.evaluate(Xz, W, y, 8, 5))

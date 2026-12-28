@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+n 432 tasks {1: 'shuttle run', 2: 'crawling', 3: 'cone shuffle run', 4: 'ring collection run', 5: 'position change drill', 6: 'hoops passing', 7: 'bench jumping'}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/runs_mixed_up_r1/20261228-122229_agent_with-robust-links-on-the-autocorr-set-mo/scripts/step03.py", line 5, in <module>
+    print("folds", ml.folds('autocorr', (1,5)))
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/runs_mixed_up_r1/20261228-122229_agent_with-robust-links-on-the-autocorr-set-mo/movement_lab.py", line 106, in folds
+    fold = {names[c]: i % k for i, c in enumerate(RRandom(seed).shuffled(len(names)))}
+                                                  ~~~~~~~^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/runs_mixed_up_r1/20261228-122229_agent_with-robust-links-on-the-autocorr-set-mo/movement_lab.py", line 71, in __init__
+    x, v = seed & 0xFFFFFFFF, []
+           ~~~~~^~~~~~~~~~~~
+TypeError: unsupported operand type(s) for &: 'tuple' and 'int'

@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/short_training_r1/20261228-122147_agent_training-the-map-for-100-instead-of-1-00 ['scripts', 'som_core.py', 'libsom_core.so', 'movement_lab.py', 'movement_dev.npz', 'tmp', 'transcript.md']
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/short_training_r1/20261228-122147_agent_training-the-map-for-100-instead-of-1-00/scripts/step06.py", line 4, in <module>
+    print('X_rqa', X.shape, 'y', X['y'].shape)
+                                 ~^^^^^
+IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices

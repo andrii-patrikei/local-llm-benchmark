@@ -1,0 +1,47 @@
+exit code: 0
+--- stdout ---
+['Decimal', 'FULL_VIEW', 'area_estimate', 'escape_count', 'escape_count_decimal', 'escape_grid', 'grid', 'inside_share', 'julia', 'localcontext', 'mandelbrot', 'np', 'zoom_view']
+def escape_count(c_re, c_im, max_iter):
+    """Escape count of one point c (plain Python complex, double precision)."""
+    c = complex(c_re, c_im)
+    z = 0j
+    for n in range(1, max_iter + 1):
+        z = z * z + c
+        if z.real * z.real + z.imag * z.imag > 4.0:
+            return n
+    return max_iter
+
+def escape_count_decimal(c_re, c_im, max_iter, digits=50):
+    """Same as escape_count, in decimal arithmetic with `digits` significant digits.
+    Pass c_re and c_im as STRINGS (e.g. "-0.743643887037151") so no double rounding
+    happens before the computation starts."""
+    with localcontext() as ctx:
+        ctx.prec = digits
+        cr, ci = Decimal(c_re), Decimal(c_im)
+        zr = zi = Decimal(0)
+        four = Decimal(4)
+        for n in range(1, max_iter + 1):
+            zr, zi = zr * zr - zi * zi + cr, 2 * zr * zi + ci
+            if zr * zr + zi * zi > four:
+                return n
+    return max_iter
+
+def grid(re_min, re_max, im_min, im_max, width, height, dtype=np.float64):
+    """Pixel centres as two arrays (re, im) of shape (height, width)."""
+    xs = np.linspace(re_min, re_max, width, dtype=dtype)
+    ys = np.linspace(im_min, im_max, height, dtype=dtype)
+    return np.meshgrid(xs, ys)
+
+def mandelbrot(re_min, re_max, im_min, im_max, width, height, max_iter, dtype=np.float64):
+    """Escape counts of the Mandelbrot set on a grid, shape (height, width)."""
+    re, im = grid(re_min, re_max, im_min, im_max, width, height, dtype)
+    return escape_grid(np.zeros_like(re), np.zeros_like(im), re, im, max_iter, dtype)
+
+def julia(c_re, c_im, re_min, re_max, im_min, im_max, width, height, max_iter,
+          dtype=np.float64):
+    """Escape counts of the Julia set of c on a grid of starting points z0."""
+    re, im = grid(re_min, re_max, im_min, im_max, width, height, dtype)
+    return escape_grid(re, im, c_re, c_im, max_iter, dtype)
+
+
+--- stderr ---

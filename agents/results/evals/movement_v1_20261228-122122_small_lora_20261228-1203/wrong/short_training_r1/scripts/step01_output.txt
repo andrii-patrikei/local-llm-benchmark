@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/short_training_r1/20261228-122147_agent_training-the-map-for-100-instead-of-1-00/scripts/step01.py", line 2, in <module>
+    print(ml.load('movement_dev.npz'))
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/short_training_r1/20261228-122147_agent_training-the-map-for-100-instead-of-1-00/movement_lab.py", line 44, in load
+    return f["X_" + name], f["y"], f["child"]
+           ~^^^^^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'X_movement_dev.npz is not a file in the archive'

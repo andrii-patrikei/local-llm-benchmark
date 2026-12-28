@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+def grid(re_min, re_max, im_min, im_max, width, height, dtype=np.float64):
+    """Pixel centres as two arrays (re, im) of shape (height, width)."""
+    xs = np.linspace(re_min, re_max, width, dtype=dtype)
+    ys = np.linspace(im_min, im_max, height, dtype=dtype)
+    return np.meshgrid(xs, ys)
+
+def mandelbrot(re_min, re_max, im_min, im_max, width, height, max_iter, dtype=np.float64):
+    """Escape counts of the Mandelbrot set on a grid, shape (height, width)."""
+    re, im = grid(re_min, re_max, im_min, im_max, width, height, dtype)
+    return escape_grid(np.zeros_like(re), np.zeros_like(im), re, im, max_iter, dtype)
+
+
+--- stderr ---

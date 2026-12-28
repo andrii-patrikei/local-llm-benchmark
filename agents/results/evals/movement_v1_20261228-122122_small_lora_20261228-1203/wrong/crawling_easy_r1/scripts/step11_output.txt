@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+('lattice', 'RRandom', 'range', 'len', 'below', 'copy', 'runif', 'astype', 'np', 'int32', 'float', 'sqrt', 'var', 'mean', 'som_core', 'lib', 'robust', 'ascontiguousarray', 'quantile', 'enumerate', 'abs', 'sum', 'argmin', 'clip')
+['train_map']
+['standardize']
+['dist']
+['pam']
+['kmeans', 'kmeans_7']
+
+--- stderr ---

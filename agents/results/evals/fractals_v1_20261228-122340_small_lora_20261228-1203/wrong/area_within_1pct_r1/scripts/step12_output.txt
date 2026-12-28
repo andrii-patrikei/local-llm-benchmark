@@ -1,0 +1,16 @@
+exit code: 0
+--- stdout ---
+['Decimal', 'FULL_VIEW', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'area_estimate', 'escape_count', 'escape_count_decimal', 'escape_grid', 'grid', 'inside_share', 'julia', 'localcontext', 'mandelbrot', 'np', 'zoom_view']
+['escape_count', 'escape_count_decimal', 'escape_grid']
+def escape_count(c_re, c_im, max_iter):
+    """Escape count of one point c (plain Python complex, double precision)."""
+    c = complex(c_re, c_im)
+    z = 0j
+    for n in range(1, max_iter + 1):
+        z = z * z + c
+        if z.real * z.real + z.imag * z.imag > 4.0:
+            return n
+    return max_iter
+
+
+--- stderr ---

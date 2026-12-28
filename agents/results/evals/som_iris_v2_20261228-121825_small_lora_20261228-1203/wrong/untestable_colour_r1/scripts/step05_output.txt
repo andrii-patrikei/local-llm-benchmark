@@ -1,0 +1,11 @@
+exit code: 1
+--- stdout ---
+(path=None)
+shape (150, 4)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/untestable_colour_r1/20261228-122015_agent_if-petal-colour-had-been-measured-too-th/scripts/step05.py", line 5, in <module>
+    print("columns", X[:,0].name, X[:,1].name, X[:,2].name, X[:,3].name)
+                     ^^^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'name'

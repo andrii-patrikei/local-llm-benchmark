@@ -1,0 +1,7 @@
+import numpy as np, som_lab; print(dir(som_lab))
+X,Xz,y=som_lab.load_iris()
+seeds=list(range(200))
+Ws_small=som_lab.train_many(Xz, seeds, sigma=(3.0,0.5))
+Ws_big=som_lab.train_many(Xz, seeds, sigma=(5.0,0.5))
+print("type Ws_small",type(Ws_small))
+print("shape",Ws_small.shape)

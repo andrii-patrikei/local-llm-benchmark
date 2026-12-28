@@ -1,0 +1,11 @@
+import movement_lab as ml
+print(dir(ml))
+print([x for x in dir(ml) if 'fold' in x.lower()])
+print([x for x in dir(ml) if 'load' in x.lower()])
+X,y,child=ml.load("spectr")
+print("shapes", X.shape, "child", child)
+print("folds", type(ml.folds), ml.folds.__code__.co_varnames)
+print("folds signature", ml.folds.__code__.co_varnames, ml.folds.__code__.co_names)
+print("folds(child, seed, k)", len(ml.folds(child, 1, 9)))
+print("folds(child, 0, 9)", len(ml.folds(child, 0, 9)))
+print("folds(child, 2, 9)", len(ml.folds(child, 2, 9)))

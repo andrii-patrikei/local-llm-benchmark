@@ -1,0 +1,10 @@
+import inspect, som_lab
+print([x for x in dir(som_lab) if not x.startswith('_')])
+print(inspect.getsource(som_lab.load_iris)[:2000])
+print(inspect.getsource(som_lab.evaluate)[:1500])
+print(inspect.getsource(som_lab.node_species))
+X, Xz, y = som_lab.load_iris()
+print(X.shape, Xz.shape, y[:5])
+W, info = som_lab.train_som(Xz, seed=42)
+print("info", info)
+print(som_lab.evaluate(Xz, W, y, 8, 5))

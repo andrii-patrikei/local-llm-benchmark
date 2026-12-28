@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+shapes (150, 4) (150, 4)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/untestable_colour_r1/20261228-122015_agent_if-petal-colour-had-been-measured-too-th/scripts/step08.py", line 6, in <module>
+    print("baseline QE", som_lab.evaluate(Xz, W, y, 8, 5)['qe'][0], "TE", som_lab.evaluate(Xz, W, y, 8, 5)['te'][0])
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'float' object is not subscriptable

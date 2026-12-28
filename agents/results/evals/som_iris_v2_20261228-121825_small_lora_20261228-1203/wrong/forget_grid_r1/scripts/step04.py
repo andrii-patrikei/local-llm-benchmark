@@ -1,0 +1,10 @@
+import numpy as np, som_lab
+X, Xz, y = som_lab.load_iris()
+print("shapes", Xz.shape, y.shape)
+Ws = som_lab.train_many(Xz, range(10000))
+print("Ws shape", Ws.shape, "W0", Ws[0][:10, :])
+print("Ws[0] shapes", Ws[0].shape)
+Ws2 = som_lab.train_many(Xz, range(20000))
+print("Ws2 shape", Ws2.shape)
+print("Ws[0] == Ws2[0]", np.array_equal(Ws[0], Ws2[0]))
+print("Ws2 purity mean", som_lab.evaluate_many(Xz, Ws2, y, 8, 5)["purity"].mean())

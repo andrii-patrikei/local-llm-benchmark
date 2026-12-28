@@ -1,0 +1,8 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/te_10x4_r1/20261228-121826_agent_on-average-over-many-seeds-a-10x4-grid-h/scripts/step04.py", line 10
+    print('TE diff count 10x4 lower', int(np.sum(d<0)), '/200'), 'count diff 0', int(np.sum(d==0)), 'count higher 10x4', int(np.sum(d>0)))
+                                                                                                                                         ^
+SyntaxError: unmatched ')'

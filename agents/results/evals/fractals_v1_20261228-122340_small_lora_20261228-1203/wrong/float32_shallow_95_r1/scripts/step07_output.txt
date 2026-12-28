@@ -1,0 +1,29 @@
+exit code: 1
+--- stdout ---
+def grid(re_min, re_max, im_min, im_max, width, height, dtype=np.float64):
+    """Pixel centres as two arrays (re, im) of shape (height, width)."""
+    xs = np.linspace(re_min, re_max, width, dtype=dtype)
+    ys = np.linspace(im_min, im_max, height, dtype=dtype)
+    return np.meshgrid(xs, ys)
+
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/fractals_v1_20261228-122340_small_lora_20261228-1203/runs/float32_shallow_95_r1/20261228-122408_agent_at-a-zoom-of-width-0-01-around-c-0-74364/scripts/step07.py", line 3, in <module>
+    print(inspect.getsource(fractal_lab.grid.__defaults__))
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/inspect.py", line 1161, in getsource
+    lines, lnum = getsourcelines(object)
+                  ~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/inspect.py", line 1143, in getsourcelines
+    lines, lnum = findsource(object)
+                  ~~~~~~~~~~^^^^^^^^
+  File "/usr/lib/python3.14/inspect.py", line 958, in findsource
+    file = getsourcefile(object)
+  File "/usr/lib/python3.14/inspect.py", line 862, in getsourcefile
+    filename = getfile(object)
+  File "/usr/lib/python3.14/inspect.py", line 842, in getfile
+    raise TypeError('module, class, method, function, traceback, frame, or '
+                    'code object was expected, got {}'.format(
+                    type(object).__name__))
+TypeError: module, class, method, function, traceback, frame, or code object was expected, got tuple

@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+keys KeysView(NpzFile 'movement_dev.npz' with keys: y, child, row, X_rqa, names_rqa...)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/rqa_knows_nothing_r1/20261228-122206_agent_the-rqa-features-hold-almost-no-informat/scripts/step07.py", line 4, in <module>
+    print("X_rqa shape", f["X_rqa"].shape, "y unique", np.unique(f["y"]))
+                         ~^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 245, in __getitem__
+    with self.zip.open(key) as bytes:
+         ^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'open'

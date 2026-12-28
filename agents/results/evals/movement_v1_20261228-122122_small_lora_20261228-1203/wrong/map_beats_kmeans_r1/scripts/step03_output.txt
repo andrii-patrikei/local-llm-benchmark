@@ -1,0 +1,65 @@
+exit code: 1
+--- stdout ---
+X (432, 27) y (432,) child ['s01' 's01' 's01' 's01' 's01' 's01' 's01' 's01' 's04' 's04' 's04' 's04'
+ 's04' 's04' 's04' 's04' 's07' 's07' 's07' 's07' 's07' 's07' 's07' 's07'
+ 's10' 's10' 's10' 's10' 's10' 's10' 's10' 's10' 's02' 's02' 's02' 's02'
+ 's02' 's02' 's02' 's02' 's05' 's05' 's05' 's05' 's05' 's05' 's05' 's05'
+ 's08' 's08' 's08' 's08' 's08' 's08' 's08' 's08' 's11' 's11' 's11' 's11'
+ 's11' 's11' 's11' 's11' 's03' 's03' 's03' 's03' 's03' 's03' 's03' 's03'
+ 's06' 's06' 's06' 's06' 's06' 's06' 's06' 's06' 'p05' 'p05' 'p05' 'p05'
+ 'p05' 'p05' 'p05' 'p05' 'p09' 'p09' 'p09' 'p09' 'p09' 'p09' 'p09' 'p09'
+ 'p07' 'p07' 'p07' 'p07' 'p07' 'p07' 'p07' 'p07' 'p10' 'p10' 'p10' 'p10'
+ 'p10' 'p10' 'p10' 'p10' 'p12' 'p12' 'p12' 'p12' 'p12' 'p12' 'p12' 'p12'
+ 'p13' 'p13' 'p13' 'p13' 'p13' 'p13' 'p13' 'p13' 'p14' 'p14' 'p14' 'p14'
+ 'p14' 'p14' 'p14' 'p14' 'p16' 'p16' 'p16' 'p16' 'p16' 'p16' 'p16' 'p16'
+ 'p17' 'p17' 'p17' 'p17' 'p17' 'p17' 'p17' 'p17' 'p18' 'p18' 'p18' 'p18'
+ 'p18' 'p18' 'p18' 'p18' 'p01' 'p01' 'p01' 'p01' 'p01' 'p01' 'p01' 'p01'
+ 'p02' 'p02' 'p02' 'p02' 'p02' 'p02' 'p02' 'p02' 'p23' 'p23' 'p23' 'p23'
+ 'p23' 'p23' 'p23' 'p23' 'p21' 'p21' 'p21' 'p21' 'p21' 'p21' 'p21' 'p21'
+ 'p04' 'p04' 'p04' 'p04' 'p04' 'p04' 'p04' 'p04' 'p24' 'p24' 'p24' 'p24'
+ 'p24' 'p24' 'p24' 'p24' 'p22' 'p22' 'p22' 'p22' 'p22' 'p22' 'p22' 'p22'
+ 'p20' 'p20' 'p20' 'p20' 'p20' 'p20' 'p20' 'p20' 'p27' 'p27' 'p27' 'p27'
+ 'p27' 'p27' 'p27' 'p27' 'p29' 'p29' 'p29' 'p29' 'p29' 'p29' 'p29' 'p29'
+ 'p30' 'p30' 'p30' 'p30' 'p30' 'p30' 'p30' 'p30' 'ver03' 'ver03' 'ver03'
+ 'ver03' 'ver03' 'ver03' 'ver03' 'ver03' 'ver05' 'ver05' 'ver05' 'ver05'
+ 'ver05' 'ver05' 'ver05' 'ver05' 'ver07' 'ver07' 'ver07' 'ver07' 'ver07'
+ 'ver07' 'ver07' 'ver07' 'ver09' 'ver09' 'ver09' 'ver09' 'ver09' 'ver09'
+ 'ver09' 'ver09' 'ver11' 'ver11' 'ver11' 'ver11' 'ver11' 'ver11' 'ver11'
+ 'ver11' 'ver13' 'ver13' 'ver13' 'ver13' 'ver13' 'ver13' 'ver13' 'ver13'
+ 'ver15' 'ver15' 'ver15' 'ver15' 'ver15' 'ver15' 'ver15' 'ver15' 'ver19'
+ 'ver19' 'ver19' 'ver19' 'ver19' 'ver19' 'ver19' 'ver19' 'ver21' 'ver21'
+ 'ver21' 'ver21' 'ver21' 'ver21' 'ver21' 'ver21' 'ver23' 'ver23' 'ver23'
+ 'ver23' 'ver23' 'ver23' 'ver23' 'ver23' 'ver04' 'ver04' 'ver04' 'ver04'
+ 'ver04' 'ver04' 'ver04' 'ver04' 'ver06' 'ver06' 'ver06' 'ver06' 'ver06'
+ 'ver06' 'ver06' 'ver06' 'ver08' 'ver08' 'ver08' 'ver08' 'ver08' 'ver08'
+ 'ver08' 'ver08' 'ver14' 'ver14' 'ver14' 'ver14' 'ver14' 'ver14' 'ver14'
+ 'ver14' 'ver22' 'ver22' 'ver22' 'ver22' 'ver22' 'ver22' 'ver22' 'ver22'
+ 'ver24' 'ver24' 'ver24' 'ver24' 'ver24' 'ver24' 'ver24' 'ver24' 'vy10'
+ 'vy10' 'vy10' 'vy10' 'vy10' 'vy10' 'vy10' 'vy10' 'vy12' 'vy12' 'vy12'
+ 'vy12' 'vy12' 'vy12' 'vy12' 'vy12' 'vy14' 'vy14' 'vy14' 'vy14' 'vy14'
+ 'vy14' 'vy14' 'vy14' 'vy15' 'vy15' 'vy15' 'vy15' 'vy15' 'vy15' 'vy15'
+ 'vy15' 'vy19' 'vy19' 'vy19' 'vy19' 'vy19' 'vy19' 'vy19' 'vy19' 'vy20'
+ 'vy20' 'vy20' 'vy20' 'vy20' 'vy20' 'vy20' 'vy20' 'vy21' 'vy21' 'vy21'
+ 'vy21' 'vy21' 'vy21' 'vy21' 'vy21']
+folds [9, 9, 9, 9, 9]
+score 1 robust {'rqa': 0.3888888888888889, 'autocorr': 0.8240740740740741, 'spectr': 0.9814814814814815, 'mix': 0.9236111111111112, 'tsfresh': 0.9050925925925926, 'mean': 0.8046296296296298}
+kmeans 1 kmeans_7 {'rqa': 0.4305555555555556, 'autocorr': 0.7777777777777778, 'spectr': 0.9490740740740741, 'mix': 0.9490740740740741, 'tsfresh': 0.9675925925925926, 'mean': 0.8148148148148149}
+score 2 robust {'rqa': 0.4375, 'autocorr': 0.8287037037037037, 'spectr': 0.9629629629629629, 'mix': 0.9490740740740741, 'tsfresh': 0.8495370370370371, 'mean': 0.8055555555555556}
+kmeans 2 kmeans_7 {'rqa': 0.43287037037037035, 'autocorr': 0.7546296296296297, 'spectr': 0.9675925925925926, 'mix': 0.9189814814814815, 'tsfresh': 0.9490740740740741, 'mean': 0.8046296296296296}
+score 3 robust {'rqa': 0.3773148148148148, 'autocorr': 0.8217592592592593, 'spectr': 0.9699074074074074, 'mix': 0.9699074074074074, 'tsfresh': 0.9490740740740741, 'mean': 0.8175925925925928}
+kmeans 3 kmeans_7 {'rqa': 0.4444444444444444, 'autocorr': 0.7800925925925926, 'spectr': 0.9768518518518519, 'mix': 0.9259259259259259, 'tsfresh': 0.9444444444444444, 'mean': 0.8143518518518519}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/map_beats_kmeans_r1/20261228-122122_agent_on-the-mean-over-the-five-feature-sets-t/scripts/step03.py", line 8, in <module>
+    print('baseline mean', np.mean(ml.score(ml.robust_map, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(1,))))
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 3862, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          out=out, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^
+  File "~/.venvs/agents/lib/python3.14/site-packages/numpy/_core/_methods.py", line 144, in _mean
+    ret = ret / rcount
+          ~~~~^~~~~~~~
+TypeError: unsupported operand type(s) for /: 'dict' and 'int'

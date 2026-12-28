@@ -1,0 +1,16 @@
+exit code: 1
+--- stdout ---
+shapes (150, 4) (150,)
+baseline {'qe': 0.3706, 'te': 0.0267, 'nodes_used': 35, 'nodes_total': 40, 'purity': 0.9667}
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/diminishing_r1/20261228-121922_agent_going-from-10-000-to-20-000-steps-lowers/scripts/step06.py", line 8, in <module>
+    print("5k", {k: round(float(evaluate(Xz,r5,y,8,5)[k].mean()),4) for k in evaluate(Xz,r5,y,8,5).keys()})
+                                                                             ~~~~~~~~^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/diminishing_r1/20261228-121922_agent_going-from-10-000-to-20-000-steps-lowers/som_lab.py", line 206, in evaluate
+    d2 = distances(Xz, W)
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/diminishing_r1/20261228-121922_agent_going-from-10-000-to-20-000-steps-lowers/som_lab.py", line 176, in distances
+    return ((Xz[:, None, :] - W[None, :, :]) ** 2).sum(axis=2)
+             ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (150,1,4) (1,5000,40,4) 

@@ -1,0 +1,69 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "Training on the raw measurements in cm (X) instead of the z-scored data (Xz) gives a higher mean purity.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "Paired 1000 seeds: purity X 0.96312 vs Xz 0.97346, difference -0.01034 (SE 0.000318); higher in X only 42/1000 seeds.",
+  "reading": "Compared mean purity of raw X (150x4) vs z-scored Xz (150x4) on the same seeds with all other defaults unchanged (8x5, 10000 steps, alpha 0.5->0.01, sigma 3.0->0.5, init=data).",
+  "not_tested": "Other grid sizes, step counts, or decay settings were not tested.",
+  "numbers": {
+   "purity_X": 0.96312,
+   "purity_Xz": 0.97346,
+   "diff_1000": -0.01034,
+   "se_diff": 0.000318,
+   "higher_in_X": 0.042,
+   "count": 42
+  },
+  "parts": [
+   {
+    "part": "Mean purity higher for raw X than z-scored Xz",
+    "holds": "no",
+    "evidence": "1000 paired seeds: X purity 0.96312 vs Xz 0.97346, diff -0.01034 (SE 0.000318), higher in only 42/1000 seeds."
+   }
+  ]
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 4,
+  "tool_calls": 3,
+  "scripts_run": 3,
+  "scripts_failed": 0,
+  "scripts_timed_out": 0,
+  "script_seconds": 2.1,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 1392,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 5539,
+  "max_context_used": 5960,
+  "hit_context_budget": false,
+  "seconds_total": 11.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "d14b9b9",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:19:19",
+ "finished": "2026-12-28T12:19:30",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

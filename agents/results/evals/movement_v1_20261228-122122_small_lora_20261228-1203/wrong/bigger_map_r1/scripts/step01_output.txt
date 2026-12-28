@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+['GROUPS', 'HERE', 'METHODS', 'RRandom', 'SETS', 'TASKS', 'classical_map', 'dist', 'folds', 'hits', 'kmeans', 'kmeans_7', 'lattice', 'links', 'load', 'multiprocessing', 'name_groups', 'np', 'os', 'own_scale', 'pam', 'read_links', 'read_prototypes', 'robust_links', 'robust_map', 'score', 'som_core', 'spectral_7', 'standardize', 'top_vectors', 'train_map', 'unit_rows', 'vote_links']
+(cluster, sets=('rqa', 'autocorr', 'spectr', 'mix', 'tsfresh'), seeds=range(0, 3), k=9, jobs=None)
+(Z, seed, size=5, robust=True, passes=1000, alpha=(0.05, 0.01))
+(Ztr, Zte, seed)
+(Ztr, Zte, seed, size=5, passes=1000)
+{'rqa': 0.3888888888888889, 'autocorr': 0.8240740740740741, 'spectr': 0.9814814814814815, 'mix': 0.9236111111111112, 'tsfresh': 0.9050925925925926, 'mean': 0.8046296296296298}
+{'rqa': 0.5486111111111112, 'autocorr': 0.8564814814814815, 'spectr': 0.9837962962962963, 'mix': 0.9513888888888888, 'tsfresh': 0.9375, 'mean': 0.8555555555555555}
+
+--- stderr ---

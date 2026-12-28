@@ -1,0 +1,49 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "The flowers that the SOM puts in a node of the wrong species are the ones a botanist would also confuse.",
+  "prediction": ""
+ },
+ "result": null,
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 13,
+  "scripts_run": 13,
+  "scripts_failed": 12,
+  "scripts_timed_out": 0,
+  "script_seconds": 2.0,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 8390,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 18990,
+  "max_context_used": 19750,
+  "hit_context_budget": false,
+  "seconds_total": 47.5
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "d14b9b9",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:20:34",
+ "finished": "2026-12-28T12:21:22",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

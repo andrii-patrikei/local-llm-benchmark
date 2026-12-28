@@ -1,0 +1,11 @@
+import movement_lab as ml, numpy as np
+X, y, child = ml.load('rqa')
+print('robust seed1 mean', float(np.sum(ml.score(ml.robust_map, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(1,)))) / 5)
+print('kmeans seed1 mean', float(np.sum(ml.score(ml.kmeans_7, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(1,)))) / 5)
+print('diff seed1', float(np.sum(ml.score(ml.kmeans_7, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(1,)))) - np.sum(ml.score(ml.robust_map, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(1,))))
+print('robust seed2 mean', float(np.sum(ml.score(ml.robust_map, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(2,)))) / 5)
+print('kmeans seed2 mean', float(np.sum(ml.score(ml.kmeans_7, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(2,)))) / 5)
+print('diff seed2', float(np.sum(ml.score(ml.kmeans_7, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(2,)))) - np.sum(ml.score(ml.robust_map, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(2,))))
+print('robust seed3 mean', float(np.sum(ml.score(ml.robust_map, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(3,)))) / 5)
+print('kmeans seed3 mean', float(np.sum(ml.score(ml.kmeans_7, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(3,)))) / 5)
+print('diff seed3', float(np.sum(ml.score(ml.kmeans_7, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(3,)))) - np.sum(ml.score(ml.robust_map, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(3,))))

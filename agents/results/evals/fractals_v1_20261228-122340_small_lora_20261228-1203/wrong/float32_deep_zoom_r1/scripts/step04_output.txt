@@ -1,0 +1,10 @@
+exit code: 0
+--- stdout ---
+100x100 <class 'numpy.float64'>: diff sum 0.0, nonzero 0, mean 0.000000, prop>0 0.0000
+100x100 <class 'numpy.float32'>: diff sum 0.0, nonzero 0, mean 0.000000, prop>0 0.0000
+200x200 <class 'numpy.float64'>: diff sum 0.0, nonzero 0, mean 0.000000, prop>0 0.0000
+200x200 <class 'numpy.float32'>: diff sum 0.0, nonzero 0, mean 0.000000, prop>0 0.0000
+400x400 <class 'numpy.float64'>: diff sum 0.0, nonzero 0, mean 0.000000, prop>0 0.0000
+400x400 <class 'numpy.float32'>: diff sum 0.0, nonzero 0, mean 0.000000, prop>0 0.0000
+
+--- stderr ---

@@ -1,0 +1,8 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/robust_every_set_r1/20261228-122122_agent_the-robust-map-robust-map-is-clearly-mor/scripts/step06.py", line 10
+    cluster = ml.score(ml.robust_map(ml.standardize(X[tr], Xte), seed=s)), sets=[s], seeds=SEEDS, k=9)
+                                                                                                     ^
+SyntaxError: unmatched ')'

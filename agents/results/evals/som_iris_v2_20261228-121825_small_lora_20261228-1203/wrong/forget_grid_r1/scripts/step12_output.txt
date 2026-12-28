@@ -1,0 +1,12 @@
+exit code: 0
+--- stdout ---
+Xz (150, 4)
+y counts {np.str_('setosa'): 50, np.str_('versicolor'): 50, np.str_('virginica'): 50}
+16x10 purity mean 0.956262 std 0.012360976760991014 median 0.96
+16x10 nodes_used mean 32.1227
+8x5 purity mean 0.9466666666666667
+8x5 purity mean 0.956262
+W0==W0 True
+Ws2[0]==Ws2[0] True
+
+--- stderr ---

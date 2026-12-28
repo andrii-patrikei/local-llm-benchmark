@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+(c_re, c_im, max_iter)
+(re_min, re_max, im_min, im_max, width, height, dtype=<class 'numpy.float64'>)
+(re_min, re_max, im_min, im_max, width, height, max_iter, dtype=<class 'numpy.float64'>)
+(c_re, c_im, re_min, re_max, im_min, im_max, width, height, max_iter, dtype=<class 'numpy.float64'>)
+(z0_re, z0_im, c_re, c_im, max_iter, dtype=<class 'numpy.float64'>)
+(max_iter, n=600, view=(-2.0, 0.5, -1.25, 1.25))
+(counts, max_iter)
+
+--- stderr ---

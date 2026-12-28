@@ -1,0 +1,14 @@
+exit code: 0
+--- stdout ---
+module files ~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/vote_is_steadier_r1/20261228-122206_agent_the-mean-accuracy-changes-less-from-seed/movement_lab.py
+robust_map <function robust_map at 0x7c4d04af8930>
+type <class 'function'>
+score signature ('cluster', 'sets', 'seeds')
+seed 0
+robust {'rqa': 0.37962962962962965, 'autocorr': 0.8240740740740741, 'spectr': 0.9513888888888888, 'mix': 0.9189814814814815, 'tsfresh': 0.9027777777777778, 'mean': 0.7953703703703703}
+vote {'rqa': 0.5856481481481481, 'autocorr': 0.9027777777777778, 'spectr': 0.9814814814814815, 'mix': 0.9745370370370371, 'tsfresh': 0.9652777777777778, 'mean': 0.8819444444444444}
+robust keys dict_keys(['rqa', 'autocorr', 'spectr', 'mix', 'tsfresh', 'mean'])
+robust values [<class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>, <class 'str'>]
+robust mean value 0.7953703703703703
+
+--- stderr ---

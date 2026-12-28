@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/te_sigma0_same_r1/20261228-121826_agent_starting-with-sigma-5-0-instead-of-3-0-l/scripts/step12.py", line 6, in <module>
+    print("qe_small mean",Ws_small["qe"].mean(), "qe_big mean",Ws_big["qe"].mean())
+                          ~~~~~~~~^^^^^^
+IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices

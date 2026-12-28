@@ -1,0 +1,12 @@
+import inspect, movement_lab as ml
+print(inspect.signature(ml.score))
+print(inspect.signature(ml.load))
+print(inspect.signature(ml.folds))
+print(inspect.signature(ml.standardize))
+print(inspect.signature(ml.train_map))
+print(inspect.signature(ml.dist))
+print(inspect.signature(ml.links))
+print(inspect.signature(ml.read_prototypes))
+print(inspect.signature(ml.read_links))
+print(inspect.signature(ml.kmeans))
+print(inspect.signature(ml.pam))

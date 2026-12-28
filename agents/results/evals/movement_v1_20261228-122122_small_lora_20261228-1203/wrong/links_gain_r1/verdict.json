@@ -1,0 +1,49 @@
+{
+ "task": "movement",
+ "hypothesis": {
+  "hypothesis": "Reading the groups of the robust map from the links between its nodes (robust_links) instead of by k-medoids on the prototypes (robust_map) raises the mean accuracy by more than 2 points.",
+  "prediction": ""
+ },
+ "result": null,
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 13,
+  "scripts_run": 11,
+  "scripts_failed": 8,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.7,
+  "searches": 0,
+  "files_read": 1,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 19653,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 23766,
+  "max_context_used": 35085,
+  "hit_context_budget": false,
+  "seconds_total": 138.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "08872c5cb544",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "d14b9b9",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:21:22",
+ "finished": "2026-12-28T12:23:40",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

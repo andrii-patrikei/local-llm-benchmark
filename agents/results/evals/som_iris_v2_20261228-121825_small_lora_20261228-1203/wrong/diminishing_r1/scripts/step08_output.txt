@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+True
+(Xz, W, y, rows, cols)
+(Xz, Ws, y, rows, cols)
+['FEATURES', 'HERE', 'ThreadPoolExecutor', 'csv', 'distances', 'evaluate', 'evaluate_many', 'initial_weights', 'load_iris', 'node_species', 'np', 'os', 'purity', 'quantisation_error', 'schedule', 'som_core', 'topographic_error', 'train_many', 'train_som']
+
+--- stderr ---

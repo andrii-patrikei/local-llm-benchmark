@@ -1,0 +1,37 @@
+{
+  "name": "movement_v1_20261228-122122_small_lora_20261228-1203",
+  "started": "20261228-122122",
+  "repeats": 1,
+  "extra": [
+    "--script-threads",
+    "4",
+    "--no-review",
+    "--timeout",
+    "120"
+  ],
+  "task": "movement",
+  "findings_shown": false,
+  "set": "movement_v1.json",
+  "items": [
+    "map_beats_kmeans",
+    "links_gain",
+    "robust_every_set",
+    "bigger_map",
+    "short_training",
+    "limit_outliers",
+    "rqa_knows_nothing",
+    "vote_is_steadier",
+    "crawling_easy",
+    "runs_mixed_up",
+    "untestable_adults",
+    "untestable_sensor"
+  ],
+  "jobs": 4,
+  "coder_prompt": "coder_agent_v6.3.md",
+  "code_version": {
+    "commit": "d14b9b9",
+    "uncommitted_changes": false,
+    "clock_limit_ghz": 5.76
+  },
+  "minutes": 2.3
+}

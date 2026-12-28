@@ -8,6 +8,7 @@ A model gets a claim, writes and runs scripts, and gives a verdict. No reviewer.
 | Small: Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS | 23 of 24 | 11 of 12 | 13 of 13 | **47 of 49** | 1,827 | 33 |
 | Small: 4B | 22 of 24 | 9 of 12 | 13 of 13 | **44 of 49** | 6,405 | 84 |
 | Small: 2B | 7 of 24 | 2 of 12 | 8 of 13 | **17 of 49** | 7,687 | 47 |
+| Small: 2B + our training (lora_20261228-1203) | 11 of 24 | 2 of 12 | 4 of 13 | **17 of 49** | 3,365 | 26 |
 | No work at all: always SUPPORTED | 8 of 24 | 5 of 12 | 8 of 13 | 21 of 49 | | |
 
 Claim by claim:
@@ -16,6 +17,7 @@ Claim by claim:
 |---|---|---|---|---|
 | 4B | Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS | 0 | 3 | 0.250 |
 | 2B | Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS | 0 | 30 | 0.000 |
+| 2B + our training (lora_20261228-1203) | 2B | 11 | 11 | 1.000 |
 
 What the wrong answers look like:
 
@@ -25,3 +27,4 @@ What the wrong answers look like:
 | Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_XXS | 0 | 0 | 1 | 0 | 1 |
 | 4B | 2 | 0 | 2 | 0 | 1 |
 | 2B | 18 | 6 | 3 | 2 | 3 |
+| 2B + our training (lora_20261228-1203) | 19 | 3 | 7 | 3 | 0 |

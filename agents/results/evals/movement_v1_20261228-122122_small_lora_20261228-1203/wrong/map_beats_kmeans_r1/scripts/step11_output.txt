@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/map_beats_kmeans_r1/20261228-122122_agent_on-the-mean-over-the-five-feature-sets-t/scripts/step11.py", line 4, in <module>
+    r=np.sum(ml.score(ml.robust_map, ('rqa','autocorr','spectr','mix','tsfresh'), seeds=(seed,))) / 5
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+TypeError: unsupported operand type(s) for /: 'dict' and 'int'

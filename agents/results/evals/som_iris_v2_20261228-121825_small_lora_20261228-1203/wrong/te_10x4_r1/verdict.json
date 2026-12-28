@@ -1,0 +1,70 @@
+{
+ "task": "som_iris",
+ "hypothesis": {
+  "hypothesis": "On average over many seeds, a 10x4 grid has a lower topographic error than the 8x5 grid.",
+  "prediction": ""
+ },
+ "result": {
+  "verdict": "REJECTED",
+  "evidence": "On 200 paired seeds (0-199), 10x4 mean TE was -0.0037 vs 8x5 mean +0.0037, SE 0.0012447; 96/200 seeds had lower TE for 10x4. QE diff was +0.00343.",
+  "reading": "Compared 8x5 vs 10x4 with all other settings at baseline defaults (10000 steps, alpha 0.5->0.01, sigma 3.0->0.5, init=data), all other seeds identical and paired on the same 200 seeds; 'lower' means 10x4 TE < 8x5 TE on average.",
+  "not_tested": "Other grid sizes, step counts, decays, and initializations were not tested.",
+  "numbers": {
+   "te_8x5_mean_200": 0.0037,
+   "te_10x4_mean_200": -0.0037,
+   "te_diff_mean": -0.0037,
+   "te_diff_se": 0.0012447073882692,
+   "lower_10x4_count": 96,
+   "lower_10x4_count_frac": 0.48,
+   "qe_diff_mean": 0.0034297577941617
+  },
+  "parts": [
+   {
+    "part": "10x4 lower TE than 8x5 on average over many seeds",
+    "holds": "no",
+    "evidence": "Paired 200 seeds: 10x4 mean TE -0.0037 vs 8x5 mean +0.0037, SE 0.0012447, 96/200 seeds lower."
+   }
+  ]
+ },
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 6,
+  "tool_calls": 5,
+  "scripts_run": 5,
+  "scripts_failed": 3,
+  "scripts_timed_out": 0,
+  "script_seconds": 0.6,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 2336,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 8323,
+  "max_context_used": 8869,
+  "hit_context_budget": false,
+  "seconds_total": 16.1
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "be0408447af0",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "d14b9b9",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:18:25",
+ "finished": "2026-12-28T12:18:42",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

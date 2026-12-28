@@ -1,0 +1,21 @@
+exit code: 0
+--- stdout ---
+som_lab type <class 'module'>
+som_lab.__file__
+som_lab.__dict__
+['FEATURES', 'HERE', 'ThreadPoolExecutor', 'csv', 'distances', 'evaluate', 'evaluate_many', 'initial_weights', 'load_iris', 'node_species', 'np', 'os', 'purity', 'quantisation_error', 'schedule', 'som_core', 'topographic_error', 'train_many', 'train_som']
+True
+def evaluate(Xz, W, y, rows, cols):
+    """All four benchmark metrics in one dict."""
+    d2 = distances(Xz, W)
+    assign = np.argmin(d2, axis=1)
+    return {
+        "qe": quantisation_error(d2),
+        "te": topographic_error(d2, cols),
+        "nodes_used": int(len(np.unique(assign))),
+        "nodes_total": int(rows * cols),
+        "purity": purity(d2, y),
+    }
+
+
+--- stderr ---

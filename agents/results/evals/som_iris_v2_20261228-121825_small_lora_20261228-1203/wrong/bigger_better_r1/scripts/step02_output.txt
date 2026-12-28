@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+qe 8x5 mean 0.3713436322971864 10x10 mean 0.2583781881292977
+te 8x5 mean 0.016533333333333334 10x10 mean 0.015
+nodes_used 8x5 mean 35.17 10x10 mean 74.64
+nodes_total 8x5 mean 40.0 10x10 mean 100.0
+purity 8x5 mean 0.9624333333333334 10x10 mean 0.9817999999999999
+QE diff mean/std -0.11296544416788872 0.006489361961484518 frac 10x lower 1.0
+nodes_used diff mean/std 39.47 2.1050549354843535 frac 10x higher 1.0
+share 10x higher 1.0 share 10x lower 1.0
+TE diff mean/std -0.0015333333333333336 0.018348448162503625
+purity diff mean/std 0.019366666666666667 0.012298129848339176
+n seeds 200
+
+--- stderr ---

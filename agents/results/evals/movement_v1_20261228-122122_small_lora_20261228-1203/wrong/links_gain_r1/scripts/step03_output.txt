@@ -1,0 +1,15 @@
+exit code: 0
+--- stdout ---
+(cluster, sets=('rqa', 'autocorr', 'spectr', 'mix', 'tsfresh'), seeds=range(0, 3), k=9, jobs=None)
+(name, path=None)
+(child, seed, k=9)
+(A, B)
+(Z, seed, size=5, robust=True, passes=1000, alpha=(0.05, 0.01))
+(A, B, manhattan=True)
+(Z, W, manhattan=True)
+(W, manhattan=True)
+(Z, W, seed, manhattan=True)
+(U, k, seed, starts=20, rounds=100)
+(D, k=7)
+
+--- stderr ---

@@ -1,0 +1,5 @@
+exit code: 0
+--- stdout ---
+(z0_re, z0_im, c_re, c_im, max_iter, dtype=<class 'numpy.float64'>)
+
+--- stderr ---

@@ -1,0 +1,15 @@
+exit code: 1
+--- stdout ---
+y counts {np.str_('setosa'): 50, np.str_('versicolor'): 50, np.str_('virginica'): 50}
+seed42 assign setosa (array([0]), array([4]))
+seed42 nodes_used [ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 19 20 21 22 23 24
+ 29 30 31 32 33 34 35 36 37 38 39]
+
+--- stderr ---
+~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/forget_setosa_r1/20261228-121944_agent_take-finished-default-maps-and-train-on/scripts/step02.py:11: SyntaxWarning: 'int' object is not subscriptable; perhaps you missed a comma?
+  print("first10 setosa indices", np.where(np.array_equal(assign,0[:30]))[0][:10])
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/forget_setosa_r1/20261228-121944_agent_take-finished-default-maps-and-train-on/scripts/step02.py", line 11, in <module>
+    print("first10 setosa indices", np.where(np.array_equal(assign,0[:30]))[0][:10])
+                                                                   ~^^^^^
+TypeError: 'int' object is not subscriptable

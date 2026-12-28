@@ -1,0 +1,7 @@
+exit code: 0
+--- stdout ---
+qe 0.5 mean 0.37182579365189133 0.4 mean 0.34499544851770786 diff -0.026830345134183517 se 0.0006587757751517427 frac04_lower 1.0
+te 0.5 mean 0.016 0.4 mean 0.02 diff 0.004 se 0.0018640674544520848 frac04_lower 0.33
+nodes_used 0.5 mean 35.16 0.4 mean 35.17 diff 0.01 se 0.09044781965756873 frac04_lower 0.26
+
+--- stderr ---

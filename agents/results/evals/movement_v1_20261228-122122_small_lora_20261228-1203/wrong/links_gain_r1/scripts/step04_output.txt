@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+['GROUPS', 'HERE', 'METHODS', 'RRandom', 'SETS', 'TASKS', 'classical_map', 'dist', 'folds', 'hits', 'kmeans', 'kmeans_7', 'lattice', 'links', 'load', 'multiprocessing', 'name_groups', 'np', 'os', 'own_scale', 'pam', 'read_links', 'read_prototypes', 'robust_links', 'robust_map', 'score', 'som_core', 'spectral_7', 'standardize', 'top_vectors', 'train_map', 'unit_rows', 'vote_links']
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/links_gain_r1/20261228-122122_agent_reading-the-groups-of-the-robust-map-fro/scripts/step04.py", line 5, in <module>
+    print("baseline", ml.score(ml.robust_map, seeds=(seeds[0]), k=9)[:3])
+                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/links_gain_r1/20261228-122122_agent_reading-the-groups-of-the-robust-map-fro/movement_lab.py", line 322, in score
+    parts = [(s, seed, te) for s in sets for seed in seeds for te in folds(data[s][2], seed, k)]
+                                                     ^^^^^
+TypeError: 'int' object is not iterable

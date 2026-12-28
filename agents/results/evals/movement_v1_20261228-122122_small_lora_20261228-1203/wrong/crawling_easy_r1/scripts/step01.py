@@ -1,0 +1,10 @@
+import movement_lab as ml, numpy as np
+print([x for x in dir(ml) if not x.startswith('_')])
+print("SETS", ml.SETS)
+print("load", ml.load("spectr"))
+X,y,child = ml.load("spectr")
+print("shape", X.shape, "y unique", np.unique(y))
+print("first 5 y", y[:5])
+print("first 5 child", child[:5])
+print("folds 1 seed 0", len(ml.folds(child, 0, 9)))
+print("folds 1 seed 1", len(ml.folds(child, 1, 9)))

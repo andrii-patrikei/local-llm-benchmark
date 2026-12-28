@@ -1,0 +1,8 @@
+exit code: 0
+--- stdout ---
+['movement_lab.py', 'movement_dev.npz']
+movement_dev.npz <class 'numpy.lib.npyio.NpzFile'> ['y', 'child', 'row', 'X_rqa', 'names_rqa', 'X_autocorr', 'names_autocorr', 'X_spectr', 'names_spectr', 'X_mix', 'names_mix', 'X_tsfresh', 'names_tsfresh'] []
+movement_dev.npy error FileNotFoundError [Errno 2] No such file or directory: 'movement_dev.npy'
+movement.npz error FileNotFoundError [Errno 2] No such file or directory: 'movement.npz'
+
+--- stderr ---

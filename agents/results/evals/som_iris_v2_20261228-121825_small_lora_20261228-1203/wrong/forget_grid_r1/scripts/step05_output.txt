@@ -1,0 +1,11 @@
+exit code: 0
+--- stdout ---
+def train_many(Xz, seeds, threads=None, **settings):
+    """One map per seed, trained in parallel. settings: the options of train_som.
+    Returns the weights as one array of shape (n_seeds, rows*cols, n_features)."""
+    threads = threads or int(os.environ.get("SOM_THREADS", 2))
+    with ThreadPoolExecutor(threads) as pool:
+        return np.stack(list(pool.map(lambda s: train_som(Xz, seed=int(s), **settings)[0], seeds)))
+
+
+--- stderr ---

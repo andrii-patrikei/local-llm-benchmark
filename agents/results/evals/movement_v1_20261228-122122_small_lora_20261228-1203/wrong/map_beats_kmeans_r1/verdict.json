@@ -1,0 +1,49 @@
+{
+ "task": "movement",
+ "hypothesis": {
+  "hypothesis": "On the mean over the five feature sets, the robust map with the article's reading (robust_map) is at least 2 points more accurate than plain k-means with 7 groups (kmeans_7).",
+  "prediction": ""
+ },
+ "result": null,
+ "first_verdict": null,
+ "review": null,
+ "review_after_fix": null,
+ "summary": {
+  "turns": 13,
+  "tool_calls": 13,
+  "scripts_run": 13,
+  "scripts_failed": 11,
+  "scripts_timed_out": 0,
+  "script_seconds": 5.5,
+  "searches": 0,
+  "files_read": 0,
+  "images_viewed": 0,
+  "review_status": "skipped",
+  "review_issues": 0,
+  "review_major": 0,
+  "corrected": false,
+  "review_after_fix_status": null,
+  "coder_tokens": 3866,
+  "reviewer_tokens": 0,
+  "last_prompt_tokens": 13325,
+  "max_context_used": 13705,
+  "hit_context_budget": false,
+  "seconds_total": 34.0
+ },
+ "coder_prompt": "coder_agent_v6.3.md",
+ "coder_prompt_sha": "08872c5cb544",
+ "findings_shown": false,
+ "rag_index": null,
+ "code_version": {
+  "commit": "d14b9b9",
+  "uncommitted_changes": false,
+  "clock_limit_ghz": 5.76
+ },
+ "started": "2026-12-28T12:21:22",
+ "finished": "2026-12-28T12:21:56",
+ "model": {
+  "file": "Qwen3.5-2B-Q8_0.gguf",
+  "build": "b13656-bfbbb2a24",
+  "context": 262144
+ }
+}

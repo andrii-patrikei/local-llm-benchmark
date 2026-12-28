@@ -1,0 +1,14 @@
+exit code: 1
+--- stdout ---
+qe 1.0
+te 0.0
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/stretch_or_finetune_r1/20261228-121928_agent_training-for-20-000-steps-in-one-go-give/scripts/step08.py", line 4, in <module>
+    print("purity",som_lab.purity(np.array([[1,2]]),np.array(['a','a','b','b'])))
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/stretch_or_finetune_r1/20261228-121928_agent_training-for-20-000-steps-in-one-go-give/som_lab.py", line 199, in purity
+    _, counts = np.unique(y[assign == node], return_counts=True)
+                          ~^^^^^^^^^^^^^^^^
+IndexError: boolean index did not match indexed array along axis 0; size of axis is 4 but size of corresponding boolean axis is 1

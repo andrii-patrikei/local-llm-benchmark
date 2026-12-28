@@ -1,0 +1,9 @@
+exit code: 1
+--- stdout ---
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/manhattan_winner_r1/20261228-122002_agent_choosing-the-winner-by-manhattan-instead/scripts/step08.py", line 2, in <module>
+    print(sl.__version__)
+          ^^^^^^^^^^^^^^
+AttributeError: module 'som_lab' has no attribute '__version__'

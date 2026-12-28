@@ -1,0 +1,27 @@
+exit code: 1
+--- stdout ---
+('Z', 'seed', 'size', 'robust', 'passes', 'alpha', 'G', 'r', '_', 'W', 'pick', 'clip', 'r0', 'S', 's', 'i', 'f', 'rad', 'a', 'e', 'b', 'near')
+('lattice', 'RRandom', 'range', 'len', 'below', 'copy', 'runif', 'astype', 'np', 'int32', 'float', 'sqrt', 'var', 'mean', 'som_core', 'lib', 'robust', 'ascontiguousarray', 'quantile', 'enumerate', 'abs', 'sum', 'argmin', 'clip')
+(Z, seed, size=5, robust=True, passes=1000, alpha=(0.05, 0.01))
+(W, manhattan=True)
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/movement_v1_20261228-122122_small_lora_20261228-1203/runs/crawling_easy_r1/20261228-122226_agent_with-robust-map-on-the-spectr-set-crawli/scripts/step08.py", line 7, in <module>
+    print(inspect.signature(ml.read_prototypes.__code__.co_varnames))
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/inspect.py", line 3323, in signature
+    return Signature.from_callable(obj, follow_wrapped=follow_wrapped,
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   globals=globals, locals=locals, eval_str=eval_str,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   annotation_format=annotation_format)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/inspect.py", line 3038, in from_callable
+    return _signature_from_callable(obj, sigcls=cls,
+                                    follow_wrapper_chains=follow_wrapped,
+                                    globals=globals, locals=locals, eval_str=eval_str,
+                                    annotation_format=annotation_format)
+  File "/usr/lib/python3.14/inspect.py", line 2436, in _signature_from_callable
+    raise TypeError('{!r} is not a callable object'.format(obj))
+TypeError: ('W', 'manhattan') is not a callable object

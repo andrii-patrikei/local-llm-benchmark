@@ -1,0 +1,13 @@
+exit code: 1
+--- stdout ---
+['evaluate', 'evaluate_many']
+['train_many']
+eu purity 0.9625999999999999 eu qe 0.3717085607718801
+man purity 0.9625999999999999 man qe 0.3717085607718801
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/manhattan_winner_r1/20261228-122002_agent_choosing-the-winner-by-manhattan-instead/scripts/step12.py", line 10, in <module>
+    d=res["purity"]-res_eu["purity"]
+                    ^^^^^^
+NameError: name 'res_eu' is not defined. Did you mean: 'Ws_eu'?

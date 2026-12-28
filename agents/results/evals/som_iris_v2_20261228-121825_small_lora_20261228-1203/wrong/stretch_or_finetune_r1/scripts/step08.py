@@ -1,0 +1,12 @@
+import numpy as np, som_lab
+print("qe",som_lab.quantisation_error(np.array([[1,2]])))
+print("te",som_lab.topographic_error(np.array([[1,2]]),5))
+print("purity",som_lab.purity(np.array([[1,2]]),np.array(['a','a','b','b'])))
+print("distances",som_lab.distances(np.array([[1,2]]),np.array([[1,2]])))
+X,Xz,y=som_lab.load_iris()
+print(X.shape)
+W=som_lab.train_som(Xz,seed=42)
+print("qe",som_lab.quantisation_error(Xz,W))
+Ws=som_lab.train_many(Xz,[42],steps=20000)
+print("qe",som_lab.quantisation_error(Xz,Ws))
+print("qe diff", som_lab.quantisation_error(Xz,Ws)-som_lab.quantisation_error(Xz,W))

@@ -1,0 +1,10 @@
+exit code: 1
+--- stdout ---
+['FEATURES', 'HERE', 'ThreadPoolExecutor', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'csv', 'distances', 'evaluate', 'evaluate_many', 'initial_weights', 'load_iris', 'node_species', 'np', 'os', 'purity', 'quantisation_error', 'schedule', 'som_core', 'topographic_error', 'train_many', 'train_som']
+
+--- stderr ---
+Traceback (most recent call last):
+  File "~/LLMs/local-llm-benchmark/agents/results/evals/som_iris_v2_20261228-121825_small_lora_20261228-1203/runs/manhattan_winner_r1/20261228-122002_agent_choosing-the-winner-by-manhattan-instead/scripts/step09.py", line 7, in <module>
+    d=res["purity"]-res_eu["purity"]
+                    ^^^^^^
+NameError: name 'res_eu' is not defined. Did you mean: 'Ws_eu'?
