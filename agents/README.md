@@ -219,6 +219,11 @@ decides, then Muse checks, or writes a new program if one was too slow. A list k
 again from zero and shows pictures, numbers and code. The evals have buttons too. Another model is one entry in a list, and only the
 owner of the PC gets in, over Tailscale. How to start it: [phone/](phone/README.md)
 
+## The everyday chat
+
+`everyday.bat` on the laptop: a small model (Qwen3.5-9B) answers everyday questions at once, also when the PC is off. The button "PC with Muse" sends a
+hard job to the page above, and the result comes back into the chat. How to start it: [everyday/](everyday/README.md)
+
 ## The other steps
 
 | Program | What it does |
@@ -336,5 +341,5 @@ so agents run on the PC only.
 
 `tasks/` problems · `prompts/` versioned instructions and expert roles · `evals/` claims with known
 answers · `experiments/` controlled experiments with reports · `lora/` [training of a small
-model](lora/README.md) · `phone/` [the PC on the phone](phone/README.md) · `results/` evidence in git · `runs/` everything of every run, not in git ·
+model](lora/README.md) · `phone/` [the PC on the phone](phone/README.md) · `everyday/` [the chat on the laptop](everyday/README.md) · `results/` evidence in git · `runs/` everything of every run, not in git ·
 `rag/` [library search](rag/README.md) · `servers/` start scripts · `tools/` helpers · `tests/`

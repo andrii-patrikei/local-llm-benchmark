@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f2fcfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000420" media="(prefers-color-scheme: dark)">
+<title>Everyday</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.json">
+<style>
+/* The same colours as the page of the PC (phone/page.html). Blue is the laptop, sun is the PC. */
+:root {
+  color-scheme: light dark;
+  --ground: #f2fcfd; --paper: #ffffff; --ink: #000764; --soft: #47518f; --line: #c3e2ea; --link: #1a5fb8;
+  --go: #000764; --on-go: #edffff; --sun: #ffaa00; --bad: #b03a00; --mine: #d9f0f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #000420; --paper: #071244; --ink: #edffff; --soft: #a9b8ea; --line: #20307a; --link: #8fc0ff; --go: #8fc0ff; --on-go: #000420; --bad: #ff9a5c; --mine: #12226b; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; height: 100%; }
+body { margin: 0 auto; max-width: 46rem; height: 100dvh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button, textarea, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.soft { color: var(--soft); } .small { font-size: 15px; } .bad { color: var(--bad); }
+.link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; min-height: 44px; padding: 0 4px; }
+header { display: flex; align-items: center; gap: 14px; padding: max(6px, env(safe-area-inset-top)) 18px 6px; border-bottom: 1px solid var(--line); }
+header p { flex: 1; margin: 0; min-width: 0; line-height: 1.3; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--line); margin-right: 6px; } .dot.on { background: #206bcb; } .dot.pc { background: var(--sun); }
+main { flex: 1; overflow-y: auto; padding: 16px 18px; overscroll-behavior: contain; }
+h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; margin: 14px 0; }
+h2 { font-size: 19px; margin: 26px 0 6px; }
+.chats { list-style: none; margin: 0; padding: 0; }
+.chats li { display: flex; border-top: 1px solid var(--line); }
+.chats button:first-child { flex: 1; min-width: 0; min-height: 48px; padding: 10px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.starts { display: flex; flex-wrap: wrap; gap: 8px; }
+.starts button { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--paper); font-weight: 600; }
+
+.mine { margin: 18px 0 10px auto; width: fit-content; max-width: 88%; padding: 9px 14px; border-radius: 14px; background: var(--mine); white-space: pre-wrap; overflow-wrap: anywhere; }
+.mine img { display: block; max-width: 100%; max-height: 40vh; border-radius: 8px; margin: 4px 0 6px; }
+.answer { overflow-wrap: anywhere; margin-bottom: 14px; } .answer p { margin: 0 0 10px; } .answer h3 { font-size: 18px; margin: 16px 0 6px; } .answer ul, .answer ol { margin: 0 0 10px; padding-left: 24px; }
+.answer code { font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--paper); padding: 1px 4px; border-radius: 3px; }
+pre { margin: 0 0 10px; padding: 12px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; font: 13.5px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+.answer pre code { padding: 0; background: none; font: inherit; }
+.wide { overflow-x: auto; } table { border-collapse: collapse; font-size: 15px; margin-bottom: 10px; } td, th { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); }
+.under { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.job { border: 1.5px solid var(--sun); border-radius: 8px; padding: 12px 14px; margin: 0 0 14px; } .job p { margin: 0 0 8px; white-space: pre-wrap; } .job img { display: block; width: 100%; border-radius: 4px; margin: 10px 0; background: #fff; }
+.busy::after { content: ""; display: inline-block; width: 9px; height: 17px; margin-left: 4px; vertical-align: -3px; background: var(--sun); animation: b 1.4s ease-in-out infinite; }
+@keyframes b { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .busy::after { animation: none; } }
+
+form { padding: 8px 18px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.who { display: flex; gap: 0; margin-bottom: 8px; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
+.who button { flex: 1; min-height: 44px; text-align: center; font-weight: 650; }
+.who button[aria-pressed=true] { background: var(--ink); color: var(--ground); } .who #pc[aria-pressed=true] { background: var(--sun); color: #000420; }
+textarea { display: block; width: 100%; height: 4.6em; max-height: 40vh; resize: none; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper); padding: 9px 12px; line-height: 1.4; }
+textarea::placeholder { color: var(--soft); opacity: 1; }
+.row { display: flex; align-items: center; gap: 16px; margin-top: 8px; } .row label { display: flex; align-items: center; gap: 8px; min-height: 44px; } .row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--go); }
+.go { margin-left: auto; min-height: 44px; min-width: 96px; padding: 0 18px; border-radius: 8px; background: var(--go); color: var(--on-go); font-weight: 700; text-align: center; } .go:disabled { opacity: .4; cursor: default; }
+#hint { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+<header><p class="small soft" id="status" aria-live="polite">Looking for the model ...</p><button class="link" id="home">All chats</button><button class="link" id="new">New chat</button></header>
+<main id="main"></main>
+<form id="form">
+  <div class="who" role="group" aria-label="Who answers"><button type="button" id="laptop">Laptop, fast</button><button type="button" id="pc">PC with Muse</button></div>
+  <p class="small soft" id="hint" hidden></p>
+  <p class="small" id="photo" hidden><span></span> <button type="button" class="link">Remove</button></p>
+  <textarea id="text" aria-label="Your message"></textarea>
+  <div class="row"><button type="button" class="link" id="add">Add a file</button><label class="small"><input type="checkbox" id="more"><span id="moretext"></span></label><button class="go" id="send">Send</button></div>
+  <input type="file" id="file" accept="image/*,.txt,.md,.csv,.json,.log,.py,.r,.cpp,.jl" hidden>
+</form>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), ACTIVE = ['waiting', 'loading', 'working', 'checking'];
+const STARTS = [['Correct my text', 'Correct the mistakes in this text and keep my style. Then list the most important corrections:\n\n'], ['Translate', 'Translate into English:\n\n'],
+  ['Write a mail', 'Write a short, friendly mail: '], ['Summarise', 'Summarise this in at most 5 points:\n\n'], ['Explain', 'Explain in simple words: ']];
+let state = null, chat = null, open = null, toPC = false, photo = null, timer = null, busy = false, round = 0;
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : v !== false && v != null && e.setAttribute(k, v === true ? '' : v);
+  e.append(...kids.flat(3).filter(x => x != null && x !== false && x !== ''));
+  return e;
+}
+async function ask(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: 'POST', headers: {'X-Phone': '1', 'Content-Type': 'application/json'}, body: JSON.stringify(body)}), a = await r.json();
+  if (!r.ok) throw Object.assign(new Error(a.error), {said: true, code: r.status});
+  return a;
+}
+const time = s => s < 90 ? `${Math.round(s)} s` : `${(s / 60).toFixed(1)} min`;
+const trouble = e => alert(e.said ? e.message : 'The laptop does not answer. Does everyday.bat run there?');
+
+/* Markdown, only as text and simple tags. Nothing that a model writes becomes HTML. */
+function words(text) {
+  return text.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^\s*][^*\n]*[^\s*]\*)/).map(p => /^`.+`$/.test(p) ? el('code', {}, p.slice(1, -1)) : /^\*\*.+\*\*$/.test(p) ? el('b', {}, p.slice(2, -2)) : /^\*[^\s*].+\*$/.test(p) ? el('i', {}, p.slice(1, -1)) : p);
+}
+function blocks(text) {
+  const out = [], lines = text.split('\n');
+  for (let i = 0; i < lines.length;) {
+    const line = lines[i], item = /^\s*([-*•]|\d+[.)])\s+/;
+    if (/^\s*```/.test(line)) {
+      const code = [];
+      for (i++; i < lines.length && !/^\s*```/.test(lines[i]); i++) code.push(lines[i]);
+      i++; out.push(el('pre', {}, el('code', {}, code.join('\n'))));
+    } else if (/^#+ /.test(line)) { out.push(el('h3', {}, words(line.replace(/^#+ /, '')))); i++; }
+    else if (/^\s*\|.*\|\s*$/.test(line)) {
+      const rows = [];
+      for (; i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i]); i++) if (!/^[\s|:-]+$/.test(lines[i])) rows.push(lines[i].trim().slice(1, -1).split('|'));
+      out.push(el('div', {class: 'wide'}, el('table', {}, rows.map((r, n) => el('tr', {}, r.map(c => el(n ? 'td' : 'th', {}, words(c.trim()))))))));
+    } else if (item.test(line)) {
+      const start = parseInt(line.trim()), items = [];
+      for (; i < lines.length && item.test(lines[i]); i++) items.push(el('li', {}, words(lines[i].replace(item, ''))));
+      out.push(el(start >= 0 ? 'ol' : 'ul', start > 1 ? {start} : {}, items));
+    } else if (!line.trim()) i++;
+    else {
+      const p = [];
+      for (; i < lines.length && lines[i].trim() && !/^\s*(```|\|)|^#+ /.test(lines[i]) && !item.test(lines[i]); i++) { if (p.length) p.push(el('br')); p.push(...words(lines[i])); }
+      out.push(p.length ? el('p', {}, p) : el('p', {}, words(lines[i++])));
+    }
+  }
+  return out;
+}
+
+function drawStatus() {
+  const m = state.model, p = state.pc;
+  $('status').replaceChildren(el('span', {class: 'dot' + (m && m !== 'loading' ? ' on' : '')}), m === 'loading' ? 'Laptop is loading' : m ? 'Laptop ready' : 'Laptop model is off', el('br'),
+    el('span', {class: 'dot' + (p ? ' pc' : '')}), p ? (p.busy ? `PC works on ${p.busy} job${p.busy > 1 ? 's' : ''}` : 'PC ready') : 'PC is off');
+}
+function drawForm() {
+  $('laptop').setAttribute('aria-pressed', !toPC); $('pc').setAttribute('aria-pressed', toPC);
+  const had = chat?.messages.some(m => m.role === 'pc');
+  $('hint').hidden = !toPC;
+  $('hint').textContent = had ? 'Muse goes on with the program of this chat. For something else start a new chat.' : 'For programs, long calculations and plots. Takes some minutes. Photos stay here.';
+  $('text').placeholder = toPC ? (had ? 'What should Muse change?' : 'What should Muse build or calculate?') : 'Ask anything';
+  $('moretext').textContent = toPC ? 'Big job' : 'Think longer';
+  $('add').hidden = toPC;
+  $('photo').hidden = !photo || toPC;
+  const writing = chat?.messages.some(m => m.state === 'writing' || (m.role === 'pc' && ACTIVE.includes(m.state)));
+  $('send').textContent = writing ? 'Stop' : toPC ? 'Give it' : 'Send';
+  $('send').disabled = busy || (!writing && !$('text').value.trim() && !(photo && !toPC));
+  $('send').dataset.stop = writing ? '1' : '';
+}
+function drawHome() {
+  $('main').replaceChildren(el('h1', {}, 'What do you need?'),
+    el('div', {class: 'starts'}, STARTS.map(([name, text]) => el('button', {onclick: () => { toPC = false; $('text').value = text; $('text').focus(); drawForm(); }}, name))),
+    state.chats.length > 0 && el('h2', {}, 'Chats') || '', el('ul', {class: 'chats'}, state.chats.map(c => el('li', {},
+      el('button', {onclick: () => { location.hash = c.id; }}, c.pc && el('span', {class: 'dot pc', title: 'With a job for the PC'}), c.title),
+      el('button', {class: 'link small soft', 'aria-label': 'Delete ' + c.title, onclick: async () => { if (confirm('Delete this chat? It cannot be brought back.')) { await ask(`/api/chats/${c.id}/delete`, {}).catch(trouble); again(); } }}, 'Delete')))));
+}
+function message(m, n) {
+  if (m.role === 'user') return [el('div', {class: 'mine'}, m.picture && el('img', {src: '/photo/' + m.picture, alt: 'Your photo'}), m.text)];
+  if (m.role === 'pc') {
+    const on = ACTIVE.includes(m.state), says = {waiting: 'Muse has the job, it waits for its turn', loading: 'The PC loads Muse', working: `Muse works, step ${(m.steps || 0) + 1}`, checking: 'The PC runs the finished program from zero', done: `Muse is done, ${time(m.took || 0)}`, failed: 'It did not work', stopped: 'Stopped'}[m.state];
+    return [el('div', {class: 'mine'}, m.text), el('div', {class: 'job'}, el('p', {class: on ? 'busy' : m.state === 'failed' ? 'bad' : ''}, el('b', {}, says)), m.note && el('p', {class: 'small'}, m.note), m.summary && el('p', {}, m.summary),
+      (m.pictures || []).map(p => el('img', {src: `/pc/${m.job}/${p.split('/').map(encodeURIComponent).join('/')}`, alt: p, loading: 'lazy'})), m.out && el('pre', {}, m.out),
+      el('a', {class: 'link', href: m.url, target: '_blank', rel: 'noopener'}, on ? 'Watch it on the PC page' : 'Code and files on the PC page'))];
+  }
+  const writing = m.state === 'writing', last = n === chat.messages.length - 1, before = chat.messages[n - 1];
+  const copy = el('button', {class: 'link small', onclick: async () => { try { await navigator.clipboard.writeText(m.text); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy does not work here'; } }}, 'Copy');
+  return [m.left_out && el('p', {class: 'small soft'}, 'This chat is long. The small model does not see its beginning any more.'), el('div', {class: 'answer'}, blocks(m.text)),
+    writing && el('p', {class: 'soft busy'}, m.thinks ? 'Thinking' : m.text ? '' : 'Reading'), m.note && el('p', {class: 'bad'}, m.note), m.state === 'stopped' && el('p', {class: 'soft small'}, 'Stopped'),
+    !writing && el('div', {class: 'under'}, m.text && copy, last && before?.text && el('button', {class: 'link small', onclick: () => { toPC = true; $('text').value = before.text; $('text').focus(); drawForm(); }}, 'Give this to Muse'),
+      m.speed && el('span', {class: 'soft small'}, `${Math.round(m.speed)} tokens per second`))];
+}
+function drawChat() {
+  const box = $('main'), low = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+  if (box.dataset.chat !== chat.id) { box.replaceChildren(); box.dataset.chat = chat.id; }
+  chat.messages.forEach((m, n) => {                                              // only what has changed is drawn again
+    const key = JSON.stringify([m, n === chat.messages.length - 1, m.looked && 0], (k, v) => k === 'looked' ? 0 : v);
+    let part = box.children[n];
+    if (!part) box.append(part = el('div'));
+    if (part.dataset.key !== key) { part.dataset.key = key; part.replaceChildren(...message(m, n).flat(3).filter(Boolean)); }
+  });
+  if (low || box.dataset.jump) { box.scrollTop = box.scrollHeight; delete box.dataset.jump; }
+}
+let homeKey = '';
+async function tick() {
+  const mine = ++round;
+  try {
+    const wanted = open, news = await ask('/api/state'), c = wanted ? await ask('/api/chats/' + wanted) : null;
+    if (mine !== round || wanted !== open) return;
+    state = news; chat = c; drawStatus();
+    if (c) { drawChat(); homeKey = ''; }
+    else { const key = JSON.stringify(state.chats); if (key !== homeKey) { homeKey = key; delete $('main').dataset.chat; drawHome(); } }
+    drawForm();
+  } catch (e) {
+    if (mine !== round) return;
+    if (e.said && e.code === 404 && open) { location.hash = ''; return; }
+    $('status').textContent = e.said ? e.message : 'The laptop does not answer. Is it awake, and does everyday.bat run?';
+  }
+  clearTimeout(timer);
+  const fast = chat?.messages.some(m => m.state === 'writing'), job = chat?.messages.some(m => ACTIVE.includes(m.state));
+  timer = setTimeout(tick, document.hidden ? 30000 : fast ? 250 : job ? 2000 : 5000);
+}
+function again() { clearTimeout(timer); return tick(); }
+function route() { open = location.hash.slice(1) || null; chat = null; homeKey = ''; $('main').dataset.jump = '1'; again(); }
+
+async function submit() {
+  if (busy || $('send').disabled) return;
+  busy = true; drawForm();
+  try {
+    if ($('send').dataset.stop) await ask(`/api/chats/${open}/stop`, {});
+    else {
+      const text = $('text').value, more = $('more').checked;
+      const {id} = await ask(`/api/chats/${open || 'new'}/${toPC ? 'give' : 'say'}`, toPC ? {text, big: more} : {text, think: more, picture: photo});
+      $('text').value = ''; if (!toPC) photo = null; if (toPC) $('more').checked = false;
+      $('main').dataset.jump = '1'; toPC = false;
+      if (id !== open) { busy = false; location.hash = id; return; }
+    }
+  } catch (e) { trouble(e); }
+  busy = false; await again();
+}
+async function add(file) {
+  if (!file) return;
+  if (file.type.startsWith('image/')) {
+    try {
+      const pic = await createImageBitmap(file), k = Math.min(1, 1280 / Math.max(pic.width, pic.height)), c = el('canvas', {width: Math.round(pic.width * k), height: Math.round(pic.height * k)});
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(pic, 0, 0, c.width, c.height);
+      photo = c.toDataURL('image/jpeg', 0.88); $('photo').firstElementChild.textContent = 'Photo: ' + file.name;
+    } catch { alert('The browser cannot open this picture. Try a JPG or PNG.'); }
+  } else if (file.size > 60000) alert('This file is too long for the small model, at most 60 KB.');
+  else $('text').value = ($('text').value.trim() + `\n\n${file.name}:\n${await file.text()}`).trim();
+  drawForm();
+}
+$('form').addEventListener('submit', e => { e.preventDefault(); submit(); });
+$('text').addEventListener('input', drawForm);
+$('text').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(hover: hover)').matches) { e.preventDefault(); if (!$('send').dataset.stop) submit(); } });
+$('laptop').addEventListener('click', () => { toPC = false; drawForm(); });
+$('pc').addEventListener('click', () => { toPC = true; drawForm(); });
+$('add').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', e => { add(e.target.files[0]); e.target.value = ''; });
+$('photo').querySelector('button').addEventListener('click', () => { photo = null; drawForm(); });
+$('home').addEventListener('click', () => { location.hash = ''; });
+$('new').addEventListener('click', () => { location.hash = ''; $('text').value = ''; photo = null; toPC = false; drawForm(); $('text').focus(); });
+addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) again(); });
+drawForm(); route();
+</script>
+</body>
+</html>
