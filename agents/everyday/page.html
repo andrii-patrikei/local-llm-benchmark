@@ -49,6 +49,7 @@ pre { margin: 0 0 10px; padding: 12px; overflow-x: auto; background: var(--paper
 .wide { overflow-x: auto; } table { border-collapse: collapse; font-size: 15px; margin-bottom: 10px; } td, th { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); }
 .under { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
 .job { border: 1.5px solid var(--sun); border-radius: 8px; padding: 12px 14px; margin: 0 0 14px; } .job p { margin: 0 0 8px; white-space: pre-wrap; } .job img { display: block; width: 100%; border-radius: 4px; margin: 10px 0; background: #fff; }
+.sources { margin: 0 0 6px; padding-left: 24px; font-size: 15px; } .sources a, .answer a { color: var(--link); text-underline-offset: 3px; } #notes { height: 9em; margin-bottom: 8px; }
 .busy::after { content: ""; display: inline-block; width: 9px; height: 17px; margin-left: 4px; vertical-align: -3px; background: var(--sun); animation: b 1.4s ease-in-out infinite; }
 @keyframes b { 50% { opacity: .25; } } @media (prefers-reduced-motion: reduce) { .busy::after { animation: none; } }
 
@@ -58,7 +59,7 @@ form { padding: 8px 18px max(12px, env(safe-area-inset-bottom)); border-top: 1px
 .who button[aria-pressed=true] { background: var(--ink); color: var(--ground); } .who #pc[aria-pressed=true] { background: var(--sun); color: #000420; }
 textarea { display: block; width: 100%; height: 4.6em; max-height: 40vh; resize: none; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper); padding: 9px 12px; line-height: 1.4; }
 textarea::placeholder { color: var(--soft); opacity: 1; }
-.row { display: flex; align-items: center; gap: 16px; margin-top: 8px; } .row label { display: flex; align-items: center; gap: 8px; min-height: 44px; } .row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--go); }
+.row { display: flex; align-items: center; gap: 16px; margin-top: 4px; } .row label { display: flex; align-items: center; gap: 8px; min-height: 44px; } .row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--go); }
 .go { margin-left: auto; min-height: 44px; min-width: 96px; padding: 0 18px; border-radius: 8px; background: var(--go); color: var(--on-go); font-weight: 700; text-align: center; } .go:disabled { opacity: .4; cursor: default; }
 #hint { margin: 0 0 6px; }
 </style>
@@ -71,7 +72,8 @@ textarea::placeholder { color: var(--soft); opacity: 1; }
   <p class="small soft" id="hint" hidden></p>
   <p class="small" id="photo" hidden><span></span> <button type="button" class="link">Remove</button></p>
   <textarea id="text" aria-label="Your message"></textarea>
-  <div class="row"><button type="button" class="link" id="add">Add a file</button><label class="small"><input type="checkbox" id="more"><span id="moretext"></span></label><button class="go" id="send">Send</button></div>
+  <div class="row"><label class="small"><input type="checkbox" id="more"><span id="moretext"></span></label><label class="small" id="onlinebox"><input type="checkbox" id="online">Check online</label></div>
+  <div class="row"><button type="button" class="link" id="add">Add a file</button><button class="go" id="send">Send</button></div>
   <input type="file" id="file" accept="image/*,.txt,.md,.csv,.json,.log,.py,.r,.cpp,.jl" hidden>
 </form>
 <script>
@@ -96,7 +98,12 @@ const time = s => s < 90 ? `${Math.round(s)} s` : `${(s / 60).toFixed(1)} min`;
 const trouble = e => alert(e.said ? e.message : 'The laptop does not answer. Does everyday.bat run there?');
 
 /* Markdown, only as text and simple tags. Nothing that a model writes becomes HTML. */
+let links = [];                                                                 // the sources of the answer that is drawn. They come from the search, never from the model
+const link = (l, text) => el('a', {href: /^https?:/.test(l.url) ? l.url : false, target: '_blank', rel: 'noopener noreferrer', title: l.title}, text);
 function words(text) {
+  return text.split(/(\[\d\](?!\())/).flatMap(p => { const l = /^\[\d\]$/.test(p) && links[p[1] - 1]; return l ? [link(l, p)] : plain(p); });
+}
+function plain(text) {
   return text.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^\s*][^*\n]*[^\s*]\*)/).map(p => /^`.+`$/.test(p) ? el('code', {}, p.slice(1, -1)) : /^\*\*.+\*\*$/.test(p) ? el('b', {}, p.slice(2, -2)) : /^\*[^\s*].+\*$/.test(p) ? el('i', {}, p.slice(1, -1)) : p);
 }
 function blocks(text) {
@@ -138,7 +145,12 @@ function drawForm() {
   $('hint').textContent = had ? 'Muse goes on with the program of this chat. For something else start a new chat.' : 'For programs, long calculations and plots. Takes some minutes. Photos stay here.';
   $('text').placeholder = toPC ? (had ? 'What should Muse change?' : 'What should Muse build or calculate?') : 'Ask anything';
   $('moretext').textContent = toPC ? 'Big job' : 'Think longer';
-  $('add').hidden = toPC;
+  $('add').hidden = $('onlinebox').hidden = toPC;
+  if (!toPC && $('online').checked && state) {
+    const o = state.online;
+    $('hint').hidden = false;
+    $('hint').textContent = `Searches ${o.by}. Only a few search words leave the laptop.` + (o.left != null ? ` ${o.left} free web searches left this month.` : '');
+  }
   $('photo').hidden = !photo || toPC;
   const writing = chat?.messages.some(m => m.state === 'writing' || (m.role === 'pc' && ACTIVE.includes(m.state)));
   $('send').textContent = writing ? 'Stop' : toPC ? 'Give it' : 'Send';
@@ -150,8 +162,15 @@ function drawHome() {
     el('div', {class: 'starts'}, STARTS.map(([name, text]) => el('button', {onclick: () => { toPC = false; $('text').value = text; $('text').focus(); drawForm(); }}, name))),
     state.chats.length > 0 && el('h2', {}, 'Chats') || '', el('ul', {class: 'chats'}, state.chats.map(c => el('li', {},
       el('button', {onclick: () => { location.hash = c.id; }}, c.pc && el('span', {class: 'dot pc', title: 'With a job for the PC'}), c.title),
-      el('button', {class: 'link small soft', 'aria-label': 'Delete ' + c.title, onclick: async () => { if (confirm('Delete this chat? It cannot be brought back.')) { await ask(`/api/chats/${c.id}/delete`, {}).catch(trouble); again(); } }}, 'Delete')))));
+      el('button', {class: 'link small soft', 'aria-label': 'Delete ' + c.title, onclick: async () => { if (confirm('Delete this chat? It cannot be brought back.')) { await ask(`/api/chats/${c.id}/delete`, {}).catch(trouble); again(); } }}, 'Delete')))),
+    el('h2', {}, 'Notes'), el('p', {class: 'small soft'}, 'What the small model should know in every chat, for example "I live in Canada" or "Keep my mails short". Muse does not get the notes, and neither does the search.'),
+    notes, saved);
 }
+const notes = el('textarea', {id: 'notes', 'aria-label': 'Notes', maxlength: 2000, oninput: () => { saved.disabled = false; saved.textContent = 'Save the notes'; }});
+const saved = el('button', {class: 'link', disabled: true, onclick: async () => {
+  try { await ask('/api/notes', {text: notes.value}); saved.disabled = true; saved.textContent = 'Saved'; } catch (e) { trouble(e); }
+}}, 'Save the notes');
+ask('/api/notes').then(a => { if (saved.disabled) notes.value = a.text; }).catch(() => {});
 function message(m, n) {
   if (m.role === 'user') return [el('div', {class: 'mine'}, m.picture && el('img', {src: '/photo/' + m.picture, alt: 'Your photo'}), m.text)];
   if (m.role === 'pc') {
@@ -161,9 +180,12 @@ function message(m, n) {
       el('a', {class: 'link', href: m.url, target: '_blank', rel: 'noopener'}, on ? 'Watch it on the PC page' : 'Code and files on the PC page'))];
   }
   const writing = m.state === 'writing', last = n === chat.messages.length - 1, before = chat.messages[n - 1];
+  const s = m.search;
+  links = s?.links || [];
   const copy = el('button', {class: 'link small', onclick: async () => { try { await navigator.clipboard.writeText(m.text); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copy does not work here'; } }}, 'Copy');
   return [m.left_out && el('p', {class: 'small soft'}, 'This chat is long. The small model does not see its beginning any more.'), el('div', {class: 'answer'}, blocks(m.text)),
-    writing && el('p', {class: 'soft busy'}, m.thinks ? 'Thinking' : m.text ? '' : 'Reading'), m.note && el('p', {class: 'bad'}, m.note), m.state === 'stopped' && el('p', {class: 'soft small'}, 'Stopped'),
+    writing && el('p', {class: 'soft busy'}, m.does || (m.thinks ? 'Thinking' : m.text ? '' : 'Reading')), m.unchecked && el('p', {class: 'bad small'}, m.unchecked), m.note && el('p', {class: 'bad'}, m.note), m.state === 'stopped' && el('p', {class: 'soft small'}, 'Stopped'),
+    s && !writing && [el('p', {class: 'small soft'}, `Searched ${s.by} for: ${s.words}. ${s.note}`), el('ol', {class: 'sources'}, links.map(l => el('li', {}, link(l, l.title))))],
     !writing && el('div', {class: 'under'}, m.text && copy, last && before?.text && el('button', {class: 'link small', onclick: () => { toPC = true; $('text').value = before.text; $('text').focus(); drawForm(); }}, 'Give this to Muse'),
       m.speed && el('span', {class: 'soft small'}, `${Math.round(m.speed)} tokens per second`))];
 }
@@ -207,7 +229,7 @@ async function submit() {
     if ($('send').dataset.stop) await ask(`/api/chats/${open}/stop`, {});
     else {
       const text = $('text').value, more = $('more').checked;
-      const {id} = await ask(`/api/chats/${open || 'new'}/${toPC ? 'give' : 'say'}`, toPC ? {text, big: more} : {text, think: more, picture: photo});
+      const {id} = await ask(`/api/chats/${open || 'new'}/${toPC ? 'give' : 'say'}`, toPC ? {text, big: more} : {text, think: more, online: $('online').checked, picture: photo});
       $('text').value = ''; if (!toPC) photo = null; if (toPC) $('more').checked = false;
       $('main').dataset.jump = '1'; toPC = false;
       if (id !== open) { busy = false; location.hash = id; return; }
@@ -231,6 +253,7 @@ $('form').addEventListener('submit', e => { e.preventDefault(); submit(); });
 $('text').addEventListener('input', drawForm);
 $('text').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(hover: hover)').matches) { e.preventDefault(); if (!$('send').dataset.stop) submit(); } });
 $('laptop').addEventListener('click', () => { toPC = false; drawForm(); });
+$('online').addEventListener('change', drawForm);
 $('pc').addEventListener('click', () => { toPC = true; drawForm(); });
 $('add').addEventListener('click', () => $('file').click());
 $('file').addEventListener('change', e => { add(e.target.files[0]); e.target.value = ''; });

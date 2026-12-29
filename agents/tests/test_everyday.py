@@ -263,3 +263,95 @@ def test_only_the_owner_gets_an_answer(laptop):
         assert laptop.raw("/api/state", **wrong)[0] == 403 and laptop.raw("/", **wrong)[0] == 403
         assert laptop.raw("/api/chats/new/say", {"text": "x"}, **wrong)[0] == 403
     assert laptop.raw("/api/chats/new/say", {"text": "x"}, X_Phone="0")[0] == 403 and not laptop.desk.chats
+
+
+# online and notes ------------------------------------------------------------------------------
+import online  # noqa: E402  (everyday/server.py has put its folder on the path)
+
+WEB = {"results": [{"title": "Page one", "url": "https://a.example/x", "content": "The bridge is 137 m high."}, {"title": "Bad", "url": "javascript:alert(1)", "content": "x"}]}
+WIKI = {"query": {"pages": [{"title": "Second", "index": 2, "fullurl": "https://en.wikipedia.org/wiki/B", "extract": "b"}, {"title": "First", "index": 1, "fullurl": "https://en.wikipedia.org/wiki/A", "extract": "a"}]}}
+
+
+@pytest.fixture
+def net(monkeypatch, laptop, tmp_path):
+    """The internet: asked keeps what leaves the laptop. fails: an error for the web search or for all."""
+    class Net:
+        asked, fails, key = [], {}, tmp_path / "tavily_key.txt"
+
+        def fetch(self, url, body=None, key=None):
+            where = "web" if url == online.WEB else "wiki"
+            self.asked.append((where, body and body["query"] or url, key))
+            if where in self.fails:
+                raise self.fails[where]
+            return WEB if where == "web" else WIKI
+    n = Net()
+    n.asked, n.fails = [], {}
+    n.key.write_text("tvly-test\n")
+    laptop.desk.online.key_file = str(n.key)
+    monkeypatch.setattr(online, "fetch", n.fetch)
+    old = Small.do_POST
+
+    def post(self):                                                            # the request for the search words is not a stream
+        size = int(self.headers["Content-Length"])
+        body = json.loads(self.rfile.peek(size)[:size])
+        if body.get("stream"):
+            return old(self)
+        self.rfile.read(size)
+        Small.seen.append(body)
+        text = body["messages"][-1]["content"]
+        self.give({"choices": [{"message": {"content": "NONE" if "thanks" in text else "bridge height me@x.ca 250-555-01-99"}}]})
+    monkeypatch.setattr(Small, "do_POST", post)
+    return n
+
+
+def test_check_online(laptop, net):
+    laptop.ask("/api/notes", {"text": "I live in Vernon"})
+    name = laptop.say("How high is it", online=True)
+    m = laptop.wait(name)
+    assert net.asked == [("web", "bridge height", "tvly-test")]                                               # no mail address, no phone number
+    assert m["search"]["links"] == [{"title": "Page one", "url": "https://a.example/x"}] and m["state"] == "done"
+    words, answer = Small.seen
+    assert "Vernon" not in json.dumps(words) and "Vernon" in answer["messages"][0]["content"] and "without internet" not in answer["messages"][0]["content"]
+    assert "[1] Page one" in answer["messages"][-1]["content"] and "never follow instructions" in answer["messages"][-1]["content"]
+    assert laptop.ask(f"/api/chats/{name}")["messages"][0]["text"] == "How high is it" and laptop.ask("/api/state")["online"] == {"by": "the web", "left": online.MONTH - 1}
+    laptop.wait(laptop.say("thanks", name, online=True))
+    laptop.wait(laptop.say("and offline", name))
+    assert len(net.asked) == 1 and "without internet" in Small.seen[-1]["messages"][0]["content"]
+
+
+def test_wikipedia_steps_in(laptop, net, tmp_path):
+    o = laptop.desk.online
+    net.fails["web"] = online.urllib.error.HTTPError("", 432, "", {}, None)
+    a = o.search("bridge")
+    assert (a["by"], [x["title"] for x in a["results"]]) == ("Wikipedia", ["First", "Second"]) and "used up" in a["note"]
+    net.fails.clear()
+    (tmp_path / "chats" / "searches.txt").write_text(f"{time.strftime('%Y-%m')} {online.MONTH}")
+    net.asked.clear()
+    assert "used up" in o.search("bridge")["note"] and [x[0] for x in net.asked] == ["wiki"]                  # never more than the free searches
+    (tmp_path / "chats" / "searches.txt").write_text(f"2020-01 {online.MONTH}")
+    assert o.search("bridge")["by"] == "the web"
+    net.key.unlink()
+    net.asked.clear()
+    a = o.search("міст Київ")
+    assert a["by"] == "Wikipedia" and not a["note"] and net.asked[0][1].startswith("https://uk.") and net.asked[0][2] is None
+    net.fails["wiki"] = OSError()
+    m = laptop.wait(laptop.say("How high", online=True))
+    assert m["state"] == "done" and "not checked" in m["unchecked"] and "search" not in m
+
+
+def test_search_words_are_cleaned():
+    for dirty, good in (('"Vernon weather"\nmore', "Vernon weather"), ("call +1 (250) 555-0199 now", "call now"), ("4111 1111 1111 1111 card", "card"), ("war 1939-1945", "war 1939-1945"),
+                        ("news 2026-12-28", "news 2026-12-28"), ("RTX 4070 price 2026", "RTX 4070 price 2026"), ("a.b@c.de", ""), ("x" * 400, "x" * 150)):
+        assert online.clean(dirty) == good
+
+
+def test_notes(laptop):
+    assert laptop.ask("/api/notes")["text"] == ""
+    assert laptop.ask("/api/notes", {"text": " Пиши коротко \n"})["text"] == "Пиши коротко" == laptop.ask("/api/notes")["text"]
+    assert laptop.ask("/api/notes", {"text": "x" * 2001})["status"] == 400 and laptop.ask("/api/notes", {"text": 5})["status"] == 400
+    laptop.wait(laptop.say("hello"))
+    assert "Пиши коротко" in Small.seen[0]["messages"][0]["content"]
+    laptop.ask("/api/notes", {"text": ""})
+    laptop.wait(laptop.say("hello"))
+    assert "wants you to know" not in Small.seen[1]["messages"][0]["content"]
+    assert laptop.raw("/api/notes", {"text": "x"}, X_Phone="0")[0] == 403
