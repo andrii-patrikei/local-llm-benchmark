@@ -1,0 +1,86 @@
+{
+ "lakes": {
+  "islands": 2970,
+  "largest": 3808,
+  "lakes": 931,
+  "lake_cells": 4211
+ },
+ "cells": {
+  "alive": 25,
+  "age_sum": 65,
+  "births": 15283,
+  "most": 1456
+ },
+ "bank": {
+  "served": 1315,
+  "wait_sum": 12908,
+  "busy_2": 3743,
+  "end": 3964
+ },
+ "calendar": {
+  "friday_13": 501,
+  "five_sundays": 2088,
+  "week_53": 89,
+  "longest_gap": 427
+ },
+ "meetings": {
+  "covered": 3910,
+  "exactly_two": 1263,
+  "blocks": 64,
+  "longest_free": 64,
+  "most": 7,
+  "last_most": 4253
+ },
+ "league": {
+  "winner": 4,
+  "winner_points": 48,
+  "last": 20,
+  "points": 671,
+  "same_points": 8,
+  "check": 2409
+ },
+ "letters": {
+  "places": 1564,
+  "different": 162,
+  "runs_3": 154,
+  "aba": 105,
+  "longest": 17
+ },
+ "recurrence": {
+  "points": 9090,
+  "lines": 524,
+  "line_points": 1080,
+  "longest": 4,
+  "column": 37
+ },
+ "robot": {
+  "row": 1,
+  "column": 5,
+  "colour_1": 483,
+  "visited": 1783,
+  "most": 40
+ },
+ "stock": {
+  "profit": 53897,
+  "damage": 500186,
+  "left": 200,
+  "value": 61788,
+  "missing": 297
+ },
+ "chains": {
+  "best_count": 129,
+  "best": 77031,
+  "twins": 45023,
+  "total": 3564892,
+  "top": 1570824736,
+  "top_n": 77671
+ },
+ "filter": {
+  "replaced": 1567,
+  "clean_sum": 473521,
+  "smooth_sum": 471306,
+  "peaks": 1205,
+  "largest": 191,
+  "where": 477
+ }
+}
