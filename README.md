@@ -5,7 +5,7 @@ What can language models do on ordinary hardware, without a cloud? This reposito
 | | Part 1: [AI research team](agents/README.md) | Part 2: [Coding benchmark](#part-2-coding-benchmark-qwen4-35b-a3b-on-a-16-gb-gpu) |
 |---|---|---|
 | **What** | Local models on two home computers propose ideas, test them with code in a sandbox and review each other. Plain code does the scoring | One local model writes, runs and checks scientific code in Python, C++, R and Julia |
-| **Models** | Qwen4-35B-A3B (PC, 16 GB GPU), NemoChonk 95B-A7B (laptop, 8 GB GPU + RAM) | Qwen4-35B-A3B in several versions, compared with Claude models |
+| **Models** | Muse Glimmer 1.5 30B writes, NemoChonk 95B-A7B reviews, Qwen4-35B-A3B in the earlier steps (PC with 16 GB GPU, laptop with 8 GB GPU + RAM) | Qwen4-35B-A3B in several versions, compared with Claude models |
 | **Best result** | Children's movements sorted into the right group: 92% instead of 73% with the same published map, on real data from my research. The best method reaches 96%, and the local models found its last 1.5 points | 9 to 9.5 out of 10 on most tasks at about 170 tokens/s |
 | **Most useful lesson** | "No difference" from 30 random seeds was wrong 3 times out of 3 | A second language found a precision bug that every other check had missed |
 | **Look** | **[Results page with charts](https://andrii-patrikei.github.io/local-llm-benchmark/results/)** · [How it works](agents/README.md) | This page, below |

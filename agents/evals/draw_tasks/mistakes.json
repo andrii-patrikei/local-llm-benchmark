@@ -1,0 +1,10 @@
+{
+ "centres": [["half is missing", "c = np.genfromtxt(\"centres.csv\", delimiter=\",\", skip_header=1)", "c = np.genfromtxt(\"centres.csv\", delimiter=\",\", skip_header=1); c = c[c[:, 1] >= 0]"],
+             ["stretched", "extent=[-2.1, .7, -1.25, 1.25],", "extent=[-2.1, .7, -1.25, 1.25], aspect=1.5,"],
+             ["flaw: no name", "ylabel=\"imaginary\"", "ylabel=\"\""]],
+ "orbits": [["periods over 12 look the same", "c=p[k]", "c=np.minimum(p[k], 12)"], ["x and y changed", "x[k], y[k]", "y[k], x[k]"], ["flaw: no colour bar", "f.colorbar(s, label=\"period\")", ""]],
+ "discs": [["rows and columns changed", "np.arange(1001), g)", "np.arange(1001), g.T)"], ["upside down", "np.arange(1001), g)", "np.arange(1001), g[::-1])"], ["axis backwards", "a.set_aspect(\"equal\")", "a.set_aspect(\"equal\"); a.invert_yaxis()"]],
+ "recurrence": [["half a cell off", "[1999.5, 2999.5, 1999.5, 2999.5]", "[2000, 3000, 2000, 3000]"], ["wrong place", "(0, 7, 14)], axis=0", "(0, 7, 13)], axis=0"], ["numbers of the cells on the axes", ", extent=[1999.5, 2999.5, 1999.5, 2999.5]", ""]],
+ "energies": [["half a cell off", "[-8.04, 8.04, -8.04, 8.04]", "[-8, 8, -8, 8]"], ["states in the wrong order", "zip(A.flat, S, E)", "zip(A.flat, S[[1, 0, 2, 3, 4, 5]], E)"]],
+ "ship": [["upside down", "origin=\"lower\"", "origin=\"upper\""], ["half a cell off", "[-1 - h, 1 - h, -2 / 3 - h, 2 / 3 - h]", "[-1, 1, -2 / 3, 2 / 3]"], ["mirrored", "a.imshow(S,", "a.imshow(S[:, ::-1],"], ["flaw: inside like small counts", "bad=\"red\"", "bad=cm0(0)"]]
+}

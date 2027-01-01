@@ -25,6 +25,8 @@ my research, children's movement recordings
 | **A second model is as good a coder as the first**: Muse Glimmer 1.5 30B (3 bits, completely on the graphics card) on the same 49 claims | 47 right, Qwen 46. It needs 1,830 instead of 4,990 tokens per claim, and 3.5% instead of 12% of its scripts crash. Both of its wrong answers are also wrong with Qwen | [exam](results/lora/exam.md) |
 | **It also sees mistakes in plots**: 24 plots with one planted mistake and the same 24 without it | The code check (`check_figure`) finds 7, Muse 22, Qwen 18. Each model calls one good plot wrong. Muse and the code check together find 23. Qwen thinks four times as long, and six of its answers were cut off at the limit of 8,192 tokens | [eye test](results/evals/plots_v1_20261223-223837_Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS/summary.md) |
 | **And it is the better programmer**: a self-organizing map and the Mandelbrot set in Python, R, Julia and C++, three tries each, checked by plain code | Muse solved 24 of 24, Qwen 17. It needed 17 instead of 47 minutes and a quarter of the tokens. Not completely fair: six of Qwen's seven failures were stopped by the limit of 30 tool calls. A stricter look at the pictures afterwards gives 23 and 16 | [code exam](results/evals/code_v1_Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS/summary.md) |
+| **More room solved the hardest task, and a second model repaired more than the first one alone** (Dec 30): seven very hard programs in C++, three tries each. Muse on xhigh wrote them, then a new chat of Muse and Nano (NemoChonk 95B) each checked all 21 | Written: 16 of 21 right. After Muse 17, after Nano 19, no right program broken. All 5 misses had run out of context, none was secretly wrong. The task with 0 of 3 got 3 of 3 with one chat and 200,000 instead of 120,000 tokens. Small numbers: Nano is ahead by exactly the distance fixed before the run | [exam and rules](evals/seven_exam.py) |
+| **Muse and Nano draw plots, no difference shown**: six pictures from the same data, plain code reads the finished figures | Nano 6 of 6 right, Muse 4. The rule fixed before asked for 3 more. One of Muse's mistakes is an axis that is one cell too long, which no eye sees | [drawing test](results/evals/draw_v1/summary.md) |
 | **Fine-tuning made small models shorter, not better** (LoRA): Qwen3.5 2B and 4B learned from 256 checked solutions of Muse | About half the tokens. Right answers on the 49 claims: 2B 17 before and 17 after, 4B 44 before and 32 after. The loss had halved in both | [lora](lora/README.md#the-result-dec-28-2026), [exam](results/lora/exam.md) |
 | **The reviewer is not worth its tokens** | On the 36 harder claims it corrected none of the 3 wrong verdicts and used as many tokens as the coder | same folder |
 | **21 expert roles are not better than a general writer** in two quick tests | 75% against 71% new ideas that can be built, 62% against 61% in judging ideas (a coin flip gets 50%). But the experts look at more parts of the method | [Step 11](#step-11-who-should-have-the-ideas) |
@@ -43,6 +45,7 @@ together. Claude read the failed ideas the next morning and tested it.
 |---|---|---|
 | Builder and eyes of the new pipeline | Muse Glimmer 1.5 30B, ISTA 3-bit, 3 or 4 chats at once | PC, RTX 4070 Ti SUPER 16 GB, port 8081 |
 | Coder, reviewer and checker of steps 5 to 11 | Qwen4-35B-A3B, ISTA 3-bit, 4 chats at once | the same, one of the two at a time |
+| Reviewer for very hard programs | Nano (NemoChonk 95B-A7B), ISTA 2-bit, 3 chats at once, about 90 tokens/s together | PC, card + RAM, port 8081, instead of Muse. Or the laptop, one chat, 17 tokens/s |
 | Ideas | NemoChonk 95B-A7B, 3-bit, about 16 tokens/s; Qwen as a second voice | Laptop, RTX 3070 8 GB + 63 GB RAM, port 8086 |
 | Library search | EmbeddingGemma 2 and Qwen3-Reranker-0.6B | Laptop, ports 8083 and 8085 |
 | Scoring, bookkeeping, sandbox | Python, no model | PC, 16 cores |
@@ -50,6 +53,32 @@ together. Claude read the failed ideas the next morning and tested it.
 The two machines talk over Tailscale. Start scripts: [servers/](servers). Measured speeds:
 [SPEED.md](SPEED.md). To try another model as the coder, start it on port 8081 instead of Qwen
 (`servers/pc/start_glimmer.sh` does this for Muse Glimmer 1.5 30B) and compare the evals.
+
+## The pipeline: two models and plain code
+
+For tasks with numbers as the answer, where a mistake would hurt. No model decides alone that its own work is right.
+
+```mermaid
+flowchart TD
+  T["Task: exact steps, a small example"] --> C["Coder: Muse, xhigh<br/>C++ and Python in two chats, 120,000 tokens each"]
+  C --> F{"Finished?<br/>plain code"}
+  F -- no --> S["Coder again: Muse alone<br/>one chat, 320,000 tokens"]
+  S --> J
+  F -- yes --> J{"Same numbers?<br/>plain code"}
+  J -- "yes, everyday task" --> G["Green light"]
+  J -- "no, or important" --> N["Reviewer: Nano, max<br/>checks and repairs"]
+  N --> K{"Same numbers?<br/>plain code"}
+  K -- yes --> G
+  K -- no --> O["Open: a person looks"]
+```
+
+| Part | State |
+|---|---|
+| Two languages, comparison, a third program if they differ | written and used: [pair.py](pair.py). 12 of 12 questions about real data right, none wrong with a green light |
+| Second try with more room | tested by hand with [room.sh](room.sh), not built in yet |
+| Nano as the reviewer | tested in [seven_exam.py](evals/seven_exam.py), not built in yet |
+
+The weak spot: a task that is easy to misread. Then two programs can agree on the same wrong number, which has happened. A small example in the task helps.
 
 ## Step 10: the team improves a real method
 
