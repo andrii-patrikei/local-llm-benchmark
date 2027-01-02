@@ -20,6 +20,20 @@ Gaming cards are fast with single precision (fp32) and about 64 times weaker wit
 - **fp32: arithmetic (50 to 64 %) and reading the reference path and the rest (31 to 35 %).**
 - With real fp64 the processor beats the card at every depth, 1.5 to 2.4 times.
 
+## The same question for simulations: a million Lorenz runs
+
+Each run has other settings (rho 0 to 250, sigma 1 to 50), 61,440 RK4 steps, and gives the largest Lyapunov exponent: chaotic or not?
+
+| How | Seconds | Other verdict than fp64 on the card |
+|---|---|---|
+| RTX 4070 Ti SUPER, fp32 | 0.41 | 0.74 % |
+| **RTX 4070 Ti SUPER, double floats** | **4.09** | 0.34 % |
+| Ryzen 9 9950X, fp64, AVX-512 | 13.05 | 0.26 % |
+| RTX 4070 Ti SUPER, fp64 | 20.66 | reference |
+| Only luck: fp64 again, start changed by 1e-9 | | 0.40 % |
+
+Chaotic runs never repeat exactly, so the last row is the measure: double floats and fp64 on the processor differ no more than luck does. The rule was fixed before the run: a Titan V pays off only if double floats are clearly worse than luck (over 0.5 points) **and** the Titan V, calculated from its fp64 speed (2.3 s), is at least 3 times faster than the best good way here. Neither is true (-0.06 points, 1.8 times).
+
 ## Limits of these numbers
 
 - One run per machine, one place in the set. At another place they can differ.
@@ -35,9 +49,9 @@ Needs only Python and the NVIDIA driver: the programs of the card are already bu
 ```bash
 python3 speed.py      # fp32, fp64, card, processor, and where the time goes
 python3 skip.py       # double floats and jumps
-python3 lorenz.py     # a million Lorenz runs in fp64: does a Titan V pay off for simulations? (no result yet)
+python3 lorenz.py     # a million Lorenz runs in fp64: does a Titan V pay off for simulations?
 ```
 
-Results: [speed, PC](results/speed_rtx4070tisuper_9950x.md) · [speed, laptop](results/speed_rtx3070_laptop.md) · [jumps, PC](results/skip_rtx4070tisuper.md) · [jumps, laptop](results/skip_rtx3070_laptop.md)
+Results: [speed, PC](results/speed_rtx4070tisuper_9950x.md) · [speed, laptop](results/speed_rtx3070_laptop.md) · [jumps, PC](results/skip_rtx4070tisuper.md) · [jumps, laptop](results/skip_rtx3070_laptop.md) · [Lorenz, PC](results/lorenz_rtx4070tisuper_9950x.md)
 
 **Who did what:** the questions, the runs on both machines and the decisions are mine, Claude wrote the code. Perturbation, rebasing and bilinear approximation are known methods of the deep zoom community, not new ones.
