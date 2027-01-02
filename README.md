@@ -1,6 +1,6 @@
 # Local LLMs at home: a small AI research team and a coding benchmark
 
-What can language models do on ordinary hardware, without a cloud? This repository has two parts. Both follow one rule: don't trust the model, trust the test.
+What can language models do on ordinary hardware, without a cloud? This repository has two parts and a side project. All follow one rule: don't trust the model, trust the test.
 
 | | Part 1: [AI research team](agents/README.md) | Part 2: [Coding benchmark](#part-2-coding-benchmark-qwen4-35b-a3b-on-a-16-gb-gpu) |
 |---|---|---|
@@ -15,6 +15,8 @@ What can language models do on ordinary hardware, without a cloud? This reposito
 </p>
 
 *Left: 81 children, seven movement tasks, no labels used ([report](agents/experiments/child_zscore/report.md)). The hint came from a night in which the local models worked through 389 ideas. In all they tried 481, and the best of these [holds up on children set aside](agents/experiments/whitening/report.md). In the place of the local model, Claude Opus found more in 8 ideas than Qwen in its last 90 ([comparison](agents/experiments/cloud_ideas/report.md)). Clustering without any map is nearly as good as the best map. Right: a calculation with nothing to tune forecasts how much a map forgets ([report](agents/experiments/meanfield/report.md)). Claude, a cloud model that is not part of the local system, ran both experiments; the [agents page](agents/README.md) says who did what.*
+
+**Side project, CUDA:** [exact deep zooms on a gaming card](gpu/README.md). Double floats and step skipping make an RTX 4070 Ti SUPER 2 to 9 times faster than a 16-core processor with AVX-512, with 0.2 to 0.6% wrong points against 66-digit maths.
 
 ---
 
@@ -292,6 +294,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 .
 ├── README.md                     this report
 ├── agents/                       part 1: the research team (own README, tests, evidence)
+├── gpu/                          side project: fractals with CUDA, fp32, fp64 and double floats
 ├── docs/
 │   ├── SETUP.md                  hardware, models, server flags, memory tuning
 │   ├── MCP.md                    offline documentation via Kiwix + openzim-mcp
@@ -336,6 +339,7 @@ What consistently improved results (details in [docs/INSTRUCTIONS.md](docs/INSTR
 - **Multi-agent system:** tool-using agents in parallel on one server, sandboxed scripts, a scorer protected against shortcuts, versioned prompts, tests with a fake model, CI ([agents/](agents/README.md)).
 - **Evaluation design:** reproducible prompts, reference implementations, known-answer checks, controlled comparisons (one variable at a time), and manual auditing of model output.
 - **Scientific computing:** SOMs, fractals, OpenMP, arbitrary-precision arithmetic (MPFR), numerical error analysis, Python/C++/R/Julia.
+- **GPU computing (CUDA):** perturbation, double-float arithmetic and bilinear approximation for deep zooms, bottleneck analysis, comparison with AVX-512 code ([gpu/](gpu/README.md)).
 - **Systems debugging:** OOM kills, swap pressure, symlinked model splits, server flags, and tool connectivity issues.
 
 - **Fine-tuning (LoRA):** Qwen3.5 2B and 4B trained with Unsloth on 256 automatically checked solutions of a 30B model, with the same 49-claim exam before and after. The tokens fell by about half, the right answers did not go up (2B 17 and 17, 4B 44 and 32), although the training loss halved ([agents/lora/](agents/lora/README.md)).
