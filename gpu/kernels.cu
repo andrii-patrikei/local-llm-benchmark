@@ -30,3 +30,26 @@ extern "C" __global__ void lorenz_##NAME(T *o, int W, int H, double r0, double d
 LORENZ(float, fp32)
 LORENZ(double, fp64)
 LORENZ(dd, df64)
+#include "cgle.h"
+// every number type is stored as separate planes of its parts
+template <class T> struct Box; 
+template <> struct Box<float> { typedef float B; static const int n = 1; HD static float get(const float *p, int, int i) { return p[i]; } HD static void put(float *p, int, int i, float v) { p[i] = v; } };
+template <> struct Box<double> { typedef double B; static const int n = 1; HD static double get(const double *p, int, int i) { return p[i]; } HD static void put(double *p, int, int i, double v) { p[i] = v; } };
+template <> struct Box<dd> { typedef float B; static const int n = 2; HD static dd get(const float *p, int N, int i) { return {p[i], p[N + i]}; } HD static void put(float *p, int N, int i, dd v) { p[i] = v.h; p[N + i] = v.l; } };
+template <> struct Box<quad<double>> { typedef double B; static const int n = 4; HD static quad<double> get(const double *p, int N, int i) { return {{p[i], p[N + i], p[2 * N + i], p[3 * N + i]}}; }
+  HD static void put(double *p, int N, int i, quad<double> v) { for (int k = 0; k < 4; k++) p[k * N + i] = v.v[k]; } };
+template <class T> HD void cgle_px(const typename Box<T>::B *u0, const typename Box<T>::B *u, typename Box<T>::B *o, int W, int H, int x, int y, double scale, int by3) {
+  typedef Box<T> X; typedef typename X::B S; int N = W * H, i = y * W + x, M = X::n * N;
+  int l = x ? i - 1 : i + W - 1, r = x < W - 1 ? i + 1 : i - W + 1, t = y ? i - W : i + N - W, b = y < H - 1 ? i + W : i - N + W;
+  T c; if (by3) { third(c, S(1)); c = times(c, S(scale)); } else whole(c, S(scale));
+  T nx = add(add(X::get(u, N, l), X::get(u, N, r)), add(X::get(u, N, t), X::get(u, N, b))), ny = add(add(X::get(u + M, N, l), X::get(u + M, N, r)), add(X::get(u + M, N, t), X::get(u + M, N, b)));
+  T ox, oy; point<T, S>(X::get(u0, N, i), X::get(u0 + M, N, i), X::get(u, N, i), X::get(u + M, N, i), nx, ny, c, ox, oy);
+  X::put(o, N, i, ox); X::put(o + M, N, i, oy);
+}
+#define CGLE(T, B, NAME) \
+extern "C" __global__ void cgle_##NAME(const B *u0, const B *u, B *o, int W, int H, double scale, int by3) { \
+  int x = blockIdx.x * 32 + threadIdx.x, y = blockIdx.y * 8 + threadIdx.y; if (x < W && y < H) cgle_px<T>(u0, u, o, W, H, x, y, scale, by3); }
+CGLE(float, float, fp32)
+CGLE(double, double, fp64)
+CGLE(dd, float, df64)
+CGLE(quad<double>, double, fp256)

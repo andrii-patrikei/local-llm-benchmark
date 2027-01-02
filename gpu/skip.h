@@ -26,6 +26,7 @@ template <class T> HD T add(T a, T b) { return a + b; }
 template <class T> HD T mul(T a, T b) { return a * b; }
 template <class T> HD T neg(T a) { return -a; }
 template <class T> HD T times(T a, T s) { return a * s; }
+template <class T, class S> HD T times(T a, S s) { return a * s; }          // a vector times one number
 HD float top(float a) { return a; }
 HD double top(double a) { return a; }
 HD void make(float &r, double v) { r = float(v); }

@@ -1,7 +1,6 @@
 // One step (RK4) of Lorenz with a small arrow carried along, for the largest Lyapunov exponent. Works for float, double, double floats and vectors.
 #pragma once
 #include "skip.h"
-template <class T, class S> HD T times(T a, S s) { return a * s; }          // a vector times one number
 template <class T> HD T sub(T a, T b) { return add(a, neg(b)); }
 template <class T> HD void slope(const T *q, T s, T r, T b, T *d) {
   T x = q[0], y = q[1], z = q[2], u = q[3], v = q[4], w = q[5], k = sub(r, z);

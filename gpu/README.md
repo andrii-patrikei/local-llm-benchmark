@@ -34,6 +34,22 @@ Each run has other settings (rho 0 to 250, sigma 1 to 50), 61,440 RK4 steps, and
 
 Chaotic runs never repeat exactly, so the last row is the measure: double floats and fp64 on the processor differ no more than luck does. The rule was fixed before the run: a Titan V pays off only if double floats are clearly worse than luck (over 0.5 points) **and** the Titan V, calculated from its fp64 speed (2.3 s), is at least 3 times faster than the best good way here. Neither is true (-0.06 points, 1.8 times).
 
+## A whole field: turbulent waves, fp32 to fp256
+
+The complex Ginzburg-Landau equation on a periodic grid, every point connected to its neighbours. Billion points per second, one point is a quarter of a time step:
+
+| Field | Numbers | RTX 4070 Ti SUPER | Ryzen 9 9950X, AVX-512 | Titan V, calculated at its best |
+|---|---|---|---|---|
+| 512 x 512, fits into the cache | fp64 | 11.4 (double floats: **34.9**) | 20.2 | |
+| 4096 x 4096 | fp64 | 12.6 (double floats: **14.0**) | 1.34 | 13.6 |
+| 512 x 512 | "fp256" | 0.094 | **0.296** | 0.85 |
+
+- **Big fields are limited by memory speed**, about 600 GB per second on the card and 64 on the processor. There real fp64 costs the gaming card almost nothing, and a Titan V brings no gain.
+- **fp256 is pure fp64 arithmetic**, and the processor is 3.1 times faster than the card. Here a Titan V would be 2.9 times faster than the processor, just under the limit of 3 that was fixed before the run.
+- "fp256" is four fp64 used as one number (212 bits, about 63 digits, checked with exact fractions). Card and processor give the same field at the end.
+- Errors stay under 1 % until time 60 with fp32, 150 with double floats and 170 with fp64, compared with fp256.
+- The processor numbers of the first run were wrong: one busy program in the background stopped all threads at every pass. The test now tries several thread counts and the fastest one counts.
+
 ## Limits of these numbers
 
 - One run per machine, one place in the set. At another place they can differ.
@@ -49,9 +65,10 @@ Needs only Python and the NVIDIA driver: the programs of the card are already bu
 ```bash
 python3 speed.py      # fp32, fp64, card, processor, and where the time goes
 python3 skip.py       # double floats and jumps
+python3 cgle.py       # turbulent waves on a grid, fp32 to fp256
 python3 lorenz.py     # a million Lorenz runs in fp64: does a Titan V pay off for simulations?
 ```
 
-Results: [speed, PC](results/speed_rtx4070tisuper_9950x.md) · [speed, laptop](results/speed_rtx3070_laptop.md) · [jumps, PC](results/skip_rtx4070tisuper.md) · [jumps, laptop](results/skip_rtx3070_laptop.md) · [Lorenz, PC](results/lorenz_rtx4070tisuper_9950x.md)
+Results: [speed, PC](results/speed_rtx4070tisuper_9950x.md) · [speed, laptop](results/speed_rtx3070_laptop.md) · [jumps, PC](results/skip_rtx4070tisuper.md) · [jumps, laptop](results/skip_rtx3070_laptop.md) · [Lorenz, PC](results/lorenz_rtx4070tisuper_9950x.md) · [waves, PC](results/cgle_rtx4070tisuper_9950x.md)
 
 **Who did what:** the questions, the runs on both machines and the decisions are mine, Claude wrote the code. Perturbation, rebasing and bilinear approximation are known methods of the deep zoom community, not new ones.
